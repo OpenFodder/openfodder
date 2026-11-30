@@ -65,7 +65,7 @@ void cFodder::Sprite_Handle_Player_Enter_Vehicle(sSprite* pSprite) {
 
     int16 VehicleX = Vehicle->mPosX + 0x10;
 
-    if (Vehicle->mVehicleType == eVehicle_Turret_Cannon || Vehicle->mVehicleType == eVehicle_Turret_Missile)
+    if (Vehicle->mVehicleType == eVehicle_Turret_TerrainImpactMissile || Vehicle->mVehicleType == eVehicle_Turret_StandardMissile)
         VehicleX -= 0x0C;
 
     int16 VehicleY = Vehicle->mPosY - 9;
@@ -622,7 +622,7 @@ void cFodder::Sprite_Handle_Turret_Fire(sSprite* pSprite, sSprite* pData34) {
     mSprite_Missile_LaunchDistance_X = 0;
     mSprite_Missile_LaunchDistance_Y = 0;
 
-    if (pSprite->mVehicleType != eVehicle_Turret_Homing)
+    if (pSprite->mVehicleType != eVehicle_Turret_HomingMissile)
         goto loc_2421D;
 
     if (!mTurretFires_HomingMissile)
@@ -1474,37 +1474,37 @@ void cFodder::Sprite_Handle_Vehicle_Unk_Enemy(sSprite* pSprite) {
     Sprite_Handle_Vehicle_Enemy(pSprite);
 }
 
-void cFodder::Sprite_Handle_Turret_Cannon_Enemy(sSprite* pSprite) {
+void cFodder::Sprite_Handle_Turret_TerrainImpactMissile_Enemy(sSprite* pSprite) {
     pSprite->mPersonType = eSprite_PersonType_AI;
-    pSprite->mVehicleType = eVehicle_Turret_Cannon;
+    pSprite->mVehicleType = eVehicle_Turret_TerrainImpactMissile;
 
     Sprite_Handle_Turret(pSprite);
 }
 
-void cFodder::Sprite_Handle_Turret_Missile_Enemy(sSprite* pSprite) {
+void cFodder::Sprite_Handle_Turret_StandardMissile_Enemy(sSprite* pSprite) {
     pSprite->mPersonType = eSprite_PersonType_AI;
-    pSprite->mVehicleType = eVehicle_Turret_Missile;
+    pSprite->mVehicleType = eVehicle_Turret_StandardMissile;
 
     Sprite_Handle_Turret(pSprite);
 }
 
 void cFodder::Sprite_Handle_Turret_HomingMissile_Enemy(sSprite* pSprite) {
     pSprite->mPersonType = eSprite_PersonType_AI;
-    pSprite->mVehicleType = eVehicle_Turret_Homing;
+    pSprite->mVehicleType = eVehicle_Turret_HomingMissile;
 
     Sprite_Handle_Turret(pSprite);
 }
 
-void cFodder::Sprite_Handle_Turret_Cannon_Human(sSprite* pSprite) {
+void cFodder::Sprite_Handle_Turret_TerrainImpactMissile_Human(sSprite* pSprite) {
     pSprite->mPersonType = eSprite_PersonType_Human;
-    pSprite->mVehicleType = eVehicle_Turret_Cannon;
+    pSprite->mVehicleType = eVehicle_Turret_TerrainImpactMissile;
 
     Sprite_Handle_Turret(pSprite);
 }
 
-void cFodder::Sprite_Handle_Turret_Missile_Human(sSprite* pSprite) {
+void cFodder::Sprite_Handle_Turret_StandardMissile_Human(sSprite* pSprite) {
     pSprite->mPersonType = eSprite_PersonType_Human;
-    pSprite->mVehicleType = eVehicle_Turret_Missile;
+    pSprite->mVehicleType = eVehicle_Turret_StandardMissile;
 
     Sprite_Handle_Turret(pSprite);
 }
@@ -1524,24 +1524,24 @@ void cFodder::Sprite_Handle_Vehicle_Sinking_2(sSprite* pSprite) {
         Sprite_Destroy_Wrapper(pSprite);
 }
 
-void cFodder::Sprite_Handle_Turret_Cannon_Invulnerable(sSprite* pSprite) {
+void cFodder::Sprite_Handle_Turret_TerrainImpactMissile_Invulnerable(sSprite* pSprite) {
     
     if (pSprite->mAnimState == eSprite_Anim_Die1)
         pSprite->mAnimState = eSprite_Anim_None;
 
     pSprite->mPersonType = eSprite_PersonType_AI;
-    pSprite->mVehicleType = eVehicle_Turret_Cannon;
+    pSprite->mVehicleType = eVehicle_Turret_TerrainImpactMissile;
 
     Sprite_Handle_Turret(pSprite);
 }
 
-void cFodder::Sprite_Handle_Turret_Missile_Invulnerable(sSprite* pSprite) {
+void cFodder::Sprite_Handle_Turret_StandardMissile_Invulnerable(sSprite* pSprite) {
     
     if (pSprite->mAnimState == eSprite_Anim_Die1)
         pSprite->mAnimState = eSprite_Anim_None;
 
     pSprite->mPersonType = eSprite_PersonType_AI;
-    pSprite->mVehicleType = eVehicle_Turret_Missile;
+    pSprite->mVehicleType = eVehicle_Turret_StandardMissile;
 
     Sprite_Handle_Turret(pSprite);
 }
@@ -1734,10 +1734,10 @@ loc_31514:;
         Sprite->mPosX = Dataa30->mPosX;
         Sprite->mPosY = Dataa30->mPosY;
 
-        if (Sprite->mVehicleType == eVehicle_Turret_Cannon)
+        if (Sprite->mVehicleType == eVehicle_Turret_TerrainImpactMissile)
             goto loc_3162B;
 
-        if (Sprite->mVehicleType == eVehicle_Turret_Missile)
+        if (Sprite->mVehicleType == eVehicle_Turret_StandardMissile)
             goto loc_3162B;
 
         Sprite->mPosX += 0x0F;
@@ -1774,13 +1774,13 @@ static bool Vehicle_CanFirePlayerWeapon(const sSprite* pVehicle) {
     case eSprite_VehicleGun_Enemy:
     case eSprite_Tank_Human:
     case eSprite_Tank_Enemy:
-    case eSprite_Turret_Cannon_Human:
-    case eSprite_Turret_Missile_Human:
-    case eSprite_Turret_Cannon_Enemy:
-    case eSprite_Turret_Missile_Enemy:
+    case eSprite_Turret_TerrainImpactMissile_Human:
+    case eSprite_Turret_StandardMissile_Human:
+    case eSprite_Turret_TerrainImpactMissile_Enemy:
+    case eSprite_Turret_StandardMissile_Enemy:
     case eSprite_Turret_HomingMissile_Enemy:
-    case eSprite_Turret_Cannon_Invulnerable:
-    case eSprite_Turret_Missile_Invulnerable:
+    case eSprite_Turret_TerrainImpactMissile_Invulnerable:
+    case eSprite_Turret_StandardMissile_Invulnerable:
     case eSprite_Helicopter_Grenade_Human:
     case eSprite_Helicopter_Missile_Human:
     case eSprite_Helicopter_Homing_Human:
@@ -1808,9 +1808,9 @@ static bool Vehicle_CanFirePlayerWeapon(const sSprite* pVehicle) {
     switch (pVehicle->mVehicleType) {
     case eVehicle_JeepRocket:
     case eVehicle_Tank:
-    case eVehicle_Turret_Cannon:
-    case eVehicle_Turret_Missile:
-    case eVehicle_Turret_Homing:
+    case eVehicle_Turret_TerrainImpactMissile:
+    case eVehicle_Turret_StandardMissile:
+    case eVehicle_Turret_HomingMissile:
     case eVehicle_Helicopter_Grenade:
     case eVehicle_Helicopter_Missile:
     case eVehicle_Helicopter_Homing:

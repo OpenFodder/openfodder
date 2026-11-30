@@ -1420,10 +1420,10 @@ int16 cFodder::Sprite_Troop_EnterVehicle_Finish(sSprite* pSprite) {
 void cFodder::Sprite_Troop_EnterVehicle_Position(sSprite* pSprite, sSprite* pData24) {
     int16 Data0 = pData24->mPosX;
     Data0 += 0x10;
-    if (pData24->mVehicleType == eVehicle_Turret_Cannon)
+    if (pData24->mVehicleType == eVehicle_Turret_TerrainImpactMissile)
         goto loc_1F0B9;
 
-    if (pData24->mVehicleType == eVehicle_Turret_Missile)
+    if (pData24->mVehicleType == eVehicle_Turret_StandardMissile)
         goto loc_1F0BE;
 loc_1F0B9:;
     Data0 -= 0x0C;

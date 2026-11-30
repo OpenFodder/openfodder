@@ -98,15 +98,15 @@ enum eSprites {
 	eSprite_Door_Civilian_Fast					= 75,
 	eSprite_Door_Civilian_Spear					= 76,
 	eSprite_Cannon								= 77,
-	eSprite_Turret_Cannon_Human				= 78,
-	eSprite_Turret_Missile_Human				= 79,
+	eSprite_Turret_TerrainImpactMissile_Human				= 78,
+	eSprite_Turret_StandardMissile_Human				= 79,
 
 	eSprite_VehicleNoGun_Enemy					= 80,
 	eSprite_VehicleGun_Enemy					= 81,
 	eSprite_Vehicle_Unk_Enemy					= 82,
 	eSprite_Civilian_Invisible					= 83,
-	eSprite_Turret_Cannon_Enemy				= 84,
-	eSprite_Turret_Missile_Enemy				= 85,
+	eSprite_Turret_TerrainImpactMissile_Enemy				= 84,
+	eSprite_Turret_StandardMissile_Enemy				= 85,
 	eSprite_Vehicle_Sinking_1					= 86,
 	eSprite_Vehicle_Sinking_2					= 87,
 	eSprite_BunkerDoor_HeavyExplosionOnly		= 88,
@@ -138,8 +138,8 @@ enum eSprites {
     // Cannon Fodder 2
     eSprite_UFO_Callpad                         = 111,
 
-    eSprite_Turret_Cannon_Invulnerable          = 112,
-    eSprite_Turret_Missile_Invulnerable         = 113,
+    eSprite_Turret_TerrainImpactMissile_Invulnerable          = 112,
+    eSprite_Turret_StandardMissile_Invulnerable         = 113,
     eSprite_Looping_Vehicle_Left                = 114,
     eSprite_Looping_Vehicle_Right               = 115,
 
@@ -182,8 +182,8 @@ enum eSprite_PersonType
 
 enum eVehicles
 {
-	eVehicle_Turret_Cannon = 0,
-	eVehicle_Turret_Missile = 1,
+	eVehicle_Turret_TerrainImpactMissile = 0,
+	eVehicle_Turret_StandardMissile = 1,
 	eVehicle_Jeep = 2,
 	eVehicle_JeepRocket = 3,
 	eVehicle_Tank = 4,
@@ -191,7 +191,7 @@ enum eVehicles
 	eVehicle_Helicopter_Grenade = 6,
 	eVehicle_Helicopter_Missile = 7,
 	eVehicle_Helicopter_Homing = 8,
-	eVehicle_Turret_Homing = 9,
+	eVehicle_Turret_HomingMissile = 9,
 	eVehicle_DontTargetPlayer = 10
 };
 

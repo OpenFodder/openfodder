@@ -1068,8 +1068,8 @@ void cFodder::Squad_Assign_Target_From_Mouse() {
         int16 Data18 = Sprite.mSpriteType;
         int16 Data8 = Sprite.mPosX;
 
-        if (Sprite.mVehicleType == eVehicle_Turret_Cannon ||
-            Sprite.mVehicleType == eVehicle_Turret_Missile)
+        if (Sprite.mVehicleType == eVehicle_Turret_TerrainImpactMissile ||
+            Sprite.mVehicleType == eVehicle_Turret_StandardMissile)
             Data8 -= 8;
 
         if (Data0 < Data8)

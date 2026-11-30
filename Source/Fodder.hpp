@@ -1035,15 +1035,15 @@ public:
     void            Sprite_Handle_Door_Civilian_Fast(sSprite* pSprite);  // 75
     void            Sprite_Handle_Door_Civilian_Spear(sSprite* pSprite);// 76
     void            Sprite_Handle_Cannon(sSprite* pSprite);               // 77
-    void            Sprite_Handle_Turret_Cannon_Human(sSprite* pSprite); // 78
-    void            Sprite_Handle_Turret_Missile_Human(sSprite* pSprite);// 79
+    void            Sprite_Handle_Turret_TerrainImpactMissile_Human(sSprite* pSprite); // 78
+    void            Sprite_Handle_Turret_StandardMissile_Human(sSprite* pSprite);// 79
 
     void            Sprite_Handle_VehicleNoGun_Enemy(sSprite* pSprite);   // 80
     void            Sprite_Handle_VehicleGun_Enemy(sSprite* pSprite);     // 81
     void            Sprite_Handle_Vehicle_Unk_Enemy(sSprite* pSprite);    // 82
     void            Sprite_Handle_Civilian_Invisible(sSprite* pSprite); // 83
-    void            Sprite_Handle_Turret_Cannon_Enemy(sSprite* pSprite); // 84
-    void            Sprite_Handle_Turret_Missile_Enemy(sSprite* pSprite);// 85
+    void            Sprite_Handle_Turret_TerrainImpactMissile_Enemy(sSprite* pSprite); // 84
+    void            Sprite_Handle_Turret_StandardMissile_Enemy(sSprite* pSprite);// 85
     void            Sprite_Handle_Vehicle_Sinking_1(sSprite* pSprite);    // 86
     void            Sprite_Handle_Vehicle_Sinking_2(sSprite* pSprite);    // 87
     void            Sprite_Handle_BunkerDoor_HeavyExplosionOnly(sSprite* pSprite);       // 88
@@ -1074,8 +1074,8 @@ public:
 
     // Cannon Fodder 2 Sprites
     void            Sprite_Handle_UFO_Callpad(sSprite* pSprite);                                      // 111
-    void            Sprite_Handle_Turret_Cannon_Invulnerable(sSprite* pSprite);                                      // 112
-    void            Sprite_Handle_Turret_Missile_Invulnerable(sSprite* pSprite);                                      // 113
+    void            Sprite_Handle_Turret_TerrainImpactMissile_Invulnerable(sSprite* pSprite);                                      // 112
+    void            Sprite_Handle_Turret_StandardMissile_Invulnerable(sSprite* pSprite);                                      // 113
     void            Sprite_Handle_Looping_Vehicle_Left(sSprite* pSprite);                                      // 114
     void            Sprite_Handle_Looping_Vehicle_Right(sSprite* pSprite);                                      // 115
     void            Sprite_Handle_Looping_Vehicle_Up(sSprite* pSprite);                                      // 116

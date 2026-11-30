@@ -334,9 +334,9 @@ void cFodder::Mouse_UpdateCursor() {
                 continue;
 
             Data8 = Vehicle->mPosX;
-            if (Vehicle->mVehicleType == eVehicle_Turret_Cannon)
+            if (Vehicle->mVehicleType == eVehicle_Turret_TerrainImpactMissile)
                 goto loc_30BB9;
-            if (Vehicle->mVehicleType == eVehicle_Turret_Missile)
+            if (Vehicle->mVehicleType == eVehicle_Turret_StandardMissile)
                 goto loc_30BBE;
 
         loc_30BB9:;

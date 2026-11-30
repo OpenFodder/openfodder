@@ -79,7 +79,7 @@ int16 cFodder::Sprite_Create_Missile(sSprite* pSprite, sSprite*& pData2C) {
         return 0;
 
     pData2C->field_32 = 0;
-    if (pSprite->mVehicleType == eVehicle_Turret_Cannon)
+    if (pSprite->mVehicleType == eVehicle_Turret_TerrainImpactMissile)
         pData2C->field_32 = -1;
 
     pData2C->mHeightFrac = pSprite->mHeightFrac;

@@ -375,8 +375,8 @@ const int16 mGUI_Squad_Inactive_Icons[] = {
 
 // Left value is vehicle ID type
 const sGUI_SquadVehicleIcon mGUI_Squad_Vehicle_Icons[] = {
-    {eVehicle_Turret_Cannon, 2},
-    {eVehicle_Turret_Missile, 3},
+    {eVehicle_Turret_TerrainImpactMissile, 2},
+    {eVehicle_Turret_StandardMissile, 3},
     {eVehicle_Jeep, 4},
     {eVehicle_JeepRocket, 5},
     {eVehicle_Tank, 6},
