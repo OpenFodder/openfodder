@@ -1,0 +1,2290 @@
+{
+  "method": "Same 50 predetermined seeds, profiles and sizes as Diversity50Review. No replacements. Stratified sample, not Random-menu frequencies.",
+  "timing": "Native generation including internal retries; excludes process startup, copying and PNG rendering. Nearest-rank p95.",
+  "before": {
+    "cases": 50,
+    "accepted": 46,
+    "firstAttemptAccepted": 42,
+    "totalAttempts": 79,
+    "medianMs": 726.5,
+    "p95Ms": 2153.0,
+    "maxMs": 3438.0
+  },
+  "after": {
+    "cases": 50,
+    "accepted": 50,
+    "firstAttemptAccepted": 41,
+    "medianMs": 904.5,
+    "p95Ms": 1698.0,
+    "maxMs": 3480.0
+  },
+  "genericJungle": {
+    "cases": 10,
+    "accepted": 10,
+    "firstAttemptAccepted": 8,
+    "medianMs": 741.5,
+    "p95Ms": 1698.0,
+    "maxMs": 1698.0
+  },
+  "profiles": {
+    "grammar_beach": {
+      "cases": 4,
+      "accepted": 4,
+      "firstAttemptAccepted": 4,
+      "medianMs": 1182.5,
+      "p95Ms": 1578.0,
+      "maxMs": 1578.0
+    },
+    "grammar_ice": {
+      "cases": 4,
+      "accepted": 4,
+      "firstAttemptAccepted": 4,
+      "medianMs": 1053.0,
+      "p95Ms": 1620.0,
+      "maxMs": 1620.0
+    },
+    "grammar_ice_maze": {
+      "cases": 4,
+      "accepted": 4,
+      "firstAttemptAccepted": 3,
+      "medianMs": 850.5,
+      "p95Ms": 1689.0,
+      "maxMs": 1689.0
+    },
+    "grammar_ice_neck": {
+      "cases": 4,
+      "accepted": 4,
+      "firstAttemptAccepted": 4,
+      "medianMs": 803.0,
+      "p95Ms": 1287.0,
+      "maxMs": 1287.0
+    },
+    "grammar_ice_skidoo_jump": {
+      "cases": 4,
+      "accepted": 4,
+      "firstAttemptAccepted": 1,
+      "medianMs": 1319.5,
+      "p95Ms": 1787.0,
+      "maxMs": 1787.0
+    },
+    "grammar_jungle": {
+      "cases": 10,
+      "accepted": 10,
+      "firstAttemptAccepted": 8,
+      "medianMs": 741.5,
+      "p95Ms": 1698.0,
+      "maxMs": 1698.0
+    },
+    "grammar_jungle_forest_corridor": {
+      "cases": 4,
+      "accepted": 4,
+      "firstAttemptAccepted": 4,
+      "medianMs": 665.0,
+      "p95Ms": 1092.0,
+      "maxMs": 1092.0
+    },
+    "grammar_jungle_maze": {
+      "cases": 4,
+      "accepted": 4,
+      "firstAttemptAccepted": 4,
+      "medianMs": 718.5,
+      "p95Ms": 1209.0,
+      "maxMs": 1209.0
+    },
+    "grammar_jungle_neck": {
+      "cases": 4,
+      "accepted": 4,
+      "firstAttemptAccepted": 2,
+      "medianMs": 1154.0,
+      "p95Ms": 3480.0,
+      "maxMs": 3480.0
+    },
+    "grammar_jungle_river_crossing": {
+      "cases": 4,
+      "accepted": 4,
+      "firstAttemptAccepted": 3,
+      "medianMs": 767.0,
+      "p95Ms": 1178.0,
+      "maxMs": 1178.0
+    },
+    "grammar_river_crossing": {
+      "cases": 4,
+      "accepted": 4,
+      "firstAttemptAccepted": 4,
+      "medianMs": 1507.0,
+      "p95Ms": 1653.0,
+      "maxMs": 1653.0
+    }
+  },
+  "genericJungleNearestTerrainDistance": {
+    "before": {
+      "min": 0.03845968364197531,
+      "median": 0.09127673059964726
+    },
+    "after": {
+      "min": 0.10724096933981277,
+      "median": 0.13045483088279503
+    },
+    "caution": "Coarse normalized 8x8 water/tree/cliff proxy, rotation/reflection invariant. Not a gameplay or uniqueness score."
+  },
+  "exactTileLayerDuplicateGroups": [],
+  "visualSeverities": {
+    "review": 609
+  },
+  "cases": [
+    {
+      "name": "01_grammar_jungle_small_590204318",
+      "seed": 590204318,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        34
+      ],
+      "composition": "island_chain",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 621.0,
+      "index": 1,
+      "buildings": 3,
+      "coverage": {
+        "water": 0.255718954248366,
+        "tree": 0.19158496732026145,
+        "cliff": 0.0
+      },
+      "regionalPlan": {
+        "version": 1,
+        "regions": [
+          {
+            "x": 39,
+            "y": 2,
+            "w": 31,
+            "h": 30,
+            "id": 0,
+            "point": {
+              "x": 53,
+              "y": 20,
+              "role": "objective"
+            },
+            "kind": "compound",
+            "cover": 0.2
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "w": 19,
+            "h": 30,
+            "id": 1,
+            "point": {
+              "x": 12,
+              "y": 20,
+              "role": "start"
+            },
+            "kind": "arrival",
+            "cover": 0.18
+          },
+          {
+            "x": 21,
+            "y": 2,
+            "w": 18,
+            "h": 30,
+            "id": 2,
+            "point": {
+              "x": 28,
+              "y": 16,
+              "role": "support"
+            },
+            "kind": "woods",
+            "cover": 0.9219113637856208
+          }
+        ],
+        "links": [
+          {
+            "a": 0,
+            "b": 2
+          },
+          {
+            "a": 2,
+            "b": 1
+          }
+        ],
+        "spine": [
+          1,
+          2,
+          0
+        ],
+        "maze": null,
+        "landforms": {
+          "kind": "islands",
+          "patches": [
+            {
+              "x": 0.7361111111111112,
+              "y": 0.5882352941176471,
+              "co": -0.1505175676844455,
+              "si": 0.9886073344955308,
+              "rx": 0.30307941671457633,
+              "ry": 0.6429568850572276
+            },
+            {
+              "x": 0.16666666666666666,
+              "y": 0.5882352941176471,
+              "co": 0.5776049228920852,
+              "si": 0.8163164539875626,
+              "rx": 0.21930042502580263,
+              "ry": 0.599019204660127
+            },
+            {
+              "x": 0.3888888888888889,
+              "y": 0.47058823529411764,
+              "co": 0.5754629046647018,
+              "si": 0.8178278824758082,
+              "rx": 0.2078981890430441,
+              "ry": 0.7424863104859147
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "02_grammar_jungle_maze_small_350952528",
+      "seed": 350952528,
+      "profile": "grammar_jungle_maze",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        56,
+        44
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 529.0,
+      "index": 2,
+      "buildings": 3,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.71875,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "03_grammar_jungle_neck_small_4265932693",
+      "seed": 4265932693,
+      "profile": "grammar_jungle_neck",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        56,
+        44
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 501.0,
+      "index": 3,
+      "buildings": 3,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.5592532467532467,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "04_grammar_jungle_forest_corridor_small_3881845026",
+      "seed": 3881845026,
+      "profile": "grammar_jungle_forest_corridor",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        56,
+        44
+      ],
+      "composition": "serpentine_run",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 459.0,
+      "index": 4,
+      "buildings": 2,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.617288961038961,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "05_grammar_jungle_river_crossing_small_2736368687",
+      "seed": 2736368687,
+      "profile": "grammar_jungle_river_crossing",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        56,
+        44
+      ],
+      "composition": "slalom_crossing",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 541.0,
+      "index": 5,
+      "buildings": 2,
+      "coverage": {
+        "water": 0.20170454545454544,
+        "tree": 0.25608766233766234,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "06_grammar_beach_small_4023916592",
+      "seed": 4023916592,
+      "profile": "grammar_beach",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        56,
+        44
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 617.0,
+      "index": 6,
+      "buildings": 2,
+      "coverage": {
+        "water": 0.036931818181818184,
+        "tree": 0.2800324675324675,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "07_grammar_river_crossing_small_705619631",
+      "seed": 705619631,
+      "profile": "grammar_river_crossing",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        56,
+        44
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 593.0,
+      "index": 7,
+      "buildings": 2,
+      "coverage": {
+        "water": 0.11525974025974026,
+        "tree": 0.37743506493506496,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "08_grammar_ice_small_1161803032",
+      "seed": 1161803032,
+      "profile": "grammar_ice",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        41,
+        60
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 562.0,
+      "index": 8,
+      "buildings": 2,
+      "coverage": {
+        "water": 0.042682926829268296,
+        "tree": 0.1532520325203252,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "09_grammar_ice_maze_small_521999100",
+      "seed": 521999100,
+      "profile": "grammar_ice_maze",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        56,
+        44
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 2,
+      "elapsedMs": 702.0,
+      "index": 9,
+      "buildings": 2,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.21469155844155843,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "10_grammar_ice_neck_small_3695631343",
+      "seed": 3695631343,
+      "profile": "grammar_ice_neck",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        56,
+        44
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 560.0,
+      "index": 10,
+      "buildings": 2,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.2512175324675325,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "11_grammar_ice_skidoo_jump_small_107812890",
+      "seed": 107812890,
+      "profile": "grammar_ice_skidoo_jump",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        56,
+        44
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 6,
+      "elapsedMs": 1029.0,
+      "index": 11,
+      "buildings": 2,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.045048701298701296,
+        "cliff": 0.11566558441558442
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "12_grammar_jungle_forest_corridor_normal_3898048609",
+      "seed": 3898048609,
+      "profile": "grammar_jungle_forest_corridor",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        56
+      ],
+      "composition": "valley_forks",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 542.0,
+      "index": 12,
+      "buildings": 4,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.6411210317460317,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "13_grammar_jungle_river_crossing_normal_2296259503",
+      "seed": 2296259503,
+      "profile": "grammar_jungle_river_crossing",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        56
+      ],
+      "composition": "north_south_crossing",
+      "regions": 0,
+      "attempts": 2,
+      "elapsedMs": 727.0,
+      "index": 13,
+      "buildings": 3,
+      "coverage": {
+        "water": 0.203125,
+        "tree": 0.3306051587301587,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "14_grammar_beach_normal_3602676695",
+      "seed": 3602676695,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        56
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1194.0,
+      "index": 14,
+      "buildings": 4,
+      "coverage": {
+        "water": 0.03993055555555555,
+        "tree": 0.39186507936507936,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "15_grammar_river_crossing_normal_2422945885",
+      "seed": 2422945885,
+      "profile": "grammar_river_crossing",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        56
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1653.0,
+      "index": 15,
+      "buildings": 4,
+      "coverage": {
+        "water": 0.09523809523809523,
+        "tree": 0.4079861111111111,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "16_grammar_ice_normal_900540168",
+      "seed": 900540168,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        63,
+        64
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1184.0,
+      "index": 16,
+      "buildings": 3,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.24280753968253968,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "17_grammar_ice_maze_normal_1733680568",
+      "seed": 1733680568,
+      "profile": "grammar_ice_maze",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        56
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 709.0,
+      "index": 17,
+      "buildings": 3,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.28621031746031744,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "18_grammar_ice_neck_normal_538277968",
+      "seed": 538277968,
+      "profile": "grammar_ice_neck",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        56
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 678.0,
+      "index": 18,
+      "buildings": 3,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.28125,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "19_grammar_ice_skidoo_jump_normal_2495535174",
+      "seed": 2495535174,
+      "profile": "grammar_ice_skidoo_jump",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        56
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 5,
+      "elapsedMs": 1396.0,
+      "index": 19,
+      "buildings": 3,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.03869047619047619,
+        "cliff": 0.09052579365079365
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "20_grammar_jungle_normal_2612627554",
+      "seed": 2612627554,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        76,
+        53
+      ],
+      "composition": "river_valley",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 693.0,
+      "index": 20,
+      "buildings": 5,
+      "coverage": {
+        "water": 0.15714995034756704,
+        "tree": 0.39225422045680236,
+        "cliff": 0.0
+      },
+      "regionalPlan": {
+        "version": 1,
+        "regions": [
+          {
+            "x": 2,
+            "y": 2,
+            "w": 32,
+            "h": 49,
+            "id": 0,
+            "point": {
+              "x": 22,
+              "y": 24,
+              "role": "objective"
+            },
+            "kind": "compound",
+            "cover": 0.2
+          },
+          {
+            "x": 34,
+            "y": 2,
+            "w": 22,
+            "h": 49,
+            "id": 1,
+            "point": {
+              "x": 46,
+              "y": 25,
+              "role": "support"
+            },
+            "kind": "woods",
+            "cover": 0.8033864764054306
+          },
+          {
+            "x": 56,
+            "y": 2,
+            "w": 18,
+            "h": 49,
+            "id": 2,
+            "point": {
+              "x": 66,
+              "y": 18,
+              "role": "start"
+            },
+            "kind": "arrival",
+            "cover": 0.18
+          }
+        ],
+        "links": [
+          {
+            "a": 0,
+            "b": 1
+          },
+          {
+            "a": 1,
+            "b": 2
+          }
+        ],
+        "spine": [
+          2,
+          1,
+          0
+        ],
+        "maze": null
+      }
+    },
+    {
+      "name": "21_grammar_jungle_maze_normal_1769754077",
+      "seed": 1769754077,
+      "profile": "grammar_jungle_maze",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        56
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 668.0,
+      "index": 21,
+      "buildings": 3,
+      "coverage": {
+        "water": 0.016617063492063492,
+        "tree": 0.6748511904761905,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "22_grammar_jungle_neck_normal_1275338514",
+      "seed": 1275338514,
+      "profile": "grammar_jungle_neck",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        56
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 651.0,
+      "index": 22,
+      "buildings": 3,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.6788194444444444,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "23_grammar_river_crossing_large_3343626444",
+      "seed": 3343626444,
+      "profile": "grammar_river_crossing",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        96,
+        72
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1456.0,
+      "index": 23,
+      "buildings": 5,
+      "coverage": {
+        "water": 0.0736400462962963,
+        "tree": 0.3307291666666667,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "24_grammar_ice_large_3969917909",
+      "seed": 3969917909,
+      "profile": "grammar_ice",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        100,
+        69
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 922.0,
+      "index": 24,
+      "buildings": 4,
+      "coverage": {
+        "water": 0.010434782608695653,
+        "tree": 0.2482608695652174,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "25_grammar_ice_maze_large_2397747487",
+      "seed": 2397747487,
+      "profile": "grammar_ice_maze",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        96,
+        72
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 992.0,
+      "index": 25,
+      "buildings": 4,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.39308449074074076,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "26_grammar_ice_neck_large_1861998729",
+      "seed": 1861998729,
+      "profile": "grammar_ice_neck",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        96,
+        72
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 928.0,
+      "index": 26,
+      "buildings": 3,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.3524305555555556,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "27_grammar_ice_skidoo_jump_large_2422605034",
+      "seed": 2422605034,
+      "profile": "grammar_ice_skidoo_jump",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        96,
+        72
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 3,
+      "elapsedMs": 1787.0,
+      "index": 27,
+      "buildings": 3,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.03501157407407408,
+        "cliff": 0.07016782407407407
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "28_grammar_jungle_large_1060980586",
+      "seed": 1060980586,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        69,
+        100
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 730.0,
+      "index": 28,
+      "buildings": 0,
+      "coverage": {
+        "water": 0.18246376811594203,
+        "tree": 0.4801449275362319,
+        "cliff": 0.0
+      },
+      "regionalPlan": {
+        "version": 1,
+        "regions": [
+          {
+            "x": 2,
+            "y": 52,
+            "w": 65,
+            "h": 46,
+            "id": 0,
+            "point": {
+              "x": 30,
+              "y": 79,
+              "role": "objective"
+            },
+            "kind": "compound",
+            "cover": 0.2
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "w": 40,
+            "h": 50,
+            "id": 1,
+            "point": {
+              "x": 25,
+              "y": 34,
+              "role": "support"
+            },
+            "kind": "maze",
+            "cover": 1
+          },
+          {
+            "x": 42,
+            "y": 2,
+            "w": 25,
+            "h": 50,
+            "id": 2,
+            "point": {
+              "x": 53,
+              "y": 28,
+              "role": "start"
+            },
+            "kind": "arrival",
+            "cover": 0.18
+          }
+        ],
+        "links": [
+          {
+            "a": 0,
+            "b": 1
+          },
+          {
+            "a": 1,
+            "b": 2
+          }
+        ],
+        "spine": [
+          2,
+          1,
+          0
+        ],
+        "maze": 1,
+        "landforms": {
+          "kind": "basin",
+          "patches": [
+            {
+              "x": 0.525425322074443,
+              "y": 0.4494735433952882,
+              "co": 0.7379142061510863,
+              "si": 0.6748945283230647,
+              "rx": 0.2294120560376905,
+              "ry": 0.1485436137765646
+            },
+            {
+              "x": 0.498020356730558,
+              "y": 0.3995345130097121,
+              "co": -0.2247740176633481,
+              "si": 0.9744109199836981,
+              "rx": 0.20815142071805895,
+              "ry": 0.15953820407623426
+            }
+          ]
+        },
+        "mazeNodes": 12
+      }
+    },
+    {
+      "name": "29_grammar_jungle_maze_large_2624651434",
+      "seed": 2624651434,
+      "profile": "grammar_jungle_maze",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        96,
+        72
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 769.0,
+      "index": 29,
+      "buildings": 4,
+      "coverage": {
+        "water": 0.013744212962962963,
+        "tree": 0.6999421296296297,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "30_grammar_jungle_neck_large_1746140664",
+      "seed": 1746140664,
+      "profile": "grammar_jungle_neck",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        96,
+        72
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 2,
+      "elapsedMs": 1657.0,
+      "index": 30,
+      "buildings": 4,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.7424768518518519,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "31_grammar_jungle_forest_corridor_large_9573930",
+      "seed": 9573930,
+      "profile": "grammar_jungle_forest_corridor",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        96,
+        72
+      ],
+      "composition": "branching_trails",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 788.0,
+      "index": 31,
+      "buildings": 4,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.7429108796296297,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "32_grammar_jungle_river_crossing_large_1967241322",
+      "seed": 1967241322,
+      "profile": "grammar_jungle_river_crossing",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        96,
+        72
+      ],
+      "composition": "diagonal_crossing",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 807.0,
+      "index": 32,
+      "buildings": 4,
+      "coverage": {
+        "water": 0.15625,
+        "tree": 0.4089988425925926,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "33_grammar_beach_large_1127958363",
+      "seed": 1127958363,
+      "profile": "grammar_beach",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        96,
+        72
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1171.0,
+      "index": 33,
+      "buildings": 5,
+      "coverage": {
+        "water": 0.07132523148148148,
+        "tree": 0.42549189814814814,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "34_grammar_ice_neck_xl_2562554749",
+      "seed": 2562554749,
+      "profile": "grammar_ice_neck",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        128,
+        96
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1287.0,
+      "index": 34,
+      "buildings": 4,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.4329427083333333,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "35_grammar_ice_skidoo_jump_xl_612562675",
+      "seed": 612562675,
+      "profile": "grammar_ice_skidoo_jump",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        128,
+        96
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1243.0,
+      "index": 35,
+      "buildings": 4,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.05224609375,
+        "cliff": 0.052490234375
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "36_grammar_jungle_xl_1118074457",
+      "seed": 1118074457,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        133,
+        92
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 3,
+      "attempts": 2,
+      "elapsedMs": 1698.0,
+      "index": 36,
+      "buildings": 7,
+      "coverage": {
+        "water": 0.15985616214449166,
+        "tree": 0.4679633867276888,
+        "cliff": 0.0
+      },
+      "regionalPlan": {
+        "version": 1,
+        "regions": [
+          {
+            "x": 82,
+            "y": 2,
+            "w": 49,
+            "h": 88,
+            "id": 0,
+            "point": {
+              "x": 115,
+              "y": 40,
+              "role": "start"
+            },
+            "kind": "arrival",
+            "cover": 0.18
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "w": 80,
+            "h": 46,
+            "id": 1,
+            "point": {
+              "x": 34,
+              "y": 24,
+              "role": "support"
+            },
+            "kind": "maze",
+            "cover": 1
+          },
+          {
+            "x": 2,
+            "y": 48,
+            "w": 80,
+            "h": 42,
+            "id": 2,
+            "point": {
+              "x": 39,
+              "y": 71,
+              "role": "objective"
+            },
+            "kind": "compound",
+            "cover": 0.2
+          }
+        ],
+        "links": [
+          {
+            "a": 0,
+            "b": 1
+          },
+          {
+            "a": 1,
+            "b": 2
+          }
+        ],
+        "spine": [
+          0,
+          1,
+          2
+        ],
+        "maze": 1,
+        "landforms": {
+          "kind": "basin",
+          "patches": [
+            {
+              "x": 0.34272893900051715,
+              "y": 0.15243741676677017,
+              "co": 0.8881544150810959,
+              "si": 0.459545139210455,
+              "rx": 0.2254812150611542,
+              "ry": 0.1854671447351575
+            },
+            {
+              "x": 0.18218577748630194,
+              "y": 0.5465179677587002,
+              "co": 0.0648905034366898,
+              "si": 0.9978923902724847,
+              "rx": 0.2248783606570214,
+              "ry": 0.13924010556424038
+            },
+            {
+              "x": 0.421611417690292,
+              "y": 0.21027851428370922,
+              "co": 0.9648697724972374,
+              "si": 0.2627286092551198,
+              "rx": 0.2249390998412855,
+              "ry": 0.15113079275470226
+            }
+          ]
+        },
+        "mazeNodes": 32
+      }
+    },
+    {
+      "name": "37_grammar_jungle_maze_xl_382208320",
+      "seed": 382208320,
+      "profile": "grammar_jungle_maze",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        128,
+        96
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1209.0,
+      "index": 37,
+      "buildings": 5,
+      "coverage": {
+        "water": 0.023111979166666668,
+        "tree": 0.6808268229166666,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "38_grammar_jungle_neck_xl_443534509",
+      "seed": 443534509,
+      "profile": "grammar_jungle_neck",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        128,
+        96
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 3,
+      "elapsedMs": 3480.0,
+      "index": 38,
+      "buildings": 5,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.7613118489583334,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "39_grammar_jungle_forest_corridor_xl_1491250456",
+      "seed": 1491250456,
+      "profile": "grammar_jungle_forest_corridor",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        128,
+        96
+      ],
+      "composition": "serpentine_run",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1092.0,
+      "index": 39,
+      "buildings": 5,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.7538248697916666,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "40_grammar_jungle_river_crossing_xl_2364049189",
+      "seed": 2364049189,
+      "profile": "grammar_jungle_river_crossing",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        128,
+        96
+      ],
+      "composition": "diagonal_crossing",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1178.0,
+      "index": 40,
+      "buildings": 5,
+      "coverage": {
+        "water": 0.11344401041666667,
+        "tree": 0.48583984375,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "41_grammar_beach_xl_2334947272",
+      "seed": 2334947272,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        128,
+        96
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1578.0,
+      "index": 41,
+      "buildings": 6,
+      "coverage": {
+        "water": 0.07194010416666667,
+        "tree": 0.380126953125,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "42_grammar_river_crossing_xl_697332519",
+      "seed": 697332519,
+      "profile": "grammar_river_crossing",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        128,
+        96
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1558.0,
+      "index": 42,
+      "buildings": 6,
+      "coverage": {
+        "water": 0.08243815104166667,
+        "tree": 0.340576171875,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "43_grammar_ice_xl_938312779",
+      "seed": 938312779,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        133,
+        92
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1620.0,
+      "index": 43,
+      "buildings": 5,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.236106570774763,
+        "cliff": 0.02051323962079111
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "44_grammar_ice_maze_xl_3328191918",
+      "seed": 3328191918,
+      "profile": "grammar_ice_maze",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        128,
+        96
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1689.0,
+      "index": 44,
+      "buildings": 5,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.427001953125,
+        "cliff": 0.0
+      },
+      "regionalPlan": null
+    },
+    {
+      "name": "45_grammar_jungle_small_2577821168",
+      "seed": 2577821168,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        50,
+        49
+      ],
+      "composition": "coastal_woods",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 491.0,
+      "index": 45,
+      "buildings": 2,
+      "coverage": {
+        "water": 0.29061224489795917,
+        "tree": 0.22122448979591836,
+        "cliff": 0.0
+      },
+      "regionalPlan": {
+        "version": 1,
+        "regions": [
+          {
+            "x": 2,
+            "y": 21,
+            "w": 29,
+            "h": 26,
+            "id": 0,
+            "point": {
+              "x": 21,
+              "y": 32,
+              "role": "open"
+            },
+            "kind": "open",
+            "cover": 0.2725040579400957
+          },
+          {
+            "x": 31,
+            "y": 21,
+            "w": 17,
+            "h": 26,
+            "id": 1,
+            "point": {
+              "x": 38,
+              "y": 35,
+              "role": "start"
+            },
+            "kind": "arrival",
+            "cover": 0.18
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "w": 18,
+            "h": 19,
+            "id": 2,
+            "point": {
+              "x": 10,
+              "y": 11,
+              "role": "objective"
+            },
+            "kind": "compound",
+            "cover": 0.2
+          },
+          {
+            "x": 20,
+            "y": 2,
+            "w": 28,
+            "h": 19,
+            "id": 3,
+            "point": {
+              "x": 30,
+              "y": 13,
+              "role": "support"
+            },
+            "kind": "woods",
+            "cover": 0.8556661647395231
+          }
+        ],
+        "links": [
+          {
+            "a": 0,
+            "b": 1
+          },
+          {
+            "a": 0,
+            "b": 3
+          },
+          {
+            "a": 3,
+            "b": 2
+          }
+        ],
+        "spine": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "maze": null
+      }
+    },
+    {
+      "name": "46_grammar_jungle_normal_348528625",
+      "seed": 348528625,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        76,
+        53
+      ],
+      "composition": "lake_basin",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 562.0,
+      "index": 46,
+      "buildings": 3,
+      "coverage": {
+        "water": 0.217974180734856,
+        "tree": 0.39175769612711026,
+        "cliff": 0.0
+      },
+      "regionalPlan": {
+        "version": 1,
+        "regions": [
+          {
+            "x": 2,
+            "y": 2,
+            "w": 30,
+            "h": 49,
+            "id": 0,
+            "point": {
+              "x": 15,
+              "y": 35,
+              "role": "start"
+            },
+            "kind": "arrival",
+            "cover": 0.18
+          },
+          {
+            "x": 32,
+            "y": 2,
+            "w": 42,
+            "h": 22,
+            "id": 1,
+            "point": {
+              "x": 49,
+              "y": 13,
+              "role": "objective"
+            },
+            "kind": "compound",
+            "cover": 0.2
+          },
+          {
+            "x": 32,
+            "y": 24,
+            "w": 42,
+            "h": 27,
+            "id": 2,
+            "point": {
+              "x": 56,
+              "y": 40,
+              "role": "support"
+            },
+            "kind": "woods",
+            "cover": 0.9024063681368716
+          }
+        ],
+        "links": [
+          {
+            "a": 0,
+            "b": 2
+          },
+          {
+            "a": 2,
+            "b": 1
+          }
+        ],
+        "spine": [
+          0,
+          2,
+          1
+        ],
+        "maze": null,
+        "landforms": {
+          "kind": "basin",
+          "patches": [
+            {
+              "x": 0.7254269763128832,
+              "y": 0.8029947828967124,
+              "co": -0.912780939283382,
+              "si": 0.4084494544995094,
+              "rx": 0.27400985054671767,
+              "ry": 0.13244875219883398
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "47_grammar_jungle_normal_2978649608",
+      "seed": 2978649608,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        44,
+        92
+      ],
+      "composition": "inland_trails",
+      "regions": 4,
+      "attempts": 2,
+      "elapsedMs": 913.0,
+      "index": 47,
+      "buildings": 4,
+      "coverage": {
+        "water": 0.0,
+        "tree": 0.5002470355731226,
+        "cliff": 0.0
+      },
+      "regionalPlan": {
+        "version": 1,
+        "regions": [
+          {
+            "x": 2,
+            "y": 39,
+            "w": 40,
+            "h": 23,
+            "id": 0,
+            "point": {
+              "x": 27,
+              "y": 54,
+              "role": "open"
+            },
+            "kind": "open",
+            "cover": 0.12641814208589494
+          },
+          {
+            "x": 2,
+            "y": 62,
+            "w": 40,
+            "h": 28,
+            "id": 1,
+            "point": {
+              "x": 15,
+              "y": 80,
+              "role": "start"
+            },
+            "kind": "arrival",
+            "cover": 0.18
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "w": 40,
+            "h": 16,
+            "id": 2,
+            "point": {
+              "x": 29,
+              "y": 11,
+              "role": "objective"
+            },
+            "kind": "compound",
+            "cover": 0.2
+          },
+          {
+            "x": 2,
+            "y": 18,
+            "w": 40,
+            "h": 21,
+            "id": 3,
+            "point": {
+              "x": 25,
+              "y": 28,
+              "role": "support"
+            },
+            "kind": "woods",
+            "cover": 0.8076263619260863
+          }
+        ],
+        "links": [
+          {
+            "a": 0,
+            "b": 3
+          },
+          {
+            "a": 3,
+            "b": 2
+          },
+          {
+            "a": 0,
+            "b": 1
+          }
+        ],
+        "spine": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "maze": null
+      }
+    },
+    {
+      "name": "48_grammar_jungle_large_834382168",
+      "seed": 834382168,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        120,
+        58
+      ],
+      "composition": "river_valley",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 896.0,
+      "index": 48,
+      "buildings": 5,
+      "coverage": {
+        "water": 0.08793103448275862,
+        "tree": 0.4193965517241379,
+        "cliff": 0.0
+      },
+      "regionalPlan": {
+        "version": 1,
+        "regions": [
+          {
+            "x": 44,
+            "y": 2,
+            "w": 46,
+            "h": 29,
+            "id": 0,
+            "point": {
+              "x": 69,
+              "y": 12,
+              "role": "support"
+            },
+            "kind": "woods",
+            "cover": 0.8394884530687705
+          },
+          {
+            "x": 44,
+            "y": 31,
+            "w": 46,
+            "h": 25,
+            "id": 1,
+            "point": {
+              "x": 71,
+              "y": 47,
+              "role": "woods"
+            },
+            "kind": "woods",
+            "cover": 0.7416852702223695
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "w": 42,
+            "h": 22,
+            "id": 2,
+            "point": {
+              "x": 30,
+              "y": 9,
+              "role": "open"
+            },
+            "kind": "open",
+            "cover": 0.14668186020106078
+          },
+          {
+            "x": 2,
+            "y": 24,
+            "w": 42,
+            "h": 32,
+            "id": 3,
+            "point": {
+              "x": 21,
+              "y": 38,
+              "role": "objective"
+            },
+            "kind": "compound",
+            "cover": 0.2
+          },
+          {
+            "x": 90,
+            "y": 2,
+            "w": 28,
+            "h": 31,
+            "id": 4,
+            "point": {
+              "x": 109,
+              "y": 17,
+              "role": "start"
+            },
+            "kind": "arrival",
+            "cover": 0.18
+          },
+          {
+            "x": 90,
+            "y": 33,
+            "w": 28,
+            "h": 23,
+            "id": 5,
+            "point": {
+              "x": 108,
+              "y": 44,
+              "role": "woods"
+            },
+            "kind": "woods",
+            "cover": 0.7360744113964028
+          }
+        ],
+        "links": [
+          {
+            "a": 0,
+            "b": 1
+          },
+          {
+            "a": 1,
+            "b": 5
+          },
+          {
+            "a": 5,
+            "b": 4
+          },
+          {
+            "a": 0,
+            "b": 2
+          },
+          {
+            "a": 2,
+            "b": 3
+          }
+        ],
+        "spine": [
+          4,
+          5,
+          1,
+          0,
+          2,
+          3
+        ],
+        "maze": null
+      }
+    },
+    {
+      "name": "49_grammar_jungle_large_870240650",
+      "seed": 870240650,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        57,
+        121
+      ],
+      "composition": "lake_basin",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 753.0,
+      "index": 49,
+      "buildings": 6,
+      "coverage": {
+        "water": 0.19805712628679137,
+        "tree": 0.311439756415833,
+        "cliff": 0.0
+      },
+      "regionalPlan": {
+        "version": 1,
+        "regions": [
+          {
+            "x": 2,
+            "y": 89,
+            "w": 53,
+            "h": 30,
+            "id": 0,
+            "point": {
+              "x": 23,
+              "y": 109,
+              "role": "start"
+            },
+            "kind": "arrival",
+            "cover": 0.18
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "w": 53,
+            "h": 22,
+            "id": 1,
+            "point": {
+              "x": 36,
+              "y": 15,
+              "role": "objective"
+            },
+            "kind": "compound",
+            "cover": 0.2
+          },
+          {
+            "x": 2,
+            "y": 24,
+            "w": 53,
+            "h": 22,
+            "id": 2,
+            "point": {
+              "x": 33,
+              "y": 33,
+              "role": "open"
+            },
+            "kind": "open",
+            "cover": 0.26422519392333926
+          },
+          {
+            "x": 2,
+            "y": 46,
+            "w": 25,
+            "h": 43,
+            "id": 3,
+            "point": {
+              "x": 14,
+              "y": 68,
+              "role": "woods"
+            },
+            "kind": "woods",
+            "cover": 0.9269050300866365
+          },
+          {
+            "x": 27,
+            "y": 46,
+            "w": 28,
+            "h": 43,
+            "id": 4,
+            "point": {
+              "x": 40,
+              "y": 68,
+              "role": "support"
+            },
+            "kind": "woods",
+            "cover": 0.8048983548744582
+          }
+        ],
+        "links": [
+          {
+            "a": 0,
+            "b": 3
+          },
+          {
+            "a": 3,
+            "b": 4
+          },
+          {
+            "a": 4,
+            "b": 2
+          },
+          {
+            "a": 2,
+            "b": 1
+          }
+        ],
+        "spine": [
+          0,
+          3,
+          4,
+          2,
+          1
+        ],
+        "maze": null,
+        "landforms": {
+          "kind": "basin",
+          "patches": [
+            {
+              "x": 0.607830927427858,
+              "y": 0.23972443651873618,
+              "co": 0.5015127333288235,
+              "si": 0.8651502634277194,
+              "rx": 0.2938544756895862,
+              "ry": 0.21711468556895852
+            },
+            {
+              "x": 0.20068093987647442,
+              "y": 0.20669546960853039,
+              "co": -0.9993225241767927,
+              "si": 0.0368034328959084,
+              "rx": 0.2002501913253218,
+              "ry": 0.1856832582713105
+            },
+            {
+              "x": 0.35008246419019995,
+              "y": 0.7789537735981866,
+              "co": -0.9699588043268773,
+              "si": 0.24326922926826264,
+              "rx": 0.22681530383648352,
+              "ry": 0.12958589972462506
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "50_grammar_jungle_xl_2223196827",
+      "seed": 2223196827,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        134
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 1215.0,
+      "index": 50,
+      "buildings": 6,
+      "coverage": {
+        "water": 0.12929915639195327,
+        "tree": 0.4798831927319922,
+        "cliff": 0.0
+      },
+      "regionalPlan": {
+        "version": 1,
+        "regions": [
+          {
+            "x": 2,
+            "y": 2,
+            "w": 88,
+            "h": 31,
+            "id": 0,
+            "point": {
+              "x": 40,
+              "y": 15,
+              "role": "objective"
+            },
+            "kind": "compound",
+            "cover": 0.2
+          },
+          {
+            "x": 52,
+            "y": 72,
+            "w": 38,
+            "h": 60,
+            "id": 1,
+            "point": {
+              "x": 73,
+              "y": 107,
+              "role": "start"
+            },
+            "kind": "arrival",
+            "cover": 0.18
+          },
+          {
+            "x": 2,
+            "y": 33,
+            "w": 41,
+            "h": 39,
+            "id": 2,
+            "point": {
+              "x": 26,
+              "y": 46,
+              "role": "open"
+            },
+            "kind": "open",
+            "cover": 0.18328823961317542
+          },
+          {
+            "x": 43,
+            "y": 33,
+            "w": 47,
+            "h": 39,
+            "id": 3,
+            "point": {
+              "x": 67,
+              "y": 52,
+              "role": "maze"
+            },
+            "kind": "maze",
+            "cover": 1
+          },
+          {
+            "x": 2,
+            "y": 72,
+            "w": 50,
+            "h": 25,
+            "id": 4,
+            "point": {
+              "x": 35,
+              "y": 81,
+              "role": "support"
+            },
+            "kind": "woods",
+            "cover": 0.8715752769773826
+          },
+          {
+            "x": 2,
+            "y": 97,
+            "w": 50,
+            "h": 35,
+            "id": 5,
+            "point": {
+              "x": 31,
+              "y": 110,
+              "role": "woods"
+            },
+            "kind": "woods",
+            "cover": 0.9487481400952674
+          }
+        ],
+        "links": [
+          {
+            "a": 0,
+            "b": 2
+          },
+          {
+            "a": 2,
+            "b": 4
+          },
+          {
+            "a": 4,
+            "b": 5
+          },
+          {
+            "a": 4,
+            "b": 3
+          },
+          {
+            "a": 5,
+            "b": 1
+          }
+        ],
+        "spine": [
+          1,
+          5,
+          4,
+          2,
+          0
+        ],
+        "maze": 3,
+        "landforms": {
+          "kind": "basin",
+          "patches": [
+            {
+              "x": 0.7680591162061319,
+              "y": 0.5656505926512182,
+              "co": -0.829545615440674,
+              "si": 0.5584389598722079,
+              "rx": 0.2618468250753358,
+              "ry": 0.1924760003364645
+            },
+            {
+              "x": 0.40726610366255045,
+              "y": 0.47644648777786636,
+              "co": 0.9997154041355626,
+              "si": 0.023856041877660137,
+              "rx": 0.2115138571965508,
+              "ry": 0.219117565760389
+            }
+          ]
+        },
+        "mazeNodes": 12
+      }
+    }
+  ]
+}

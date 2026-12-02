@@ -1,0 +1,154 @@
+﻿{
+    "schema":  1,
+    "capturedAtUtc":  "2026-05-30T02:10:15.4253578Z",
+    "profiles":  [
+                     "grammar_jungle",
+                     "grammar_ice",
+                     "grammar_beach"
+                 ],
+    "seeds":  [
+                  3156408432,
+                  3156408433,
+                  101,
+                  202,
+                  4242
+              ],
+    "runs":  2,
+    "cells":  {
+                  "grammar_jungle|3156408432":  {
+                                                    "profile":  "grammar_jungle",
+                                                    "seed":  3156408432,
+                                                    "ok":  true,
+                                                    "map":  "2A7AF50D316ECD4B4D84488D9D5DE3DF88C10CCFE10DBFB5CDC7DE028192CEB9",
+                                                    "spt":  "75F99F0C6A7D100389F10F1DA6150AF0DE50714132611CBFB98CC7F16B986C2C",
+                                                    "attempt":  0,
+                                                    "deterministic":  true
+                                                },
+                  "grammar_jungle|3156408433":  {
+                                                    "profile":  "grammar_jungle",
+                                                    "seed":  3156408433,
+                                                    "ok":  true,
+                                                    "map":  "2DF7B567190B29A4EB94DE754D33248420430552F78DF81D020F4C2759DB5700",
+                                                    "spt":  "08308D41F5E2AA1A199E880130566DAB48526610CAB27FEDDCD01805D1A0C990",
+                                                    "attempt":  0,
+                                                    "deterministic":  true
+                                                },
+                  "grammar_jungle|101":  {
+                                             "profile":  "grammar_jungle",
+                                             "seed":  101,
+                                             "ok":  true,
+                                             "map":  "B3CF94B78F3D5E97290EDA23C0C61AE109199920E747F19354580DBDE4E84ADC",
+                                             "spt":  "E051D3D7F93663A81F9B3B6DD1B1ACD2D8789A4E9D0EB7702EBAD2F71E2A3DFF",
+                                             "attempt":  0,
+                                             "deterministic":  true
+                                         },
+                  "grammar_jungle|202":  {
+                                             "profile":  "grammar_jungle",
+                                             "seed":  202,
+                                             "ok":  true,
+                                             "map":  "1C46D239B099A48FACD3D683C5CD4AC4B3EB183E7E507932C97C68D243D1F457",
+                                             "spt":  "005744101783C1D1AC2D679DBF1A4AFD78335D4892E915B29F60873F64C1220E",
+                                             "attempt":  0,
+                                             "deterministic":  true
+                                         },
+                  "grammar_jungle|4242":  {
+                                              "profile":  "grammar_jungle",
+                                              "seed":  4242,
+                                              "ok":  true,
+                                              "map":  "5FCA68FF3BB6837EE16E7AF070B3E355A18A85DD126B9EDFD94C522F5BB6458D",
+                                              "spt":  "75C0761BEFA7E59ACDA7616981A0E4FA8D8DBC6AFFD258E8BAE42A7B8D57A103",
+                                              "attempt":  0,
+                                              "deterministic":  true
+                                          },
+                  "grammar_ice|3156408432":  {
+                                                 "profile":  "grammar_ice",
+                                                 "seed":  3156408432,
+                                                 "ok":  true,
+                                                 "map":  "BB3930CEDB4E526953D66A1FC63A8AECE6B719D3550E4434CB693505B4C16396",
+                                                 "spt":  "BEF448EF4493ACA10FD5872A5ECDC79F09B3F048E12A76E48C5DAB45FB45F676",
+                                                 "attempt":  0,
+                                                 "deterministic":  true
+                                             },
+                  "grammar_ice|3156408433":  {
+                                                 "profile":  "grammar_ice",
+                                                 "seed":  3156408433,
+                                                 "ok":  true,
+                                                 "map":  "2417FD175B68496A99111131BCA2A8A929B03A37413E98B972EA18EBC1F752FE",
+                                                 "spt":  "35719BC6B012A467B28A9BDAF8BA98CF0ACE3FFB18610E556B070CEDAFF3E0EF",
+                                                 "attempt":  0,
+                                                 "deterministic":  true
+                                             },
+                  "grammar_ice|101":  {
+                                          "profile":  "grammar_ice",
+                                          "seed":  101,
+                                          "ok":  true,
+                                          "map":  "164BEC9A99AFEFA791D60B609864353B50E8E65A0AF9192B776301C29B1AC1EA",
+                                          "spt":  "6209003ACE19D85A601B9A40B345CE49DC94AF3BE535F6A50C5AFA063BD917FA",
+                                          "attempt":  0,
+                                          "deterministic":  true
+                                      },
+                  "grammar_ice|202":  {
+                                          "profile":  "grammar_ice",
+                                          "seed":  202,
+                                          "ok":  true,
+                                          "map":  "85603F5EDB801450B63C4F14F7F7A9A1DD928E637F4E418D1B5B1A72E00CF2FF",
+                                          "spt":  "8000AA673DE274A547DA72B196A11CBEF3F9385D558E848459C6A7FFD3D49607",
+                                          "attempt":  0,
+                                          "deterministic":  true
+                                      },
+                  "grammar_ice|4242":  {
+                                           "profile":  "grammar_ice",
+                                           "seed":  4242,
+                                           "ok":  true,
+                                           "map":  "CAEEA334046D1421B395DCE6538900FD454F44A9583B8C01F6DA11F1E8EE5135",
+                                           "spt":  "88848179BEFCAB7CE7AA61999FC28EAF8668A3C8A4CCF48AC30D2047B08D4DBA",
+                                           "attempt":  0,
+                                           "deterministic":  true
+                                       },
+                  "grammar_beach|3156408432":  {
+                                                   "profile":  "grammar_beach",
+                                                   "seed":  3156408432,
+                                                   "ok":  true,
+                                                   "map":  "82C21567D4F23538DA3DCE8767B6A951589FDA714B70A8B0878F17A8A28B5175",
+                                                   "spt":  "D5774EADB3CE5690457E6594555CAA69805AC4696C3988FD5551300C0D44E9DD",
+                                                   "attempt":  0,
+                                                   "deterministic":  true
+                                               },
+                  "grammar_beach|3156408433":  {
+                                                   "profile":  "grammar_beach",
+                                                   "seed":  3156408433,
+                                                   "ok":  true,
+                                                   "map":  "DF829DBD39F070D8EDF361028FDEE31F8AD85BE75C6D01D1E54129D6292CC1C8",
+                                                   "spt":  "F42891E2FFBE5E2352F675EE60D64488BAEBABBF64DC45CBACCC72437C5F5D43",
+                                                   "attempt":  0,
+                                                   "deterministic":  true
+                                               },
+                  "grammar_beach|101":  {
+                                            "profile":  "grammar_beach",
+                                            "seed":  101,
+                                            "ok":  true,
+                                            "map":  "5D5CFAECDA0CF6858C1ADEFA48BAF6BD8F90485E2A3B9BECB5531A0CA54EE0A9",
+                                            "spt":  "104652B78A240A5F3B883BF8D19A2B2A8985FA83B480975681E58C180FC123D9",
+                                            "attempt":  0,
+                                            "deterministic":  true
+                                        },
+                  "grammar_beach|202":  {
+                                            "profile":  "grammar_beach",
+                                            "seed":  202,
+                                            "ok":  true,
+                                            "map":  "FEFE17EDCC2C3B4F859630A91D4F118E06738E0F96A8B24AFEB5C29CA6228EC1",
+                                            "spt":  "0DC2BA901512304ED2989960CCDA49DD6ABF8507BBA73C0994C6688566601946",
+                                            "attempt":  0,
+                                            "deterministic":  true
+                                        },
+                  "grammar_beach|4242":  {
+                                             "profile":  "grammar_beach",
+                                             "seed":  4242,
+                                             "ok":  true,
+                                             "map":  "8BF558DB864CB5CEBDAF9B16E8D399A927AC530303D22C7FB7C5F3F7E3F14ABA",
+                                             "spt":  "95CA39710BE7C090EDEC0AA626B76C283B79AC52B23027A6E2B22AA3425EE6EA",
+                                             "attempt":  0,
+                                             "deterministic":  true
+                                         }
+              }
+}

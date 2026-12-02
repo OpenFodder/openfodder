@@ -1,0 +1,2696 @@
+{
+  "date": "2026-09-17",
+  "method": "60 frozen requests, 20 per biome and five per size; all 20 beach requests repeated after the final lagoon contour fix. Generated through openfodder.exe. No failed request was silently replaced.",
+  "timingScope": "Sum of generation attempt elapsedMs, including retries; excludes process startup and PNG rendering. Different batches and machine conditions; not a controlled before/after speed comparison.",
+  "total": {
+    "cases": 60,
+    "accepted": 60,
+    "firstAttemptAccepted": 50,
+    "medianMs": 1302.0,
+    "p95Ms": 2945,
+    "maxMs": 5492
+  },
+  "timingByBiome": {
+    "grammar_ice": {
+      "cases": 20,
+      "accepted": 20,
+      "firstAttemptAccepted": 15,
+      "medianMs": 1854.0,
+      "p95Ms": 3786.0,
+      "maxMs": 5492.0
+    },
+    "grammar_beach": {
+      "cases": 20,
+      "accepted": 20,
+      "firstAttemptAccepted": 18,
+      "medianMs": 907.5,
+      "p95Ms": 2101.0,
+      "maxMs": 2764.0
+    },
+    "grammar_jungle": {
+      "cases": 20,
+      "accepted": 20,
+      "firstAttemptAccepted": 17,
+      "medianMs": 1130.0,
+      "p95Ms": 2392.0,
+      "maxMs": 3934.0
+    }
+  },
+  "featuresByBiome": {
+    "grammar_ice": {
+      "composition": {
+        "null": 20
+      },
+      "regionalTopology": {
+        "circuit": 2,
+        "null": 12,
+        "branching": 4,
+        "hub": 2
+      },
+      "forestShape": {
+        "rim": 4,
+        "null": 12,
+        "heartwood": 2,
+        "groves": 2
+      },
+      "iceLandscape": {
+        "inlets": 4,
+        "{\"metrics\":{\"bottomRuns\":25,\"denseCells\":255,\"explicitLeft\":13,\"explicitMiddle\":20,\"explicitRight\":11,\"longBottomRuns\":24,\"longestRunX\":19,\"longestRunY\":14,\"treeCells\":459},\"requested\":\"auto\",\"scores\":{\"retail_run_phase_x\":398,\"retail_sparse_hash\":10},\"selected\":\"retail_run_phase_x\",\"warnings\":[]}": 1,
+        "river_loop": 1,
+        "woodland": 1,
+        "{\"metrics\":{\"bottomRuns\":24,\"denseCells\":272,\"explicitLeft\":15,\"explicitMiddle\":9,\"explicitRight\":10,\"longBottomRuns\":20,\"longestRunX\":18,\"longestRunY\":47,\"treeCells\":540},\"requested\":\"auto\",\"scores\":{\"retail_run_phase_x\":316,\"retail_sparse_hash\":10},\"selected\":\"retail_run_phase_x\",\"warnings\":[]}": 1,
+        "{\"metrics\":{\"bottomRuns\":23,\"denseCells\":437,\"explicitLeft\":12,\"explicitMiddle\":13,\"explicitRight\":20,\"longBottomRuns\":20,\"longestRunX\":19,\"longestRunY\":24,\"treeCells\":631},\"requested\":\"auto\",\"scores\":{\"retail_run_phase_x\":338,\"retail_sparse_hash\":10},\"selected\":\"retail_run_phase_x\",\"warnings\":[]}": 1,
+        "{\"metrics\":{\"bottomRuns\":54,\"denseCells\":981,\"explicitLeft\":45,\"explicitMiddle\":57,\"explicitRight\":19,\"longBottomRuns\":46,\"longestRunX\":34,\"longestRunY\":24,\"treeCells\":1400},\"requested\":\"auto\",\"scores\":{\"retail_run_phase_x\":840,\"retail_sparse_hash\":10},\"selected\":\"retail_run_phase_x\",\"warnings\":[]}": 1,
+        "{\"metrics\":{\"bottomRuns\":35,\"denseCells\":655,\"explicitLeft\":17,\"explicitMiddle\":39,\"explicitRight\":16,\"longBottomRuns\":33,\"longestRunX\":24,\"longestRunY\":28,\"treeCells\":1035},\"requested\":\"auto\",\"scores\":{\"retail_run_phase_x\":593,\"retail_sparse_hash\":10},\"selected\":\"retail_run_phase_x\",\"warnings\":[]}": 1,
+        "{\"metrics\":{\"bottomRuns\":22,\"denseCells\":388,\"explicitLeft\":11,\"explicitMiddle\":38,\"explicitRight\":4,\"longBottomRuns\":22,\"longestRunX\":22,\"longestRunY\":20,\"treeCells\":555},\"requested\":\"auto\",\"scores\":{\"retail_run_phase_x\":441,\"retail_sparse_hash\":10},\"selected\":\"retail_run_phase_x\",\"warnings\":[]}": 1,
+        "{\"metrics\":{\"bottomRuns\":23,\"denseCells\":340,\"explicitLeft\":17,\"explicitMiddle\":21,\"explicitRight\":14,\"longBottomRuns\":20,\"longestRunX\":15,\"longestRunY\":23,\"treeCells\":510},\"requested\":\"auto\",\"scores\":{\"retail_run_phase_x\":350,\"retail_sparse_hash\":10},\"selected\":\"retail_run_phase_x\",\"warnings\":[]}": 1,
+        "{\"metrics\":{\"bottomRuns\":117,\"denseCells\":1199,\"explicitLeft\":64,\"explicitMiddle\":105,\"explicitRight\":73,\"longBottomRuns\":104,\"longestRunX\":36,\"longestRunY\":31,\"treeCells\":2165},\"requested\":\"auto\",\"scores\":{\"retail_run_phase_x\":1694,\"retail_sparse_hash\":10},\"selected\":\"retail_run_phase_x\",\"warnings\":[]}": 1,
+        "{\"metrics\":{\"bottomRuns\":32,\"denseCells\":675,\"explicitLeft\":21,\"explicitMiddle\":34,\"explicitRight\":19,\"longBottomRuns\":31,\"longestRunX\":30,\"longestRunY\":22,\"treeCells\":915},\"requested\":\"auto\",\"scores\":{\"retail_run_phase_x\":567,\"retail_sparse_hash\":10},\"selected\":\"retail_run_phase_x\",\"warnings\":[]}": 1,
+        "lakes": 2,
+        "{\"metrics\":{\"bottomRuns\":122,\"denseCells\":1194,\"explicitLeft\":77,\"explicitMiddle\":66,\"explicitRight\":68,\"longBottomRuns\":111,\"longestRunX\":24,\"longestRunY\":35,\"treeCells\":2143},\"requested\":\"auto\",\"scores\":{\"retail_run_phase_x\":1637,\"retail_sparse_hash\":10},\"selected\":\"retail_run_phase_x\",\"warnings\":[]}": 1,
+        "{\"metrics\":{\"bottomRuns\":132,\"denseCells\":3042,\"explicitLeft\":68,\"explicitMiddle\":137,\"explicitRight\":84,\"longBottomRuns\":118,\"longestRunX\":40,\"longestRunY\":73,\"treeCells\":4297},\"requested\":\"auto\",\"scores\":{\"retail_run_phase_x\":2059,\"retail_sparse_hash\":10},\"selected\":\"retail_run_phase_x\",\"warnings\":[]}": 1,
+        "{\"metrics\":{\"bottomRuns\":236,\"denseCells\":2865,\"explicitLeft\":152,\"explicitMiddle\":307,\"explicitRight\":130,\"longBottomRuns\":217,\"longestRunX\":80,\"longestRunY\":36,\"treeCells\":4880},\"requested\":\"auto\",\"scores\":{\"retail_run_phase_x\":3828,\"retail_sparse_hash\":10},\"selected\":\"retail_run_phase_x\",\"warnings\":[]}": 1
+      },
+      "actualRivers": {
+        "0": 20
+      },
+      "actualCrossings": {
+        "0": 20
+      }
+    },
+    "grammar_beach": {
+      "composition": {
+        "null": 20
+      },
+      "regionalTopology": {
+        "circuit": 11,
+        "hub": 3,
+        "branching": 6
+      },
+      "forestShape": {
+        "rim": 6,
+        "groves": 4,
+        "belts": 4,
+        "heartwood": 6
+      },
+      "iceLandscape": {
+        "null": 20
+      },
+      "actualRivers": {
+        "2": 16,
+        "1": 4
+      },
+      "actualCrossings": {
+        "0": 20
+      }
+    },
+    "grammar_jungle": {
+      "composition": {
+        "inland_trails": 1,
+        "lake_basin": 6,
+        "coastal_woods": 1,
+        "river_fork_cliffs": 4,
+        "river_valley": 3,
+        "island_chain": 2,
+        "forest_labyrinth": 3
+      },
+      "regionalTopology": {
+        "hub": 7,
+        "branching": 5,
+        "circuit": 8
+      },
+      "forestShape": {
+        "belts": 8,
+        "heartwood": 7,
+        "groves": 4,
+        "rim": 1
+      },
+      "iceLandscape": {
+        "null": 20
+      },
+      "actualRivers": {
+        "0": 13,
+        "2": 1,
+        "1": 6
+      },
+      "actualCrossings": {
+        "0": 13,
+        "2": 2,
+        "1": 4,
+        "3": 1
+      }
+    }
+  },
+  "visualAudit": {
+    "maps": 60,
+    "definiteErrors": 0,
+    "reviewCandidates": 2948,
+    "lagoonFullWidthDiscontinuities": 0,
+    "scope": "Edge, ice apron and canopy-strip checks; does not certify every tile or prove visible variety."
+  },
+  "backendParity": {
+    "cases": [
+      {
+        "variant": "inland_trails",
+        "seed": 10,
+        "backendParity": true
+      },
+      {
+        "variant": "lake_basin",
+        "seed": 3,
+        "backendParity": true
+      },
+      {
+        "variant": "river_valley",
+        "seed": 963766813,
+        "backendParity": true
+      },
+      {
+        "variant": "river_fork_cliffs",
+        "seed": 1,
+        "backendParity": true
+      },
+      {
+        "variant": "river_island_chain",
+        "seed": 5,
+        "backendParity": true
+      },
+      {
+        "variant": "coastal_woods",
+        "seed": 1970008043,
+        "backendParity": true
+      },
+      {
+        "variant": "island_chain",
+        "seed": 9,
+        "backendParity": true
+      },
+      {
+        "variant": "forest_labyrinth",
+        "seed": 6,
+        "backendParity": true
+      },
+      {
+        "name": "ice-loop",
+        "seed": 3729158364,
+        "profile": "grammar_ice",
+        "size": "small",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "ice-woodland",
+        "seed": 661786820,
+        "profile": "grammar_ice",
+        "size": "small",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "ice-lakes",
+        "seed": 2698765644,
+        "profile": "grammar_ice",
+        "size": "large",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "ice-inlets",
+        "seed": 1538070937,
+        "profile": "grammar_ice",
+        "size": "xl",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "ice-terrace",
+        "seed": 1852032700,
+        "profile": "grammar_ice",
+        "size": "normal",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-small",
+        "seed": 2357226459,
+        "profile": "grammar_beach",
+        "size": "small",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-normal",
+        "seed": 817487634,
+        "profile": "grammar_beach",
+        "size": "normal",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-xl",
+        "seed": 1010684679,
+        "profile": "grammar_beach",
+        "size": "xl",
+        "backendParity": true,
+        "attempts": 2
+      },
+      {
+        "name": "named-ice-maze",
+        "seed": 521999100,
+        "profile": "grammar_ice_maze",
+        "size": "small",
+        "backendParity": true,
+        "attempts": 2
+      },
+      {
+        "name": "named-ice-skidoo",
+        "seed": 2422605034,
+        "profile": "grammar_ice_skidoo_jump",
+        "size": "large",
+        "backendParity": true,
+        "attempts": 3
+      },
+      {
+        "name": "beach-corner-large-a",
+        "seed": 1444516810,
+        "profile": "grammar_beach",
+        "size": "large",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-corner-large-b",
+        "seed": 3667617587,
+        "profile": "grammar_beach",
+        "size": "large",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-corner-xl",
+        "seed": 1243261107,
+        "profile": "grammar_beach",
+        "size": "xl",
+        "backendParity": true,
+        "attempts": 1
+      }
+    ],
+    "jungleProfileAssertionsPerRuntime": 769,
+    "artifacts": [
+      "FinalParityJungle",
+      "FinalParityBiomes",
+      "FinalParityCorners"
+    ]
+  },
+  "artifacts": "MapDumps/BiomeVarietyReview/gallery.html",
+  "cases": [
+    {
+      "name": "ice-small-01",
+      "seed": 3781979309,
+      "selectedSeed": 3232735250,
+      "profile": "grammar_ice",
+      "size": "small",
+      "dimensions": [
+        41,
+        60
+      ],
+      "ok": true,
+      "attempts": 3,
+      "elapsedMs": 1126,
+      "metadata": {
+        "width": 41,
+        "height": 60,
+        "composition": null,
+        "topology": "circuit",
+        "forestShape": "rim",
+        "iceLandscape": "inlets",
+        "concept": "ice_regional",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.14268292682926828,
+          "treeBlocked": 0.35284552845528455,
+          "keepClear": 0.3402439024390244,
+          "coast": 0,
+          "blocked": 0.35284552845528455
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-small-02",
+      "seed": 1323130704,
+      "selectedSeed": 2492753813,
+      "profile": "grammar_ice",
+      "size": "small",
+      "dimensions": [
+        72,
+        34
+      ],
+      "ok": true,
+      "attempts": 2,
+      "elapsedMs": 1639,
+      "metadata": {
+        "width": 72,
+        "height": 34,
+        "composition": null,
+        "topology": null,
+        "forestShape": null,
+        "iceLandscape": {
+          "requested": "auto",
+          "selected": "retail_run_phase_x",
+          "scores": {
+            "retail_run_phase_x": 398,
+            "retail_sparse_hash": 10
+          },
+          "metrics": {
+            "treeCells": 459,
+            "denseCells": 255,
+            "explicitMiddle": 20,
+            "explicitLeft": 13,
+            "explicitRight": 11,
+            "bottomRuns": 25,
+            "longBottomRuns": 24,
+            "longestRunX": 19,
+            "longestRunY": 14
+          },
+          "warnings": []
+        },
+        "concept": "ice_forest_corridor",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0,
+          "treeBlocked": 0.32107843137254904,
+          "keepClear": 0.3125,
+          "coast": 0,
+          "blocked": 0.32107843137254904
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-small-03",
+      "seed": 3729158364,
+      "selectedSeed": 3729158364,
+      "profile": "grammar_ice",
+      "size": "small",
+      "dimensions": [
+        41,
+        60
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1267,
+      "metadata": {
+        "width": 41,
+        "height": 60,
+        "composition": null,
+        "topology": "branching",
+        "forestShape": "rim",
+        "iceLandscape": "river_loop",
+        "concept": "ice_regional",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.06544715447154471,
+          "treeBlocked": 0.24390243902439024,
+          "keepClear": 0.2865853658536585,
+          "coast": 0,
+          "blocked": 0.24390243902439024
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-small-04",
+      "seed": 661786820,
+      "selectedSeed": 661786820,
+      "profile": "grammar_ice",
+      "size": "small",
+      "dimensions": [
+        34,
+        72
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1372,
+      "metadata": {
+        "width": 34,
+        "height": 72,
+        "composition": null,
+        "topology": "branching",
+        "forestShape": "heartwood",
+        "iceLandscape": "woodland",
+        "concept": "ice_regional",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.013480392156862746,
+          "treeBlocked": 0.27532679738562094,
+          "keepClear": 0.25245098039215685,
+          "coast": 0,
+          "blocked": 0.27532679738562094
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-small-05",
+      "seed": 2653636711,
+      "selectedSeed": 2653636711,
+      "profile": "grammar_ice",
+      "size": "small",
+      "dimensions": [
+        34,
+        72
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1305,
+      "metadata": {
+        "width": 34,
+        "height": 72,
+        "composition": null,
+        "topology": null,
+        "forestShape": null,
+        "iceLandscape": {
+          "requested": "auto",
+          "selected": "retail_run_phase_x",
+          "scores": {
+            "retail_run_phase_x": 316,
+            "retail_sparse_hash": 10
+          },
+          "metrics": {
+            "treeCells": 540,
+            "denseCells": 272,
+            "explicitMiddle": 9,
+            "explicitLeft": 15,
+            "explicitRight": 10,
+            "bottomRuns": 24,
+            "longBottomRuns": 20,
+            "longestRunX": 18,
+            "longestRunY": 47
+          },
+          "warnings": []
+        },
+        "concept": "ice_forest_corridor",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0,
+          "treeBlocked": 0.40318627450980393,
+          "keepClear": 0.3329248366013072,
+          "coast": 0,
+          "blocked": 0.40604575163398693
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-normal-01",
+      "seed": 216666622,
+      "selectedSeed": 216666622,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "dimensions": [
+        76,
+        53
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1963,
+      "metadata": {
+        "width": 76,
+        "height": 53,
+        "composition": null,
+        "topology": null,
+        "forestShape": null,
+        "iceLandscape": {
+          "requested": "auto",
+          "selected": "retail_run_phase_x",
+          "scores": {
+            "retail_run_phase_x": 338,
+            "retail_sparse_hash": 10
+          },
+          "metrics": {
+            "treeCells": 631,
+            "denseCells": 437,
+            "explicitMiddle": 13,
+            "explicitLeft": 12,
+            "explicitRight": 20,
+            "bottomRuns": 23,
+            "longBottomRuns": 20,
+            "longestRunX": 19,
+            "longestRunY": 24
+          },
+          "warnings": []
+        },
+        "concept": "ice_bisecting_cliff_terrace",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0,
+          "treeBlocked": 0.2423038728897716,
+          "keepClear": 0.2730883813306852,
+          "coast": 0,
+          "blocked": 0.2599304865938431
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-normal-02",
+      "seed": 4286839034,
+      "selectedSeed": 4286839034,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "dimensions": [
+        76,
+        53
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1541,
+      "metadata": {
+        "width": 76,
+        "height": 53,
+        "composition": null,
+        "topology": null,
+        "forestShape": null,
+        "iceLandscape": {
+          "requested": "auto",
+          "selected": "retail_run_phase_x",
+          "scores": {
+            "retail_run_phase_x": 840,
+            "retail_sparse_hash": 10
+          },
+          "metrics": {
+            "treeCells": 1400,
+            "denseCells": 981,
+            "explicitMiddle": 57,
+            "explicitLeft": 45,
+            "explicitRight": 19,
+            "bottomRuns": 54,
+            "longBottomRuns": 46,
+            "longestRunX": 34,
+            "longestRunY": 24
+          },
+          "warnings": []
+        },
+        "concept": "ice_forest_corridor",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0,
+          "treeBlocked": 0.45779543197616684,
+          "keepClear": 0.23311817279046673,
+          "coast": 0,
+          "blocked": 0.45779543197616684
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-normal-03",
+      "seed": 2605592368,
+      "selectedSeed": 2605592368,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "dimensions": [
+        53,
+        76
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1647,
+      "metadata": {
+        "width": 53,
+        "height": 76,
+        "composition": null,
+        "topology": null,
+        "forestShape": null,
+        "iceLandscape": {
+          "requested": "auto",
+          "selected": "retail_run_phase_x",
+          "scores": {
+            "retail_run_phase_x": 593,
+            "retail_sparse_hash": 10
+          },
+          "metrics": {
+            "treeCells": 1035,
+            "denseCells": 655,
+            "explicitMiddle": 39,
+            "explicitLeft": 17,
+            "explicitRight": 16,
+            "bottomRuns": 35,
+            "longBottomRuns": 33,
+            "longestRunX": 24,
+            "longestRunY": 28
+          },
+          "warnings": []
+        },
+        "concept": "ice_forest_corridor",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0,
+          "treeBlocked": 0.3800893743793446,
+          "keepClear": 0.2713505461767627,
+          "coast": 0,
+          "blocked": 0.3800893743793446
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-normal-04",
+      "seed": 3933242044,
+      "selectedSeed": 2427869131,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "dimensions": [
+        63,
+        64
+      ],
+      "ok": true,
+      "attempts": 2,
+      "elapsedMs": 2446,
+      "metadata": {
+        "width": 63,
+        "height": 64,
+        "composition": null,
+        "topology": null,
+        "forestShape": null,
+        "iceLandscape": {
+          "requested": "auto",
+          "selected": "retail_run_phase_x",
+          "scores": {
+            "retail_run_phase_x": 441,
+            "retail_sparse_hash": 10
+          },
+          "metrics": {
+            "treeCells": 555,
+            "denseCells": 388,
+            "explicitMiddle": 38,
+            "explicitLeft": 11,
+            "explicitRight": 4,
+            "bottomRuns": 22,
+            "longBottomRuns": 22,
+            "longestRunX": 22,
+            "longestRunY": 20
+          },
+          "warnings": []
+        },
+        "concept": "ice_bisecting_cliff_terrace",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0,
+          "treeBlocked": 0.2261904761904762,
+          "keepClear": 0.26066468253968256,
+          "coast": 0,
+          "blocked": 0.25148809523809523
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-normal-05",
+      "seed": 1852032700,
+      "selectedSeed": 1852032700,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "dimensions": [
+        76,
+        53
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1745,
+      "metadata": {
+        "width": 76,
+        "height": 53,
+        "composition": null,
+        "topology": null,
+        "forestShape": null,
+        "iceLandscape": {
+          "requested": "auto",
+          "selected": "retail_run_phase_x",
+          "scores": {
+            "retail_run_phase_x": 350,
+            "retail_sparse_hash": 10
+          },
+          "metrics": {
+            "treeCells": 510,
+            "denseCells": 340,
+            "explicitMiddle": 21,
+            "explicitLeft": 17,
+            "explicitRight": 14,
+            "bottomRuns": 23,
+            "longBottomRuns": 20,
+            "longestRunX": 15,
+            "longestRunY": 23
+          },
+          "warnings": []
+        },
+        "concept": "ice_bisecting_cliff_terrace",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0,
+          "treeBlocked": 0.20531281032770607,
+          "keepClear": 0.2815292949354518,
+          "coast": 0,
+          "blocked": 0.23063555114200596
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-large-01",
+      "seed": 1512171373,
+      "selectedSeed": 3223366234,
+      "profile": "grammar_ice",
+      "size": "large",
+      "dimensions": [
+        100,
+        69
+      ],
+      "ok": true,
+      "attempts": 2,
+      "elapsedMs": 2347,
+      "metadata": {
+        "width": 100,
+        "height": 69,
+        "composition": null,
+        "topology": "circuit",
+        "forestShape": "groves",
+        "iceLandscape": "inlets",
+        "concept": "ice_regional",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.14289855072463767,
+          "treeBlocked": 0.40797101449275364,
+          "keepClear": 0.23072463768115942,
+          "coast": 0,
+          "blocked": 0.40797101449275364
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-large-02",
+      "seed": 3526150462,
+      "selectedSeed": 3526150462,
+      "profile": "grammar_ice",
+      "size": "large",
+      "dimensions": [
+        69,
+        100
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1700,
+      "metadata": {
+        "width": 69,
+        "height": 100,
+        "composition": null,
+        "topology": null,
+        "forestShape": null,
+        "iceLandscape": {
+          "requested": "auto",
+          "selected": "retail_run_phase_x",
+          "scores": {
+            "retail_run_phase_x": 1694,
+            "retail_sparse_hash": 10
+          },
+          "metrics": {
+            "treeCells": 2165,
+            "denseCells": 1199,
+            "explicitMiddle": 105,
+            "explicitLeft": 64,
+            "explicitRight": 73,
+            "bottomRuns": 117,
+            "longBottomRuns": 104,
+            "longestRunX": 36,
+            "longestRunY": 31
+          },
+          "warnings": []
+        },
+        "concept": "ice_forest_corridor",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0,
+          "treeBlocked": 0.5152173913043478,
+          "keepClear": 0.3217391304347826,
+          "coast": 0,
+          "blocked": 0.5152173913043478
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-large-03",
+      "seed": 3451058124,
+      "selectedSeed": 3451058124,
+      "profile": "grammar_ice",
+      "size": "large",
+      "dimensions": [
+        120,
+        58
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 2221,
+      "metadata": {
+        "width": 120,
+        "height": 58,
+        "composition": null,
+        "topology": null,
+        "forestShape": null,
+        "iceLandscape": {
+          "requested": "auto",
+          "selected": "retail_run_phase_x",
+          "scores": {
+            "retail_run_phase_x": 567,
+            "retail_sparse_hash": 10
+          },
+          "metrics": {
+            "treeCells": 915,
+            "denseCells": 675,
+            "explicitMiddle": 34,
+            "explicitLeft": 21,
+            "explicitRight": 19,
+            "bottomRuns": 32,
+            "longBottomRuns": 31,
+            "longestRunX": 30,
+            "longestRunY": 22
+          },
+          "warnings": []
+        },
+        "concept": "ice_bisecting_cliff_terrace",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0,
+          "treeBlocked": 0.2189655172413793,
+          "keepClear": 0.22514367816091954,
+          "coast": 0,
+          "blocked": 0.24339080459770115
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-large-04",
+      "seed": 2698765644,
+      "selectedSeed": 2698765644,
+      "profile": "grammar_ice",
+      "size": "large",
+      "dimensions": [
+        120,
+        58
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1728,
+      "metadata": {
+        "width": 120,
+        "height": 58,
+        "composition": null,
+        "topology": "branching",
+        "forestShape": "groves",
+        "iceLandscape": "lakes",
+        "concept": "ice_regional",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.09181034482758621,
+          "treeBlocked": 0.36954022988505747,
+          "keepClear": 0.2139367816091954,
+          "coast": 0,
+          "blocked": 0.36954022988505747
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-large-05",
+      "seed": 1397205204,
+      "selectedSeed": 1397205204,
+      "profile": "grammar_ice",
+      "size": "large",
+      "dimensions": [
+        57,
+        121
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 2282,
+      "metadata": {
+        "width": 57,
+        "height": 121,
+        "composition": null,
+        "topology": null,
+        "forestShape": null,
+        "iceLandscape": {
+          "requested": "auto",
+          "selected": "retail_run_phase_x",
+          "scores": {
+            "retail_run_phase_x": 1637,
+            "retail_sparse_hash": 10
+          },
+          "metrics": {
+            "treeCells": 2143,
+            "denseCells": 1194,
+            "explicitMiddle": 66,
+            "explicitLeft": 77,
+            "explicitRight": 68,
+            "bottomRuns": 122,
+            "longBottomRuns": 111,
+            "longestRunX": 24,
+            "longestRunY": 35
+          },
+          "warnings": []
+        },
+        "concept": "ice_forest_corridor",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0,
+          "treeBlocked": 0.5132666376685515,
+          "keepClear": 0.32231404958677684,
+          "coast": 0,
+          "blocked": 0.5134116282441641
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-xl-01",
+      "seed": 2831541451,
+      "selectedSeed": 3549786069,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "dimensions": [
+        92,
+        134
+      ],
+      "ok": true,
+      "attempts": 2,
+      "elapsedMs": 5492,
+      "metadata": {
+        "width": 92,
+        "height": 134,
+        "composition": null,
+        "topology": null,
+        "forestShape": null,
+        "iceLandscape": {
+          "requested": "auto",
+          "selected": "retail_run_phase_x",
+          "scores": {
+            "retail_run_phase_x": 2059,
+            "retail_sparse_hash": 10
+          },
+          "metrics": {
+            "treeCells": 4297,
+            "denseCells": 3042,
+            "explicitMiddle": 137,
+            "explicitLeft": 68,
+            "explicitRight": 84,
+            "bottomRuns": 132,
+            "longBottomRuns": 118,
+            "longestRunX": 40,
+            "longestRunY": 73
+          },
+          "warnings": []
+        },
+        "concept": "ice_forest_corridor",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0,
+          "treeBlocked": 0.48329007138221936,
+          "keepClear": 0.14982154445165477,
+          "coast": 0,
+          "blocked": 0.48329007138221936
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-xl-02",
+      "seed": 673183141,
+      "selectedSeed": 673183141,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "dimensions": [
+        133,
+        92
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 2620,
+      "metadata": {
+        "width": 133,
+        "height": 92,
+        "composition": null,
+        "topology": "branching",
+        "forestShape": "rim",
+        "iceLandscape": "lakes",
+        "concept": "ice_regional",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.14285714285714285,
+          "treeBlocked": 0.4053612291598562,
+          "keepClear": 0.16835567178816607,
+          "coast": 0,
+          "blocked": 0.4053612291598562
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-xl-03",
+      "seed": 1538070937,
+      "selectedSeed": 1538070937,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "dimensions": [
+        92,
+        134
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 2945,
+      "metadata": {
+        "width": 92,
+        "height": 134,
+        "composition": null,
+        "topology": "hub",
+        "forestShape": "heartwood",
+        "iceLandscape": "inlets",
+        "concept": "ice_regional",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.11696950032446464,
+          "treeBlocked": 0.40809539260220634,
+          "keepClear": 0.14755029201817002,
+          "coast": 0,
+          "blocked": 0.40809539260220634
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-xl-04",
+      "seed": 3553969637,
+      "selectedSeed": 3553969637,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "dimensions": [
+        133,
+        92
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 3786,
+      "metadata": {
+        "width": 133,
+        "height": 92,
+        "composition": null,
+        "topology": null,
+        "forestShape": null,
+        "iceLandscape": {
+          "requested": "auto",
+          "selected": "retail_run_phase_x",
+          "scores": {
+            "retail_run_phase_x": 3828,
+            "retail_sparse_hash": 10
+          },
+          "metrics": {
+            "treeCells": 4880,
+            "denseCells": 2865,
+            "explicitMiddle": 307,
+            "explicitLeft": 152,
+            "explicitRight": 130,
+            "bottomRuns": 236,
+            "longBottomRuns": 217,
+            "longestRunX": 80,
+            "longestRunY": 36
+          },
+          "warnings": []
+        },
+        "concept": "ice_forest_corridor",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0,
+          "treeBlocked": 0.5975809087937234,
+          "keepClear": 0.2865315462569467,
+          "coast": 0,
+          "blocked": 0.5976626348479895
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "ice-xl-05",
+      "seed": 3171100065,
+      "selectedSeed": 3171100065,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "dimensions": [
+        111,
+        111
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 2778,
+      "metadata": {
+        "width": 111,
+        "height": 111,
+        "composition": null,
+        "topology": "hub",
+        "forestShape": "rim",
+        "iceLandscape": "inlets",
+        "concept": "ice_regional",
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.10396883369856343,
+          "treeBlocked": 0.3407190974758542,
+          "keepClear": 0.177745312880448,
+          "coast": 0,
+          "blocked": 0.3407190974758542
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-small-01",
+      "seed": 470567748,
+      "selectedSeed": 470567748,
+      "profile": "grammar_beach",
+      "size": "small",
+      "dimensions": [
+        72,
+        34
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 641,
+      "metadata": {
+        "width": 72,
+        "height": 34,
+        "composition": null,
+        "topology": "circuit",
+        "forestShape": "rim",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_south_coast",
+        "lagoonCells": 20,
+        "terrainCoverage": {
+          "water": 0.1315359477124183,
+          "treeBlocked": 0.22549019607843138,
+          "keepClear": 0.3194444444444444,
+          "coast": 0.10008169934640523,
+          "blocked": 0.2977941176470588
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-small-02",
+      "seed": 2357226459,
+      "selectedSeed": 2357226459,
+      "profile": "grammar_beach",
+      "size": "small",
+      "dimensions": [
+        50,
+        49
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 597,
+      "metadata": {
+        "width": 50,
+        "height": 49,
+        "composition": null,
+        "topology": "hub",
+        "forestShape": "groves",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_east_coast",
+        "lagoonCells": 18,
+        "terrainCoverage": {
+          "water": 0.04816326530612245,
+          "treeBlocked": 0.27755102040816326,
+          "keepClear": 0.33877551020408164,
+          "coast": 0.07959183673469387,
+          "blocked": 0.36122448979591837
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-small-03",
+      "seed": 2533254829,
+      "selectedSeed": 2533254829,
+      "profile": "grammar_beach",
+      "size": "small",
+      "dimensions": [
+        60,
+        41
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 589,
+      "metadata": {
+        "width": 60,
+        "height": 41,
+        "composition": null,
+        "topology": "branching",
+        "forestShape": "belts",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_south_coast",
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.11178861788617886,
+          "treeBlocked": 0.29878048780487804,
+          "keepClear": 0.3150406504065041,
+          "coast": 0.10040650406504065,
+          "blocked": 0.36097560975609755
+        },
+        "actualRivers": 1,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-small-04",
+      "seed": 1586909797,
+      "selectedSeed": 1586909797,
+      "profile": "grammar_beach",
+      "size": "small",
+      "dimensions": [
+        72,
+        34
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 557,
+      "metadata": {
+        "width": 72,
+        "height": 34,
+        "composition": null,
+        "topology": "branching",
+        "forestShape": "rim",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_east_coast",
+        "lagoonCells": 28,
+        "terrainCoverage": {
+          "water": 0.035130718954248366,
+          "treeBlocked": 0.4297385620915033,
+          "keepClear": 0.33455882352941174,
+          "coast": 0.020833333333333332,
+          "blocked": 0.4714052287581699
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-small-05",
+      "seed": 536101471,
+      "selectedSeed": 536101471,
+      "profile": "grammar_beach",
+      "size": "small",
+      "dimensions": [
+        72,
+        34
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 564,
+      "metadata": {
+        "width": 72,
+        "height": 34,
+        "composition": null,
+        "topology": "circuit",
+        "forestShape": "belts",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_east_coast",
+        "lagoonCells": 13,
+        "terrainCoverage": {
+          "water": 0.026143790849673203,
+          "treeBlocked": 0.3799019607843137,
+          "keepClear": 0.34395424836601307,
+          "coast": 0.02287581699346405,
+          "blocked": 0.4252450980392157
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-normal-01",
+      "seed": 420240133,
+      "selectedSeed": 420240133,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "dimensions": [
+        63,
+        64
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 780,
+      "metadata": {
+        "width": 63,
+        "height": 64,
+        "composition": null,
+        "topology": "circuit",
+        "forestShape": "groves",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_south_coast",
+        "lagoonCells": 19,
+        "terrainCoverage": {
+          "water": 0.06820436507936507,
+          "treeBlocked": 0.3948412698412698,
+          "keepClear": 0.30158730158730157,
+          "coast": 0.04241071428571429,
+          "blocked": 0.4176587301587302
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-normal-02",
+      "seed": 935013501,
+      "selectedSeed": 935013501,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "dimensions": [
+        92,
+        44
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 676,
+      "metadata": {
+        "width": 92,
+        "height": 44,
+        "composition": null,
+        "topology": "circuit",
+        "forestShape": "rim",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_east_coast",
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.038537549407114624,
+          "treeBlocked": 0.3868577075098814,
+          "keepClear": 0.30434782608695654,
+          "coast": 0.024456521739130436,
+          "blocked": 0.5091403162055336
+        },
+        "actualRivers": 1,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-normal-03",
+      "seed": 817487634,
+      "selectedSeed": 817487634,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "dimensions": [
+        92,
+        44
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 833,
+      "metadata": {
+        "width": 92,
+        "height": 44,
+        "composition": null,
+        "topology": "circuit",
+        "forestShape": "belts",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_south_coast",
+        "lagoonCells": 22,
+        "terrainCoverage": {
+          "water": 0.11462450592885376,
+          "treeBlocked": 0.31941699604743085,
+          "keepClear": 0.3374505928853755,
+          "coast": 0.05039525691699605,
+          "blocked": 0.3910573122529644
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-normal-04",
+      "seed": 3696397822,
+      "selectedSeed": 3696397822,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "dimensions": [
+        92,
+        44
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 726,
+      "metadata": {
+        "width": 92,
+        "height": 44,
+        "composition": null,
+        "topology": "branching",
+        "forestShape": "rim",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_east_coast",
+        "lagoonCells": 23,
+        "terrainCoverage": {
+          "water": 0.06027667984189723,
+          "treeBlocked": 0.33992094861660077,
+          "keepClear": 0.2966897233201581,
+          "coast": 0.032361660079051384,
+          "blocked": 0.41650197628458496
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-normal-05",
+      "seed": 199735025,
+      "selectedSeed": 199735025,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "dimensions": [
+        53,
+        76
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 718,
+      "metadata": {
+        "width": 53,
+        "height": 76,
+        "composition": null,
+        "topology": "circuit",
+        "forestShape": "heartwood",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_east_coast",
+        "lagoonCells": 23,
+        "terrainCoverage": {
+          "water": 0.10451837140019861,
+          "treeBlocked": 0.33987090367428,
+          "keepClear": 0.3073485600794439,
+          "coast": 0.052135054617676264,
+          "blocked": 0.39672293942403175
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-large-01",
+      "seed": 1444516810,
+      "selectedSeed": 1444516810,
+      "profile": "grammar_beach",
+      "size": "large",
+      "dimensions": [
+        83,
+        83
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1111,
+      "metadata": {
+        "width": 83,
+        "height": 83,
+        "composition": null,
+        "topology": "circuit",
+        "forestShape": "groves",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_south_coast",
+        "lagoonCells": 23,
+        "terrainCoverage": {
+          "water": 0.1110465960226448,
+          "treeBlocked": 0.3077369719843228,
+          "keepClear": 0.2204964436057483,
+          "coast": 0.05501524168965017,
+          "blocked": 0.4560894179126143
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-large-02",
+      "seed": 3614141510,
+      "selectedSeed": 3614141510,
+      "profile": "grammar_beach",
+      "size": "large",
+      "dimensions": [
+        57,
+        121
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1103,
+      "metadata": {
+        "width": 57,
+        "height": 121,
+        "composition": null,
+        "topology": "circuit",
+        "forestShape": "heartwood",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_east_coast",
+        "lagoonCells": 18,
+        "terrainCoverage": {
+          "water": 0.07351022183558069,
+          "treeBlocked": 0.33985790923589965,
+          "keepClear": 0.2319849209801363,
+          "coast": 0.07075540089894157,
+          "blocked": 0.3679860809047412
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-large-03",
+      "seed": 782620850,
+      "selectedSeed": 782620850,
+      "profile": "grammar_beach",
+      "size": "large",
+      "dimensions": [
+        57,
+        121
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1022,
+      "metadata": {
+        "width": 57,
+        "height": 121,
+        "composition": null,
+        "topology": "hub",
+        "forestShape": "heartwood",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_east_coast",
+        "lagoonCells": 26,
+        "terrainCoverage": {
+          "water": 0.09641873278236915,
+          "treeBlocked": 0.30578512396694213,
+          "keepClear": 0.25126866753661015,
+          "coast": 0.037552559083659565,
+          "blocked": 0.4626649267797593
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-large-04",
+      "seed": 2863755337,
+      "selectedSeed": 2863755337,
+      "profile": "grammar_beach",
+      "size": "large",
+      "dimensions": [
+        83,
+        83
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 982,
+      "metadata": {
+        "width": 83,
+        "height": 83,
+        "composition": null,
+        "topology": "branching",
+        "forestShape": "belts",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_east_coast",
+        "lagoonCells": 14,
+        "terrainCoverage": {
+          "water": 0.11525620554507185,
+          "treeBlocked": 0.3543329946291189,
+          "keepClear": 0.22818986790535636,
+          "coast": 0.04528959210335317,
+          "blocked": 0.5334591377558426
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-large-05",
+      "seed": 3667617587,
+      "selectedSeed": 3667617587,
+      "profile": "grammar_beach",
+      "size": "large",
+      "dimensions": [
+        83,
+        83
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1005,
+      "metadata": {
+        "width": 83,
+        "height": 83,
+        "composition": null,
+        "topology": "branching",
+        "forestShape": "heartwood",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_east_coast",
+        "lagoonCells": 27,
+        "terrainCoverage": {
+          "water": 0.078530991435622,
+          "treeBlocked": 0.37784874437509075,
+          "keepClear": 0.22630280156771665,
+          "coast": 0.02975758455508782,
+          "blocked": 0.45129917259399044
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-xl-01",
+      "seed": 2590058120,
+      "selectedSeed": 2590058120,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "dimensions": [
+        111,
+        111
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1614,
+      "metadata": {
+        "width": 111,
+        "height": 111,
+        "composition": null,
+        "topology": "circuit",
+        "forestShape": "heartwood",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_east_coast",
+        "lagoonCells": 15,
+        "terrainCoverage": {
+          "water": 0.1436571706841977,
+          "treeBlocked": 0.3399886372859346,
+          "keepClear": 0.21183345507669832,
+          "coast": 0.02735167600032465,
+          "blocked": 0.37261585910234557
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-xl-02",
+      "seed": 1243261107,
+      "selectedSeed": 1243261107,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "dimensions": [
+        160,
+        77
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1381,
+      "metadata": {
+        "width": 160,
+        "height": 77,
+        "composition": null,
+        "topology": "branching",
+        "forestShape": "heartwood",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_east_coast",
+        "lagoonCells": 20,
+        "terrainCoverage": {
+          "water": 0.03758116883116883,
+          "treeBlocked": 0.3399350649350649,
+          "keepClear": 0.15056818181818182,
+          "coast": 0.018344155844155843,
+          "blocked": 0.4719155844155844
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-xl-03",
+      "seed": 4151782429,
+      "selectedSeed": 1812163433,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "dimensions": [
+        77,
+        160
+      ],
+      "ok": true,
+      "attempts": 2,
+      "elapsedMs": 2764,
+      "metadata": {
+        "width": 77,
+        "height": 160,
+        "composition": null,
+        "topology": "circuit",
+        "forestShape": "rim",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_east_coast",
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.0958603896103896,
+          "treeBlocked": 0.3396103896103896,
+          "keepClear": 0.19902597402597402,
+          "coast": 0.02784090909090909,
+          "blocked": 0.41103896103896104
+        },
+        "actualRivers": 1,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-xl-04",
+      "seed": 1010684679,
+      "selectedSeed": 1567940664,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "dimensions": [
+        133,
+        92
+      ],
+      "ok": true,
+      "attempts": 2,
+      "elapsedMs": 2101,
+      "metadata": {
+        "width": 133,
+        "height": 92,
+        "composition": null,
+        "topology": "hub",
+        "forestShape": "groves",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_east_coast",
+        "lagoonCells": 25,
+        "terrainCoverage": {
+          "water": 0.13394900294213796,
+          "treeBlocked": 0.33998038574697614,
+          "keepClear": 0.15233736515201046,
+          "coast": 0.03530565544295521,
+          "blocked": 0.36024844720496896
+        },
+        "actualRivers": 2,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "beach-xl-05",
+      "seed": 2603102697,
+      "selectedSeed": 2603102697,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "dimensions": [
+        77,
+        160
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1358,
+      "metadata": {
+        "width": 77,
+        "height": 160,
+        "composition": null,
+        "topology": "circuit",
+        "forestShape": "rim",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": "joined_east_coast",
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.11160714285714286,
+          "treeBlocked": 0.42808441558441557,
+          "keepClear": 0.17280844155844155,
+          "coast": 0.030194805194805194,
+          "blocked": 0.5023538961038961
+        },
+        "actualRivers": 1,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-small-01",
+      "seed": 2697626231,
+      "selectedSeed": 2697626231,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "dimensions": [
+        60,
+        41
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 520,
+      "metadata": {
+        "width": 60,
+        "height": 41,
+        "composition": "inland_trails",
+        "topology": "hub",
+        "forestShape": "belts",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0,
+          "treeBlocked": 0.4573170731707317,
+          "keepClear": 0.4768292682926829,
+          "coast": 0,
+          "blocked": 0.4869918699186992
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-small-02",
+      "seed": 3261644373,
+      "selectedSeed": 3261644373,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "dimensions": [
+        50,
+        49
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 805,
+      "metadata": {
+        "width": 50,
+        "height": 49,
+        "composition": "lake_basin",
+        "topology": "branching",
+        "forestShape": "heartwood",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.26,
+          "treeBlocked": 0.29959183673469386,
+          "keepClear": 0.2836734693877551,
+          "coast": 0,
+          "blocked": 0.33755102040816326
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-small-03",
+      "seed": 2136336644,
+      "selectedSeed": 2136336644,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "dimensions": [
+        50,
+        49
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 641,
+      "metadata": {
+        "width": 50,
+        "height": 49,
+        "composition": "lake_basin",
+        "topology": "circuit",
+        "forestShape": "groves",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.26,
+          "treeBlocked": 0.31142857142857144,
+          "keepClear": 0.3310204081632653,
+          "coast": 0,
+          "blocked": 0.3130612244897959
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-small-04",
+      "seed": 2943387658,
+      "selectedSeed": 2943387658,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "dimensions": [
+        50,
+        49
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 983,
+      "metadata": {
+        "width": 50,
+        "height": 49,
+        "composition": "lake_basin",
+        "topology": "hub",
+        "forestShape": "heartwood",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.2253061224489796,
+          "treeBlocked": 0.43020408163265306,
+          "keepClear": 0.2763265306122449,
+          "coast": 0,
+          "blocked": 0.4306122448979592
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-small-05",
+      "seed": 1195137274,
+      "selectedSeed": 1195137274,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "dimensions": [
+        34,
+        72
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 990,
+      "metadata": {
+        "width": 34,
+        "height": 72,
+        "composition": "coastal_woods",
+        "topology": "circuit",
+        "forestShape": "groves",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.3014705882352941,
+          "treeBlocked": 0.33986928104575165,
+          "keepClear": 0.25531045751633985,
+          "coast": 0,
+          "blocked": 0.33986928104575165
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-normal-01",
+      "seed": 2388137588,
+      "selectedSeed": 2388137588,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "dimensions": [
+        92,
+        44
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1647,
+      "metadata": {
+        "width": 92,
+        "height": 44,
+        "composition": "river_fork_cliffs",
+        "topology": "hub",
+        "forestShape": "heartwood",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.299901185770751,
+          "treeBlocked": 0.33547430830039526,
+          "keepClear": 0.3265810276679842,
+          "coast": 0,
+          "blocked": 0.33547430830039526
+        },
+        "actualRivers": 2,
+        "actualCrossings": 2,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-normal-02",
+      "seed": 963766813,
+      "selectedSeed": 963766813,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "dimensions": [
+        76,
+        53
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 2375,
+      "metadata": {
+        "width": 76,
+        "height": 53,
+        "composition": "river_valley",
+        "topology": "circuit",
+        "forestShape": "heartwood",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.15714995034756704,
+          "treeBlocked": 0.49056603773584906,
+          "keepClear": 0.3182720953326713,
+          "coast": 0,
+          "blocked": 0.49056603773584906
+        },
+        "actualRivers": 1,
+        "actualCrossings": 1,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-normal-03",
+      "seed": 2867219987,
+      "selectedSeed": 2867219987,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "dimensions": [
+        53,
+        76
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1529,
+      "metadata": {
+        "width": 53,
+        "height": 76,
+        "composition": "island_chain",
+        "topology": "circuit",
+        "forestShape": "belts",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.31976166832174774,
+          "treeBlocked": 0.23386295928500497,
+          "keepClear": 0.3018867924528302,
+          "coast": 0,
+          "blocked": 0.25347567030784507
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-normal-04",
+      "seed": 2346069788,
+      "selectedSeed": 451859123,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "dimensions": [
+        76,
+        53
+      ],
+      "ok": true,
+      "attempts": 2,
+      "elapsedMs": 1727,
+      "metadata": {
+        "width": 76,
+        "height": 53,
+        "composition": "forest_labyrinth",
+        "topology": "branching",
+        "forestShape": "groves",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.19687189672293942,
+          "treeBlocked": 0.3972194637537239,
+          "keepClear": 0.34955312810327704,
+          "coast": 0,
+          "blocked": 0.39821251241310823
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-normal-05",
+      "seed": 2124075711,
+      "selectedSeed": 2124075711,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "dimensions": [
+        63,
+        64
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1299,
+      "metadata": {
+        "width": 63,
+        "height": 64,
+        "composition": "river_fork_cliffs",
+        "topology": "circuit",
+        "forestShape": "belts",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.1572420634920635,
+          "treeBlocked": 0.43179563492063494,
+          "keepClear": 0.3368055555555556,
+          "coast": 0,
+          "blocked": 0.4392361111111111
+        },
+        "actualRivers": 1,
+        "actualCrossings": 1,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-large-01",
+      "seed": 4264034148,
+      "selectedSeed": 4264034148,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "dimensions": [
+        100,
+        69
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1805,
+      "metadata": {
+        "width": 100,
+        "height": 69,
+        "composition": "forest_labyrinth",
+        "topology": "circuit",
+        "forestShape": "rim",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.19855072463768117,
+          "treeBlocked": 0.4855072463768116,
+          "keepClear": 0.2328985507246377,
+          "coast": 0,
+          "blocked": 0.487536231884058
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-large-02",
+      "seed": 2174924186,
+      "selectedSeed": 909502198,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "dimensions": [
+        120,
+        58
+      ],
+      "ok": true,
+      "attempts": 2,
+      "elapsedMs": 3934,
+      "metadata": {
+        "width": 120,
+        "height": 58,
+        "composition": "river_fork_cliffs",
+        "topology": "hub",
+        "forestShape": "belts",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.23304597701149427,
+          "treeBlocked": 0.4538793103448276,
+          "keepClear": 0.22801724137931034,
+          "coast": 0,
+          "blocked": 0.4591954022988506
+        },
+        "actualRivers": 1,
+        "actualCrossings": 1,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-large-03",
+      "seed": 278503160,
+      "selectedSeed": 278503160,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "dimensions": [
+        83,
+        83
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 784,
+      "metadata": {
+        "width": 83,
+        "height": 83,
+        "composition": "lake_basin",
+        "topology": "hub",
+        "forestShape": "heartwood",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.22688343736391348,
+          "treeBlocked": 0.4523152852373349,
+          "keepClear": 0.2368994048483089,
+          "coast": 0,
+          "blocked": 0.45812164319930326
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-large-04",
+      "seed": 2386717530,
+      "selectedSeed": 2386717530,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "dimensions": [
+        120,
+        58
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 927,
+      "metadata": {
+        "width": 120,
+        "height": 58,
+        "composition": "river_fork_cliffs",
+        "topology": "circuit",
+        "forestShape": "heartwood",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.2043103448275862,
+          "treeBlocked": 0.42916666666666664,
+          "keepClear": 0.22485632183908047,
+          "coast": 0,
+          "blocked": 0.4375
+        },
+        "actualRivers": 1,
+        "actualCrossings": 1,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-large-05",
+      "seed": 672919804,
+      "selectedSeed": 672919804,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "dimensions": [
+        69,
+        100
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 812,
+      "metadata": {
+        "width": 69,
+        "height": 100,
+        "composition": "river_valley",
+        "topology": "circuit",
+        "forestShape": "groves",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.2163768115942029,
+          "treeBlocked": 0.41391304347826086,
+          "keepClear": 0.2702898550724638,
+          "coast": 0,
+          "blocked": 0.41594202898550725
+        },
+        "actualRivers": 1,
+        "actualCrossings": 2,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-xl-01",
+      "seed": 863898313,
+      "selectedSeed": 863898313,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "dimensions": [
+        160,
+        77
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1239,
+      "metadata": {
+        "width": 160,
+        "height": 77,
+        "composition": "lake_basin",
+        "topology": "branching",
+        "forestShape": "belts",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.2047077922077922,
+          "treeBlocked": 0.4616071428571429,
+          "keepClear": 0.17597402597402598,
+          "coast": 0,
+          "blocked": 0.4622564935064935
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-xl-02",
+      "seed": 554436973,
+      "selectedSeed": 3185346399,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "dimensions": [
+        111,
+        111
+      ],
+      "ok": true,
+      "attempts": 5,
+      "elapsedMs": 2392,
+      "metadata": {
+        "width": 111,
+        "height": 111,
+        "composition": "river_valley",
+        "topology": "branching",
+        "forestShape": "heartwood",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.13992370749127506,
+          "treeBlocked": 0.5233341449557666,
+          "keepClear": 0.2319616914211509,
+          "coast": 0,
+          "blocked": 0.5233341449557666
+        },
+        "actualRivers": 1,
+        "actualCrossings": 3,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-xl-03",
+      "seed": 1051199698,
+      "selectedSeed": 1051199698,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "dimensions": [
+        133,
+        92
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1104,
+      "metadata": {
+        "width": 133,
+        "height": 92,
+        "composition": "forest_labyrinth",
+        "topology": "branching",
+        "forestShape": "belts",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.13533834586466165,
+          "treeBlocked": 0.5317097090552468,
+          "keepClear": 0.21199738476626348,
+          "coast": 0,
+          "blocked": 0.5551650866296175
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-xl-04",
+      "seed": 2774227065,
+      "selectedSeed": 2774227065,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "dimensions": [
+        77,
+        160
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1089,
+      "metadata": {
+        "width": 77,
+        "height": 160,
+        "composition": "lake_basin",
+        "topology": "hub",
+        "forestShape": "belts",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.23506493506493506,
+          "treeBlocked": 0.4666396103896104,
+          "keepClear": 0.2008116883116883,
+          "coast": 0,
+          "blocked": 0.46712662337662336
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    },
+    {
+      "name": "jungle-xl-05",
+      "seed": 2567296286,
+      "selectedSeed": 2567296286,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "dimensions": [
+        77,
+        160
+      ],
+      "ok": true,
+      "attempts": 1,
+      "elapsedMs": 1156,
+      "metadata": {
+        "width": 77,
+        "height": 160,
+        "composition": "island_chain",
+        "topology": "hub",
+        "forestShape": "belts",
+        "iceLandscape": null,
+        "concept": null,
+        "coastFamily": null,
+        "lagoonCells": 0,
+        "terrainCoverage": {
+          "water": 0.31996753246753246,
+          "treeBlocked": 0.3205357142857143,
+          "keepClear": 0.20665584415584415,
+          "coast": 0,
+          "blocked": 0.3229707792207792
+        },
+        "actualRivers": 0,
+        "actualCrossings": 0,
+        "resolvedMaxRiverCount": null,
+        "resolvedCrossingCount": null
+      }
+    }
+  ]
+}

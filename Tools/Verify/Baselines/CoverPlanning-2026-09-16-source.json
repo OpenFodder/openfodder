@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-09-16",
+  "scriptsBaseCommit": "486f0bcbb29ad537c814b67793b6192bc8ee95ce",
+  "executableSha256": "a2e5a9387caef6dedbab8e771250288384804284d6b12130aba2c676159da478",
+  "changedModules": {
+    "Features/Plateau.js": {
+      "before": "94f489dbd7266915549abfc3511abacb80af19226d69f293fbc58a59d25655d2",
+      "freshSweep": "8b8bd871de2701ce3ac048454dbf232a486f1e959446305a9c7471a79934b8b0",
+      "paired": "8b8bd871de2701ce3ac048454dbf232a486f1e959446305a9c7471a79934b8b0",
+      "final": "8b8bd871de2701ce3ac048454dbf232a486f1e959446305a9c7471a79934b8b0"
+    },
+    "Intent/TerrainDetail.js": {
+      "before": "759e206699d49fd1204b5c6a4344f420864b95ae3d98edfa8112a6aca3407134",
+      "freshSweep": "40a844a2a04547dd60830e765916f3a3504e8145d510bf529de90c93dd4ff3d0",
+      "paired": "40a844a2a04547dd60830e765916f3a3504e8145d510bf529de90c93dd4ff3d0",
+      "final": "40a844a2a04547dd60830e765916f3a3504e8145d510bf529de90c93dd4ff3d0"
+    },
+    "Layout/Anchors.js": {
+      "before": "c152c0cb74f950b331997d420ae254e4156619e2660d0ea846d72abd31969cf2",
+      "freshSweep": "982a3d31baf5ddd9f9b63f4dc2cd5801073dc738141305fea37cf0238e2bbd03",
+      "paired": "982a3d31baf5ddd9f9b63f4dc2cd5801073dc738141305fea37cf0238e2bbd03",
+      "final": "982a3d31baf5ddd9f9b63f4dc2cd5801073dc738141305fea37cf0238e2bbd03"
+    },
+    "Layout/BuildingSites.js": {
+      "before": "1b1e1337a61b771240818d86b1311e2543298ded8a19a8f48597eca4b81b7af4",
+      "freshSweep": "c45d2436e647f7833a0a66f73aed6ab1a7752c90697fca51f41f1019b9e07b70",
+      "paired": "c45d2436e647f7833a0a66f73aed6ab1a7752c90697fca51f41f1019b9e07b70",
+      "final": "c45d2436e647f7833a0a66f73aed6ab1a7752c90697fca51f41f1019b9e07b70"
+    },
+    "Layout/GameplayPlan.js": {
+      "before": "181c451036a97489af5ba614588943aaeab474160a70ae8ed6e2383b3cc5a1a3",
+      "freshSweep": "03ebf4aa906c2a40fc0a4fdff8fa6adcf81d5cb42979dd2a0cfc6d78c6cacedc",
+      "paired": "03ebf4aa906c2a40fc0a4fdff8fa6adcf81d5cb42979dd2a0cfc6d78c6cacedc",
+      "final": "b7b1e19a892e049d17ec56bf8b45c8d63549416ad83e083ad9dfca2bb0bd244a"
+    },
+    "Layout/Index.js": {
+      "before": "6531917d4b3cfae276f54803818ff2eaedabd5ff7e3473ed5be51b6fd4a54374",
+      "freshSweep": "356fcf80d92086c7fe210abe5de07fc5ebf2ebc8b4fc4b7e82ba285a0cb16832",
+      "paired": "356fcf80d92086c7fe210abe5de07fc5ebf2ebc8b4fc4b7e82ba285a0cb16832",
+      "final": "356fcf80d92086c7fe210abe5de07fc5ebf2ebc8b4fc4b7e82ba285a0cb16832"
+    },
+    "Repair.js": {
+      "before": "c045ea42468622ad4be567163c7fb88461cbe382d9a5b2bf8dfcee5b68571b6a",
+      "freshSweep": "8b57e0cc98ac9e24f33aa629a9b982492b81f1529557474e3ffa20be73ba4bd4",
+      "paired": "8b57e0cc98ac9e24f33aa629a9b982492b81f1529557474e3ffa20be73ba4bd4",
+      "final": "8b57e0cc98ac9e24f33aa629a9b982492b81f1529557474e3ffa20be73ba4bd4"
+    },
+    "Terrain/JungleCore.js": {
+      "before": "dc530e28971390383ef2a676e28b80ba792afe5fd1076c86a930d52c1f0d7364",
+      "freshSweep": "dc530e28971390383ef2a676e28b80ba792afe5fd1076c86a930d52c1f0d7364",
+      "paired": "1bd404fdadba9fd047bf2396d67b062cba13d74b64ec1206cf7048fa07cf101c",
+      "final": "1bd404fdadba9fd047bf2396d67b062cba13d74b64ec1206cf7048fa07cf101c"
+    },
+    "Terrain/JungleOpenAreaCover.js": {
+      "before": "e32a61c09a1e4b859419a5e42ad470197befccfe821f334e432c65407cb4f0fe",
+      "freshSweep": "6281fcca90df393f768e401409397ef838daf767cca9dcbef2ba63c435cde57f",
+      "paired": "6281fcca90df393f768e401409397ef838daf767cca9dcbef2ba63c435cde57f",
+      "final": "6281fcca90df393f768e401409397ef838daf767cca9dcbef2ba63c435cde57f"
+    },
+    "Terrain/RouteCoverRepair.js": {
+      "before": "28ba97d2d58dbda9f0362b3d74b6bf4f1df19a3624dda076d2f8d5e331a94207",
+      "freshSweep": "a7a3e0fa6ed73de358766660fae65aeacfde811fb0bd077453232fb8bec7a104",
+      "paired": "3aba4abfd2e8beb2495c2401cdc9e2aa0e282e20613fda9259c68209feb2c07d",
+      "final": "3aba4abfd2e8beb2495c2401cdc9e2aa0e282e20613fda9259c68209feb2c07d"
+    }
+  },
+  "testsSha256": {
+    "MapGenAnchorSpacingContracts.js": "48a061f32a1aab748a966c8a8ea8159ffa3773075bf1f9d02f933fd62e1895bd",
+    "MapGenDistributionContracts.js": "1de9fc3c3ad52dfddf579a4443606a972d9a507447038a9ef4ac99c01a0cdadb",
+    "MapGenRepairContracts.js": "27522e028dcaa1484ebdc874e434a5cd4fd011f5240d0b48be0556276615a815"
+  },
+  "notes": [
+    "Before includes prior uncommitted planning changes; it is not the clean base commit.",
+    "Fresh-sweep and paired identities come from the executable replay metadata.",
+    "Final forest/water exclusions landed after the fresh sweep; all 16 affected outputs were identical.",
+    "Exact-center row classification landed after the paired run; final native backend parity includes it."
+  ]
+}

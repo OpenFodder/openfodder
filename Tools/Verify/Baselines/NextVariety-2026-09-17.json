@@ -1,0 +1,2021 @@
+{
+  "scope": "Supported beach coast variation, regional ice forest density, tributary planning and bounded fallback, route-site rescue on retries.",
+  "timingIncludes": "Native generation plus all rejected attempts; excludes process startup and PNG rendering. One sample per request, not a controlled performance comparison.",
+  "cases": [
+    {
+      "name": "ice-small-01",
+      "seed": 3781979309,
+      "profile": "grammar_ice",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        41,
+        60
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 3,
+      "elapsedMs": 675,
+      "selectedSeed": 3232735250,
+      "retrySeeds": [
+        3781979309,
+        1396768250,
+        3232735250
+      ],
+      "rejectionReasons": [
+        [
+          "author_failed:unknown"
+        ],
+        [
+          "author_failed:unknown"
+        ]
+      ],
+      "mapSha256": "3811b580adde161bc8b3a8a619786d94e0b404d602fe2a80a6d0fb874d514937",
+      "spriteSha256": "78fd9ba6562cf1b097e0851901068f159d9beb380d7281551ba4ce66ebf3db85"
+    },
+    {
+      "name": "ice-small-02",
+      "seed": 1323130704,
+      "profile": "grammar_ice",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        34
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 2,
+      "elapsedMs": 975,
+      "selectedSeed": 2492753813,
+      "retrySeeds": [
+        1323130704,
+        2492753813
+      ],
+      "rejectionReasons": [
+        [
+          "placement:Error: Final terrain contract failed: rendered_terrace_too_open:0.104/0.140:trees=194:structures=60"
+        ]
+      ],
+      "mapSha256": "11b3a25bac8fdca83a9796a20760196e6317f5dbadf1a85028c76d10bba525da",
+      "spriteSha256": "3b8a9565de72a35a9d1726908b8b71ae47ae504e1d0d058994fdaf7fee798ed0"
+    },
+    {
+      "name": "ice-small-03",
+      "seed": 3729158364,
+      "profile": "grammar_ice",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        41,
+        60
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 605,
+      "selectedSeed": 3729158364,
+      "retrySeeds": [
+        3729158364
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "179b4277e267497d2d50487e297e7565f8e8d6314c9a3be3ba347c68b3bc09c6",
+      "spriteSha256": "d4086965155b216cb898f2e3b2c1c42013043d081d19801413024556517ea6ff"
+    },
+    {
+      "name": "ice-small-04",
+      "seed": 661786820,
+      "profile": "grammar_ice",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        34,
+        72
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 576,
+      "selectedSeed": 661786820,
+      "retrySeeds": [
+        661786820
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "9f47a1094d1a0e57015ca683de683d5a9e8f71b2f0e0a273c747fb2ae9a4957e",
+      "spriteSha256": "16e38d9d39b405ea13fdd527cb501a1c48ff9a558c9b6c1c923c75941f61e431"
+    },
+    {
+      "name": "ice-small-05",
+      "seed": 2653636711,
+      "profile": "grammar_ice",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        34,
+        72
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 542,
+      "selectedSeed": 2653636711,
+      "retrySeeds": [
+        2653636711
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "cd53f9515863542d765e295aced35e9baba11f6c7409984ce054bdcf56205011",
+      "spriteSha256": "c267925a74303eec8b5424b9af06ab4625f1ce2bc5e07174a253bde78f364d9d"
+    },
+    {
+      "name": "ice-normal-01",
+      "seed": 216666622,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        76,
+        53
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 728,
+      "selectedSeed": 216666622,
+      "retrySeeds": [
+        216666622
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "187444f69aa3be0430ec8de5d02a3a425a10ebf6e1ee00f665d8094d748553ef",
+      "spriteSha256": "ee2ba0575767d852eb7b7fdc728331a5759ec9b2b126a0f918a4432ea4ec91d8"
+    },
+    {
+      "name": "ice-normal-02",
+      "seed": 4286839034,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        76,
+        53
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 839,
+      "selectedSeed": 4286839034,
+      "retrySeeds": [
+        4286839034
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "1f9498ffb2149dfbd24459d78434bc9f77fc56082b5d82c5cda1a8a164ef978f",
+      "spriteSha256": "a6de3bcdf02d4a51bbef730a0ba72f028b81acf2f67df926ca02f9fed58e451a"
+    },
+    {
+      "name": "ice-normal-03",
+      "seed": 2605592368,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        53,
+        76
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 890,
+      "selectedSeed": 2605592368,
+      "retrySeeds": [
+        2605592368
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "0dbf0000a710991feec187dbfe4ccc7c8f9617ecb470738f83f7af7cb2a838d8",
+      "spriteSha256": "195623ad4829f24ca98324562238e9b344b9cb8d4df2b7c77943d6b6ec39fe0d"
+    },
+    {
+      "name": "ice-normal-04",
+      "seed": 3933242044,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        63,
+        64
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 2,
+      "elapsedMs": 1209,
+      "selectedSeed": 2427869131,
+      "retrySeeds": [
+        3933242044,
+        2427869131
+      ],
+      "rejectionReasons": [
+        [
+          "live_validation:Error: MapGen materialized campaign map failed: encounter_regions_too_few:3/4"
+        ]
+      ],
+      "mapSha256": "b1f1906795d15b8c00c687d04bb0746fd207638b3d9e117f1e6bb1d15edd56f9",
+      "spriteSha256": "ebd08d57b257d6f1753d50a1417ad1aad870f93f63b5cb86201641dd6d8ec09b"
+    },
+    {
+      "name": "ice-normal-05",
+      "seed": 1852032700,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        76,
+        53
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 792,
+      "selectedSeed": 1852032700,
+      "retrySeeds": [
+        1852032700
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "7537f20b1046337e5169d1370da5e402bee2a30643ec1312e10cf185285e8afc",
+      "spriteSha256": "c2b62e1f686da6b5bae2b8d8e685a4162e538c8f9a3e88f8c552234187516b1d"
+    },
+    {
+      "name": "ice-large-01",
+      "seed": 1512171373,
+      "profile": "grammar_ice",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        100,
+        69
+      ],
+      "composition": "",
+      "regions": 5,
+      "attempts": 2,
+      "elapsedMs": 1120,
+      "selectedSeed": 3223366234,
+      "retrySeeds": [
+        1512171373,
+        3223366234
+      ],
+      "rejectionReasons": [
+        [
+          "intent_gameplay_topology_phase_gap:2/3"
+        ]
+      ],
+      "mapSha256": "1a277554cb021de5a7a7082cd09eb7dab4ca7b69943d214adfd37583e841bda0",
+      "spriteSha256": "a6abf92a7e755a7454e784f40b50488936b5330f96845af14592ce75d3787e7a"
+    },
+    {
+      "name": "ice-large-02",
+      "seed": 3526150462,
+      "profile": "grammar_ice",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        69,
+        100
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1142,
+      "selectedSeed": 3526150462,
+      "retrySeeds": [
+        3526150462
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "bad3a1dc10bae86239bbec55c146ccdb131c114e7e201d80d4447f191084a82f",
+      "spriteSha256": "b3f43718ae781606dfb0feaf089f880856c896aa7570e9df64641ff179f38242"
+    },
+    {
+      "name": "ice-large-03",
+      "seed": 3451058124,
+      "profile": "grammar_ice",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        120,
+        58
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1096,
+      "selectedSeed": 3451058124,
+      "retrySeeds": [
+        3451058124
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "bf1f601b421f3d038bccef134fd3877ba9647fbb9895fcac671f79fce4d20f3f",
+      "spriteSha256": "d56cccb516bdb4f6ef4db78ef0d35f3ac9108a0c26cd39432f7d4ae0c3ba9c05"
+    },
+    {
+      "name": "ice-large-04",
+      "seed": 2698765644,
+      "profile": "grammar_ice",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        120,
+        58
+      ],
+      "composition": "",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 1096,
+      "selectedSeed": 2698765644,
+      "retrySeeds": [
+        2698765644
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "6b707a175b409c3fc3f62c86ffc8859139fe07105eb23aefe0f6387e10e9e1c8",
+      "spriteSha256": "a72e5ea7e6ca87358e0d8b87c73a4315990a8d938aece8a187fc490d14114c4f"
+    },
+    {
+      "name": "ice-large-05",
+      "seed": 1397205204,
+      "profile": "grammar_ice",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        57,
+        121
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1042,
+      "selectedSeed": 1397205204,
+      "retrySeeds": [
+        1397205204
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "36e21e186dd557d5518317960ddc0884095a4e076e1a48f607fbcf8bd09e7b9f",
+      "spriteSha256": "ca3486727d8020f199d6051925d2f6def48364fadf65c5ecb2710028c12df5d7"
+    },
+    {
+      "name": "ice-xl-01",
+      "seed": 2831541451,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        134
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 2,
+      "elapsedMs": 2311,
+      "selectedSeed": 3549786069,
+      "retrySeeds": [
+        2831541451,
+        3549786069
+      ],
+      "rejectionReasons": [
+        [
+          "live_validation:Error: MapGen materialized campaign map failed: gameplay_topology_northern_sector_unused"
+        ]
+      ],
+      "mapSha256": "8c870f886a79f45035b9b65b4c2398ff10720aa4eadbe1982f7abf1d1ea0ca5f",
+      "spriteSha256": "3898d2ca2adfbb752b5910db7b37809fc0d0a11dfca590876316031596a16606"
+    },
+    {
+      "name": "ice-xl-02",
+      "seed": 673183141,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        133,
+        92
+      ],
+      "composition": "",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 1466,
+      "selectedSeed": 673183141,
+      "retrySeeds": [
+        673183141
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "948fb271f1d62c1794537f0aada3818529b14273fc6a4bafd54febfae0e1bfd9",
+      "spriteSha256": "926b5c39dc53540d464ebc3f209ec668a4979f1a7be4fe2588b1f5ea3b9227e2"
+    },
+    {
+      "name": "ice-xl-03",
+      "seed": 1538070937,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        134
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 1357,
+      "selectedSeed": 1538070937,
+      "retrySeeds": [
+        1538070937
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "94929449871f186e7a1da67400edf1dfb4e169ec044188f873e8af69bb244298",
+      "spriteSha256": "3e76aecc405eb6a11bc0a78ac1aa9c925a991f3a6c4027942522d8404f3165dd"
+    },
+    {
+      "name": "ice-xl-04",
+      "seed": 3553969637,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        133,
+        92
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1883,
+      "selectedSeed": 3553969637,
+      "retrySeeds": [
+        3553969637
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "d5f72c786663b1a48e8773c17f4605388aef1007fa38f3574f50e9de6957a99c",
+      "spriteSha256": "3472fff767b61a8b3a6346957e045f2a7182292453cc1e1f728226606b877981"
+    },
+    {
+      "name": "ice-xl-05",
+      "seed": 3171100065,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        111,
+        111
+      ],
+      "composition": "",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 1386,
+      "selectedSeed": 3171100065,
+      "retrySeeds": [
+        3171100065
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "b42c1c53f9c19ea09740cffc25fc9e44bd1c14bc9ff88397e8e5c527e0256d88",
+      "spriteSha256": "c20b6307fd31c0805fc920269a656e230b1d168530dbc073635ffd735ecd8fa8"
+    },
+    {
+      "name": "beach-small-01",
+      "seed": 470567748,
+      "profile": "grammar_beach",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        34
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 2,
+      "elapsedMs": 1162,
+      "selectedSeed": 3167656619,
+      "retrySeeds": [
+        470567748,
+        3167656619
+      ],
+      "rejectionReasons": [
+        [
+          "water_coverage_too_high"
+        ]
+      ],
+      "mapSha256": "c802f2aff1fded98c028c6357079d460530897eb3d7e68473adabf3c4d848c1f",
+      "spriteSha256": "d6d0f68bf6fde5a63ec113a1cc6439ecc253a347e82b7f680fa2fb1613052edd"
+    },
+    {
+      "name": "beach-small-02",
+      "seed": 2357226459,
+      "profile": "grammar_beach",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        50,
+        49
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 591,
+      "selectedSeed": 2357226459,
+      "retrySeeds": [
+        2357226459
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "bb01c0bff042979079f4b49fd974ac9fef540ff29214d07f6650910ecb921262",
+      "spriteSha256": "0d48c9583b86af46dbec9a3b9e7fd85fc08e76dffc413cbed1c9dc2b57ec5806"
+    },
+    {
+      "name": "beach-small-03",
+      "seed": 2533254829,
+      "profile": "grammar_beach",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        60,
+        41
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 639,
+      "selectedSeed": 2533254829,
+      "retrySeeds": [
+        2533254829
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "ce69cf74d70a8a41cfee5b60469ade99da53ba737723fbc742d4d9be0285eb2b",
+      "spriteSha256": "a7379bff006a55f282888a288e2f95a96b12161b2a6ebb6b1a0f7a5facc05c39"
+    },
+    {
+      "name": "beach-small-04",
+      "seed": 1586909797,
+      "profile": "grammar_beach",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        34
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 581,
+      "selectedSeed": 1586909797,
+      "retrySeeds": [
+        1586909797
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "f5b35048dd72e77caff1f1c5641424fcfe99b7bd450226f379141d87e307f143",
+      "spriteSha256": "f3a06b0fbfd956bda21b4a4c8cb39b1e379aa80f6467997b279e48727a6183b2"
+    },
+    {
+      "name": "beach-small-05",
+      "seed": 536101471,
+      "profile": "grammar_beach",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        34
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 561,
+      "selectedSeed": 536101471,
+      "retrySeeds": [
+        536101471
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "1835aea6149736524fb8af338060901c845d117c60a8d489e9d42051bdb5dc2c",
+      "spriteSha256": "4c1b3644a9c83d7d31f97a2d5f1b6b3088c7cff548241dfdf1b59f3542bb5f28"
+    },
+    {
+      "name": "beach-normal-01",
+      "seed": 420240133,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        63,
+        64
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 792,
+      "selectedSeed": 420240133,
+      "retrySeeds": [
+        420240133
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "36c4662b80de37cfa07523f28c33a9594acefef26e09092804908e0924cd443d",
+      "spriteSha256": "54e411e996e26753461641e7a3db63ce0987aa86c0cd5d555675319b6f8ac552"
+    },
+    {
+      "name": "beach-normal-02",
+      "seed": 935013501,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        44
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 748,
+      "selectedSeed": 935013501,
+      "retrySeeds": [
+        935013501
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "55012b0385e06d553d3f8798cab08748d28f21bc86a8e45d71424c0fd7d15367",
+      "spriteSha256": "055f5cd238c09c4cc854713d33d8b5ba0005a0641f5c48137aa44e3f1d026bd5"
+    },
+    {
+      "name": "beach-normal-03",
+      "seed": 817487634,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        44
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 904,
+      "selectedSeed": 817487634,
+      "retrySeeds": [
+        817487634
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "e799370a6f8e17d85f76ba00b8c88c2c8939ab274dbcfa02868fd577dc716910",
+      "spriteSha256": "363300af8d38bca9d2252272eed257ca43c157437403ae958998ceb815db9d83"
+    },
+    {
+      "name": "beach-normal-04",
+      "seed": 3696397822,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        44
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 754,
+      "selectedSeed": 3696397822,
+      "retrySeeds": [
+        3696397822
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "e5ec1763b95c737a296b3f868e56cb4ea027a04c67cf4450ef4780d4ca39cac2",
+      "spriteSha256": "85fa71e0834c67a36b3cb785ac429f07d99e3b9cb232f8600db6eaaa8bff1529"
+    },
+    {
+      "name": "beach-normal-05",
+      "seed": 199735025,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        53,
+        76
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 760,
+      "selectedSeed": 199735025,
+      "retrySeeds": [
+        199735025
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "4593e49e297b7eedf607b1208a80094e1fb2fa84f66284dc9c64b80f413fa92b",
+      "spriteSha256": "5da31287754fc363ba21c6f811e21386815a7e47d4905e3c1aa726b48a71b1fb"
+    },
+    {
+      "name": "beach-large-01",
+      "seed": 1444516810,
+      "profile": "grammar_beach",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        83,
+        83
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 1186,
+      "selectedSeed": 1444516810,
+      "retrySeeds": [
+        1444516810
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "852b8c42344ead37ac47a6dfdc095dfff02eeea2c0c8f592dbcb7fa2acaf6c8f",
+      "spriteSha256": "bc58c780cec5a537ba37d28e4d87088cd73a96de697efe0291954cad83d90cac"
+    },
+    {
+      "name": "beach-large-02",
+      "seed": 3614141510,
+      "profile": "grammar_beach",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        57,
+        121
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 1008,
+      "selectedSeed": 3614141510,
+      "retrySeeds": [
+        3614141510
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "2abaf520429febf9097e8e6f530b7c1f529fe7740af29fe9f9bf05e370c39a4e",
+      "spriteSha256": "1faf46abb51f254ce4b1e34db3cd5f75ac466e4f70f1e30f23096fb6334e86ba"
+    },
+    {
+      "name": "beach-large-03",
+      "seed": 782620850,
+      "profile": "grammar_beach",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        57,
+        121
+      ],
+      "composition": "",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 933,
+      "selectedSeed": 782620850,
+      "retrySeeds": [
+        782620850
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "5544d711f2ad2a0dc430aa8cc79b4abed0a40d5c30825cae80effe3f356c403c",
+      "spriteSha256": "c39230af438baab8a3d8596e0fc58c5534364e969c1fecb122dd78f389cdcd6a"
+    },
+    {
+      "name": "beach-large-04",
+      "seed": 2863755337,
+      "profile": "grammar_beach",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        83,
+        83
+      ],
+      "composition": "",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 872,
+      "selectedSeed": 2863755337,
+      "retrySeeds": [
+        2863755337
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "66682d32a33cbe60c672107734ff35916e13d589bb30dc310273e0a4a602cc6f",
+      "spriteSha256": "4d41fc797a29e95dd52021715c7e6ed7867e4c349d564b4b9c11f40704fbc180"
+    },
+    {
+      "name": "beach-large-05",
+      "seed": 3667617587,
+      "profile": "grammar_beach",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        83,
+        83
+      ],
+      "composition": "",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 892,
+      "selectedSeed": 3667617587,
+      "retrySeeds": [
+        3667617587
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "9458eb7ce7cf3428ceba942cb1dbe5a873a3c320611e560d7897b78dbbf85695",
+      "spriteSha256": "b57284e64f67ac65a781a0b9689decd39c852f7a26894cd9647e5988949b1f4b"
+    },
+    {
+      "name": "beach-xl-01",
+      "seed": 2590058120,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        111,
+        111
+      ],
+      "composition": "",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 1365,
+      "selectedSeed": 2590058120,
+      "retrySeeds": [
+        2590058120
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "8d024b0eecc600bcf4906f02b2de1c51267c4ac09af2998c16aebd916d313fc8",
+      "spriteSha256": "0b966128f6c230c3328b6d79b22b3381ef037ce9e083be0e8864ef125ea3118f"
+    },
+    {
+      "name": "beach-xl-02",
+      "seed": 1243261107,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        160,
+        77
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 1303,
+      "selectedSeed": 1243261107,
+      "retrySeeds": [
+        1243261107
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "490496fa4ef2cbd474bb684f4c59de87a913d6545b12db4fe3668299047a3821",
+      "spriteSha256": "c3563195aa3ce5b1c630bb98d3083843b37cb9ddad5ffcb7844cbea1e7f8f8de"
+    },
+    {
+      "name": "beach-xl-03",
+      "seed": 4151782429,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        77,
+        160
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 3,
+      "elapsedMs": 2993,
+      "selectedSeed": 3648086044,
+      "retrySeeds": [
+        4151782429,
+        1812163433,
+        3648086044
+      ],
+      "rejectionReasons": [
+        [
+          "water_coverage_too_high"
+        ],
+        [
+          "route_exposed_run_too_long:45/30"
+        ]
+      ],
+      "mapSha256": "0b8565090068efd52978b6d88622b2962cd48cbd574541114f64f80fa0b8f668",
+      "spriteSha256": "f6637e043c05272bd09a4523eebd6e2ca687cecff0a5fa3a63462dda24cf7e25"
+    },
+    {
+      "name": "beach-xl-04",
+      "seed": 1010684679,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        133,
+        92
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 1287,
+      "selectedSeed": 1010684679,
+      "retrySeeds": [
+        1010684679
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "2f397b8d0946061e9aa18fe6a62f0d06963e10b660192c960ebeb0dc834c6d9e",
+      "spriteSha256": "1540cedcf2576cbf9027ebd149eeda4a7ce93f0d1264d360d68dd6d2f075b800"
+    },
+    {
+      "name": "beach-xl-05",
+      "seed": 2603102697,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        77,
+        160
+      ],
+      "composition": "",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 1290,
+      "selectedSeed": 2603102697,
+      "retrySeeds": [
+        2603102697
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "e7d25247965aee324e45ce0dd4c146efff3cfc917d11fa4908109730d60b6463",
+      "spriteSha256": "04090643f2d09a39816d38b8381b049bc96c9b4ba6491e3ac63f5d094cdf9580"
+    },
+    {
+      "name": "jungle-small-01",
+      "seed": 2697626231,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        60,
+        41
+      ],
+      "composition": "inland_trails",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 380,
+      "selectedSeed": 2697626231,
+      "retrySeeds": [
+        2697626231
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "08cc082acddf75be6853d2a19b3a761f0f4e1bbbb25a716712242c4bd5f28c4a",
+      "spriteSha256": "0b5d9d7144b82e7f18108a84536148cf71f881fe0552391adb350885ec058cac"
+    },
+    {
+      "name": "jungle-small-02",
+      "seed": 3261644373,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        50,
+        49
+      ],
+      "composition": "lake_basin",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 365,
+      "selectedSeed": 3261644373,
+      "retrySeeds": [
+        3261644373
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "3387404dd45bdcb90d18131591c54b5dba3232fa425a866aa9216ea880f1ceee",
+      "spriteSha256": "b2c124d004ad1db38b6c182506aa6a99ab5bc2e25be456b5998697d17222ac1e"
+    },
+    {
+      "name": "jungle-small-03",
+      "seed": 2136336644,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        50,
+        49
+      ],
+      "composition": "lake_basin",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 407,
+      "selectedSeed": 2136336644,
+      "retrySeeds": [
+        2136336644
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "0ad7e23a4092d9939bb20076426da323665f0792562850ead8aff1b1e9449e30",
+      "spriteSha256": "9dc625c8f15272aed229956268d1246a5005d4bb2958a64b11a5d8590598291d"
+    },
+    {
+      "name": "jungle-small-04",
+      "seed": 2943387658,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        50,
+        49
+      ],
+      "composition": "lake_basin",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 360,
+      "selectedSeed": 2943387658,
+      "retrySeeds": [
+        2943387658
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "e68d9e0ec8c8e4e244125595b1d8f763670fa30ab6e9c55ae3e93439d747ec37",
+      "spriteSha256": "6fe8d9363b771e134894ac140a4e809286e2fc3d731cde3ce88a24bcc14208c1"
+    },
+    {
+      "name": "jungle-small-05",
+      "seed": 1195137274,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        34,
+        72
+      ],
+      "composition": "coastal_woods",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 353,
+      "selectedSeed": 1195137274,
+      "retrySeeds": [
+        1195137274
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "2e1398b9b8bb13221c061bd99ebdbc02779f248f9df0c079da7f43878849c915",
+      "spriteSha256": "b8a3bac31551ec293f9fedc47ace116d0e4bad183751c5a50278f63982d24644"
+    },
+    {
+      "name": "jungle-normal-01",
+      "seed": 2388137588,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        44
+      ],
+      "composition": "river_valley",
+      "regions": 3,
+      "attempts": 2,
+      "elapsedMs": 811,
+      "selectedSeed": 2504786585,
+      "retrySeeds": [
+        2388137588,
+        2504786585
+      ],
+      "rejectionReasons": [
+        [
+          "connectivity_node_unreachable:structures:structure_cluster:74,8:placement_76,9",
+          "connectivity_node_unreachable:enemies:enemy_guard:80,8:placement_81,9",
+          "connectivity_node_unreachable:enemies:enemy_guard:75,3:placement_76,4"
+        ]
+      ],
+      "mapSha256": "9b6a7e1303293a61718707a25f6faf5809c7b78deac56a354040c4fbef94ec15",
+      "spriteSha256": "fb7f6cba7ac5776b6eb17ed3c4bc0b79f755a9bfe370dbb1c84618a59b9405a5"
+    },
+    {
+      "name": "jungle-normal-02",
+      "seed": 963766813,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        76,
+        53
+      ],
+      "composition": "river_valley",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 669,
+      "selectedSeed": 963766813,
+      "retrySeeds": [
+        963766813
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "0952cade86cb55a9eb4f636bc3f5bcf16bc9d02e9b541a499cdf7f28665f1822",
+      "spriteSha256": "e135b77773d44d483b0dca6833b73989c06e9a5998db5329910315c1c9779c36"
+    },
+    {
+      "name": "jungle-normal-03",
+      "seed": 2867219987,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        53,
+        76
+      ],
+      "composition": "island_chain",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 609,
+      "selectedSeed": 2867219987,
+      "retrySeeds": [
+        2867219987
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "d68a1100403e0235d2d33adbe802621d61593315a3097f6f3a8b1d7a132c12ae",
+      "spriteSha256": "d5546bebec55d9fac0b539b429cde072c6f6cd742e5eea82abe84bc2cd761c2c"
+    },
+    {
+      "name": "jungle-normal-04",
+      "seed": 2346069788,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        76,
+        53
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 3,
+      "attempts": 2,
+      "elapsedMs": 738,
+      "selectedSeed": 451859123,
+      "retrySeeds": [
+        2346069788,
+        451859123
+      ],
+      "rejectionReasons": [
+        [
+          "route_exposure_too_high:100/48"
+        ]
+      ],
+      "mapSha256": "e29229bb1f2b000362a15ae44fa5455eaf5c96f5c6cd7617299756f0aada013b",
+      "spriteSha256": "7a1074bae0800c3e3fb67c8e5c533ec9a34ee430c83114725b5d435c7aab4c7c"
+    },
+    {
+      "name": "jungle-normal-05",
+      "seed": 2124075711,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        63,
+        64
+      ],
+      "composition": "river_fork_cliffs",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 572,
+      "selectedSeed": 2124075711,
+      "retrySeeds": [
+        2124075711
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "14c4e386399ffe30f7e99ee4ffbfff215cd4bf7378a1008358895c790996c363",
+      "spriteSha256": "d325ec64efdc16692099f8bcfa8d65524bf375f262cc82d477827f9c9fb8a504"
+    },
+    {
+      "name": "jungle-large-01",
+      "seed": 4264034148,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        100,
+        69
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 687,
+      "selectedSeed": 4264034148,
+      "retrySeeds": [
+        4264034148
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "f69324dc4c95436659800bc7e22990d29fd5e00539cb4191c8d1ec349b6bd363",
+      "spriteSha256": "6ebfdb2cd88484df45433183c429da05fdf9d13d42cb5e97b33d5c01da08c542"
+    },
+    {
+      "name": "jungle-large-02",
+      "seed": 2174924186,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        120,
+        58
+      ],
+      "composition": "river_fork_cliffs",
+      "regions": 6,
+      "attempts": 2,
+      "elapsedMs": 1252,
+      "selectedSeed": 909502198,
+      "retrySeeds": [
+        2174924186,
+        909502198
+      ],
+      "rejectionReasons": [
+        [
+          "route_exposure_too_high:70/48"
+        ]
+      ],
+      "mapSha256": "50d323c2eaee71d5951aa7f542755ffe4f9fd75e771cefbd927143f61e1f3d97",
+      "spriteSha256": "f2fb940424b8b9561425c9f76c38cf7deed5b59d8b0839e1afb9f692a4768244"
+    },
+    {
+      "name": "jungle-large-03",
+      "seed": 278503160,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        83,
+        83
+      ],
+      "composition": "lake_basin",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 787,
+      "selectedSeed": 278503160,
+      "retrySeeds": [
+        278503160
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "7864ebc951a412c933435ef9ebfe134d287fc91607ce097b8642a3dcd962f3ec",
+      "spriteSha256": "439671272d698578424348621bc006091d3aff8470340945f098bbfbee52face"
+    },
+    {
+      "name": "jungle-large-04",
+      "seed": 2386717530,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        120,
+        58
+      ],
+      "composition": "river_fork_cliffs",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 877,
+      "selectedSeed": 2386717530,
+      "retrySeeds": [
+        2386717530
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "33e298f1277387cc7899539198e9cc926585d7e6704b72e54ba6567c4e6c4c11",
+      "spriteSha256": "1d0e129b2d57958413008de4d5772dcd5586edc1b070dd8479bf5e107032c339"
+    },
+    {
+      "name": "jungle-large-05",
+      "seed": 672919804,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        69,
+        100
+      ],
+      "composition": "river_valley",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 957,
+      "selectedSeed": 672919804,
+      "retrySeeds": [
+        672919804
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "b76bb3519f248cb857dac9f22d1e59b93083653fa4c46ef6ca016addd411e4ba",
+      "spriteSha256": "7367db52622231752fffbebbdbd1b200b78eb89b27666415e79b210eea1735ae"
+    },
+    {
+      "name": "jungle-xl-01",
+      "seed": 863898313,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        160,
+        77
+      ],
+      "composition": "lake_basin",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 1474,
+      "selectedSeed": 863898313,
+      "retrySeeds": [
+        863898313
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "1ad299d636fd7cfd39a4c332047419dae334b1a0e8cbfafb0f525c8a2a4e3f1f",
+      "spriteSha256": "5bdc06fcef0406257773c18486014faf030ca43b924c3b2997af58dc2d07a6af"
+    },
+    {
+      "name": "jungle-xl-02",
+      "seed": 554436973,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        111,
+        111
+      ],
+      "composition": "lake_basin",
+      "regions": 3,
+      "attempts": 3,
+      "elapsedMs": 2256,
+      "selectedSeed": 3808310403,
+      "retrySeeds": [
+        554436973,
+        1972392426,
+        3808310403
+      ],
+      "rejectionReasons": [
+        [
+          "campaign_route_site_plan_failed:structure:supply_hut",
+          "campaign_route_site_not_route_planned:structure:supply_hut",
+          "campaign_route_site_anchor_missing:structure:supply_hut",
+          "campaign_route_site_plan_failed:structure:supply_hut",
+          "campaign_route_site_not_route_planned:structure:supply_hut",
+          "campaign_route_site_anchor_missing:structure:supply_hut",
+          "campaign_route_site_plan_failed:structure:hut_cluster",
+          "campaign_route_site_not_route_planned:structure:hut_cluster",
+          "campaign_route_site_anchor_missing:structure:hut_cluster",
+          "campaign_route_site_plan_failed:structure:supply_hut",
+          "campaign_route_site_not_route_planned:structure:supply_hut",
+          "campaign_route_site_anchor_missing:structure:supply_hut"
+        ],
+        [
+          "route_exposure_too_high:61/48"
+        ]
+      ],
+      "mapSha256": "d39c6991e3e3ca830566bce9d300a3ebaf47e6294c69760364743ab142a16f8f",
+      "spriteSha256": "350080f95ea299a7c389c5882d239e1bb5fef46f3bc9213fc00828800ba0156a"
+    },
+    {
+      "name": "jungle-xl-03",
+      "seed": 1051199698,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        133,
+        92
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 1214,
+      "selectedSeed": 1051199698,
+      "retrySeeds": [
+        1051199698
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "f83bd539e8f31452546e12436783d9bcb0a9b1c05a197d889fa73c182899d522",
+      "spriteSha256": "072dcedae93a3018cecafb173f84748a34442ace9798dd8951fa4c8180ff7cb2"
+    },
+    {
+      "name": "jungle-xl-04",
+      "seed": 2774227065,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        77,
+        160
+      ],
+      "composition": "lake_basin",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 1800,
+      "selectedSeed": 2774227065,
+      "retrySeeds": [
+        2774227065
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "fcf5c62ba5f8230537a643d319dd3d932e88b2a79aff7b5698d804c2ab96bed8",
+      "spriteSha256": "e65ae53f7ba2a5d4152b5369c297c5b7177b87001199f1bd2c0a3e9d6bd13e09"
+    },
+    {
+      "name": "jungle-xl-05",
+      "seed": 2567296286,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        77,
+        160
+      ],
+      "composition": "island_chain",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 1254,
+      "selectedSeed": 2567296286,
+      "retrySeeds": [
+        2567296286
+      ],
+      "rejectionReasons": [],
+      "mapSha256": "8224e2362ffa00db00ed07fe61ce9cfc1e65fc7287f6049f9c5f77603c4b418b",
+      "spriteSha256": "6cc3e03575d86e95815515254d0de147ea0885bff2361df898373947213f1676"
+    }
+  ],
+  "timing": {
+    "accepted": 60,
+    "firstAttemptAccepted": 49,
+    "medianMs": 891.0,
+    "p95Ms": 1883,
+    "maxMs": 2993
+  },
+  "timingByBiome": {
+    "grammar_ice": {
+      "cases": 20,
+      "accepted": 20,
+      "firstAttemptAccepted": 15,
+      "medianMs": 1069.0,
+      "p95Ms": 1883.0,
+      "maxMs": 2311.0
+    },
+    "grammar_beach": {
+      "cases": 20,
+      "accepted": 20,
+      "firstAttemptAccepted": 18,
+      "medianMs": 898.0,
+      "p95Ms": 1365.0,
+      "maxMs": 2993.0
+    },
+    "grammar_jungle": {
+      "cases": 20,
+      "accepted": 20,
+      "firstAttemptAccepted": 16,
+      "medianMs": 762.5,
+      "p95Ms": 1800.0,
+      "maxMs": 2256.0
+    }
+  },
+  "features": {
+    "regionalIceCover": {
+      "ice-small-02": {
+        "shape": "rim",
+        "regions": 3,
+        "density": 0.68,
+        "strength": 0.16
+      },
+      "ice-normal-01": {
+        "shape": "belts",
+        "regions": 4,
+        "density": 0.69344,
+        "strength": 0.12
+      },
+      "ice-normal-02": {
+        "shape": "groves",
+        "regions": 4,
+        "density": 0.68,
+        "strength": 0.16
+      },
+      "ice-normal-03": {
+        "shape": "groves",
+        "regions": 4,
+        "density": 0.68,
+        "strength": 0.16
+      },
+      "ice-normal-04": {
+        "shape": "belts",
+        "regions": 4,
+        "density": 0.7465599999999999,
+        "strength": 0.12
+      },
+      "ice-normal-05": {
+        "shape": "heartwood",
+        "regions": 4,
+        "density": 0.72724,
+        "strength": 0.12
+      },
+      "ice-large-03": {
+        "shape": "belts",
+        "regions": 3,
+        "density": 0.7414,
+        "strength": 0.12
+      },
+      "ice-xl-01": {
+        "shape": "groves",
+        "regions": 3,
+        "density": 0.68,
+        "strength": 0.16
+      }
+    },
+    "riverBranches": {
+      "jungle-normal-01": 1,
+      "jungle-normal-02": 1,
+      "jungle-normal-05": 1,
+      "jungle-large-02": 1,
+      "jungle-large-04": 2
+    },
+    "beach": {
+      "constraint": "Only joined_east_coast and joined_south_coast, using existing monotone shoreline joins; no mirrored coast or opposite-facing sand cap.",
+      "mapsWithInlandWater": 17,
+      "waterBodies": 23,
+      "hardJoins": 0
+    }
+  },
+  "nativeParity": {
+    "biomes": [
+      {
+        "name": "ice-loop",
+        "seed": 3729158364,
+        "profile": "grammar_ice",
+        "size": "small",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "ice-woodland",
+        "seed": 661786820,
+        "profile": "grammar_ice",
+        "size": "small",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "ice-lakes",
+        "seed": 2698765644,
+        "profile": "grammar_ice",
+        "size": "large",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "ice-inlets",
+        "seed": 1538070937,
+        "profile": "grammar_ice",
+        "size": "xl",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "ice-terrace",
+        "seed": 1852032700,
+        "profile": "grammar_ice",
+        "size": "normal",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "ice-neck-cover",
+        "seed": 4286839034,
+        "profile": "grammar_ice",
+        "size": "normal",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-small",
+        "seed": 2357226459,
+        "profile": "grammar_beach",
+        "size": "small",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-normal",
+        "seed": 817487634,
+        "profile": "grammar_beach",
+        "size": "normal",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-xl",
+        "seed": 1010684679,
+        "profile": "grammar_beach",
+        "size": "xl",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-corner-large-a",
+        "seed": 1444516810,
+        "profile": "grammar_beach",
+        "size": "large",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-corner-large-b",
+        "seed": 3667617587,
+        "profile": "grammar_beach",
+        "size": "large",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-corner-xl",
+        "seed": 1243261107,
+        "profile": "grammar_beach",
+        "size": "xl",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "jungle-tributary",
+        "seed": 1,
+        "profile": "grammar_jungle",
+        "size": "normal",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "jungle-xl-route-rescue",
+        "seed": 554436973,
+        "profile": "grammar_jungle",
+        "size": "xl",
+        "backendParity": true,
+        "attempts": 3
+      },
+      {
+        "name": "named-ice-maze",
+        "seed": 521999100,
+        "profile": "grammar_ice_maze",
+        "size": "small",
+        "backendParity": true,
+        "attempts": 2
+      },
+      {
+        "name": "named-ice-skidoo",
+        "seed": 2422605034,
+        "profile": "grammar_ice_skidoo_jump",
+        "size": "large",
+        "backendParity": true,
+        "attempts": 3
+      }
+    ],
+    "jungleFamilies": [
+      {
+        "variant": "inland_trails",
+        "seed": 10,
+        "backendParity": true
+      },
+      {
+        "variant": "lake_basin",
+        "seed": 3,
+        "backendParity": true
+      },
+      {
+        "variant": "river_valley",
+        "seed": 963766813,
+        "backendParity": true
+      },
+      {
+        "variant": "river_fork_cliffs",
+        "seed": 1,
+        "backendParity": true
+      },
+      {
+        "variant": "river_island_chain",
+        "seed": 5,
+        "backendParity": true
+      },
+      {
+        "variant": "coastal_woods",
+        "seed": 1970008043,
+        "backendParity": true
+      },
+      {
+        "variant": "island_chain",
+        "seed": 9,
+        "backendParity": true
+      },
+      {
+        "variant": "forest_labyrinth",
+        "seed": 6,
+        "backendParity": true
+      }
+    ]
+  },
+  "visualAudit": {
+    "maps": 60,
+    "severity": {
+      "review": 2994
+    },
+    "note": "Advisories remain visible. Three earlier ice join types were reviewed as coherent; that bounded review does not clear the full backlog."
+  },
+  "silhouetteComparison": {
+    "method": "8x8 water/tree/cliff occupancy; 4-connected component counts",
+    "withinGeneratedNearest": {
+      "previous60:ice:sub0": {
+        "count": 20,
+        "median": 0.07588,
+        "allPairsMedian": 0.117982,
+        "minimum": 0.053865,
+        "closestPairs": [
+          {
+            "distance": 0.053865,
+            "a": "ice-normal-04.map",
+            "b": "ice-normal-05.map"
+          },
+          {
+            "distance": 0.064731,
+            "a": "ice-large-03.map",
+            "b": "ice-normal-05.map"
+          },
+          {
+            "distance": 0.065788,
+            "a": "ice-large-02.map",
+            "b": "ice-xl-04.map"
+          },
+          {
+            "distance": 0.067886,
+            "a": "ice-large-03.map",
+            "b": "ice-small-02.map"
+          },
+          {
+            "distance": 0.070343,
+            "a": "ice-large-02.map",
+            "b": "ice-large-05.map"
+          }
+        ]
+      },
+      "upcoming:ice:sub0": {
+        "count": 20,
+        "median": 0.076312,
+        "allPairsMedian": 0.119534,
+        "minimum": 0.053899,
+        "closestPairs": [
+          {
+            "distance": 0.053899,
+            "a": "ice-normal-04.map",
+            "b": "ice-normal-05.map"
+          },
+          {
+            "distance": 0.06572,
+            "a": "ice-large-03.map",
+            "b": "ice-normal-05.map"
+          },
+          {
+            "distance": 0.065788,
+            "a": "ice-large-02.map",
+            "b": "ice-xl-04.map"
+          },
+          {
+            "distance": 0.070343,
+            "a": "ice-large-02.map",
+            "b": "ice-large-05.map"
+          },
+          {
+            "distance": 0.071691,
+            "a": "ice-large-05.map",
+            "b": "ice-xl-04.map"
+          }
+        ]
+      },
+      "previous60:jun:sub0": {
+        "count": 20,
+        "median": 0.13897,
+        "allPairsMedian": 0.208403,
+        "minimum": 0.099599,
+        "closestPairs": [
+          {
+            "distance": 0.099599,
+            "a": "jungle-large-01.map",
+            "b": "jungle-xl-01.map"
+          },
+          {
+            "distance": 0.122793,
+            "a": "jungle-large-02.map",
+            "b": "jungle-large-04.map"
+          },
+          {
+            "distance": 0.127217,
+            "a": "jungle-large-01.map",
+            "b": "jungle-xl-03.map"
+          },
+          {
+            "distance": 0.127911,
+            "a": "jungle-normal-04.map",
+            "b": "jungle-small-03.map"
+          },
+          {
+            "distance": 0.128527,
+            "a": "jungle-normal-02.map",
+            "b": "jungle-xl-01.map"
+          }
+        ]
+      },
+      "upcoming:jun:sub0": {
+        "count": 20,
+        "median": 0.139209,
+        "allPairsMedian": 0.21364,
+        "minimum": 0.082639,
+        "closestPairs": [
+          {
+            "distance": 0.082639,
+            "a": "jungle-xl-02.map",
+            "b": "jungle-xl-04.map"
+          },
+          {
+            "distance": 0.101485,
+            "a": "jungle-large-01.map",
+            "b": "jungle-xl-01.map"
+          },
+          {
+            "distance": 0.127911,
+            "a": "jungle-normal-04.map",
+            "b": "jungle-small-03.map"
+          },
+          {
+            "distance": 0.128503,
+            "a": "jungle-large-02.map",
+            "b": "jungle-large-04.map"
+          },
+          {
+            "distance": 0.129027,
+            "a": "jungle-large-01.map",
+            "b": "jungle-xl-03.map"
+          }
+        ]
+      },
+      "previous60:jun:sub1": {
+        "count": 20,
+        "median": 0.097839,
+        "allPairsMedian": 0.138698,
+        "minimum": 0.077303,
+        "closestPairs": [
+          {
+            "distance": 0.077303,
+            "a": "beach-large-04.map",
+            "b": "beach-xl-05.map"
+          },
+          {
+            "distance": 0.077364,
+            "a": "beach-large-03.map",
+            "b": "beach-large-04.map"
+          },
+          {
+            "distance": 0.080918,
+            "a": "beach-small-01.map",
+            "b": "beach-small-03.map"
+          },
+          {
+            "distance": 0.081648,
+            "a": "beach-normal-03.map",
+            "b": "beach-small-03.map"
+          },
+          {
+            "distance": 0.08384,
+            "a": "beach-large-03.map",
+            "b": "beach-xl-05.map"
+          }
+        ]
+      },
+      "upcoming:jun:sub1": {
+        "count": 20,
+        "median": 0.105122,
+        "allPairsMedian": 0.1459,
+        "minimum": 0.07535,
+        "closestPairs": [
+          {
+            "distance": 0.07535,
+            "a": "beach-large-03.map",
+            "b": "beach-large-04.map"
+          },
+          {
+            "distance": 0.079334,
+            "a": "beach-large-04.map",
+            "b": "beach-xl-05.map"
+          },
+          {
+            "distance": 0.085992,
+            "a": "beach-xl-03.map",
+            "b": "beach-xl-05.map"
+          },
+          {
+            "distance": 0.087734,
+            "a": "beach-large-03.map",
+            "b": "beach-normal-05.map"
+          },
+          {
+            "distance": 0.089335,
+            "a": "beach-large-03.map",
+            "b": "beach-xl-05.map"
+          }
+        ]
+      }
+    },
+    "meanCoverageByCohort": {
+      "previous60": {
+        "ice:sub0": {
+          "count": 20,
+          "water": 0.049574,
+          "tree": 0.193109,
+          "cliff": 0.006496
+        },
+        "jun:sub0": {
+          "count": 20,
+          "water": 0.18057,
+          "tree": 0.391858,
+          "cliff": 0.007317
+        },
+        "jun:sub1": {
+          "count": 20,
+          "water": 0.100324,
+          "tree": 0.386655,
+          "cliff": 0.0
+        }
+      },
+      "upcoming": {
+        "ice:sub0": {
+          "count": 20,
+          "water": 0.049574,
+          "tree": 0.19449,
+          "cliff": 0.006496
+        },
+        "jun:sub0": {
+          "count": 20,
+          "water": 0.186757,
+          "tree": 0.387242,
+          "cliff": 0.007317
+        },
+        "jun:sub1": {
+          "count": 20,
+          "water": 0.091537,
+          "tree": 0.395264,
+          "cliff": 0.0
+        }
+      },
+      "shipped": {
+        "ice:sub0": {
+          "count": 15,
+          "water": 0.278637,
+          "tree": 0.12617,
+          "cliff": 0.093831
+        },
+        "jun:sub0": {
+          "count": 11,
+          "water": 0.058208,
+          "tree": 0.332665,
+          "cliff": 0.033219
+        },
+        "jun:sub1": {
+          "count": 3,
+          "water": 0.22943,
+          "tree": 0.176584,
+          "cliff": 0.0
+        }
+      }
+    },
+    "limits": "Coarse normalized occupancy only. No score for routes, buildings, gameplay or artistic quality; changed pairings do not establish a general variety gain."
+  },
+  "sourceHashes": {
+    "MapGen/Grammar/LiveBeachTerrain.js": "2402f3db1f2083a01fcdcf36499a6359c162e92e885cb2f21dc6ef5bfcd0a07f",
+    "MapGen/Intent/Variety.js": "6185bb793e6afd4053cae8c3f544d3c0a44a6139ad3e4fd1878c64139a5bb7a2",
+    "MapGen/Intent/Concepts/IceForestCorridor.js": "c7eb0493c3392b9a4d2d068e5267ebeb9d0e8b686e9c02f7b01174092503aac9",
+    "MapGen/Intent/Concepts/IceBisectingCliff.js": "dce3df211d0b7f5d4ec9de9f9867ae8cce6de59c1c6e40ff4a9aee85534a6b63",
+    "MapGen/Layout/Rivers.js": "97966f245f34ce6c9ad791a28efa6bcde7321181a9b0328f1a711c3b5d122d62",
+    "MapGen/Layout/CriticalSites.js": "93f4bd020acd36dd023e98fbec3e24d3822f59b1ce298d45f5a95acd13d01d02",
+    "Tests/MapGenBiomeContracts.js": "73a1f428ce739d02e326f4047578bc7ee35c3cf2a92b1f782e1c7e39e8836b8d"
+  },
+  "artifacts": "MapDumps/NextVariety; Verified60 is the final native batch."
+}

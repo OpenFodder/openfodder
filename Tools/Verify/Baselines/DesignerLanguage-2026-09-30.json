@@ -1,0 +1,4238 @@
+{
+  "maps": 62,
+  "valid": 62,
+  "meanMs": 1077,
+  "maxMs": 3924,
+  "maxAttempts": 3,
+  "rooms": 110,
+  "routePatches": 9,
+  "cases": [
+    {
+      "name": "beach-branching_woods",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 992,
+      "attempts": 1,
+      "coverage": 0.274,
+      "largestShare": 0.242,
+      "components": 9,
+      "buildings": 5,
+      "minimumGap": 17.0,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "a86aaedc0b919cef778842eda96eef37d8ad5b0d8823e805051218e2fa542ece",
+      "sptSha256": "cd5cab3043e43f8df55049fbc0fe9a52f52a47f08857b2bd702719ebe2dd2a64",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 25,
+          "height": 22,
+          "tiles": 233,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 70,
+          "y": 0,
+          "width": 23,
+          "height": 14,
+          "tiles": 224,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 26,
+          "y": 5,
+          "width": 7,
+          "height": 8,
+          "tiles": 34,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 40,
+          "y": 21,
+          "width": 23,
+          "height": 16,
+          "tiles": 183,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 18,
+          "y": 29,
+          "width": 8,
+          "height": 5,
+          "tiles": 28,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 10,
+          "y": 40,
+          "width": 12,
+          "height": 14,
+          "tiles": 125,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 17,
+          "y": 58,
+          "width": 27,
+          "height": 11,
+          "tiles": 84,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "beach-broken_woods",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "broken_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1044,
+      "attempts": 1,
+      "coverage": 0.13,
+      "largestShare": 0.329,
+      "components": 19,
+      "buildings": 5,
+      "minimumGap": 16.97056274847714,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "e2dac8ac32adf599c236db52c250d7949e339ae9b04e0e316c81844a96e9aea9",
+      "sptSha256": "1de93f9d4451ac76b0676f8bf9ea4dd88588ae1e352270edf46548ef14b5e377",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 23,
+          "height": 17,
+          "tiles": 151,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "width": 58,
+          "height": 52,
+          "tiles": 880,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 71,
+          "y": 0,
+          "width": 20,
+          "height": 10,
+          "tiles": 89,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 61,
+          "y": 32,
+          "width": 6,
+          "height": 6,
+          "tiles": 26,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 34,
+          "y": 53,
+          "width": 11,
+          "height": 14,
+          "tiles": 85,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 18,
+          "y": 66,
+          "width": 15,
+          "height": 3,
+          "tiles": 41,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "beach-forest_bank",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_bank",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 980,
+      "attempts": 1,
+      "coverage": 0.338,
+      "largestShare": 0.52,
+      "components": 13,
+      "buildings": 5,
+      "minimumGap": 18.027756377319946,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "8c3b80757ccaf0c9c3315cd9b8bce0b9729db4e6c0a5562653f5395e8c78ad6f",
+      "sptSha256": "707b270fa6878d0fef9930c244f383f0894b53a66dde932d4877df94db8c4b05",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 6,
+          "y": 0,
+          "width": 16,
+          "height": 12,
+          "tiles": 93,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 32,
+          "y": 0,
+          "width": 34,
+          "height": 36,
+          "tiles": 491,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 72,
+          "y": 0,
+          "width": 28,
+          "height": 27,
+          "tiles": 320,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 18,
+          "y": 20,
+          "width": 10,
+          "height": 14,
+          "tiles": 80,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 76,
+          "y": 28,
+          "width": 14,
+          "height": 24,
+          "tiles": 169,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "beach-forest_clearings",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1249,
+      "attempts": 1,
+      "coverage": 0.368,
+      "largestShare": 0.858,
+      "components": 11,
+      "buildings": 5,
+      "minimumGap": 14.7648230602334,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "e0febf3ce3148bde83bc2e17394f29d8afd38ed85126981413e5d2619abc3fa6",
+      "sptSha256": "bdd0c08164b82c30e2c3f18a0f50d0bc587d05461aaca1d4cd1ca137508a41f0",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 97,
+          "y": 7,
+          "width": 3,
+          "height": 14,
+          "tiles": 35,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 51,
+          "y": 15,
+          "width": 9,
+          "height": 7,
+          "tiles": 41,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 14,
+          "y": 17,
+          "width": 43,
+          "height": 18,
+          "tiles": 316,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 11,
+          "y": 42,
+          "width": 7,
+          "height": 10,
+          "tiles": 56,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "beach-forest_heartland",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_heartland",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 969,
+      "attempts": 1,
+      "coverage": 0.358,
+      "largestShare": 0.746,
+      "components": 8,
+      "buildings": 5,
+      "minimumGap": 20.8806130178211,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "4da883b9898aab32a03445965b442361e8c5ff81373812e58e1a12ba48027320",
+      "sptSha256": "a7a7b49fbef62f2aff36ddb01bc526eec354640afce949148ccab6d464bd18da",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 22,
+          "height": 15,
+          "tiles": 157,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 72,
+          "y": 0,
+          "width": 20,
+          "height": 11,
+          "tiles": 177,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 14,
+          "y": 16,
+          "width": 37,
+          "height": 19,
+          "tiles": 325,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 11,
+          "y": 40,
+          "width": 7,
+          "height": 9,
+          "tiles": 51,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "beach-open_woods",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "open_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 979,
+      "attempts": 1,
+      "coverage": 0.132,
+      "largestShare": 0.36,
+      "components": 21,
+      "buildings": 5,
+      "minimumGap": 18.027756377319946,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "6401e39632c584c96903869c928837166e78dd3aa7b485e4ea652a63c469cad8",
+      "sptSha256": "c02ba6614ce03d01a2cd8668535a83f4e41d0afd9a9cbd08dffad97328ca2226",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 68,
+          "height": 46,
+          "tiles": 1033,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 70,
+          "y": 0,
+          "width": 20,
+          "height": 7,
+          "tiles": 77,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 88,
+          "y": 0,
+          "width": 12,
+          "height": 26,
+          "tiles": 98,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 61,
+          "y": 10,
+          "width": 7,
+          "height": 9,
+          "tiles": 50,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 6,
+          "y": 22,
+          "width": 11,
+          "height": 6,
+          "tiles": 44,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 72,
+          "y": 28,
+          "width": 15,
+          "height": 17,
+          "tiles": 78,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 36,
+          "y": 54,
+          "width": 7,
+          "height": 11,
+          "tiles": 53,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 58,
+          "y": 55,
+          "width": 11,
+          "height": 14,
+          "tiles": 72,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 18,
+          "y": 65,
+          "width": 17,
+          "height": 4,
+          "tiles": 47,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-beach-large-01",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 690406984,
+      "selectedSeed": 690406984,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 69,
+      "height": 100,
+      "ms": 998,
+      "attempts": 1,
+      "coverage": 0.454,
+      "largestShare": 0.492,
+      "components": 6,
+      "buildings": 5,
+      "minimumGap": 15.524174696260024,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "2238ea7c30d052caaa9907b66c259a45262ed27a6dd59ae2d284fe8b42127835",
+      "sptSha256": "eda0958f01b86c077ce430357d8bd426b40a0d6c37682bc158accc987aa89723",
+      "beforeSelectedSeed": 690406984,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 63,
+          "y": 8,
+          "width": 6,
+          "height": 15,
+          "tiles": 47,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 7,
+          "y": 10,
+          "width": 7,
+          "height": 10,
+          "tiles": 47,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 0,
+          "y": 24,
+          "width": 4,
+          "height": 14,
+          "tiles": 31,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 24,
+          "y": 42,
+          "width": 10,
+          "height": 4,
+          "tiles": 25,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 21,
+          "y": 48,
+          "width": 18,
+          "height": 14,
+          "tiles": 131,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 45,
+          "y": 57,
+          "width": 6,
+          "height": 9,
+          "tiles": 32,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 6,
+          "y": 69,
+          "width": 20,
+          "height": 17,
+          "tiles": 166,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-beach-large-02",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 3865739642,
+      "selectedSeed": 3865739642,
+      "composition": "forest_heartland",
+      "valid": true,
+      "width": 57,
+      "height": 121,
+      "ms": 941,
+      "attempts": 1,
+      "coverage": 0.316,
+      "largestShare": 0.782,
+      "components": 10,
+      "buildings": 5,
+      "minimumGap": 12.727922061357855,
+      "requiredGap": 12,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "4b0797da9b9b50c8c81b6ed2ad3c463a14645b8ff2d21d1b82a7a45dac3f54bf",
+      "sptSha256": "ac7bec730d1506242784ab8cd9933481db126ead4373472ac99138ad8c07b251",
+      "beforeSelectedSeed": 3865739642,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 11,
+          "height": 10,
+          "tiles": 68,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 52,
+          "y": 13,
+          "width": 5,
+          "height": 17,
+          "tiles": 60,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 27,
+          "y": 55,
+          "width": 23,
+          "height": 20,
+          "tiles": 210,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 0,
+          "y": 81,
+          "width": 20,
+          "height": 23,
+          "tiles": 381,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-beach-normal-01",
+      "profile": "grammar_beach",
+      "size": "normal",
+      "seed": 1037452398,
+      "selectedSeed": 1037452398,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 44,
+      "height": 92,
+      "ms": 862,
+      "attempts": 1,
+      "coverage": 0.231,
+      "largestShare": 0.362,
+      "components": 11,
+      "buildings": 4,
+      "minimumGap": 17.08800749063506,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "7896eaec57e55f988bfa523fa5ef4d9231a5a86bd120e77e467ac7f1083eaa99",
+      "sptSha256": "83f43717961c9ae46d86ff0aba2d05162e3d1a5f310d7e54e48cdb78717fc97f",
+      "beforeSelectedSeed": 1037452398,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 9,
+          "tiles": 54,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 17,
+          "y": 0,
+          "width": 22,
+          "height": 9,
+          "tiles": 131,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 0,
+          "y": 16,
+          "width": 14,
+          "height": 21,
+          "tiles": 136,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 23,
+          "y": 47,
+          "width": 6,
+          "height": 8,
+          "tiles": 26,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 36,
+          "y": 58,
+          "width": 8,
+          "height": 6,
+          "tiles": 35,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 18,
+          "y": 62,
+          "width": 5,
+          "height": 8,
+          "tiles": 26,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 0,
+          "y": 70,
+          "width": 27,
+          "height": 22,
+          "tiles": 371,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-beach-normal-02",
+      "profile": "grammar_beach",
+      "size": "normal",
+      "seed": 692715777,
+      "selectedSeed": 692715777,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 92,
+      "height": 44,
+      "ms": 804,
+      "attempts": 1,
+      "coverage": 0.235,
+      "largestShare": 0.648,
+      "components": 11,
+      "buildings": 4,
+      "minimumGap": 14.0,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "4e89fe58b6f75431933dcab64545bf77579315fb709303e8205c56294d854e40",
+      "sptSha256": "24ff7d58f3e97aed09a067f2425aa77cb9402c2742463aa74b1f68bab752f238",
+      "beforeSelectedSeed": 692715777,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 6,
+          "height": 9,
+          "tiles": 45,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 46,
+          "y": 0,
+          "width": 38,
+          "height": 34,
+          "tiles": 565,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 84,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "tiles": 55,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 24,
+          "y": 41,
+          "width": 20,
+          "height": 3,
+          "tiles": 51,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-beach-normal-03",
+      "profile": "grammar_beach",
+      "size": "normal",
+      "seed": 1800134799,
+      "selectedSeed": 1800134799,
+      "composition": "forest_heartland",
+      "valid": true,
+      "width": 63,
+      "height": 64,
+      "ms": 730,
+      "attempts": 1,
+      "coverage": 0.188,
+      "largestShare": 0.408,
+      "components": 9,
+      "buildings": 4,
+      "minimumGap": 14.142135623730951,
+      "requiredGap": 13,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "55b81037e1a6580bccbec95827a88e45756022bfa29cdb1c1058da8d3fb357ce",
+      "sptSha256": "f426fb94f479f4af0403be4a3f7beefc35bae29f56104a469b08a10b1fbb4d48",
+      "beforeSelectedSeed": 1800134799,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 14,
+          "y": 0,
+          "width": 15,
+          "height": 8,
+          "tiles": 84,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "width": 14,
+          "height": 24,
+          "tiles": 203,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 23,
+          "y": 29,
+          "width": 11,
+          "height": 6,
+          "tiles": 55,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 8,
+          "y": 32,
+          "width": 13,
+          "height": 14,
+          "tiles": 110,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 19,
+          "y": 45,
+          "width": 13,
+          "height": 6,
+          "tiles": 44,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-beach-small-01",
+      "profile": "grammar_beach",
+      "size": "small",
+      "seed": 3106485104,
+      "selectedSeed": 3106485104,
+      "composition": "forest_heartland",
+      "valid": true,
+      "width": 34,
+      "height": 72,
+      "ms": 645,
+      "attempts": 1,
+      "coverage": 0.221,
+      "largestShare": 0.733,
+      "components": 4,
+      "buildings": 2,
+      "minimumGap": 25.96150997149434,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "86fdc9d653aae8b382e0d5691f23c0b848a27ea67846d60fde3818f54259ae3c",
+      "sptSha256": "e8e7255b76f3c85b5aa1bb47018ed4179782dc9e364e05f09d27f2803509f302",
+      "beforeSelectedSeed": 3106485104,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 2,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 9,
+          "tiles": 49,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 11,
+          "y": 22,
+          "width": 14,
+          "height": 37,
+          "tiles": 176,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 11,
+          "y": 61,
+          "width": 11,
+          "height": 6,
+          "tiles": 30,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-beach-small-02",
+      "profile": "grammar_beach",
+      "size": "small",
+      "seed": 4095249228,
+      "selectedSeed": 4095249228,
+      "composition": "broken_woods",
+      "valid": true,
+      "width": 41,
+      "height": 60,
+      "ms": 771,
+      "attempts": 1,
+      "coverage": 0.145,
+      "largestShare": 0.485,
+      "components": 7,
+      "buildings": 2,
+      "minimumGap": 19.313207915827967,
+      "requiredGap": 12,
+      "rooms": 0,
+      "routePatches": 0,
+      "mapSha256": "a5bc7fce13d58164b9e7ea271181efd4438938dbb2dd9ba500ee216686f214cf",
+      "sptSha256": "86a84edfcab8f1816e7af999621fa1907f746c5126fb22996827e1a7e308b91c",
+      "beforeSelectedSeed": 4095249228,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 2,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 24,
+          "tiles": 348,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 17,
+          "y": 10,
+          "width": 24,
+          "height": 38,
+          "tiles": 267,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 22,
+          "y": 40,
+          "width": 9,
+          "height": 8,
+          "tiles": 37,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-beach-xl-01",
+      "profile": "grammar_beach",
+      "size": "xl",
+      "seed": 3001405339,
+      "selectedSeed": 3001405339,
+      "composition": "open_woods",
+      "valid": true,
+      "width": 133,
+      "height": 92,
+      "ms": 1496,
+      "attempts": 1,
+      "coverage": 0.121,
+      "largestShare": 0.263,
+      "components": 37,
+      "buildings": 6,
+      "minimumGap": 20.0,
+      "requiredGap": 18,
+      "rooms": 3,
+      "routePatches": 0,
+      "mapSha256": "ff1cd69ae6dec3941bfac5c83643c6bf95772c36ea473cd87a9812ad82420161",
+      "sptSha256": "146e41ff7bc4435b0a071c7f18628c595f53534903505987fe3dc8cd409ab9f8",
+      "beforeSelectedSeed": 3001405339,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 6,
+      "materialRegions": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 26,
+          "height": 5,
+          "tiles": 75,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 100,
+          "y": 14,
+          "width": 21,
+          "height": 16,
+          "tiles": 169,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 124,
+          "y": 14,
+          "width": 9,
+          "height": 24,
+          "tiles": 96,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 71,
+          "y": 22,
+          "width": 23,
+          "height": 11,
+          "tiles": 115,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 54,
+          "y": 28,
+          "width": 27,
+          "height": 17,
+          "tiles": 309,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 87,
+          "y": 33,
+          "width": 27,
+          "height": 31,
+          "tiles": 508,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 45,
+          "y": 34,
+          "width": 7,
+          "height": 12,
+          "tiles": 69,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 0,
+          "y": 65,
+          "width": 28,
+          "height": 23,
+          "tiles": 442,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-beach-xl-02",
+      "profile": "grammar_beach",
+      "size": "xl",
+      "seed": 757389694,
+      "selectedSeed": 757389694,
+      "composition": "forest_heartland",
+      "valid": true,
+      "width": 77,
+      "height": 160,
+      "ms": 1583,
+      "attempts": 1,
+      "coverage": 0.339,
+      "largestShare": 0.433,
+      "components": 14,
+      "buildings": 6,
+      "minimumGap": 15.231546211727817,
+      "requiredGap": 15,
+      "rooms": 3,
+      "routePatches": 0,
+      "mapSha256": "f07971fc06974fc1ae212fd4e7cfec4764a61300fb80143aed84563b47d8b8df",
+      "sptSha256": "96ce75450eef6839d75da422e03d1dc880a5fcf7f57fa2df5e2e3ee38a16124e",
+      "beforeSelectedSeed": 757389694,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 6,
+      "materialRegions": [
+        {
+          "x": 47,
+          "y": 0,
+          "width": 5,
+          "height": 11,
+          "tiles": 46,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 25,
+          "y": 14,
+          "width": 27,
+          "height": 20,
+          "tiles": 209,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 43,
+          "y": 23,
+          "width": 8,
+          "height": 11,
+          "tiles": 56,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 15,
+          "y": 26,
+          "width": 5,
+          "height": 7,
+          "tiles": 29,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 34,
+          "y": 63,
+          "width": 7,
+          "height": 17,
+          "tiles": 85,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 27,
+          "y": 91,
+          "width": 5,
+          "height": 15,
+          "tiles": 53,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 19,
+          "y": 107,
+          "width": 24,
+          "height": 28,
+          "tiles": 235,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 10,
+          "y": 111,
+          "width": 12,
+          "height": 11,
+          "tiles": 68,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-beach-xl-03",
+      "profile": "grammar_beach",
+      "size": "xl",
+      "seed": 2092163407,
+      "selectedSeed": 2092163407,
+      "composition": "broken_woods",
+      "valid": true,
+      "width": 111,
+      "height": 111,
+      "ms": 1585,
+      "attempts": 1,
+      "coverage": 0.2,
+      "largestShare": 0.107,
+      "components": 34,
+      "buildings": 6,
+      "minimumGap": 20.615528128088304,
+      "requiredGap": 20,
+      "rooms": 3,
+      "routePatches": 0,
+      "mapSha256": "4d0555ab20fb669dce9488763fe540479f46a1844c38b9510032071270068eac",
+      "sptSha256": "86e38bbf3cbbd23a621016649072187de9222e4005c046e43b17a61ecb85953a",
+      "beforeSelectedSeed": 2092163407,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 6,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 40,
+          "height": 43,
+          "tiles": 713,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 96,
+          "y": 0,
+          "width": 15,
+          "height": 15,
+          "tiles": 165,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 0,
+          "y": 18,
+          "width": 86,
+          "height": 93,
+          "tiles": 2142,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 108,
+          "y": 26,
+          "width": 3,
+          "height": 18,
+          "tiles": 42,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 72,
+          "y": 84,
+          "width": 11,
+          "height": 9,
+          "tiles": 66,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-ice-large-01",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1788413023,
+      "selectedSeed": 1788413023,
+      "composition": "open_woods",
+      "valid": true,
+      "width": 83,
+      "height": 83,
+      "ms": 986,
+      "attempts": 1,
+      "coverage": 0.064,
+      "largestShare": 0.491,
+      "components": 3,
+      "buildings": 4,
+      "minimumGap": 22.561028345356956,
+      "requiredGap": 17,
+      "rooms": 2,
+      "routePatches": 1,
+      "mapSha256": "cf30816aa9579453002f645f152289f0b0744cbc4a662d73dcbc2d4ba9968301",
+      "sptSha256": "64a593115ec40714e57f2da9ac657ce7b34b06f3ec7467029f0898344558173d",
+      "beforeSelectedSeed": 1788413023,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 57,
+          "y": 2,
+          "width": 7,
+          "height": 9,
+          "kind": "route_scene",
+          "material": "ice"
+        },
+        {
+          "x": 40,
+          "y": 4,
+          "width": 12,
+          "height": 10,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "fresh-ice-large-02",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1543450075,
+      "selectedSeed": 1543450075,
+      "composition": "cliff_country",
+      "valid": true,
+      "width": 69,
+      "height": 100,
+      "ms": 986,
+      "attempts": 1,
+      "coverage": 0.102,
+      "largestShare": 0.258,
+      "components": 6,
+      "buildings": 4,
+      "minimumGap": 19.0,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 1,
+      "mapSha256": "4ac27a053349961546972ea4a084e14523f5d975bde4f2d294de09b152861ba5",
+      "sptSha256": "5fc303e0cae8b55e557791a3787eb98e8687c49385b62b1f9afb2597d088ebe4",
+      "beforeSelectedSeed": 1543450075,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 14,
+          "y": 15,
+          "width": 7,
+          "height": 9,
+          "kind": "route_scene",
+          "material": "ice"
+        },
+        {
+          "x": 51,
+          "y": 2,
+          "width": 15,
+          "height": 11,
+          "kind": "field",
+          "material": "ice"
+        },
+        {
+          "x": 5,
+          "y": 40,
+          "width": 10,
+          "height": 8,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "fresh-ice-large-03",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 27633296,
+      "selectedSeed": 27633296,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 69,
+      "height": 100,
+      "ms": 1040,
+      "attempts": 1,
+      "coverage": 0.233,
+      "largestShare": 0.399,
+      "components": 7,
+      "buildings": 4,
+      "minimumGap": 18.439088914585774,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "300a2f19b46c0982607a38aed8175b684286ed573d6f6c749508ddc994f0dd93",
+      "sptSha256": "13f226fa75d077927d8b8909f0bcb398e6f9060999f9e14bd4ac76f559756a87",
+      "beforeSelectedSeed": 27633296,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 2,
+          "y": 56,
+          "width": 7,
+          "height": 9,
+          "kind": "route_edge",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "fresh-ice-normal-01",
+      "profile": "grammar_ice",
+      "size": "normal",
+      "seed": 4266953674,
+      "selectedSeed": 4266953674,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 44,
+      "height": 92,
+      "ms": 729,
+      "attempts": 1,
+      "coverage": 0.062,
+      "largestShare": 0.51,
+      "components": 3,
+      "buildings": 3,
+      "minimumGap": 20.024984394500787,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "e7ba402e9e1a0e8141102fc582b725dfd92bde7507ef94eebd657bead3b391fe",
+      "sptSha256": "2f0601058b64a20ff8ff4425d5d2aa7ed3875d3a41a21ab4348dd7c2223692c0",
+      "beforeSelectedSeed": 4266953674,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 3,
+      "materialRegions": [
+        {
+          "x": 4,
+          "y": 67,
+          "width": 7,
+          "height": 9,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "fresh-ice-normal-02",
+      "profile": "grammar_ice",
+      "size": "normal",
+      "seed": 1342581970,
+      "selectedSeed": 1342581970,
+      "composition": "cliff_country",
+      "valid": true,
+      "width": 44,
+      "height": 92,
+      "ms": 744,
+      "attempts": 1,
+      "coverage": 0.076,
+      "largestShare": 0.338,
+      "components": 4,
+      "buildings": 3,
+      "minimumGap": 19.0,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "1d43c32531d1e144e57f3bac9f7f12a69a9e608d3e8369d6ef9b17722c2e3045",
+      "sptSha256": "b1be4aac3c11c3b1a25f44de2d03c53e3e8cf355993f74cae423a321e1beb6d9",
+      "beforeSelectedSeed": 1342581970,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 3,
+      "materialRegions": [
+        {
+          "x": 33,
+          "y": 4,
+          "width": 9,
+          "height": 12,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "fresh-ice-normal-03",
+      "profile": "grammar_ice",
+      "size": "normal",
+      "seed": 3253626164,
+      "selectedSeed": 3253626164,
+      "composition": "cliff_country",
+      "valid": true,
+      "width": 53,
+      "height": 76,
+      "ms": 687,
+      "attempts": 1,
+      "coverage": 0.055,
+      "largestShare": 0.523,
+      "components": 4,
+      "buildings": 3,
+      "minimumGap": 22.0,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 1,
+      "mapSha256": "517103b52c49fe9118ec11031e99eae0147f20df3e6d2169c3cd16959f73f6c6",
+      "sptSha256": "5f718a16f525c3cc9a6b1ed68b18fbffd782b2af476642979ac687f9f5779b90",
+      "beforeSelectedSeed": 3253626164,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 3,
+      "materialRegions": [
+        {
+          "x": 13,
+          "y": 64,
+          "width": 7,
+          "height": 9,
+          "kind": "route_scene",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "fresh-ice-small-01",
+      "profile": "grammar_ice",
+      "size": "small",
+      "seed": 1073792075,
+      "selectedSeed": 1073792075,
+      "composition": "coastal_shelf",
+      "valid": true,
+      "width": 60,
+      "height": 41,
+      "ms": 518,
+      "attempts": 1,
+      "coverage": 0.063,
+      "largestShare": 0.561,
+      "components": 3,
+      "buildings": 2,
+      "minimumGap": 22.02271554554524,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "2e0797329e7d1b449dd491386cb1891742d9d272cf4b6c8152796eae9c29cc94",
+      "sptSha256": "383ccb51aa6d07c0119b5a0d4e5809bfd703bdda8a8034de9f7b8abffafad84a",
+      "beforeSelectedSeed": 1073792075,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 2,
+      "materialRegions": [
+        {
+          "x": 46,
+          "y": 8,
+          "width": 7,
+          "height": 9,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "fresh-ice-small-02",
+      "profile": "grammar_ice",
+      "size": "small",
+      "seed": 3548930480,
+      "selectedSeed": 3548930480,
+      "composition": "broken_woods",
+      "valid": true,
+      "width": 72,
+      "height": 34,
+      "ms": 585,
+      "attempts": 1,
+      "coverage": 0.059,
+      "largestShare": 0.486,
+      "components": 3,
+      "buildings": 2,
+      "minimumGap": 34.0,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "bf139c597a17af82b3c4e334ea5b2e62387496f578ba5abad30dc263e7676fa9",
+      "sptSha256": "e426f42b589e41968ea7496a1161e805c008d332c6c1dec05ca96d590e4a27b2",
+      "beforeSelectedSeed": 3548930480,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 2,
+      "materialRegions": [
+        {
+          "x": 5,
+          "y": 23,
+          "width": 7,
+          "height": 9,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "fresh-ice-xl-01",
+      "profile": "grammar_ice",
+      "size": "xl",
+      "seed": 3558423832,
+      "selectedSeed": 3558423832,
+      "composition": "broken_woods",
+      "valid": true,
+      "width": 92,
+      "height": 134,
+      "ms": 1466,
+      "attempts": 1,
+      "coverage": 0.097,
+      "largestShare": 0.367,
+      "components": 7,
+      "buildings": 5,
+      "minimumGap": 27.294688127912362,
+      "requiredGap": 18,
+      "rooms": 3,
+      "routePatches": 1,
+      "mapSha256": "684eeb0bcb88f7eba7e09f94c83489fa59a81985399e1918688dbe0be19c0c41",
+      "sptSha256": "200ec615ce440478b427d15b405bc91537490d0decb0efd92d4c7c37f29caad2",
+      "beforeSelectedSeed": 3558423832,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 5,
+          "y": 99,
+          "width": 7,
+          "height": 9,
+          "kind": "route_scene",
+          "material": "ice"
+        },
+        {
+          "x": 15,
+          "y": 41,
+          "width": 13,
+          "height": 9,
+          "kind": "route_edge",
+          "material": "ice"
+        },
+        {
+          "x": 52,
+          "y": 124,
+          "width": 13,
+          "height": 8,
+          "kind": "field",
+          "material": "ice"
+        },
+        {
+          "x": 2,
+          "y": 25,
+          "width": 13,
+          "height": 11,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "fresh-ice-xl-02",
+      "profile": "grammar_ice",
+      "size": "xl",
+      "seed": 1978273689,
+      "selectedSeed": 1978273689,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 111,
+      "height": 111,
+      "ms": 1388,
+      "attempts": 1,
+      "coverage": 0.293,
+      "largestShare": 0.448,
+      "components": 6,
+      "buildings": 5,
+      "minimumGap": 21.0,
+      "requiredGap": 20,
+      "rooms": 3,
+      "routePatches": 0,
+      "mapSha256": "5294c36498880ea021fa9e8101e49e49917da4f869cee88a2b4c042425f66563",
+      "sptSha256": "4eb2ab8e844d31f556bfca1d48dc92284e1cdc66c0c5e833d601013bfcfed100",
+      "beforeSelectedSeed": 1978273689,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 10,
+          "y": 62,
+          "width": 10,
+          "height": 12,
+          "kind": "route_edge",
+          "material": "ice"
+        },
+        {
+          "x": 27,
+          "y": 100,
+          "width": 7,
+          "height": 9,
+          "kind": "field",
+          "material": "ice"
+        },
+        {
+          "x": 88,
+          "y": 14,
+          "width": 15,
+          "height": 9,
+          "kind": "field",
+          "material": "ice"
+        },
+        {
+          "x": 9,
+          "y": 16,
+          "width": 10,
+          "height": 11,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "fresh-ice-xl-03",
+      "profile": "grammar_ice",
+      "size": "xl",
+      "seed": 1533625051,
+      "selectedSeed": 753651707,
+      "composition": "cliff_country",
+      "valid": true,
+      "width": 160,
+      "height": 77,
+      "ms": 1848,
+      "attempts": 2,
+      "coverage": 0.11,
+      "largestShare": 0.177,
+      "components": 10,
+      "buildings": 5,
+      "minimumGap": 15.0,
+      "requiredGap": 15,
+      "rooms": 3,
+      "routePatches": 1,
+      "mapSha256": "8ab483ab1212af537b18c840bbbcac8700cfa82bd41e33808a773e6006fcf89a",
+      "sptSha256": "175bbeccaffc9a0a01cc44e93e49ddce591432a53b750ccc92ede5b75313afc6",
+      "beforeSelectedSeed": 1533625051,
+      "sameAcceptedSeed": false,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 102,
+          "y": 57,
+          "width": 7,
+          "height": 9,
+          "kind": "route_scene",
+          "material": "ice"
+        },
+        {
+          "x": 11,
+          "y": 57,
+          "width": 14,
+          "height": 12,
+          "kind": "route_edge",
+          "material": "ice"
+        },
+        {
+          "x": 116,
+          "y": 43,
+          "width": 12,
+          "height": 11,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "fresh-jungle-large-01",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 3715777927,
+      "selectedSeed": 3715777927,
+      "composition": "forest_bank",
+      "valid": true,
+      "width": 83,
+      "height": 83,
+      "ms": 978,
+      "attempts": 1,
+      "coverage": 0.237,
+      "largestShare": 0.505,
+      "components": 12,
+      "buildings": 6,
+      "minimumGap": 17.4928556845359,
+      "requiredGap": 17,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "b57fca3635f975f2a2bddb9b1b29286ebfabefb39fc5f2c7c9fa40da50e7fe46",
+      "sptSha256": "18c1d64b262ad8f72c957460838325271569d80af8294e517a442c18f2024cb3",
+      "beforeSelectedSeed": 3715777927,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 6,
+      "materialRegions": [
+        {
+          "x": 51,
+          "y": 4,
+          "width": 32,
+          "height": 79,
+          "tiles": 1129,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 19,
+          "y": 7,
+          "width": 10,
+          "height": 7,
+          "tiles": 35,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 37,
+          "y": 9,
+          "width": 7,
+          "height": 6,
+          "tiles": 34,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 44,
+          "y": 51,
+          "width": 12,
+          "height": 14,
+          "tiles": 86,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-jungle-large-02",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 716721551,
+      "selectedSeed": 1036458995,
+      "composition": "open_woods",
+      "valid": true,
+      "width": 83,
+      "height": 83,
+      "ms": 1157,
+      "attempts": 2,
+      "coverage": 0.091,
+      "largestShare": 0.238,
+      "components": 12,
+      "buildings": 6,
+      "minimumGap": 21.095023109728988,
+      "requiredGap": 17,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "736eb661738aba6923d31b2c5e7cf0d08acaf48fca45456395aa26f2f61cd007",
+      "sptSha256": "7547ecc8ff137c81e3580e6127610f97f023c17df3c50bef5c13b31d3ae56f9f",
+      "beforeSelectedSeed": 716721551,
+      "sameAcceptedSeed": false,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 44,
+          "y": 11,
+          "width": 39,
+          "height": 72,
+          "tiles": 1229,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 21,
+          "y": 26,
+          "width": 9,
+          "height": 14,
+          "tiles": 72,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 0,
+          "y": 56,
+          "width": 22,
+          "height": 27,
+          "tiles": 318,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-jungle-large-03",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 2859815426,
+      "selectedSeed": 2859815426,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 120,
+      "height": 58,
+      "ms": 982,
+      "attempts": 1,
+      "coverage": 0.273,
+      "largestShare": 0.383,
+      "components": 13,
+      "buildings": 4,
+      "minimumGap": 23.194827009486403,
+      "requiredGap": 12,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "29f7c83029cd025b8f33d19c256a33cd7f366f78fe09815d8dd713524ff0b1f3",
+      "sptSha256": "c98ff1c2db55c643762b953095b8da982c3cfc8da8fcebebdcc0c970b9e246e3",
+      "beforeSelectedSeed": 2859815426,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 7,
+          "height": 18,
+          "tiles": 51,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 87,
+          "y": 4,
+          "width": 33,
+          "height": 42,
+          "tiles": 607,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 40,
+          "y": 8,
+          "width": 35,
+          "height": 32,
+          "tiles": 430,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 0,
+          "y": 35,
+          "width": 18,
+          "height": 23,
+          "tiles": 320,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 23,
+          "y": 47,
+          "width": 13,
+          "height": 11,
+          "tiles": 74,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 38,
+          "y": 52,
+          "width": 8,
+          "height": 6,
+          "tiles": 41,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-jungle-normal-01",
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "seed": 23844026,
+      "selectedSeed": 23844026,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 53,
+      "height": 76,
+      "ms": 703,
+      "attempts": 1,
+      "coverage": 0.222,
+      "largestShare": 0.642,
+      "components": 9,
+      "buildings": 5,
+      "minimumGap": 13.601470508735444,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "cb1495ad6592a75b609be36daeddb4fdaee78d30d1d1e4860f92724a895afdff",
+      "sptSha256": "581dc3aa50ee5b94a6f187dd4b8978c572781eaacc99b10c9560bdabd53c22d7",
+      "beforeSelectedSeed": 23844026,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 33,
+          "y": 0,
+          "width": 8,
+          "height": 6,
+          "tiles": 32,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 35,
+          "y": 3,
+          "width": 18,
+          "height": 19,
+          "tiles": 209,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 32,
+          "y": 61,
+          "width": 10,
+          "height": 7,
+          "tiles": 45,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 33,
+          "y": 73,
+          "width": 17,
+          "height": 3,
+          "tiles": 41,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-jungle-normal-02",
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "seed": 3355952221,
+      "selectedSeed": 3355952221,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 92,
+      "height": 44,
+      "ms": 1046,
+      "attempts": 1,
+      "coverage": 0.258,
+      "largestShare": 0.585,
+      "components": 8,
+      "buildings": 3,
+      "minimumGap": 14.142135623730951,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "70237102eaee7a73a29983c895c06d58fa10c1aa4d470a7b121f8aceedf630d3",
+      "sptSha256": "17cd7f82acb764ad15bb8bc2ce1a015f4be9a5f9c9437cc49e072c5de47b81d2",
+      "beforeSelectedSeed": 3355952221,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 3,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 26,
+          "tiles": 321,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 29,
+          "y": 18,
+          "width": 11,
+          "height": 10,
+          "tiles": 57,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 82,
+          "y": 26,
+          "width": 10,
+          "height": 18,
+          "tiles": 131,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 0,
+          "y": 39,
+          "width": 9,
+          "height": 5,
+          "tiles": 41,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 15,
+          "y": 39,
+          "width": 16,
+          "height": 5,
+          "tiles": 43,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-jungle-normal-03",
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "seed": 3797170047,
+      "selectedSeed": 3797170047,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 76,
+      "height": 53,
+      "ms": 983,
+      "attempts": 1,
+      "coverage": 0.386,
+      "largestShare": 0.341,
+      "components": 13,
+      "buildings": 4,
+      "minimumGap": 12.083045973594572,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "a2447dc46f569929c26215a8e587783864c3b2e94eec5e0c46997723e7055be7",
+      "sptSha256": "eb4cfa8d6daa2cc70f97e19d6badbcf543aeaf3e8c3692d065fef0423aab8cfd",
+      "beforeSelectedSeed": 3797170047,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 17,
+          "y": 0,
+          "width": 19,
+          "height": 15,
+          "tiles": 144,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 15,
+          "y": 19,
+          "width": 8,
+          "height": 12,
+          "tiles": 51,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 26,
+          "y": 20,
+          "width": 20,
+          "height": 10,
+          "tiles": 123,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 53,
+          "y": 28,
+          "width": 9,
+          "height": 11,
+          "tiles": 36,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-jungle-small-01",
+      "profile": "grammar_jungle",
+      "size": "small",
+      "seed": 30987741,
+      "selectedSeed": 30987741,
+      "composition": "forest_bank",
+      "valid": true,
+      "width": 50,
+      "height": 49,
+      "ms": 422,
+      "attempts": 1,
+      "coverage": 0.224,
+      "largestShare": 0.831,
+      "components": 10,
+      "buildings": 2,
+      "minimumGap": 18.973665961010276,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "d63f953af177bc54e11ffd9b3644d77e6abaa0a77f1b1e32def406ad2f714988",
+      "sptSha256": "bee0b58560c4a9ccea496f2722592e0f72ea5e7ef254cf9210062436d061d37e",
+      "beforeSelectedSeed": 30987741,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 2,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 15,
+          "width": 6,
+          "height": 18,
+          "tiles": 66,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 7,
+          "y": 27,
+          "width": 21,
+          "height": 22,
+          "tiles": 174,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-jungle-small-02",
+      "profile": "grammar_jungle",
+      "size": "small",
+      "seed": 1528041092,
+      "selectedSeed": 1528041092,
+      "composition": "cliff_country",
+      "valid": true,
+      "width": 34,
+      "height": 72,
+      "ms": 466,
+      "attempts": 1,
+      "coverage": 0.295,
+      "largestShare": 0.501,
+      "components": 8,
+      "buildings": 3,
+      "minimumGap": 15.0,
+      "requiredGap": 12,
+      "rooms": 0,
+      "routePatches": 0,
+      "mapSha256": "5e0c8c078ac568c0829bd2ec00566478425f14d0af1903a54a1b40c7615c51f8",
+      "sptSha256": "036f3236230037c0126ec6ee024a27ac2966ca7f5587040aaec3d50a79c2ce06",
+      "beforeSelectedSeed": 1528041092,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 3,
+      "materialRegions": [
+        {
+          "x": 22,
+          "y": 10,
+          "width": 12,
+          "height": 11,
+          "tiles": 74,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 12,
+          "y": 27,
+          "width": 22,
+          "height": 18,
+          "tiles": 229,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-jungle-xl-01",
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "seed": 1073379199,
+      "selectedSeed": 1073379199,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 160,
+      "height": 77,
+      "ms": 1679,
+      "attempts": 1,
+      "coverage": 0.291,
+      "largestShare": 0.55,
+      "components": 12,
+      "buildings": 7,
+      "minimumGap": 22.0,
+      "requiredGap": 15,
+      "rooms": 3,
+      "routePatches": 0,
+      "mapSha256": "d981b988a99fd678932dcc0c680e48d3731209f994dae8dbb5a06ecb2fbc97af",
+      "sptSha256": "023d6c84567fc7ddf970ba417010d15bc79e0ead1b710bb14b68f1d88e8d0a85",
+      "beforeSelectedSeed": 1073379199,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 7,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 21,
+          "height": 19,
+          "tiles": 284,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 131,
+          "y": 0,
+          "width": 22,
+          "height": 22,
+          "tiles": 292,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 39,
+          "y": 10,
+          "width": 9,
+          "height": 9,
+          "tiles": 42,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 75,
+          "y": 31,
+          "width": 14,
+          "height": 10,
+          "tiles": 62,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 141,
+          "y": 43,
+          "width": 19,
+          "height": 16,
+          "tiles": 205,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 110,
+          "y": 44,
+          "width": 9,
+          "height": 9,
+          "tiles": 60,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 54,
+          "y": 50,
+          "width": 8,
+          "height": 9,
+          "tiles": 39,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 88,
+          "y": 52,
+          "width": 10,
+          "height": 6,
+          "tiles": 31,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 120,
+          "y": 54,
+          "width": 8,
+          "height": 5,
+          "tiles": 27,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 36,
+          "y": 57,
+          "width": 12,
+          "height": 4,
+          "tiles": 42,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 124,
+          "y": 63,
+          "width": 23,
+          "height": 14,
+          "tiles": 90,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 29,
+          "y": 73,
+          "width": 38,
+          "height": 4,
+          "tiles": 124,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-jungle-xl-02",
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "seed": 2299416674,
+      "selectedSeed": 2480983819,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 160,
+      "height": 77,
+      "ms": 3924,
+      "attempts": 2,
+      "coverage": 0.559,
+      "largestShare": 0.759,
+      "components": 15,
+      "buildings": 5,
+      "minimumGap": 17.08800749063506,
+      "requiredGap": 15,
+      "rooms": 3,
+      "routePatches": 0,
+      "mapSha256": "e44202670564a70b8dfde5f8dd6892079c2e11e440b5f305df945945ea785c45",
+      "sptSha256": "59697f82ca47825daf7589d6355fe8452e47ff88f4469a9fdb7d9b2b3408eb91",
+      "beforeSelectedSeed": 2480983819,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 20,
+          "width": 47,
+          "height": 44,
+          "tiles": 884,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 54,
+          "y": 24,
+          "width": 8,
+          "height": 5,
+          "tiles": 27,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 59,
+          "y": 24,
+          "width": 29,
+          "height": 15,
+          "tiles": 164,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 23,
+          "y": 69,
+          "width": 18,
+          "height": 7,
+          "tiles": 93,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 98,
+          "y": 69,
+          "width": 43,
+          "height": 8,
+          "tiles": 187,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "fresh-jungle-xl-03",
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "seed": 79345978,
+      "selectedSeed": 938362376,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 160,
+      "height": 77,
+      "ms": 3258,
+      "attempts": 3,
+      "coverage": 0.499,
+      "largestShare": 0.64,
+      "components": 12,
+      "buildings": 8,
+      "minimumGap": 16.1245154965971,
+      "requiredGap": 15,
+      "rooms": 3,
+      "routePatches": 0,
+      "mapSha256": "993e0aad12eb989eb4bfc6b11a81a6addf97c54a88b9b5f405aa3e408ceff3f3",
+      "sptSha256": "a021edf81a104e0092f61b95274ccccfabe88accc9451af62b1aca8c1e1ca3d8",
+      "beforeSelectedSeed": 938362376,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 8,
+      "materialRegions": [
+        {
+          "x": 39,
+          "y": 0,
+          "width": 13,
+          "height": 5,
+          "tiles": 30,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 53,
+          "y": 0,
+          "width": 21,
+          "height": 25,
+          "tiles": 202,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 112,
+          "y": 0,
+          "width": 27,
+          "height": 3,
+          "tiles": 62,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 96,
+          "y": 18,
+          "width": 21,
+          "height": 25,
+          "tiles": 172,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 73,
+          "y": 20,
+          "width": 13,
+          "height": 13,
+          "tiles": 91,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 131,
+          "y": 30,
+          "width": 21,
+          "height": 16,
+          "tiles": 97,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "ice-branching_woods",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 999,
+      "attempts": 1,
+      "coverage": 0.13,
+      "largestShare": 0.449,
+      "components": 6,
+      "buildings": 4,
+      "minimumGap": 21.587033144922902,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 1,
+      "mapSha256": "28f357ed415c1e60db9dd0e8a9d7a7a934bd431082e415ec7b334f8de351427b",
+      "sptSha256": "af5d014582e454cd532e4def56c161b5c2696bb80365cd9dbc6be57ed658b7d1",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 48,
+          "y": 18,
+          "width": 7,
+          "height": 9,
+          "kind": "route_scene",
+          "material": "ice"
+        },
+        {
+          "x": 17,
+          "y": 5,
+          "width": 9,
+          "height": 11,
+          "kind": "field",
+          "material": "ice"
+        },
+        {
+          "x": 2,
+          "y": 54,
+          "width": 17,
+          "height": 9,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "ice-broken_woods",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "broken_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1056,
+      "attempts": 1,
+      "coverage": 0.24,
+      "largestShare": 0.229,
+      "components": 10,
+      "buildings": 4,
+      "minimumGap": 21.0,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "167205c3120e89b1ede820b4973bbd33c4f81c2bc50bc2b60f3c1b07f8bfe61b",
+      "sptSha256": "fc0500ea882ac932d5e58430504ea716ce6578a2318e3ddf2f55efe7435ad7f2",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 66,
+          "y": 3,
+          "width": 7,
+          "height": 9,
+          "kind": "route_edge",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "ice-forest_bank",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_bank",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1473,
+      "attempts": 1,
+      "coverage": 0.193,
+      "largestShare": 0.455,
+      "components": 7,
+      "buildings": 4,
+      "minimumGap": 19.0,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 1,
+      "mapSha256": "515527720f71ba22458502673d90078551bc8c233a4abd7f155ca0b872e4314a",
+      "sptSha256": "9e0984f206b9ef80d1fd7e6b370052f37297d3b985ea1f3ab37878a3f11ac330",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 22,
+          "y": 2,
+          "width": 7,
+          "height": 9,
+          "kind": "route_scene",
+          "material": "ice"
+        },
+        {
+          "x": 52,
+          "y": 2,
+          "width": 9,
+          "height": 11,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "ice-forest_clearings",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1159,
+      "attempts": 1,
+      "coverage": 0.304,
+      "largestShare": 0.484,
+      "components": 3,
+      "buildings": 4,
+      "minimumGap": 19.0,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "7b94f0fb4da4f22a0ec70e46bdb77b187e31f6e28f894ebf460b3dbcd8e4e182",
+      "sptSha256": "b69755d719562768502016d2504721a1859f95e7bef2887c0c1617ddaf823733",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 56,
+          "y": 20,
+          "width": 9,
+          "height": 9,
+          "kind": "route_edge",
+          "material": "ice"
+        },
+        {
+          "x": 89,
+          "y": 27,
+          "width": 7,
+          "height": 9,
+          "kind": "route_edge",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "ice-forest_heartland",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_heartland",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1003,
+      "attempts": 1,
+      "coverage": 0.178,
+      "largestShare": 0.617,
+      "components": 7,
+      "buildings": 4,
+      "minimumGap": 25.553864678361276,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "69a435dcc54c8b8f2410e6ac06ae7040dfe3cf35b522a155b60329008975875e",
+      "sptSha256": "da535bdf9dd2bf9f04a7540ddd809ab00e623d3e02f29f68de806147e1656dd5",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 3,
+          "y": 14,
+          "width": 7,
+          "height": 9,
+          "kind": "route_edge",
+          "material": "ice"
+        },
+        {
+          "x": 84,
+          "y": 31,
+          "width": 9,
+          "height": 11,
+          "kind": "field",
+          "material": "ice"
+        },
+        {
+          "x": 56,
+          "y": 55,
+          "width": 17,
+          "height": 9,
+          "kind": "field",
+          "material": "ice"
+        },
+        {
+          "x": 78,
+          "y": 50,
+          "width": 9,
+          "height": 9,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "ice-open_woods",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "open_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 916,
+      "attempts": 1,
+      "coverage": 0.126,
+      "largestShare": 0.404,
+      "components": 8,
+      "buildings": 4,
+      "minimumGap": 20.223748416156685,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "ea72e4bc823e52672d2f1ee174acc4dffa0027995c0452da374d844bd470bf00",
+      "sptSha256": "3ebf7da8f8becd9702de1a085d228ca5077e2c00ef9e74cc6592502514ef01f4",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 29,
+          "y": 43,
+          "width": 14,
+          "height": 10,
+          "kind": "route_edge",
+          "material": "ice"
+        },
+        {
+          "x": 48,
+          "y": 39,
+          "width": 7,
+          "height": 9,
+          "kind": "field",
+          "material": "ice"
+        },
+        {
+          "x": 64,
+          "y": 51,
+          "width": 9,
+          "height": 9,
+          "kind": "field",
+          "material": "ice"
+        },
+        {
+          "x": 78,
+          "y": 55,
+          "width": 16,
+          "height": 8,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "jungle-branching_woods",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1130,
+      "attempts": 1,
+      "coverage": 0.29,
+      "largestShare": 0.271,
+      "components": 11,
+      "buildings": 6,
+      "minimumGap": 15.652475842498529,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "93ddd89aaa30727ec8d146eeedfe9764dd42cbb903f87db8a5337754abc1a57b",
+      "sptSha256": "a5f07bb90ace741dc2e4f11df8c9580a4fb39abc969b903906305ced2b01e9f8",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 6,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 10,
+          "tiles": 168,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 70,
+          "y": 0,
+          "width": 30,
+          "height": 27,
+          "tiles": 368,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 13,
+          "y": 17,
+          "width": 20,
+          "height": 17,
+          "tiles": 131,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 51,
+          "y": 31,
+          "width": 8,
+          "height": 6,
+          "tiles": 35,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 36,
+          "y": 53,
+          "width": 7,
+          "height": 11,
+          "tiles": 47,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 17,
+          "y": 66,
+          "width": 16,
+          "height": 3,
+          "tiles": 33,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "jungle-broken_woods",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 3223366234,
+      "composition": "broken_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1249,
+      "attempts": 2,
+      "coverage": 0.102,
+      "largestShare": 0.343,
+      "components": 11,
+      "buildings": 5,
+      "minimumGap": 20.09975124224178,
+      "requiredGap": 14,
+      "rooms": 0,
+      "routePatches": 0,
+      "mapSha256": "0c1c187b87a13bd6197aaeed92351040498c355133f0d4755e5d87f11dce9ad0",
+      "sptSha256": "d2021f4d4fa70f8871948e1968596b72ff9eb223e62d9b874e20fcb0261537a8",
+      "beforeSelectedSeed": 3223366234,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 31,
+          "y": 0,
+          "width": 21,
+          "height": 29,
+          "tiles": 284,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 65,
+          "y": 0,
+          "width": 32,
+          "height": 14,
+          "tiles": 254,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 0,
+          "y": 44,
+          "width": 43,
+          "height": 25,
+          "tiles": 305,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 64,
+          "y": 52,
+          "width": 31,
+          "height": 17,
+          "tiles": 300,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "jungle-forest_bank",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_bank",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 844,
+      "attempts": 1,
+      "coverage": 0.279,
+      "largestShare": 0.459,
+      "components": 7,
+      "buildings": 6,
+      "minimumGap": 14.0,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "73158d3441a6ec3fb925d3d7c39fc8b27874ab714dc33263fc7753aed5d0e679",
+      "sptSha256": "22fdf75922c57dbe116e3d9560b92a416f54d3472f42388153c906b41e1f033c",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 6,
+      "materialRegions": [
+        {
+          "x": 21,
+          "y": 17,
+          "width": 45,
+          "height": 20,
+          "tiles": 419,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 13,
+          "y": 27,
+          "width": 9,
+          "height": 8,
+          "tiles": 52,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 71,
+          "y": 31,
+          "width": 16,
+          "height": 25,
+          "tiles": 195,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 38,
+          "y": 55,
+          "width": 4,
+          "height": 8,
+          "tiles": 25,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "jungle-forest_clearings",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 736,
+      "attempts": 1,
+      "coverage": 0.442,
+      "largestShare": 0.558,
+      "components": 10,
+      "buildings": 6,
+      "minimumGap": 17.11724276862369,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "f03897cd90be18b74b55f267dd512a8ef5f19e769d95acc647128c430635e4c0",
+      "sptSha256": "699db7da7f3ec95cb227ed888012742525bdcbbc3fc3c16710ea09aafeda3ed3",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 6,
+      "materialRegions": [
+        {
+          "x": 88,
+          "y": 5,
+          "width": 12,
+          "height": 24,
+          "tiles": 97,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 20,
+          "y": 18,
+          "width": 11,
+          "height": 5,
+          "tiles": 43,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 81,
+          "y": 28,
+          "width": 10,
+          "height": 10,
+          "tiles": 68,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 52,
+          "y": 31,
+          "width": 7,
+          "height": 6,
+          "tiles": 34,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 36,
+          "y": 52,
+          "width": 9,
+          "height": 9,
+          "tiles": 38,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 17,
+          "y": 62,
+          "width": 20,
+          "height": 7,
+          "tiles": 63,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "jungle-forest_heartland",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_heartland",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 771,
+      "attempts": 1,
+      "coverage": 0.382,
+      "largestShare": 0.585,
+      "components": 12,
+      "buildings": 6,
+      "minimumGap": 14.422205101855956,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "e3d19664907108675be0ada58ee73cd14d001553b11fbd707fd1eb691f4ef490",
+      "sptSha256": "ed06d2c97143c615c560c6a967955cd6fbce005d3a0fbceeeeef8ae22deb2117",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 6,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 12,
+          "tiles": 183,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 75,
+          "y": 0,
+          "width": 25,
+          "height": 29,
+          "tiles": 294,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 19,
+          "y": 17,
+          "width": 12,
+          "height": 10,
+          "tiles": 68,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 44,
+          "y": 22,
+          "width": 18,
+          "height": 15,
+          "tiles": 122,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 75,
+          "y": 51,
+          "width": 9,
+          "height": 4,
+          "tiles": 24,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "jungle-open_woods",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "open_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 823,
+      "attempts": 1,
+      "coverage": 0.108,
+      "largestShare": 0.322,
+      "components": 15,
+      "buildings": 6,
+      "minimumGap": 15.033296378372908,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "a6beab522db7ba854e03446de3eac165694490ddda0b6e54932693a2ada742b9",
+      "sptSha256": "3bebfc2f9125577c94586384102bcfeb6d6ecb13c9389c0b52a5056f5021569b",
+      "beforeSelectedSeed": 1512171373,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 6,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 23,
+          "height": 16,
+          "tiles": 224,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 45,
+          "y": 0,
+          "width": 23,
+          "height": 37,
+          "tiles": 488,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 71,
+          "y": 0,
+          "width": 12,
+          "height": 10,
+          "tiles": 105,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 18,
+          "y": 6,
+          "width": 29,
+          "height": 28,
+          "tiles": 287,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 6,
+          "y": 22,
+          "width": 9,
+          "height": 6,
+          "tiles": 37,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 58,
+          "y": 44,
+          "width": 23,
+          "height": 25,
+          "tiles": 232,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 35,
+          "y": 53,
+          "width": 9,
+          "height": 14,
+          "tiles": 61,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 23,
+          "y": 66,
+          "width": 9,
+          "height": 3,
+          "tiles": 27,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "unseen-beach-large-01",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 513364758,
+      "selectedSeed": 513364758,
+      "composition": "open_woods",
+      "valid": true,
+      "width": 57,
+      "height": 121,
+      "ms": 1137,
+      "attempts": 1,
+      "coverage": 0.082,
+      "largestShare": 0.592,
+      "components": 8,
+      "buildings": 5,
+      "minimumGap": 12.206555615733702,
+      "requiredGap": 12,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "77e4bc793916e53ef8380db877beca66757d44bbb8fdf00cac7547a1ef223201",
+      "sptSha256": "e2f6e294a0cd8b1024e284f71c6f1737a9d219148d97fa1c5a099b3d8e8eb71c",
+      "beforeSelectedSeed": 513364758,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 57,
+          "height": 50,
+          "tiles": 1131,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 0,
+          "y": 15,
+          "width": 32,
+          "height": 91,
+          "tiles": 910,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "unseen-beach-normal-01",
+      "profile": "grammar_beach",
+      "size": "normal",
+      "seed": 806131775,
+      "selectedSeed": 806131775,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 44,
+      "height": 92,
+      "ms": 919,
+      "attempts": 1,
+      "coverage": 0.421,
+      "largestShare": 0.494,
+      "components": 7,
+      "buildings": 4,
+      "minimumGap": 13.0,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "8947cc9a757c74bab7615b6361e36e5ca60feceb91712efbe99ac047e57abf68",
+      "sptSha256": "884d7f4117534705e57cc8da669f9b7deb2a478ade552bbb12b38f96566b17f7",
+      "beforeSelectedSeed": 806131775,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 6,
+          "width": 4,
+          "height": 7,
+          "tiles": 24,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 23,
+          "y": 10,
+          "width": 11,
+          "height": 10,
+          "tiles": 62,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 23,
+          "y": 24,
+          "width": 18,
+          "height": 36,
+          "tiles": 333,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 24,
+          "y": 63,
+          "width": 10,
+          "height": 5,
+          "tiles": 30,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "unseen-beach-small-01",
+      "profile": "grammar_beach",
+      "size": "small",
+      "seed": 500668801,
+      "selectedSeed": 500668801,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 60,
+      "height": 41,
+      "ms": 565,
+      "attempts": 1,
+      "coverage": 0.243,
+      "largestShare": 0.508,
+      "components": 5,
+      "buildings": 2,
+      "minimumGap": 16.55294535724685,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "c3a6bd2d9c0005571aac04265b999de5edd0bec0b18c88933fdf86d6342f04a0",
+      "sptSha256": "8c3a46cf5f8db29972ac311c809051b34aa83122b386436dcc0b762963dbfa1c",
+      "beforeSelectedSeed": 500668801,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 2,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 6,
+          "height": 11,
+          "tiles": 50,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 20,
+          "y": 20,
+          "width": 28,
+          "height": 21,
+          "tiles": 399,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 0,
+          "y": 36,
+          "width": 11,
+          "height": 5,
+          "tiles": 29,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "unseen-beach-xl-01",
+      "profile": "grammar_beach",
+      "size": "xl",
+      "seed": 1504840494,
+      "selectedSeed": 1504840494,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 133,
+      "height": 92,
+      "ms": 1495,
+      "attempts": 1,
+      "coverage": 0.269,
+      "largestShare": 0.497,
+      "components": 19,
+      "buildings": 6,
+      "minimumGap": 24.0,
+      "requiredGap": 18,
+      "rooms": 3,
+      "routePatches": 0,
+      "mapSha256": "405ea6d667b47f41a6f55c5d87756479629710c720bd54ea9d4a3ad6f6d7d280",
+      "sptSha256": "1998183694d3ee273f71627bf9c40a6ff81692b915d8e628dafea4131a51e666",
+      "beforeSelectedSeed": 1504840494,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 6,
+      "materialRegions": [
+        {
+          "x": 16,
+          "y": 0,
+          "width": 49,
+          "height": 26,
+          "tiles": 515,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 95,
+          "y": 0,
+          "width": 38,
+          "height": 9,
+          "tiles": 252,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 0,
+          "y": 29,
+          "width": 47,
+          "height": 63,
+          "tiles": 1100,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 87,
+          "y": 43,
+          "width": 23,
+          "height": 35,
+          "tiles": 210,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 30,
+          "y": 56,
+          "width": 7,
+          "height": 5,
+          "tiles": 30,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 72,
+          "y": 59,
+          "width": 33,
+          "height": 28,
+          "tiles": 311,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 51,
+          "y": 69,
+          "width": 6,
+          "height": 8,
+          "tiles": 34,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 45,
+          "y": 86,
+          "width": 16,
+          "height": 6,
+          "tiles": 63,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "unseen-ice-large-01",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 4079796260,
+      "selectedSeed": 31806496,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 120,
+      "height": 58,
+      "ms": 1262,
+      "attempts": 2,
+      "coverage": 0.241,
+      "largestShare": 0.611,
+      "components": 6,
+      "buildings": 4,
+      "minimumGap": 18.110770276274835,
+      "requiredGap": 12,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "2a187a7befb6deae8e3b58b452b4b778a6a91357121b55cce9e71d1df41514a0",
+      "sptSha256": "2d725c4f660161c31129c333544d9c48ff566423f832c5b25c78f70ac8345e4d",
+      "beforeSelectedSeed": 31806496,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 60,
+          "y": 15,
+          "width": 7,
+          "height": 9,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "unseen-ice-normal-01",
+      "profile": "grammar_ice",
+      "size": "normal",
+      "seed": 1370457516,
+      "selectedSeed": 864402984,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 76,
+      "height": 53,
+      "ms": 837,
+      "attempts": 2,
+      "coverage": 0.076,
+      "largestShare": 0.622,
+      "components": 4,
+      "buildings": 3,
+      "minimumGap": 12.36931687685298,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "c32ac9403ec606adfa9ddae71d3b9d691fe9c4b412a3857427ced1a4c55d2ace",
+      "sptSha256": "608e76608ada5ab35419237851bf29c03f06ca0562f814a694b001d3467bd61e",
+      "beforeSelectedSeed": 241369041,
+      "sameAcceptedSeed": false,
+      "beforeBuildings": 3,
+      "materialRegions": [
+        {
+          "x": 56,
+          "y": 2,
+          "width": 12,
+          "height": 8,
+          "kind": "field",
+          "material": "ice"
+        },
+        {
+          "x": 65,
+          "y": 33,
+          "width": 7,
+          "height": 9,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "unseen-ice-small-01",
+      "profile": "grammar_ice",
+      "size": "small",
+      "seed": 3269592934,
+      "selectedSeed": 3269592934,
+      "composition": "open_woods",
+      "valid": true,
+      "width": 34,
+      "height": 72,
+      "ms": 504,
+      "attempts": 1,
+      "coverage": 0.115,
+      "largestShare": 0.626,
+      "components": 2,
+      "buildings": 2,
+      "minimumGap": 20.0,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 1,
+      "mapSha256": "6b0e9216dd454437da6954f51ef84f47e796cf795296c0fd1405232bb890d4a5",
+      "sptSha256": "0f2b591335bb0560d977efa4239d3f5dd703f9673697fa79b9e3de6295060008",
+      "beforeSelectedSeed": 3269592934,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 2,
+      "materialRegions": [
+        {
+          "x": 6,
+          "y": 16,
+          "width": 7,
+          "height": 9,
+          "kind": "route_scene",
+          "material": "ice"
+        },
+        {
+          "x": 3,
+          "y": 55,
+          "width": 10,
+          "height": 9,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "unseen-ice-xl-01",
+      "profile": "grammar_ice",
+      "size": "xl",
+      "seed": 3968147452,
+      "selectedSeed": 3968147452,
+      "composition": "coastal_shelf",
+      "valid": true,
+      "width": 77,
+      "height": 160,
+      "ms": 1444,
+      "attempts": 1,
+      "coverage": 0.086,
+      "largestShare": 0.302,
+      "components": 10,
+      "buildings": 5,
+      "minimumGap": 23.0,
+      "requiredGap": 15,
+      "rooms": 3,
+      "routePatches": 1,
+      "mapSha256": "38496060503a72bb6ba774481e9196d3dd372745bdad6ca7d1203909ebe839fe",
+      "sptSha256": "c2210e2db6b51ccb0d8699137d2853563ca09fcf321b5a1c5eb87efcfdfaab3f",
+      "beforeSelectedSeed": 3968147452,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 5,
+      "materialRegions": [
+        {
+          "x": 46,
+          "y": 86,
+          "width": 7,
+          "height": 9,
+          "kind": "route_scene",
+          "material": "ice"
+        },
+        {
+          "x": 49,
+          "y": 111,
+          "width": 17,
+          "height": 10,
+          "kind": "route_edge",
+          "material": "ice"
+        },
+        {
+          "x": 5,
+          "y": 136,
+          "width": 13,
+          "height": 9,
+          "kind": "route_edge",
+          "material": "ice"
+        },
+        {
+          "x": 2,
+          "y": 18,
+          "width": 12,
+          "height": 10,
+          "kind": "field",
+          "material": "ice"
+        }
+      ]
+    },
+    {
+      "name": "unseen-jungle-large-01",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 1258520964,
+      "selectedSeed": 1258520964,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 69,
+      "height": 100,
+      "ms": 777,
+      "attempts": 1,
+      "coverage": 0.538,
+      "largestShare": 0.535,
+      "components": 11,
+      "buildings": 4,
+      "minimumGap": 28.160255680657446,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "880cdf4f5a63a2d2c5ab507f4b864ecb986c99d35f6461bacfaa85a1c05e147f",
+      "sptSha256": "c79141cc4b656fe2bd574247086bec6b552c8734a95833cdd71ec552380a4674",
+      "beforeSelectedSeed": 1258520964,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 4,
+      "materialRegions": [
+        {
+          "x": 49,
+          "y": 0,
+          "width": 20,
+          "height": 25,
+          "tiles": 171,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 32,
+          "y": 7,
+          "width": 16,
+          "height": 8,
+          "tiles": 75,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 29,
+          "y": 16,
+          "width": 22,
+          "height": 19,
+          "tiles": 175,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 49,
+          "y": 30,
+          "width": 20,
+          "height": 14,
+          "tiles": 116,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 16,
+          "y": 57,
+          "width": 15,
+          "height": 16,
+          "tiles": 93,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 7,
+          "y": 81,
+          "width": 27,
+          "height": 13,
+          "tiles": 163,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "unseen-jungle-normal-01",
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "seed": 1372857654,
+      "selectedSeed": 1372857654,
+      "composition": "forest_heartland",
+      "valid": true,
+      "width": 63,
+      "height": 64,
+      "ms": 601,
+      "attempts": 1,
+      "coverage": 0.359,
+      "largestShare": 0.957,
+      "components": 6,
+      "buildings": 3,
+      "minimumGap": 13.892443989449804,
+      "requiredGap": 13,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "6119e7bd71af0eaf4504d5ebeb17ecb9f3bc0065521c63c87d8e93188390e653",
+      "sptSha256": "8f43c6cbfee4c4a95c04ad636022abae050cd34363428ed529c6bf4fc47aa262",
+      "beforeSelectedSeed": 1372857654,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 3,
+      "materialRegions": [
+        {
+          "x": 23,
+          "y": 25,
+          "width": 7,
+          "height": 16,
+          "tiles": 60,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 13,
+          "y": 28,
+          "width": 11,
+          "height": 10,
+          "tiles": 41,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 19,
+          "y": 43,
+          "width": 6,
+          "height": 7,
+          "tiles": 26,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "unseen-jungle-small-01",
+      "profile": "grammar_jungle",
+      "size": "small",
+      "seed": 1996299730,
+      "selectedSeed": 3737892176,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 41,
+      "height": 60,
+      "ms": 569,
+      "attempts": 2,
+      "coverage": 0.446,
+      "largestShare": 0.374,
+      "components": 9,
+      "buildings": 3,
+      "minimumGap": 12.0,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "582bcb319f654ae97c58d2733f83080b64a0edd3c1c392a8e88c881a6ffba29f",
+      "sptSha256": "d350122af8f44dcb5769c76e66e0d9b61298709f36dde1a84c41560d00599a79",
+      "beforeSelectedSeed": 3737892176,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 3,
+      "materialRegions": [
+        {
+          "x": 11,
+          "y": 0,
+          "width": 20,
+          "height": 19,
+          "tiles": 142,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "width": 5,
+          "height": 15,
+          "tiles": 45,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 6,
+          "y": 32,
+          "width": 10,
+          "height": 15,
+          "tiles": 62,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    },
+    {
+      "name": "unseen-jungle-xl-01",
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "seed": 228283131,
+      "selectedSeed": 228283131,
+      "composition": "broken_woods",
+      "valid": true,
+      "width": 111,
+      "height": 111,
+      "ms": 1317,
+      "attempts": 1,
+      "coverage": 0.141,
+      "largestShare": 0.159,
+      "components": 21,
+      "buildings": 8,
+      "minimumGap": 20.615528128088304,
+      "requiredGap": 20,
+      "rooms": 3,
+      "routePatches": 0,
+      "mapSha256": "eccf257ccfb244a7de42d072051318d6a2561236d238a7e01cbadfe236b8a5b3",
+      "sptSha256": "f0f933a2e678916c64a798d2b0226ecd537454740431d0477b3f62da59a66bff",
+      "beforeSelectedSeed": 228283131,
+      "sameAcceptedSeed": true,
+      "beforeBuildings": 8,
+      "materialRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 7,
+          "height": 32,
+          "tiles": 152,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 41,
+          "y": 0,
+          "width": 9,
+          "height": 11,
+          "tiles": 80,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 44,
+          "y": 17,
+          "width": 14,
+          "height": 16,
+          "tiles": 106,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 82,
+          "y": 37,
+          "width": 29,
+          "height": 30,
+          "tiles": 420,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 0,
+          "y": 57,
+          "width": 26,
+          "height": 53,
+          "tiles": 537,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 39,
+          "y": 68,
+          "width": 17,
+          "height": 26,
+          "tiles": 157,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 54,
+          "y": 73,
+          "width": 10,
+          "height": 6,
+          "tiles": 29,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 89,
+          "y": 85,
+          "width": 22,
+          "height": 26,
+          "tiles": 231,
+          "kind": "material_region",
+          "material": "light_grass"
+        },
+        {
+          "x": 41,
+          "y": 96,
+          "width": 13,
+          "height": 15,
+          "tiles": 103,
+          "kind": "material_region",
+          "material": "light_grass"
+        }
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "Run/Scripts/MapGen/README.md": "320a6a9ca7d1e3c948ea31313b740565b0f9a6bf27e8ce261345e66f356b7d05",
+    "Run/Scripts/Tests/MapGenGrassRegionContracts.js": "6f5b2a964f3ef4a7ad1e3298e33041d8788d705b65902f97610af3a67cfbb7fb",
+    "Run/Scripts/Tests/MapGenGroundSceneContracts.js": "aeacce903b18129ebf4e2583411800a98ee87e444a9a2c42e52f64a15662ead0",
+    "Run/Scripts/Tests/MapGenSceneForestContracts.js": "cb2c3c5a84640c41abac9ffaad225db908e1bba761015486fa5674b9dcd8a1bf",
+    "Run/Scripts/MapGen/Layout/SceneForests.js": "226c5a752d092de0bb4b1281840a7a6ad36dbb36af7552da68c07f79cae577c2",
+    "Run/Scripts/MapGen/Terrain/GrassRegions.js": "989af7ef19c90446b7fcbef44e9fd3b5ef4f1c4f4c1caa1986971b880a59abdb",
+    "Run/Scripts/MapGen/Terrain/GroundScenes.js": "54b37f9444843b223ceb8f7619c5e25aa9c9f0d4f5949345beb4f18e543dc68d",
+    "Run/Scripts/MapGen/Terrain/SurfaceDetail.js": "58480433cf3778b3586237c4ba09073c7300b8e07c28f0d38a73bc597236123f",
+    "Run/Scripts/MapGen/Terrain/Smoothing/GrassVariantSmoother.js": "0c6837562a37e65bb623b9eddeac41b2b6264dc0494e8aa43ef42314397f703f",
+    "Tools/Verify/MapGenAcceptance.ps1": "7d092b4fdbcd2341a003fe50694953ae30c21b9845dc25e22248e5b1b1f97d45",
+    "Tools/Verify/TestMapGenGroundScenes.py": "9f06d884dc0aaec700062c50c3c5a93473d68e43e6db9b6192c79343c361077d"
+  },
+  "contracts": [
+    {
+      "runtime": "Jit",
+      "checks": 17,
+      "suite": "IceCanopy"
+    },
+    {
+      "runtime": "Jit",
+      "checks": 42,
+      "suite": "SettlementScene"
+    },
+    {
+      "runtime": "Jit",
+      "checks": 35,
+      "suite": "LandmarkPacing"
+    },
+    {
+      "runtime": "Jit",
+      "checks": 412,
+      "suite": "Biome"
+    },
+    {
+      "runtime": "Jit",
+      "checks": 40,
+      "suite": "GroundScene"
+    },
+    {
+      "runtime": "Jit",
+      "checks": 290,
+      "suite": "GroundSearch"
+    },
+    {
+      "runtime": "Interpreter",
+      "checks": 17,
+      "suite": "IceCanopy"
+    },
+    {
+      "runtime": "Interpreter",
+      "checks": 42,
+      "suite": "SettlementScene"
+    },
+    {
+      "runtime": "Interpreter",
+      "checks": 35,
+      "suite": "LandmarkPacing"
+    },
+    {
+      "runtime": "Interpreter",
+      "checks": 412,
+      "suite": "Biome"
+    },
+    {
+      "runtime": "Interpreter",
+      "checks": 40,
+      "suite": "GroundScene"
+    },
+    {
+      "runtime": "Interpreter",
+      "checks": 290,
+      "suite": "GroundSearch"
+    },
+    {
+      "checks": 37,
+      "suite": "SceneForest",
+      "runtime": "Jit"
+    },
+    {
+      "checks": 78,
+      "suite": "GrassRegion",
+      "runtime": "Jit"
+    },
+    {
+      "checks": 37,
+      "suite": "SceneForest",
+      "runtime": "Interpreter"
+    },
+    {
+      "checks": 78,
+      "suite": "GrassRegion",
+      "runtime": "Interpreter"
+    }
+  ],
+  "contractTotals": {
+    "Jit": 951,
+    "Interpreter": 951
+  },
+  "parity": [
+    {
+      "byteIdentical": true,
+      "name": "jungle-forest_clearings"
+    },
+    {
+      "byteIdentical": true,
+      "name": "jungle-forest_bank"
+    },
+    {
+      "byteIdentical": true,
+      "name": "ice-forest_clearings"
+    },
+    {
+      "byteIdentical": true,
+      "name": "ice-forest_bank"
+    },
+    {
+      "byteIdentical": true,
+      "name": "beach-forest_clearings"
+    },
+    {
+      "byteIdentical": true,
+      "name": "beach-forest_bank"
+    },
+    {
+      "byteIdentical": true,
+      "name": "fresh-jungle-small-01"
+    },
+    {
+      "byteIdentical": true,
+      "name": "fresh-jungle-xl-02"
+    },
+    {
+      "byteIdentical": true,
+      "name": "fresh-ice-small-01"
+    },
+    {
+      "byteIdentical": true,
+      "name": "fresh-ice-xl-02"
+    },
+    {
+      "byteIdentical": true,
+      "name": "unseen-beach-small-01"
+    },
+    {
+      "byteIdentical": true,
+      "name": "unseen-beach-xl-01"
+    }
+  ],
+  "changedRetries": [
+    {
+      "name": "fresh-ice-xl-03",
+      "beforeSelectedSeed": 1533625051,
+      "selectedSeed": 753651707,
+      "beforeBuildings": 5,
+      "buildings": 5
+    },
+    {
+      "name": "fresh-jungle-large-02",
+      "beforeSelectedSeed": 716721551,
+      "selectedSeed": 1036458995,
+      "beforeBuildings": 5,
+      "buildings": 6
+    },
+    {
+      "name": "unseen-ice-normal-01",
+      "beforeSelectedSeed": 241369041,
+      "selectedSeed": 864402984,
+      "beforeBuildings": 3,
+      "buildings": 3
+    }
+  ],
+  "materialCounts": {
+    "before": {
+      "maps": 41,
+      "lightFill": 1391,
+      "scatteredVariant59": 25264,
+      "darkFill": 96144
+    },
+    "after": {
+      "maps": 41,
+      "lightFill": 27417,
+      "scatteredVariant59": 0,
+      "darkFill": 104267
+    }
+  },
+  "visualAudit": {
+    "maps": 62,
+    "errors": 0,
+    "reviewWarnings": 8408
+  },
+  "limits": [
+    "Generation timings include rejected attempts and exclude executable startup and PNG rendering; this is not a controlled speedup benchmark.",
+    "Original appearance is a visual target, not a metric proved by tile validation. Some open ice settings remain plain, and ice patch placement still needs stronger relationships to the surrounding shore.",
+    "59 of 62 requests retained the previous accepted seed. One changed retry selects six buildings instead of five; mission-count rules were unchanged.",
+    "The automated audit retains all review warnings. Zero definite errors is not a certification that every pixel join is perfect.",
+    "All 62 maps use frozen runtime code. The 12 holdout requests cover all three biomes and four sizes; their seeds come from the prior ScenicPlacement unseen manifest. No tuning used this final batch."
+  ]
+}

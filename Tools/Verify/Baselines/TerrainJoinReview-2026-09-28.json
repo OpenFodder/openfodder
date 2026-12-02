@@ -1,0 +1,1192 @@
+{
+  "groupsReviewed": 32,
+  "samplesReviewed": 63,
+  "representedFindings": 1870,
+  "decisions": [
+    {
+      "atlas": "icebase.blk/icesub0.blk",
+      "direction": "E",
+      "tiles": [
+        22,
+        16
+      ],
+      "count": 171,
+      "samples": [
+        {
+          "map": "fresh-ice-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-01.map",
+          "x": 20,
+          "y": 38,
+          "neighbour": [
+            21,
+            38
+          ],
+          "direction": "E",
+          "finding": "finding-16-196"
+        },
+        {
+          "map": "fresh-ice-large-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-02.map",
+          "x": 31,
+          "y": 26,
+          "neighbour": [
+            32,
+            26
+          ],
+          "direction": "E",
+          "finding": "finding-17-94"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "icebase.blk/icesub0.blk",
+      "direction": "E",
+      "tiles": [
+        111,
+        116
+      ],
+      "count": 160,
+      "samples": [
+        {
+          "map": "fresh-ice-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-01.map",
+          "x": 73,
+          "y": 18,
+          "neighbour": [
+            74,
+            18
+          ],
+          "direction": "E",
+          "finding": "finding-16-34"
+        },
+        {
+          "map": "fresh-ice-large-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-02.map",
+          "x": 38,
+          "y": 8,
+          "neighbour": [
+            39,
+            8
+          ],
+          "direction": "E",
+          "finding": "finding-17-12"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "icebase.blk/icesub0.blk",
+      "direction": "S",
+      "tiles": [
+        5,
+        10
+      ],
+      "count": 160,
+      "samples": [
+        {
+          "map": "fresh-ice-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-01.map",
+          "x": 10,
+          "y": 17,
+          "neighbour": [
+            10,
+            18
+          ],
+          "direction": "S",
+          "finding": "finding-16-12"
+        },
+        {
+          "map": "fresh-ice-large-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-02.map",
+          "x": 46,
+          "y": 7,
+          "neighbour": [
+            46,
+            8
+          ],
+          "direction": "S",
+          "finding": "finding-17-10"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "icebase.blk/icesub0.blk",
+      "direction": "E",
+      "tiles": [
+        117,
+        111
+      ],
+      "count": 142,
+      "samples": [
+        {
+          "map": "fresh-ice-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-01.map",
+          "x": 65,
+          "y": 17,
+          "neighbour": [
+            66,
+            17
+          ],
+          "direction": "E",
+          "finding": "finding-16-14"
+        },
+        {
+          "map": "fresh-ice-large-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-02.map",
+          "x": 43,
+          "y": 9,
+          "neighbour": [
+            44,
+            9
+          ],
+          "direction": "E",
+          "finding": "finding-17-17"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "icebase.blk/icesub0.blk",
+      "direction": "E",
+      "tiles": [
+        22,
+        1
+      ],
+      "count": 138,
+      "samples": [
+        {
+          "map": "fresh-ice-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-01.map",
+          "x": 17,
+          "y": 31,
+          "neighbour": [
+            18,
+            31
+          ],
+          "direction": "E",
+          "finding": "finding-16-149"
+        },
+        {
+          "map": "fresh-ice-large-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-02.map",
+          "x": 49,
+          "y": 9,
+          "neighbour": [
+            50,
+            9
+          ],
+          "direction": "E",
+          "finding": "finding-17-19"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "icebase.blk/icesub0.blk",
+      "direction": "E",
+      "tiles": [
+        22,
+        0
+      ],
+      "count": 131,
+      "samples": [
+        {
+          "map": "fresh-ice-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-01.map",
+          "x": 20,
+          "y": 29,
+          "neighbour": [
+            21,
+            29
+          ],
+          "direction": "E",
+          "finding": "finding-16-132"
+        },
+        {
+          "map": "fresh-ice-large-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-02.map",
+          "x": 46,
+          "y": 6,
+          "neighbour": [
+            47,
+            6
+          ],
+          "direction": "E",
+          "finding": "finding-17-5"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "icebase.blk/icesub0.blk",
+      "direction": "E",
+      "tiles": [
+        4,
+        42
+      ],
+      "count": 110,
+      "samples": [
+        {
+          "map": "fresh-ice-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-01.map",
+          "x": 71,
+          "y": 15,
+          "neighbour": [
+            72,
+            15
+          ],
+          "direction": "E",
+          "finding": "finding-16-7"
+        },
+        {
+          "map": "fresh-ice-large-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-02.map",
+          "x": 45,
+          "y": 36,
+          "neighbour": [
+            46,
+            36
+          ],
+          "direction": "E",
+          "finding": "finding-17-119"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "icebase.blk/icesub0.blk",
+      "direction": "S",
+      "tiles": [
+        4,
+        42
+      ],
+      "count": 110,
+      "samples": [
+        {
+          "map": "fresh-ice-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-01.map",
+          "x": 1,
+          "y": 20,
+          "neighbour": [
+            1,
+            21
+          ],
+          "direction": "S",
+          "finding": "finding-16-48"
+        },
+        {
+          "map": "fresh-ice-large-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-02.map",
+          "x": 45,
+          "y": 36,
+          "neighbour": [
+            45,
+            37
+          ],
+          "direction": "S",
+          "finding": "finding-17-120"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "icebase.blk/icesub0.blk",
+      "direction": "S",
+      "tiles": [
+        111,
+        148
+      ],
+      "count": 110,
+      "samples": [
+        {
+          "map": "fresh-ice-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-01.map",
+          "x": 17,
+          "y": 26,
+          "neighbour": [
+            17,
+            27
+          ],
+          "direction": "S",
+          "finding": "finding-16-100"
+        },
+        {
+          "map": "fresh-ice-large-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-02.map",
+          "x": 32,
+          "y": 57,
+          "neighbour": [
+            32,
+            58
+          ],
+          "direction": "S"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "icebase.blk/icesub0.blk",
+      "direction": "S",
+      "tiles": [
+        25,
+        17
+      ],
+      "count": 105,
+      "samples": [
+        {
+          "map": "fresh-ice-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-01.map",
+          "x": 17,
+          "y": 29,
+          "neighbour": [
+            17,
+            30
+          ],
+          "direction": "S",
+          "finding": "finding-16-131"
+        },
+        {
+          "map": "fresh-ice-large-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-02.map",
+          "x": 50,
+          "y": 44,
+          "neighbour": [
+            50,
+            45
+          ],
+          "direction": "S",
+          "finding": "finding-17-170"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "icebase.blk/icesub0.blk",
+      "direction": "S",
+      "tiles": [
+        115,
+        148
+      ],
+      "count": 98,
+      "samples": [
+        {
+          "map": "fresh-ice-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-01.map",
+          "x": 15,
+          "y": 28,
+          "neighbour": [
+            15,
+            29
+          ],
+          "direction": "S",
+          "finding": "finding-16-121"
+        },
+        {
+          "map": "fresh-ice-large-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-02.map",
+          "x": 50,
+          "y": 41,
+          "neighbour": [
+            50,
+            42
+          ],
+          "direction": "S",
+          "finding": "finding-17-146"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "icebase.blk/icesub0.blk",
+      "direction": "S",
+      "tiles": [
+        5,
+        42
+      ],
+      "count": 82,
+      "samples": [
+        {
+          "map": "fresh-ice-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-01.map",
+          "x": 74,
+          "y": 13,
+          "neighbour": [
+            74,
+            14
+          ],
+          "direction": "S",
+          "finding": "finding-16-2"
+        },
+        {
+          "map": "fresh-ice-large-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-ice-large-02.map",
+          "x": 38,
+          "y": 4,
+          "neighbour": [
+            38,
+            5
+          ],
+          "direction": "S",
+          "finding": "finding-17-0"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "junbase.blk/junsub0.blk",
+      "direction": "E",
+      "tiles": [
+        380,
+        326
+      ],
+      "count": 17,
+      "samples": [
+        {
+          "map": "fresh-jungle-large-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-jungle-large-02.map",
+          "x": 38,
+          "y": 21,
+          "neighbour": [
+            39,
+            21
+          ],
+          "direction": "E",
+          "finding": "finding-28-0"
+        },
+        {
+          "map": "fresh-jungle-normal-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-jungle-normal-01.map",
+          "x": 1,
+          "y": 14,
+          "neighbour": [
+            2,
+            14
+          ],
+          "direction": "E",
+          "finding": "finding-30-1"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "junbase.blk/junsub0.blk",
+      "direction": "S",
+      "tiles": [
+        243,
+        326
+      ],
+      "count": 10,
+      "samples": [
+        {
+          "map": "fresh-jungle-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-jungle-large-01.map",
+          "x": 10,
+          "y": 25,
+          "neighbour": [
+            10,
+            26
+          ],
+          "direction": "S",
+          "finding": "finding-27-2"
+        },
+        {
+          "map": "fresh-jungle-large-03.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-jungle-large-03.map",
+          "x": 75,
+          "y": 12,
+          "neighbour": [
+            75,
+            13
+          ],
+          "direction": "S",
+          "finding": "finding-29-1"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "junbase.blk/junsub0.blk",
+      "direction": "E",
+      "tiles": [
+        382,
+        326
+      ],
+      "count": 9,
+      "samples": [
+        {
+          "map": "fresh-jungle-normal-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-jungle-normal-01.map",
+          "x": 1,
+          "y": 20,
+          "neighbour": [
+            2,
+            20
+          ],
+          "direction": "E",
+          "finding": "finding-30-3"
+        },
+        {
+          "map": "fresh-jungle-small-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-jungle-small-01.map",
+          "x": 12,
+          "y": 9,
+          "neighbour": [
+            13,
+            9
+          ],
+          "direction": "E",
+          "finding": "finding-33-1"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "junbase.blk/junsub0.blk",
+      "direction": "E",
+      "tiles": [
+        380,
+        346
+      ],
+      "count": 8,
+      "samples": [
+        {
+          "map": "fresh-jungle-xl-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-jungle-xl-01.map",
+          "x": 19,
+          "y": 37,
+          "neighbour": [
+            20,
+            37
+          ],
+          "direction": "E",
+          "finding": "finding-35-44"
+        },
+        {
+          "map": "fresh-jungle-xl-03.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-jungle-xl-03.map",
+          "x": 88,
+          "y": 46,
+          "neighbour": [
+            89,
+            46
+          ],
+          "direction": "E",
+          "finding": "finding-37-23"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "junbase.blk/junsub0.blk",
+      "direction": "S",
+      "tiles": [
+        242,
+        326
+      ],
+      "count": 7,
+      "samples": [
+        {
+          "map": "fresh-jungle-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-jungle-large-01.map",
+          "x": 11,
+          "y": 6,
+          "neighbour": [
+            11,
+            7
+          ],
+          "direction": "S",
+          "finding": "finding-27-0"
+        },
+        {
+          "map": "fresh-jungle-large-03.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-jungle-large-03.map",
+          "x": 89,
+          "y": 19,
+          "neighbour": [
+            89,
+            20
+          ],
+          "direction": "S",
+          "finding": "finding-29-2"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "junbase.blk/junsub0.blk",
+      "direction": "E",
+      "tiles": [
+        382,
+        346
+      ],
+      "count": 6,
+      "samples": [
+        {
+          "map": "fresh-jungle-xl-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-jungle-xl-01.map",
+          "x": 148,
+          "y": 30,
+          "neighbour": [
+            149,
+            30
+          ],
+          "direction": "E",
+          "finding": "finding-35-35"
+        },
+        {
+          "map": "jungle-branching_woods.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\jungle-branching_woods.map",
+          "x": 44,
+          "y": 25,
+          "neighbour": [
+            45,
+            25
+          ],
+          "direction": "E",
+          "finding": "finding-44-19"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "junbase.blk/junsub0.blk",
+      "direction": "S",
+      "tiles": [
+        242,
+        346
+      ],
+      "count": 6,
+      "samples": [
+        {
+          "map": "fresh-jungle-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-jungle-large-01.map",
+          "x": 13,
+          "y": 43,
+          "neighbour": [
+            13,
+            44
+          ],
+          "direction": "S",
+          "finding": "finding-27-5"
+        },
+        {
+          "map": "fresh-jungle-large-03.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-jungle-large-03.map",
+          "x": 86,
+          "y": 7,
+          "neighbour": [
+            86,
+            8
+          ],
+          "direction": "S",
+          "finding": "finding-29-0"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "junbase.blk/junsub0.blk",
+      "direction": "S",
+      "tiles": [
+        243,
+        346
+      ],
+      "count": 1,
+      "samples": [
+        {
+          "map": "fresh-jungle-large-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-jungle-large-01.map",
+          "x": 6,
+          "y": 62,
+          "neighbour": [
+            6,
+            63
+          ],
+          "direction": "S",
+          "finding": "finding-27-12"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "junbase.blk/junsub1.blk",
+      "direction": "S",
+      "tiles": [
+        275,
+        292
+      ],
+      "count": 91,
+      "samples": [
+        {
+          "map": "beach-branching_woods.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-branching_woods.map",
+          "x": 82,
+          "y": 29,
+          "neighbour": [
+            82,
+            30
+          ],
+          "direction": "S",
+          "finding": "finding-0-4"
+        },
+        {
+          "map": "beach-broken_woods.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-broken_woods.map",
+          "x": 82,
+          "y": 23,
+          "neighbour": [
+            82,
+            24
+          ],
+          "direction": "S",
+          "finding": "finding-1-10"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "junbase.blk/junsub1.blk",
+      "direction": "S",
+      "tiles": [
+        292,
+        292
+      ],
+      "count": 80,
+      "samples": [
+        {
+          "map": "beach-branching_woods.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-branching_woods.map",
+          "x": 94,
+          "y": 4,
+          "neighbour": [
+            94,
+            5
+          ],
+          "direction": "S",
+          "finding": "finding-0-0"
+        },
+        {
+          "map": "beach-broken_woods.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-broken_woods.map",
+          "x": 88,
+          "y": 11,
+          "neighbour": [
+            88,
+            12
+          ],
+          "direction": "S",
+          "finding": "finding-1-6"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "junbase.blk/junsub1.blk",
+      "direction": "E",
+      "tiles": [
+        252,
+        277
+      ],
+      "count": 33,
+      "samples": [
+        {
+          "map": "beach-branching_woods.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-branching_woods.map",
+          "x": 83,
+          "y": 28,
+          "neighbour": [
+            84,
+            28
+          ],
+          "direction": "E",
+          "finding": "finding-0-3"
+        },
+        {
+          "map": "beach-broken_woods.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-broken_woods.map",
+          "x": 77,
+          "y": 28,
+          "neighbour": [
+            78,
+            28
+          ],
+          "direction": "E",
+          "finding": "finding-1-12"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "junbase.blk/junsub1.blk",
+      "direction": "E",
+      "tiles": [
+        335,
+        277
+      ],
+      "count": 21,
+      "samples": [
+        {
+          "map": "beach-forest_bank.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-forest_bank.map",
+          "x": 92,
+          "y": 40,
+          "neighbour": [
+            93,
+            40
+          ],
+          "direction": "E",
+          "finding": "finding-2-17"
+        },
+        {
+          "map": "beach-forest_heartland.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-forest_heartland.map",
+          "x": 87,
+          "y": 17,
+          "neighbour": [
+            88,
+            17
+          ],
+          "direction": "E",
+          "finding": "finding-4-2"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "junbase.blk/junsub1.blk",
+      "direction": "E",
+      "tiles": [
+        362,
+        364
+      ],
+      "count": 12,
+      "samples": [
+        {
+          "map": "beach-broken_woods.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-broken_woods.map",
+          "x": 46,
+          "y": 6,
+          "neighbour": [
+            47,
+            6
+          ],
+          "direction": "E",
+          "finding": "finding-1-1"
+        },
+        {
+          "map": "beach-forest_bank.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-forest_bank.map",
+          "x": 58,
+          "y": 4,
+          "neighbour": [
+            59,
+            4
+          ],
+          "direction": "E",
+          "finding": "finding-2-0"
+        }
+      ],
+      "status": "confirmed_duplicate_bank",
+      "notes": "Both neighbouring tiles draw an east bank, leaving a pointed extra water pocket on the land side. Repaired by matching the finished neighbours and admitting plain dry ground beside a complete water-side bank.",
+      "finalBatchOccurrences": 0
+    },
+    {
+      "atlas": "junbase.blk/junsub1.blk",
+      "direction": "E",
+      "tiles": [
+        384,
+        382
+      ],
+      "count": 12,
+      "samples": [
+        {
+          "map": "beach-broken_woods.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-broken_woods.map",
+          "x": 46,
+          "y": 7,
+          "neighbour": [
+            47,
+            7
+          ],
+          "direction": "E",
+          "finding": "finding-1-2"
+        },
+        {
+          "map": "beach-forest_bank.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-forest_bank.map",
+          "x": 58,
+          "y": 5,
+          "neighbour": [
+            59,
+            5
+          ],
+          "direction": "E",
+          "finding": "finding-2-1"
+        }
+      ],
+      "status": "confirmed_duplicate_bank",
+      "notes": "Both neighbouring tiles draw an east bank, leaving a pointed extra water pocket on the land side. Repaired by matching the finished neighbours and admitting plain dry ground beside a complete water-side bank.",
+      "finalBatchOccurrences": 0
+    },
+    {
+      "atlas": "junbase.blk/junsub1.blk",
+      "direction": "E",
+      "tiles": [
+        252,
+        276
+      ],
+      "count": 8,
+      "samples": [
+        {
+          "map": "beach-broken_woods.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-broken_woods.map",
+          "x": 93,
+          "y": 0,
+          "neighbour": [
+            94,
+            0
+          ],
+          "direction": "E",
+          "finding": "finding-1-0"
+        },
+        {
+          "map": "beach-forest_clearings.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-forest_clearings.map",
+          "x": 3,
+          "y": 60,
+          "neighbour": [
+            4,
+            60
+          ],
+          "direction": "E",
+          "finding": "finding-3-4"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    },
+    {
+      "atlas": "junbase.blk/junsub1.blk",
+      "direction": "S",
+      "tiles": [
+        382,
+        361
+      ],
+      "count": 7,
+      "samples": [
+        {
+          "map": "fresh-beach-normal-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-beach-normal-01.map",
+          "x": 38,
+          "y": 54,
+          "neighbour": [
+            38,
+            55
+          ],
+          "direction": "S",
+          "finding": "finding-8-3"
+        },
+        {
+          "map": "fresh-beach-normal-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-beach-normal-02.map",
+          "x": 33,
+          "y": 36,
+          "neighbour": [
+            33,
+            37
+          ],
+          "direction": "S",
+          "finding": "finding-9-12"
+        }
+      ],
+      "status": "confirmed_duplicate_bank",
+      "notes": "Both neighbouring tiles draw an east bank, leaving a pointed extra water pocket on the land side. Repaired by matching the finished neighbours and admitting plain dry ground beside a complete water-side bank.",
+      "finalBatchOccurrences": 0
+    },
+    {
+      "atlas": "junbase.blk/junsub1.blk",
+      "direction": "S",
+      "tiles": [
+        384,
+        341
+      ],
+      "count": 7,
+      "samples": [
+        {
+          "map": "beach-broken_woods.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-broken_woods.map",
+          "x": 46,
+          "y": 7,
+          "neighbour": [
+            46,
+            8
+          ],
+          "direction": "S",
+          "finding": "finding-1-3"
+        },
+        {
+          "map": "beach-forest_bank.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-forest_bank.map",
+          "x": 60,
+          "y": 12,
+          "neighbour": [
+            60,
+            13
+          ],
+          "direction": "S",
+          "finding": "finding-2-9"
+        }
+      ],
+      "status": "confirmed_duplicate_bank",
+      "notes": "Both neighbouring tiles draw an east bank, leaving a pointed extra water pocket on the land side. Repaired by matching the finished neighbours and admitting plain dry ground beside a complete water-side bank.",
+      "finalBatchOccurrences": 0
+    },
+    {
+      "atlas": "junbase.blk/junsub1.blk",
+      "direction": "E",
+      "tiles": [
+        362,
+        382
+      ],
+      "count": 6,
+      "samples": [
+        {
+          "map": "fresh-beach-large-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-beach-large-02.map",
+          "x": 15,
+          "y": 77,
+          "neighbour": [
+            16,
+            77
+          ],
+          "direction": "E",
+          "finding": "finding-7-7"
+        },
+        {
+          "map": "fresh-beach-normal-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-beach-normal-01.map",
+          "x": 37,
+          "y": 54,
+          "neighbour": [
+            38,
+            54
+          ],
+          "direction": "E",
+          "finding": "finding-8-2"
+        }
+      ],
+      "status": "confirmed_duplicate_bank",
+      "notes": "Both neighbouring tiles draw an east bank, leaving a pointed extra water pocket on the land side. Repaired by matching the finished neighbours and admitting plain dry ground beside a complete water-side bank.",
+      "finalBatchOccurrences": 0
+    },
+    {
+      "atlas": "junbase.blk/junsub1.blk",
+      "direction": "E",
+      "tiles": [
+        384,
+        364
+      ],
+      "count": 6,
+      "samples": [
+        {
+          "map": "fresh-beach-normal-01.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-beach-normal-01.map",
+          "x": 37,
+          "y": 53,
+          "neighbour": [
+            38,
+            53
+          ],
+          "direction": "E",
+          "finding": "finding-8-0"
+        },
+        {
+          "map": "fresh-beach-normal-02.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\fresh-beach-normal-02.map",
+          "x": 33,
+          "y": 34,
+          "neighbour": [
+            34,
+            34
+          ],
+          "direction": "E",
+          "finding": "finding-9-9"
+        }
+      ],
+      "status": "confirmed_duplicate_bank",
+      "notes": "Both neighbouring tiles draw an east bank, leaving a pointed extra water pocket on the land side. Repaired by matching the finished neighbours and admitting plain dry ground beside a complete water-side bank.",
+      "finalBatchOccurrences": 0
+    },
+    {
+      "atlas": "junbase.blk/junsub1.blk",
+      "direction": "S",
+      "tiles": [
+        275,
+        277
+      ],
+      "count": 6,
+      "samples": [
+        {
+          "map": "beach-forest_bank.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-forest_bank.map",
+          "x": 85,
+          "y": 47,
+          "neighbour": [
+            85,
+            48
+          ],
+          "direction": "S",
+          "finding": "finding-2-24"
+        },
+        {
+          "map": "beach-forest_heartland.map",
+          "mapPath": "D:\\Projects\\openfodder\\MapDumps\\TerrainComposition\\Final\\beach-forest_heartland.map",
+          "x": 85,
+          "y": 19,
+          "neighbour": [
+            85,
+            20
+          ],
+          "direction": "S",
+          "finding": "finding-4-4"
+        }
+      ],
+      "status": "no_defect_identified_in_samples",
+      "notes": "Sampled joins appear continuous at native scale. Atlas texture or mixed shoreline pixels account for the edge mismatch; retain the warning for unreviewed occurrences."
+    }
+  ],
+  "policy": "These reviews do not suppress audit warnings or certify all occurrences.",
+  "finalBatch": {
+    "maps": 50,
+    "confirmedDuplicateBankGroupsRemaining": 0,
+    "reviewWarnings": 7356,
+    "reviewedGroupSamples": 63,
+    "policy": "Representative samples only; warnings remain enabled for unreviewed occurrences."
+  }
+}

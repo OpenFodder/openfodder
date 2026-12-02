@@ -1,0 +1,1118 @@
+{
+  "schema": "composition_scenes_2026_09_28",
+  "method": "36 fixed requests through the real executable; final saved tiles checked against metadata and original HIT/BHT",
+  "summary": {
+    "maps": 36,
+    "liveValid": 36,
+    "meanMs": 1015,
+    "medianMs": 872.5,
+    "maxMs": 2075,
+    "maxAttempts": 2,
+    "fencesPlanned": 3,
+    "fencesCommitted": 3,
+    "groundPatches": 121,
+    "visibleForecourts": 41,
+    "routePatches": 17,
+    "shelters": 79
+  },
+  "timingScope": "Native generation including rejected attempts; excludes process startup, metadata packaging and PNG rendering.",
+  "visualScope": "Same six requested seeds compared with CompositionReview plus a 36-map gallery; this is not proof of visual parity with shipped levels.",
+  "contracts": {
+    "Jit": {
+      "mapgen_bird_contracts": 28,
+      "mapgen_ground_scene_contracts": 40,
+      "mapgen_mission_contracts": 34,
+      "mapgen_scene_forest_contracts": 23,
+      "mapgen_settlement_contracts": 22,
+      "mapgen_settlement_detail_contracts": 18,
+      "mapgen_settlement_scene_contracts": 12,
+      "mapgen_terrain_scene_contracts": 22,
+      "mapgen_visual_composition_contracts": 67
+    },
+    "Interpreter": {
+      "mapgen_bird_contracts": 28,
+      "mapgen_ground_scene_contracts": 40,
+      "mapgen_mission_contracts": 34,
+      "mapgen_scene_forest_contracts": 23,
+      "mapgen_settlement_contracts": 22,
+      "mapgen_settlement_detail_contracts": 18,
+      "mapgen_settlement_scene_contracts": 12,
+      "mapgen_terrain_scene_contracts": 22,
+      "mapgen_visual_composition_contracts": 67
+    }
+  },
+  "nativeRuntimeParity": true,
+  "cases": [
+    {
+      "name": "fresh-jungle-small-01",
+      "profile": "grammar_jungle",
+      "size": "small",
+      "seed": 30987741,
+      "selectedSeed": 1885034097,
+      "liveValid": true,
+      "buildings": 3,
+      "requiredGap": 12,
+      "minimumGap": 16.0,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 1,
+      "forecourts": 1,
+      "routePatches": 0,
+      "shelters": 2,
+      "forestSizeClasses": [
+        0,
+        2
+      ],
+      "attempts": 2,
+      "ms": 623,
+      "hashes": {
+        ".map": "33c892b1e2d315b11fb0bb53148e7c5e95f53bf89a3d3f2bcb218ab03db220dc",
+        ".spt": "50ca5228119ea1d3922db1843e8786ec0758ec897f11495f97eb34dee9be8a66"
+      }
+    },
+    {
+      "name": "fresh-jungle-small-02",
+      "profile": "grammar_jungle",
+      "size": "small",
+      "seed": 1528041092,
+      "selectedSeed": 1528041092,
+      "liveValid": true,
+      "buildings": 3,
+      "requiredGap": 12,
+      "minimumGap": 16.28,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 0,
+      "forecourts": 0,
+      "routePatches": 0,
+      "shelters": 0,
+      "forestSizeClasses": [],
+      "attempts": 1,
+      "ms": 549,
+      "hashes": {
+        ".map": "e0a9b505804f86ed941c51aca4030beb42707ee5c7e68ff4b56a9210f1e84958",
+        ".spt": "1e859c1ff3d2acf27a1291f9ad7f421334a55e4980f362788af23639b5a25ace"
+      }
+    },
+    {
+      "name": "fresh-jungle-small-03",
+      "profile": "grammar_jungle",
+      "size": "small",
+      "seed": 3920882965,
+      "selectedSeed": 3920882965,
+      "liveValid": true,
+      "buildings": 2,
+      "requiredGap": 12,
+      "minimumGap": 27.0,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 0,
+      "forecourts": 0,
+      "routePatches": 0,
+      "shelters": 1,
+      "forestSizeClasses": [
+        0,
+        2
+      ],
+      "attempts": 1,
+      "ms": 511,
+      "hashes": {
+        ".map": "3741c8a0155a3dcb9083fa6d1aa1ff3375112cd5c680aed2f28f1a18ae5ac8d3",
+        ".spt": "a0aba77c50351e85d24450088b561c9cf69382459228db8f95bff34058b08c2e"
+      }
+    },
+    {
+      "name": "fresh-jungle-normal-01",
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "seed": 23844026,
+      "selectedSeed": 23844026,
+      "liveValid": true,
+      "buildings": 5,
+      "requiredGap": 12,
+      "minimumGap": 15.13,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 2,
+      "forecourts": 1,
+      "routePatches": 0,
+      "shelters": 2,
+      "forestSizeClasses": [
+        0,
+        2
+      ],
+      "attempts": 1,
+      "ms": 636,
+      "hashes": {
+        ".map": "7f10054f7ddebc94f187a1268b02c9823a7cd04b50c2f0369eb0dd3ec2aa8a33",
+        ".spt": "f59300a8b2122fcdc731144d89b7d46bf0462b3abbdab9c19365279236b18337"
+      }
+    },
+    {
+      "name": "fresh-jungle-normal-02",
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "seed": 3355952221,
+      "selectedSeed": 3355952221,
+      "liveValid": true,
+      "buildings": 3,
+      "requiredGap": 12,
+      "minimumGap": 16.0,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 1,
+      "forecourts": 0,
+      "routePatches": 1,
+      "shelters": 1,
+      "forestSizeClasses": [
+        0,
+        2
+      ],
+      "attempts": 1,
+      "ms": 660,
+      "hashes": {
+        ".map": "11b392a79941284f30d3dfb13bb721cafa2665af2b215a7904c8894c367da7dc",
+        ".spt": "84c6c56805e9a24b36d211886cf7b8308a9f898ddd096a45dd747cd099d8d3c6"
+      }
+    },
+    {
+      "name": "fresh-jungle-normal-03",
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "seed": 3797170047,
+      "selectedSeed": 3797170047,
+      "liveValid": true,
+      "buildings": 4,
+      "requiredGap": 12,
+      "minimumGap": 15.0,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 0,
+      "forecourts": 0,
+      "routePatches": 0,
+      "shelters": 2,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 635,
+      "hashes": {
+        ".map": "e363313d939334d8f7fc7a95fc30fe75ecfc482fa19411c45b0fcb915262f707",
+        ".spt": "7d2a2130f17fd6c70e59ba9c986536fc55bedefea838016fa531247d4fc5257e"
+      }
+    },
+    {
+      "name": "fresh-jungle-large-01",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 3715777927,
+      "selectedSeed": 3715777927,
+      "liveValid": true,
+      "buildings": 6,
+      "requiredGap": 17,
+      "minimumGap": 17.26,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 5,
+      "forecourts": 2,
+      "routePatches": 1,
+      "shelters": 5,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 932,
+      "hashes": {
+        ".map": "e5869cfca6b81ac6ffa5e54855eca51944fc8e332a8809974667d6fba64d10ea",
+        ".spt": "cb9baec44135cedeece3161ff933b2564f2d0284e25e7d3145972379a8d83333"
+      }
+    },
+    {
+      "name": "fresh-jungle-large-02",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 716721551,
+      "selectedSeed": 716721551,
+      "liveValid": true,
+      "buildings": 5,
+      "requiredGap": 17,
+      "minimumGap": 17.46,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 5,
+      "forecourts": 3,
+      "routePatches": 0,
+      "shelters": 1,
+      "forestSizeClasses": [
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 1055,
+      "hashes": {
+        ".map": "9dfc708ede991dbbd45820055541af454a33f0468d20faf661d888a9cb0d1e89",
+        ".spt": "f7a937168caac6b738d0048fed517936de933393144160d3ab9ea6f6663ff523"
+      }
+    },
+    {
+      "name": "fresh-jungle-large-03",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 2859815426,
+      "selectedSeed": 2859815426,
+      "liveValid": true,
+      "buildings": 4,
+      "requiredGap": 12,
+      "minimumGap": 15.03,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 5,
+      "forecourts": 3,
+      "routePatches": 1,
+      "shelters": 3,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 1180,
+      "hashes": {
+        ".map": "34ce888d682c39ba2c0f897360cd016e0f4d14dc11b09b25a0e05e6173bb6fc7",
+        ".spt": "299eb600eee6306310aef2f8695d43d441dd6b629d79174a4b039b06737f0c21"
+      }
+    },
+    {
+      "name": "fresh-jungle-xl-01",
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "seed": 1073379199,
+      "selectedSeed": 1073379199,
+      "liveValid": true,
+      "buildings": 7,
+      "requiredGap": 15,
+      "minimumGap": 23.0,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 8,
+      "forecourts": 5,
+      "routePatches": 1,
+      "shelters": 5,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 1459,
+      "hashes": {
+        ".map": "f39e8c83ea6cd0c0d5c5d8496f0eb6c3a69e32862b37682d0f1e40d33df3205f",
+        ".spt": "1a747a15a8809be2561f7ae2724bd3f2899869ff1a0c978b238c5034e8aaa7fb"
+      }
+    },
+    {
+      "name": "fresh-jungle-xl-02",
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "seed": 2299416674,
+      "selectedSeed": 2299416674,
+      "liveValid": true,
+      "buildings": 5,
+      "requiredGap": 15,
+      "minimumGap": 19.42,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 8,
+      "forecourts": 4,
+      "routePatches": 1,
+      "shelters": 4,
+      "forestSizeClasses": [
+        0,
+        2
+      ],
+      "attempts": 1,
+      "ms": 1539,
+      "hashes": {
+        ".map": "f56d7912a75733bfe178a9efbe86de4a3ecb3e0a69223663b82ab082b551784a",
+        ".spt": "5aabfcbc7b6b4e79565846b0c708d2b7e4bae932a1c989bf9037620fb9ad837f"
+      }
+    },
+    {
+      "name": "fresh-jungle-xl-03",
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "seed": 79345978,
+      "selectedSeed": 79345978,
+      "liveValid": true,
+      "buildings": 6,
+      "requiredGap": 15,
+      "minimumGap": 20.12,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 8,
+      "forecourts": 2,
+      "routePatches": 0,
+      "shelters": 4,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 1408,
+      "hashes": {
+        ".map": "9b99ef486e47de2bfa97ceca25bcb08fda466c938b0f3dc86044a9203d327d7e",
+        ".spt": "e764b4026d1fe85d4bfb3e57c3c6078ff73cc63b3e735973ded9c9520c2d5e16"
+      }
+    },
+    {
+      "name": "fresh-ice-small-01",
+      "profile": "grammar_ice",
+      "size": "small",
+      "seed": 1073792075,
+      "selectedSeed": 1073792075,
+      "liveValid": true,
+      "buildings": 2,
+      "requiredGap": 12,
+      "minimumGap": 20.0,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 0,
+      "forecourts": 0,
+      "routePatches": 0,
+      "shelters": 2,
+      "forestSizeClasses": [
+        1
+      ],
+      "attempts": 1,
+      "ms": 589,
+      "hashes": {
+        ".map": "3e74fe0739c95462555fda4afbe55ac769a85d0cc8197e547a643fff77b1deae",
+        ".spt": "45436effc384ca5a32d0634b10fed3257c330089e305968d2fa7cb54ffe75132"
+      }
+    },
+    {
+      "name": "fresh-ice-small-02",
+      "profile": "grammar_ice",
+      "size": "small",
+      "seed": 3548930480,
+      "selectedSeed": 2945908343,
+      "liveValid": true,
+      "buildings": 2,
+      "requiredGap": 12,
+      "minimumGap": 48.01,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 0,
+      "forecourts": 0,
+      "routePatches": 0,
+      "shelters": 0,
+      "forestSizeClasses": [
+        0,
+        2
+      ],
+      "attempts": 2,
+      "ms": 614,
+      "hashes": {
+        ".map": "a9df071fac8f4bf231d4efb9896f55d3ab9fee3122af9dd51061e9427ed27e25",
+        ".spt": "a4794d8dd8d4e7292a3ed008501d578836a25a05e77d522019aa24e57100fb74"
+      }
+    },
+    {
+      "name": "fresh-ice-small-03",
+      "profile": "grammar_ice",
+      "size": "small",
+      "seed": 1394041002,
+      "selectedSeed": 165341513,
+      "liveValid": true,
+      "buildings": 2,
+      "requiredGap": 12,
+      "minimumGap": 13.0,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 0,
+      "forecourts": 0,
+      "routePatches": 0,
+      "shelters": 0,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 2,
+      "ms": 622,
+      "hashes": {
+        ".map": "f7cab87d4ee590110cfcdd6cc7c5013d8fe23085ebda8ea93551ecdac4b90d05",
+        ".spt": "d2dc09800f54937103e84d308dabd723c94deadf3206e98e479aceac59fae171"
+      }
+    },
+    {
+      "name": "fresh-ice-normal-01",
+      "profile": "grammar_ice",
+      "size": "normal",
+      "seed": 4266953674,
+      "selectedSeed": 4266953674,
+      "liveValid": true,
+      "buildings": 3,
+      "requiredGap": 12,
+      "minimumGap": 13.89,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 1,
+      "forecourts": 0,
+      "routePatches": 0,
+      "shelters": 2,
+      "forestSizeClasses": [
+        0,
+        2
+      ],
+      "attempts": 1,
+      "ms": 690,
+      "hashes": {
+        ".map": "ab5ce0fa3fb585a0688d9875a5eca0fdfd1d9e1b7803ba12144e62d9f8a9bb0e",
+        ".spt": "4b1cb73101575cd088a137487cddcd5d026360125ccafd0b8b9a0a889a1572bc"
+      }
+    },
+    {
+      "name": "fresh-ice-normal-02",
+      "profile": "grammar_ice",
+      "size": "normal",
+      "seed": 1342581970,
+      "selectedSeed": 1342581970,
+      "liveValid": true,
+      "buildings": 3,
+      "requiredGap": 12,
+      "minimumGap": 13.89,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 2,
+      "forecourts": 0,
+      "routePatches": 0,
+      "shelters": 2,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 734,
+      "hashes": {
+        ".map": "c1aa127aeea404853947dcf123f8076ace93c52e2e2931e5cf3f25b22089d34f",
+        ".spt": "6d5c81a72a4d74bbabd8f0d563cb06dce76e2ebb45483dfba8d451b68ac93f78"
+      }
+    },
+    {
+      "name": "fresh-ice-normal-03",
+      "profile": "grammar_ice",
+      "size": "normal",
+      "seed": 3253626164,
+      "selectedSeed": 3253626164,
+      "liveValid": true,
+      "buildings": 3,
+      "requiredGap": 12,
+      "minimumGap": 19.65,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 2,
+      "forecourts": 0,
+      "routePatches": 1,
+      "shelters": 2,
+      "forestSizeClasses": [
+        2
+      ],
+      "attempts": 1,
+      "ms": 732,
+      "hashes": {
+        ".map": "e207b4e31e8e38e3b0880181a116168de3e8b235557a591a142d741c3952f16f",
+        ".spt": "c7a24c0a0e1d7b566cb60ed11aba2430f5964292e87a7031ac8f18dc7f994d37"
+      }
+    },
+    {
+      "name": "fresh-ice-large-01",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1788413023,
+      "selectedSeed": 1788413023,
+      "liveValid": true,
+      "buildings": 4,
+      "requiredGap": 17,
+      "minimumGap": 26.57,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 4,
+      "forecourts": 0,
+      "routePatches": 1,
+      "shelters": 1,
+      "forestSizeClasses": [
+        0,
+        2
+      ],
+      "attempts": 1,
+      "ms": 992,
+      "hashes": {
+        ".map": "7dd503ed4e50f3505aa3097ff4504f6dbf4a9040c826ceb57fe358439c3774d6",
+        ".spt": "ed14a86234b3f558f2dcebec88862e71050fd926b79fca44441dec293b165baf"
+      }
+    },
+    {
+      "name": "fresh-ice-large-02",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1543450075,
+      "selectedSeed": 1543450075,
+      "liveValid": true,
+      "buildings": 4,
+      "requiredGap": 14,
+      "minimumGap": 17.69,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 0,
+      "forecourts": 0,
+      "routePatches": 0,
+      "shelters": 1,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 971,
+      "hashes": {
+        ".map": "6fe8147e281e3c1cb63a8b968ca8fcefa020b84c198c0a411ac21bcbbfca4000",
+        ".spt": "fd13396d88a31f5e8c0ca4b5604a93bc58eabbbe6ce2475f04aba45724b7f7ea"
+      }
+    },
+    {
+      "name": "fresh-ice-large-03",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 27633296,
+      "selectedSeed": 27633296,
+      "liveValid": true,
+      "buildings": 4,
+      "requiredGap": 14,
+      "minimumGap": 25.0,
+      "fencesPlanned": 1,
+      "fencesCommitted": 1,
+      "patches": 4,
+      "forecourts": 0,
+      "routePatches": 1,
+      "shelters": 1,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 998,
+      "hashes": {
+        ".map": "88817d96d8b9aced57dcb40d40fa466f65ad518dfc21a5b2f84f684a877503a7",
+        ".spt": "2eda11bf14b1eaab832eabccc84903c68bb89b6625b97bc7ed96ed338a084bd3"
+      }
+    },
+    {
+      "name": "fresh-ice-xl-01",
+      "profile": "grammar_ice",
+      "size": "xl",
+      "seed": 3558423832,
+      "selectedSeed": 3682876845,
+      "liveValid": true,
+      "buildings": 5,
+      "requiredGap": 18,
+      "minimumGap": 28.86,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 8,
+      "forecourts": 0,
+      "routePatches": 4,
+      "shelters": 3,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 2,
+      "ms": 1898,
+      "hashes": {
+        ".map": "b1c62ba280484631d7c6b07b18a2086d09ab2bbc7b29cdb28a906fe3bd8db944",
+        ".spt": "7913725912794018047e7fd517324138b5a325970eb9de89a2f4dc8d6dca4a8e"
+      }
+    },
+    {
+      "name": "fresh-ice-xl-02",
+      "profile": "grammar_ice",
+      "size": "xl",
+      "seed": 1978273689,
+      "selectedSeed": 3583453473,
+      "liveValid": true,
+      "buildings": 5,
+      "requiredGap": 20,
+      "minimumGap": 21.02,
+      "fencesPlanned": 1,
+      "fencesCommitted": 1,
+      "patches": 6,
+      "forecourts": 0,
+      "routePatches": 2,
+      "shelters": 5,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 2,
+      "ms": 1349,
+      "hashes": {
+        ".map": "ca70cc043f8053361a24cc95fd2c1b7ac087b9f86e8c620cfaee8b0b8b36c6a1",
+        ".spt": "571ee3362fe88aa103421edd4e48de237ae433cac5f9b2e5faa802e7ce444a5c"
+      }
+    },
+    {
+      "name": "fresh-ice-xl-03",
+      "profile": "grammar_ice",
+      "size": "xl",
+      "seed": 1533625051,
+      "selectedSeed": 753651707,
+      "liveValid": true,
+      "buildings": 5,
+      "requiredGap": 15,
+      "minimumGap": 19.92,
+      "fencesPlanned": 1,
+      "fencesCommitted": 1,
+      "patches": 5,
+      "forecourts": 0,
+      "routePatches": 1,
+      "shelters": 3,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 2,
+      "ms": 2075,
+      "hashes": {
+        ".map": "0b009e54d7bea67bdf1a807f1f90556dfb4b0468fff31f59bfff2809a6eacf2b",
+        ".spt": "0c66106b4146f9f5a41f54c6c58e243f21f6d2c4074d527dc32c6d512966089e"
+      }
+    },
+    {
+      "name": "fresh-beach-small-01",
+      "profile": "grammar_beach",
+      "size": "small",
+      "seed": 3106485104,
+      "selectedSeed": 3106485104,
+      "liveValid": true,
+      "buildings": 2,
+      "requiredGap": 12,
+      "minimumGap": 30.59,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 0,
+      "forecourts": 0,
+      "routePatches": 0,
+      "shelters": 1,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 813,
+      "hashes": {
+        ".map": "dd57ad866d57d3fddc3dab11c95f665c2612ef99c49fa87d0676d7e59d762f97",
+        ".spt": "001f496d6c27ca44b01b03e3be816bc0dfc96f6ed0f0e4ab4a54ae839d940970"
+      }
+    },
+    {
+      "name": "fresh-beach-small-02",
+      "profile": "grammar_beach",
+      "size": "small",
+      "seed": 4095249228,
+      "selectedSeed": 4095249228,
+      "liveValid": true,
+      "buildings": 2,
+      "requiredGap": 12,
+      "minimumGap": 21.0,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 2,
+      "forecourts": 0,
+      "routePatches": 0,
+      "shelters": 0,
+      "forestSizeClasses": [
+        0
+      ],
+      "attempts": 1,
+      "ms": 742,
+      "hashes": {
+        ".map": "979b6a913187e0cd5ceae1f05e0e84091a2fad3d307c947e14a52151ef4e67f8",
+        ".spt": "6e1d8fe677129f98167881e6b20dab277fb85ae3c66c2e2e6a16eb506fc81960"
+      }
+    },
+    {
+      "name": "fresh-beach-small-03",
+      "profile": "grammar_beach",
+      "size": "small",
+      "seed": 938136145,
+      "selectedSeed": 938136145,
+      "liveValid": true,
+      "buildings": 2,
+      "requiredGap": 12,
+      "minimumGap": 16.97,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 3,
+      "forecourts": 1,
+      "routePatches": 0,
+      "shelters": 0,
+      "forestSizeClasses": [
+        0,
+        2
+      ],
+      "attempts": 1,
+      "ms": 514,
+      "hashes": {
+        ".map": "8ab0179f7bd36e9c1e39fe64a39a7b6afa61b4a04a881e4e71f716c24a20c99d",
+        ".spt": "1080e1f58dc7b3b022be350616a2fe26705a18c2891ec8c6154d272ad3d9f0aa"
+      }
+    },
+    {
+      "name": "fresh-beach-normal-01",
+      "profile": "grammar_beach",
+      "size": "normal",
+      "seed": 1037452398,
+      "selectedSeed": 1037452398,
+      "liveValid": true,
+      "buildings": 4,
+      "requiredGap": 12,
+      "minimumGap": 13.34,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 1,
+      "forecourts": 0,
+      "routePatches": 0,
+      "shelters": 1,
+      "forestSizeClasses": [
+        0,
+        1
+      ],
+      "attempts": 1,
+      "ms": 798,
+      "hashes": {
+        ".map": "38f9577a8fa18592c2b434a8e7574c3b22224cd8461ef648b8e79c943da2a415",
+        ".spt": "331fe4ffeed81730e196a0c78a3d7d80280bf186a626db8fc6073ae38a558ecb"
+      }
+    },
+    {
+      "name": "fresh-beach-normal-02",
+      "profile": "grammar_beach",
+      "size": "normal",
+      "seed": 692715777,
+      "selectedSeed": 692715777,
+      "liveValid": true,
+      "buildings": 4,
+      "requiredGap": 12,
+      "minimumGap": 16.0,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 4,
+      "forecourts": 1,
+      "routePatches": 0,
+      "shelters": 4,
+      "forestSizeClasses": [
+        0,
+        2
+      ],
+      "attempts": 1,
+      "ms": 763,
+      "hashes": {
+        ".map": "4cc950fd44129e3fdcd87169bc80cf08417f4f49637267cd6e4ebd36690f4dd2",
+        ".spt": "48454e080904746d3cbb0cb304058e8de51b0ab05ad609be1d8b7e24e3f63d77"
+      }
+    },
+    {
+      "name": "fresh-beach-normal-03",
+      "profile": "grammar_beach",
+      "size": "normal",
+      "seed": 1800134799,
+      "selectedSeed": 1800134799,
+      "liveValid": true,
+      "buildings": 4,
+      "requiredGap": 13,
+      "minimumGap": 15.0,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 4,
+      "forecourts": 2,
+      "routePatches": 0,
+      "shelters": 3,
+      "forestSizeClasses": [
+        0,
+        2
+      ],
+      "attempts": 1,
+      "ms": 791,
+      "hashes": {
+        ".map": "89d6b295ff67c31118f83fb8d8059ce70d2bc3217432e7fb3287e1faf8714aee",
+        ".spt": "994ff6d66f21510bb44bebd8ccadf98b2d9aabef8838a878f18e89a3c6783c19"
+      }
+    },
+    {
+      "name": "fresh-beach-large-01",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 690406984,
+      "selectedSeed": 690406984,
+      "liveValid": true,
+      "buildings": 5,
+      "requiredGap": 14,
+      "minimumGap": 15.23,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 4,
+      "forecourts": 2,
+      "routePatches": 0,
+      "shelters": 1,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 1026,
+      "hashes": {
+        ".map": "38e184d96e23fecebe1bcd1a5593ca54b0223ad5821e0d87a316d83c0b5239fb",
+        ".spt": "ce3821655c8c7541a6125ebf0e305afab189cd1824af0896eeca401d8e38a99a"
+      }
+    },
+    {
+      "name": "fresh-beach-large-02",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 3865739642,
+      "selectedSeed": 3865739642,
+      "liveValid": true,
+      "buildings": 5,
+      "requiredGap": 12,
+      "minimumGap": 15.0,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 4,
+      "forecourts": 3,
+      "routePatches": 0,
+      "shelters": 4,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 1048,
+      "hashes": {
+        ".map": "53f237749fc9cee22d723d51fd9cce7928eec431ec4eb4415f0dad5de58ca944",
+        ".spt": "fcfca9c64f404410ad6a7b0807888533f3b894e1049776f545fc284d5a938567"
+      }
+    },
+    {
+      "name": "fresh-beach-large-03",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 4222269766,
+      "selectedSeed": 4222269766,
+      "liveValid": true,
+      "buildings": 5,
+      "requiredGap": 14,
+      "minimumGap": 15.03,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 4,
+      "forecourts": 3,
+      "routePatches": 0,
+      "shelters": 2,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 1395,
+      "hashes": {
+        ".map": "eb5230c2b92ea709a0dc524f3fd81370cf6eca8369ff79bc0449604b5db8ad2c",
+        ".spt": "fedb70154bc427c127c9524b89a587628d4b8578e22b6750f4db46a064139da3"
+      }
+    },
+    {
+      "name": "fresh-beach-xl-01",
+      "profile": "grammar_beach",
+      "size": "xl",
+      "seed": 3001405339,
+      "selectedSeed": 3001405339,
+      "liveValid": true,
+      "buildings": 6,
+      "requiredGap": 18,
+      "minimumGap": 20.4,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 8,
+      "forecourts": 4,
+      "routePatches": 1,
+      "shelters": 5,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 1904,
+      "hashes": {
+        ".map": "2dc9afa7e7758b1e19f2e36a107b304e40e7856a31bd2635eff6d09b629775ac",
+        ".spt": "cf7d90acbb96e13f31cc5cb77277a233d01a5efa135f5e7ec1e3a1039f73b1d8"
+      }
+    },
+    {
+      "name": "fresh-beach-xl-02",
+      "profile": "grammar_beach",
+      "size": "xl",
+      "seed": 757389694,
+      "selectedSeed": 757389694,
+      "liveValid": true,
+      "buildings": 6,
+      "requiredGap": 15,
+      "minimumGap": 17.49,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 6,
+      "forecourts": 1,
+      "routePatches": 1,
+      "shelters": 2,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 1631,
+      "hashes": {
+        ".map": "578f45a6d4dfe09a909dd50c5cc4c2b572f3556e94b51d6128049f400361d210",
+        ".spt": "5289db4fca17da1dc34ca78933a86e5c6b1852b9dc8a8aa797bac86860616a45"
+      }
+    },
+    {
+      "name": "fresh-beach-xl-03",
+      "profile": "grammar_beach",
+      "size": "xl",
+      "seed": 2092163407,
+      "selectedSeed": 2092163407,
+      "liveValid": true,
+      "buildings": 6,
+      "requiredGap": 20,
+      "minimumGap": 21.21,
+      "fencesPlanned": 0,
+      "fencesCommitted": 0,
+      "patches": 6,
+      "forecourts": 3,
+      "routePatches": 0,
+      "shelters": 4,
+      "forestSizeClasses": [
+        0,
+        1,
+        2
+      ],
+      "attempts": 1,
+      "ms": 1653,
+      "hashes": {
+        ".map": "b0bdafc39e937618c133b58947a61b969df5cee445423414cbf93f47b615d0f7",
+        ".spt": "92490dab4752397b4c44fa0a9472e2a605ae31f8f6df361eea4b8049d3f677f9"
+      }
+    }
+  ],
+  "runtimeReplays": [
+    {
+      "name": "fresh-jungle-normal-01",
+      "seed": 23844026,
+      "byteIdentical": true
+    },
+    {
+      "name": "fresh-jungle-xl-02",
+      "seed": 2299416674,
+      "byteIdentical": true
+    },
+    {
+      "name": "fresh-ice-normal-01",
+      "seed": 4266953674,
+      "byteIdentical": true
+    },
+    {
+      "name": "fresh-ice-xl-02",
+      "seed": 1978273689,
+      "byteIdentical": true
+    },
+    {
+      "name": "fresh-beach-normal-01",
+      "seed": 1037452398,
+      "byteIdentical": true
+    },
+    {
+      "name": "fresh-beach-xl-02",
+      "seed": 757389694,
+      "byteIdentical": true
+    }
+  ],
+  "legacy": [
+    {
+      "name": "ice-inlets",
+      "terrainByteIdenticalToPrior": true,
+      "runtimeParity": true
+    },
+    {
+      "name": "ice-terrace",
+      "terrainByteIdenticalToPrior": true,
+      "runtimeParity": true
+    },
+    {
+      "name": "jungle-inland-cover-retry",
+      "terrainByteIdenticalToPrior": true,
+      "runtimeParity": true
+    },
+    {
+      "name": "jungle-lake-compound-retry",
+      "terrainByteIdenticalToPrior": true,
+      "runtimeParity": true
+    },
+    {
+      "name": "named-ice-maze",
+      "terrainByteIdenticalToPrior": true,
+      "runtimeParity": true
+    },
+    {
+      "name": "named-ice-skidoo",
+      "terrainByteIdenticalToPrior": true,
+      "runtimeParity": true
+    }
+  ],
+  "runtimeParityNote": "Equal-sized ice tree branches now use a discovery-order tie-break during pruning. The XL ice replay regression matches byte-for-byte in both runtimes.",
+  "materialChecks": {
+    "nativeChecks": 40,
+    "samplePatches": 26,
+    "HIT_BHT_tileChecks": 4444,
+    "waterOrHazardSubtiles": 0,
+    "iceOuterBorders": "snow"
+  },
+  "gallery": "MapDumps/CompositionScenes/index.html",
+  "sources": {
+    "Run\\Scripts\\MapGen\\Layout\\ForestGeography.js": "bd22aec3f005b756777f2d3ba00a23c61f48f396b02daf4678842e203b8cda14",
+    "Run\\Scripts\\MapGen\\Layout\\SceneForests.js": "5eed9e6718fc03d07c805bcccb2770fc702d4cf6fb93a4311a7b0880db882f50",
+    "Run\\Scripts\\MapGen\\Layout\\GameplayPlan.js": "0c8566b83558c0049e27fed2b3dae4a6b93862f33a32dcc2007a20a690e951d4",
+    "Run\\Scripts\\MapGen\\Layout\\Reservations.js": "6c2cf723b80d2a8d1d735bab89d7945910c2b6ade7afdacd2220429b1afc7b97",
+    "Run\\Scripts\\MapGen\\Layout\\SettlementDetails.js": "392f1e268045445790236b28807f1d27ad63e8c9c95a0f7a82bb8ba0a0a87d79",
+    "Run\\Scripts\\MapGen\\Layout\\SettlementTerrain.js": "b83c44cfbe8c352381561b90b81ad14d59306661a64d68e168a6de9640dc818b",
+    "Run\\Scripts\\MapGen\\Terrain\\GroundScenes.js": "4b743e8dfe8438233fe74802264084ca2c430e0292cc35eca26da4879745ad7f",
+    "Run\\Scripts\\MapGen\\Integration\\Materialization.js": "1964874a9338440c2b37747212a9812a8ed5d5378d298ab4e3d9c79910ca4275",
+    "Run\\Scripts\\MapGen\\Integration\\Metadata.js": "653ae0a5725b6a019d293e91418aae1f3bc101278ebab433df716553b42d7f9f",
+    "Run\\Scripts\\MapGen\\Integration\\CampaignSprites.js": "e4c6771be36aabd257fcfaf0b39efd4a671b8e9e4d15e805d548dc2a91ea6484",
+    "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceCharTerrainTreeFragments.js": "bc4aad95d23816f3763ca31e19888937e6e13e0c8b0178b9f5b78d88f66890cb"
+  }
+}

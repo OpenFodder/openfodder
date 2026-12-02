@@ -1,0 +1,1422 @@
+{
+  "scope": "Follow-up to BiomeVariety-2026-09-17: beach body diversity, regional tributary route/crossing guards, building approach field mask.",
+  "timingIncludes": "Native generation plus rejected attempts; excludes process startup and PNG rendering. One sample per request, not a controlled speed comparison.",
+  "cases": [
+    {
+      "name": "ice-small-01",
+      "seed": 3781979309,
+      "profile": "grammar_ice",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        41,
+        60
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 3,
+      "elapsedMs": 496
+    },
+    {
+      "name": "ice-small-02",
+      "seed": 1323130704,
+      "profile": "grammar_ice",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        34
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 2,
+      "elapsedMs": 628
+    },
+    {
+      "name": "ice-small-03",
+      "seed": 3729158364,
+      "profile": "grammar_ice",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        41,
+        60
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 468
+    },
+    {
+      "name": "ice-small-04",
+      "seed": 661786820,
+      "profile": "grammar_ice",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        34,
+        72
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 462
+    },
+    {
+      "name": "ice-small-05",
+      "seed": 2653636711,
+      "profile": "grammar_ice",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        34,
+        72
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 455
+    },
+    {
+      "name": "ice-normal-01",
+      "seed": 216666622,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        76,
+        53
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 612
+    },
+    {
+      "name": "ice-normal-02",
+      "seed": 4286839034,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        76,
+        53
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 584
+    },
+    {
+      "name": "ice-normal-03",
+      "seed": 2605592368,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        53,
+        76
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 601
+    },
+    {
+      "name": "ice-normal-04",
+      "seed": 3933242044,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        63,
+        64
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 2,
+      "elapsedMs": 913
+    },
+    {
+      "name": "ice-normal-05",
+      "seed": 1852032700,
+      "profile": "grammar_ice",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        76,
+        53
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 613
+    },
+    {
+      "name": "ice-large-01",
+      "seed": 1512171373,
+      "profile": "grammar_ice",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        100,
+        69
+      ],
+      "composition": "",
+      "regions": 5,
+      "attempts": 2,
+      "elapsedMs": 829
+    },
+    {
+      "name": "ice-large-02",
+      "seed": 3526150462,
+      "profile": "grammar_ice",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        69,
+        100
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 946
+    },
+    {
+      "name": "ice-large-03",
+      "seed": 3451058124,
+      "profile": "grammar_ice",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        120,
+        58
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 841
+    },
+    {
+      "name": "ice-large-04",
+      "seed": 2698765644,
+      "profile": "grammar_ice",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        120,
+        58
+      ],
+      "composition": "",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 854
+    },
+    {
+      "name": "ice-large-05",
+      "seed": 1397205204,
+      "profile": "grammar_ice",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        57,
+        121
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 845
+    },
+    {
+      "name": "ice-xl-01",
+      "seed": 2831541451,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        134
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 2,
+      "elapsedMs": 1749
+    },
+    {
+      "name": "ice-xl-02",
+      "seed": 673183141,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        133,
+        92
+      ],
+      "composition": "",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 1150
+    },
+    {
+      "name": "ice-xl-03",
+      "seed": 1538070937,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        134
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 1140
+    },
+    {
+      "name": "ice-xl-04",
+      "seed": 3553969637,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        133,
+        92
+      ],
+      "composition": "",
+      "regions": 0,
+      "attempts": 1,
+      "elapsedMs": 1707
+    },
+    {
+      "name": "ice-xl-05",
+      "seed": 3171100065,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        111,
+        111
+      ],
+      "composition": "",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 1148
+    },
+    {
+      "name": "beach-small-01",
+      "seed": 470567748,
+      "profile": "grammar_beach",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        34
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 566
+    },
+    {
+      "name": "beach-small-02",
+      "seed": 2357226459,
+      "profile": "grammar_beach",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        50,
+        49
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 526
+    },
+    {
+      "name": "beach-small-03",
+      "seed": 2533254829,
+      "profile": "grammar_beach",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        60,
+        41
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 527
+    },
+    {
+      "name": "beach-small-04",
+      "seed": 1586909797,
+      "profile": "grammar_beach",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        34
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 499
+    },
+    {
+      "name": "beach-small-05",
+      "seed": 536101471,
+      "profile": "grammar_beach",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        34
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 2,
+      "elapsedMs": 817
+    },
+    {
+      "name": "beach-normal-01",
+      "seed": 420240133,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        63,
+        64
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 708
+    },
+    {
+      "name": "beach-normal-02",
+      "seed": 935013501,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        44
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 634
+    },
+    {
+      "name": "beach-normal-03",
+      "seed": 817487634,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        44
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 729
+    },
+    {
+      "name": "beach-normal-04",
+      "seed": 3696397822,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        44
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 635
+    },
+    {
+      "name": "beach-normal-05",
+      "seed": 199735025,
+      "profile": "grammar_beach",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        53,
+        76
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 647
+    },
+    {
+      "name": "beach-large-01",
+      "seed": 1444516810,
+      "profile": "grammar_beach",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        83,
+        83
+      ],
+      "composition": "",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 1351
+    },
+    {
+      "name": "beach-large-02",
+      "seed": 3614141510,
+      "profile": "grammar_beach",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        57,
+        121
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 1002
+    },
+    {
+      "name": "beach-large-03",
+      "seed": 782620850,
+      "profile": "grammar_beach",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        57,
+        121
+      ],
+      "composition": "",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 990
+    },
+    {
+      "name": "beach-large-04",
+      "seed": 2863755337,
+      "profile": "grammar_beach",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        83,
+        83
+      ],
+      "composition": "",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 937
+    },
+    {
+      "name": "beach-large-05",
+      "seed": 3667617587,
+      "profile": "grammar_beach",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        83,
+        83
+      ],
+      "composition": "",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 880
+    },
+    {
+      "name": "beach-xl-01",
+      "seed": 2590058120,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        111,
+        111
+      ],
+      "composition": "",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 1436
+    },
+    {
+      "name": "beach-xl-02",
+      "seed": 1243261107,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        160,
+        77
+      ],
+      "composition": "",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 1293
+    },
+    {
+      "name": "beach-xl-03",
+      "seed": 4151782429,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        77,
+        160
+      ],
+      "composition": "",
+      "regions": 6,
+      "attempts": 2,
+      "elapsedMs": 2398
+    },
+    {
+      "name": "beach-xl-04",
+      "seed": 1010684679,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        133,
+        92
+      ],
+      "composition": "",
+      "regions": 5,
+      "attempts": 2,
+      "elapsedMs": 1908
+    },
+    {
+      "name": "beach-xl-05",
+      "seed": 2603102697,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        77,
+        160
+      ],
+      "composition": "",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 1269
+    },
+    {
+      "name": "jungle-small-01",
+      "seed": 2697626231,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        60,
+        41
+      ],
+      "composition": "inland_trails",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 400
+    },
+    {
+      "name": "jungle-small-02",
+      "seed": 3261644373,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        50,
+        49
+      ],
+      "composition": "lake_basin",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 368
+    },
+    {
+      "name": "jungle-small-03",
+      "seed": 2136336644,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        50,
+        49
+      ],
+      "composition": "lake_basin",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 430
+    },
+    {
+      "name": "jungle-small-04",
+      "seed": 2943387658,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        50,
+        49
+      ],
+      "composition": "lake_basin",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 379
+    },
+    {
+      "name": "jungle-small-05",
+      "seed": 1195137274,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        34,
+        72
+      ],
+      "composition": "coastal_woods",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 357
+    },
+    {
+      "name": "jungle-normal-01",
+      "seed": 2388137588,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        44
+      ],
+      "composition": "river_valley",
+      "regions": 3,
+      "attempts": 2,
+      "elapsedMs": 904
+    },
+    {
+      "name": "jungle-normal-02",
+      "seed": 963766813,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        76,
+        53
+      ],
+      "composition": "river_valley",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 556
+    },
+    {
+      "name": "jungle-normal-03",
+      "seed": 2867219987,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        53,
+        76
+      ],
+      "composition": "island_chain",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 602
+    },
+    {
+      "name": "jungle-normal-04",
+      "seed": 2346069788,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        76,
+        53
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 3,
+      "attempts": 2,
+      "elapsedMs": 694
+    },
+    {
+      "name": "jungle-normal-05",
+      "seed": 2124075711,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        63,
+        64
+      ],
+      "composition": "river_fork_cliffs",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 546
+    },
+    {
+      "name": "jungle-large-01",
+      "seed": 4264034148,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        100,
+        69
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 657
+    },
+    {
+      "name": "jungle-large-02",
+      "seed": 2174924186,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        120,
+        58
+      ],
+      "composition": "river_fork_cliffs",
+      "regions": 6,
+      "attempts": 2,
+      "elapsedMs": 1178
+    },
+    {
+      "name": "jungle-large-03",
+      "seed": 278503160,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        83,
+        83
+      ],
+      "composition": "lake_basin",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 650
+    },
+    {
+      "name": "jungle-large-04",
+      "seed": 2386717530,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        120,
+        58
+      ],
+      "composition": "river_fork_cliffs",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 837
+    },
+    {
+      "name": "jungle-large-05",
+      "seed": 672919804,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        69,
+        100
+      ],
+      "composition": "river_valley",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 738
+    },
+    {
+      "name": "jungle-xl-01",
+      "seed": 863898313,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        160,
+        77
+      ],
+      "composition": "lake_basin",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 1064
+    },
+    {
+      "name": "jungle-xl-02",
+      "seed": 554436973,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        111,
+        111
+      ],
+      "composition": "river_valley",
+      "regions": 6,
+      "attempts": 5,
+      "elapsedMs": 2106
+    },
+    {
+      "name": "jungle-xl-03",
+      "seed": 1051199698,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        133,
+        92
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 1093
+    },
+    {
+      "name": "jungle-xl-04",
+      "seed": 2774227065,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        77,
+        160
+      ],
+      "composition": "lake_basin",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 978
+    },
+    {
+      "name": "jungle-xl-05",
+      "seed": 2567296286,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        77,
+        160
+      ],
+      "composition": "island_chain",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 1024
+    }
+  ],
+  "timing": {
+    "accepted": 60,
+    "firstAttemptAccepted": 48,
+    "medianMs": 777.5,
+    "maxMs": 2398,
+    "byBiome": {
+      "grammar_ice": {
+        "cases": 20,
+        "accepted": 20,
+        "firstAttemptAccepted": 15,
+        "medianMs": 835.0,
+        "p95Ms": 1707.0,
+        "maxMs": 1749.0
+      },
+      "grammar_beach": {
+        "cases": 20,
+        "accepted": 20,
+        "firstAttemptAccepted": 17,
+        "medianMs": 848.5,
+        "p95Ms": 1908.0,
+        "maxMs": 2398.0
+      },
+      "grammar_jungle": {
+        "cases": 20,
+        "accepted": 20,
+        "firstAttemptAccepted": 16,
+        "medianMs": 675.5,
+        "p95Ms": 1178.0,
+        "maxMs": 2106.0
+      }
+    }
+  },
+  "beachWater": {
+    "maps": 20,
+    "mapsWithBodies": 16,
+    "mapsWithMultipleBodies": 4,
+    "bodyCount": 20,
+    "minCells": 20,
+    "maxCells": 111,
+    "shapes": {
+      "pond": 10,
+      "channel": 5,
+      "lagoon": 5
+    },
+    "fullTileBankBreaks": 0
+  },
+  "visualAudit": {
+    "review": 3001
+  },
+  "limitations": [
+    "Advisory shoreline joins still require visual review.",
+    "Sandy coast atlas still uses compatible directional contours.",
+    "No accepted tributaries in the 60-map sample; seed 1 normal jungle is a separate native regression requiring an actual branch."
+  ],
+  "backendParity": {
+    "jungle": [
+      {
+        "variant": "inland_trails",
+        "seed": 10,
+        "backendParity": true
+      },
+      {
+        "variant": "lake_basin",
+        "seed": 3,
+        "backendParity": true
+      },
+      {
+        "variant": "river_valley",
+        "seed": 963766813,
+        "backendParity": true
+      },
+      {
+        "variant": "river_fork_cliffs",
+        "seed": 1,
+        "backendParity": true
+      },
+      {
+        "variant": "river_island_chain",
+        "seed": 5,
+        "backendParity": true
+      },
+      {
+        "variant": "coastal_woods",
+        "seed": 1970008043,
+        "backendParity": true
+      },
+      {
+        "variant": "island_chain",
+        "seed": 9,
+        "backendParity": true
+      },
+      {
+        "variant": "forest_labyrinth",
+        "seed": 6,
+        "backendParity": true
+      }
+    ],
+    "biomes": [
+      {
+        "name": "ice-loop",
+        "seed": 3729158364,
+        "profile": "grammar_ice",
+        "size": "small",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "ice-woodland",
+        "seed": 661786820,
+        "profile": "grammar_ice",
+        "size": "small",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "ice-lakes",
+        "seed": 2698765644,
+        "profile": "grammar_ice",
+        "size": "large",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "ice-inlets",
+        "seed": 1538070937,
+        "profile": "grammar_ice",
+        "size": "xl",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "ice-terrace",
+        "seed": 1852032700,
+        "profile": "grammar_ice",
+        "size": "normal",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-small",
+        "seed": 2357226459,
+        "profile": "grammar_beach",
+        "size": "small",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-normal",
+        "seed": 817487634,
+        "profile": "grammar_beach",
+        "size": "normal",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-xl",
+        "seed": 1010684679,
+        "profile": "grammar_beach",
+        "size": "xl",
+        "backendParity": true,
+        "attempts": 2
+      },
+      {
+        "name": "beach-corner-large-a",
+        "seed": 1444516810,
+        "profile": "grammar_beach",
+        "size": "large",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-corner-large-b",
+        "seed": 3667617587,
+        "profile": "grammar_beach",
+        "size": "large",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "beach-corner-xl",
+        "seed": 1243261107,
+        "profile": "grammar_beach",
+        "size": "xl",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "jungle-tributary",
+        "seed": 1,
+        "profile": "grammar_jungle",
+        "size": "normal",
+        "backendParity": true,
+        "attempts": 1
+      },
+      {
+        "name": "named-ice-maze",
+        "seed": 521999100,
+        "profile": "grammar_ice_maze",
+        "size": "small",
+        "backendParity": true,
+        "attempts": 2
+      },
+      {
+        "name": "named-ice-skidoo",
+        "seed": 2422605034,
+        "profile": "grammar_ice_skidoo_jump",
+        "size": "large",
+        "backendParity": true,
+        "attempts": 3
+      }
+    ],
+    "checks": "Both native JS backends; saved map and sprite hashes and retry seed sequences match."
+  },
+  "provenance": [
+    {
+      "name": "ice-small-01",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-small-02",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-small-03",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-small-04",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-small-05",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-normal-01",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-normal-02",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-normal-03",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-normal-04",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-normal-05",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-large-01",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-large-02",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-large-03",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-large-04",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-large-05",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-xl-01",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-xl-02",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-xl-03",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-xl-04",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "ice-xl-05",
+      "source": "MapDumps\\VarietyFollowup\\Review60"
+    },
+    {
+      "name": "beach-small-01",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-small-02",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-small-03",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-small-04",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-small-05",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-normal-01",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-normal-02",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-normal-03",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-normal-04",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-normal-05",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-large-01",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-large-02",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-large-03",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-large-04",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-large-05",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-xl-01",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-xl-02",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-xl-03",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-xl-04",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "beach-xl-05",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-small-01",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-small-02",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-small-03",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-small-04",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-small-05",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-normal-01",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-normal-02",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-normal-03",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-normal-04",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-normal-05",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-large-01",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-large-02",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-large-03",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-large-04",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-large-05",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-xl-01",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-xl-02",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-xl-03",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-xl-04",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    },
+    {
+      "name": "jungle-xl-05",
+      "source": "MapDumps\\VarietyFollowup\\Final40"
+    }
+  ],
+  "optimizationBaseline": "RouteFieldMask-2026-09-17.json"
+}

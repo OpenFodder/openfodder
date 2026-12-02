@@ -1,0 +1,4036 @@
+{
+  "compositions": {
+    "Beach": {
+      "branching_woods": 5,
+      "broken_woods": 6,
+      "coastal_shelf": 4,
+      "forest_bank": 7,
+      "forest_clearings": 8,
+      "forest_heartland": 6,
+      "open_woods": 4
+    },
+    "Ice": {
+      "branching_woods": 7,
+      "broken_woods": 5,
+      "cliff_country": 10,
+      "coastal_shelf": 5,
+      "forest_bank": 2,
+      "forest_clearings": 3,
+      "forest_heartland": 3,
+      "forest_maze": 2,
+      "open_woods": 3
+    },
+    "Jungle": {
+      "branching_woods": 10,
+      "broken_woods": 2,
+      "cliff_country": 4,
+      "forest_bank": 4,
+      "forest_clearings": 8,
+      "forest_heartland": 8,
+      "open_woods": 4
+    }
+  },
+  "coverage": {
+    "after": {
+      "Beach": {
+        "building": {
+          "max": 0.011917,
+          "mean": 0.009053,
+          "min": 0.005844
+        },
+        "cliff": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "decor": {
+          "max": 0.144269,
+          "mean": 0.0615,
+          "min": 0.008943
+        },
+        "land": {
+          "max": 0.728758,
+          "mean": 0.463207,
+          "min": 0.289123
+        },
+        "other": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "tree": {
+          "max": 0.523292,
+          "mean": 0.290087,
+          "min": 0.089461
+        },
+        "unknown": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "water": {
+          "max": 0.443219,
+          "mean": 0.176153,
+          "min": 0.054928
+        }
+      },
+      "Ice": {
+        "building": {
+          "max": 0.008987,
+          "mean": 0.006791,
+          "min": 0.0
+        },
+        "cliff": {
+          "max": 0.093595,
+          "mean": 0.015363,
+          "min": 0.0
+        },
+        "decor": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "land": {
+          "max": 0.812946,
+          "mean": 0.653549,
+          "min": 0.476829
+        },
+        "other": {
+          "max": 0.000497,
+          "mean": 8.7e-05,
+          "min": 0.0
+        },
+        "tree": {
+          "max": 0.413616,
+          "mean": 0.100741,
+          "min": 0.0
+        },
+        "unknown": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "water": {
+          "max": 0.473171,
+          "mean": 0.223469,
+          "min": 0.0
+        }
+      },
+      "Jungle": {
+        "building": {
+          "max": 0.014896,
+          "mean": 0.00986,
+          "min": 0.00487
+        },
+        "cliff": {
+          "max": 0.146341,
+          "mean": 0.016326,
+          "min": 0.0
+        },
+        "decor": {
+          "max": 0.177619,
+          "mean": 0.075313,
+          "min": 0.006176
+        },
+        "land": {
+          "max": 0.7125,
+          "mean": 0.470596,
+          "min": 0.255823
+        },
+        "other": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "tree": {
+          "max": 0.571449,
+          "mean": 0.334243,
+          "min": 0.098958
+        },
+        "unknown": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "water": {
+          "max": 0.307826,
+          "mean": 0.093661,
+          "min": 0.0
+        }
+      }
+    },
+    "before": {
+      "Beach": {
+        "building": {
+          "max": 0.011917,
+          "mean": 0.009053,
+          "min": 0.005844
+        },
+        "cliff": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "decor": {
+          "max": 0.175229,
+          "mean": 0.06117,
+          "min": 0.008943
+        },
+        "land": {
+          "max": 0.679563,
+          "mean": 0.465655,
+          "min": 0.304511
+        },
+        "other": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "tree": {
+          "max": 0.523292,
+          "mean": 0.275428,
+          "min": 0.064086
+        },
+        "unknown": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "water": {
+          "max": 0.443219,
+          "mean": 0.188694,
+          "min": 0.030488
+        }
+      },
+      "Ice": {
+        "building": {
+          "max": 0.008987,
+          "mean": 0.006791,
+          "min": 0.0
+        },
+        "cliff": {
+          "max": 0.093595,
+          "mean": 0.021869,
+          "min": 0.0
+        },
+        "decor": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "land": {
+          "max": 0.850813,
+          "mean": 0.645164,
+          "min": 0.473932
+        },
+        "other": {
+          "max": 0.000813,
+          "mean": 0.000137,
+          "min": 0.0
+        },
+        "tree": {
+          "max": 0.449465,
+          "mean": 0.115326,
+          "min": 0.002874
+        },
+        "unknown": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "water": {
+          "max": 0.468966,
+          "mean": 0.210713,
+          "min": 0.0
+        }
+      },
+      "Jungle": {
+        "building": {
+          "max": 0.014896,
+          "mean": 0.0101,
+          "min": 0.00487
+        },
+        "cliff": {
+          "max": 0.146341,
+          "mean": 0.016326,
+          "min": 0.0
+        },
+        "decor": {
+          "max": 0.177619,
+          "mean": 0.080762,
+          "min": 0.006176
+        },
+        "land": {
+          "max": 0.720408,
+          "mean": 0.513947,
+          "min": 0.288291
+        },
+        "other": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "tree": {
+          "max": 0.571449,
+          "mean": 0.295203,
+          "min": 0.098958
+        },
+        "unknown": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "water": {
+          "max": 0.307826,
+          "mean": 0.083662,
+          "min": 0.0
+        }
+      }
+    }
+  },
+  "date": "2026-09-27",
+  "maps": 120,
+  "nearestTerrainMeans": {
+    "after": {
+      "Beach": 4.078013,
+      "Ice": 4.351198,
+      "Jungle": 4.824866
+    },
+    "before": {
+      "Beach": 4.079442,
+      "Ice": 4.377286,
+      "Jungle": 4.727499
+    },
+    "percentChange": {
+      "Beach": -0.04,
+      "Ice": -0.6,
+      "Jungle": 2.06
+    }
+  },
+  "note": "Fixed development requests, not held-out data. Nearest-map terrain distance is an 8x8 tile-class proxy, not a gameplay or aesthetic score.",
+  "requests": [
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 1069.0,
+      "fractions": {
+        "building": 0.00871,
+        "cliff": 0.0,
+        "decor": 0.017129,
+        "land": 0.335317,
+        "other": 0.0,
+        "tree": 0.402961,
+        "unknown": 0.0,
+        "water": 0.235883
+      },
+      "landscape": "(none)",
+      "mapSha256": "3dcb9d2f270361b73e758f1532fd82f325cdd78a3147825df15109a146201abe",
+      "name": "beach-large-01",
+      "profile": "grammar_beach",
+      "requestedSeed": 1444516810,
+      "selectedSeed": 1444516810,
+      "size": "large",
+      "sptSha256": "4311fbc65e58f9500590f087650ec1abaed24c48150a064102632d4503df7d9b"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_bank",
+      "elapsedMs": 1111.0,
+      "fractions": {
+        "building": 0.008699,
+        "cliff": 0.0,
+        "decor": 0.063941,
+        "land": 0.374801,
+        "other": 0.0,
+        "tree": 0.298826,
+        "unknown": 0.0,
+        "water": 0.253734
+      },
+      "landscape": "(none)",
+      "mapSha256": "64010e45481cae7092fe42574405b019f13bfab004f6ec1dd24ae5b55d2cc453",
+      "name": "beach-large-02",
+      "profile": "grammar_beach",
+      "requestedSeed": 3614141510,
+      "selectedSeed": 3614141510,
+      "size": "large",
+      "sptSha256": "658ebdaf5a333e56f5e33d31fc8265d43f829aaac342ddce1a0535f75de57298"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_bank",
+      "elapsedMs": 973.0,
+      "fractions": {
+        "building": 0.008699,
+        "cliff": 0.0,
+        "decor": 0.042192,
+        "land": 0.421053,
+        "other": 0.0,
+        "tree": 0.276787,
+        "unknown": 0.0,
+        "water": 0.251269
+      },
+      "landscape": "(none)",
+      "mapSha256": "d19ed59f9f090eee978ca791a7b633cfb3f2e0acc82f2c0896f9264c8227947b",
+      "name": "beach-large-03",
+      "profile": "grammar_beach",
+      "requestedSeed": 782620850,
+      "selectedSeed": 782620850,
+      "size": "large",
+      "sptSha256": "8e30adc17cbcc3c4dd4b08218ba1c9f251814d339c2857b4e871a6a4fb465ddd"
+    },
+    {
+      "attempts": 1,
+      "composition": "coastal_shelf",
+      "elapsedMs": 1101.0,
+      "fractions": {
+        "building": 0.00871,
+        "cliff": 0.0,
+        "decor": 0.043257,
+        "land": 0.400058,
+        "other": 0.0,
+        "tree": 0.132675,
+        "unknown": 0.0,
+        "water": 0.4153
+      },
+      "landscape": "(none)",
+      "mapSha256": "525fd6bdcc37c8dfcaeb662c395eea8e95cfcdb885ec807b2418aaddbc31f619",
+      "name": "beach-large-04",
+      "profile": "grammar_beach",
+      "requestedSeed": 2863755337,
+      "selectedSeed": 2863755337,
+      "size": "large",
+      "sptSha256": "d19714cc5a7c9eeebf48217ed897e0f75ffaf40f063129dee2839c7c15444347"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_bank",
+      "elapsedMs": 951.0,
+      "fractions": {
+        "building": 0.00871,
+        "cliff": 0.0,
+        "decor": 0.076934,
+        "land": 0.501089,
+        "other": 0.0,
+        "tree": 0.275367,
+        "unknown": 0.0,
+        "water": 0.137901
+      },
+      "landscape": "(none)",
+      "mapSha256": "2a62aa672b2a973914d64896e92e51421809c1d8e127c0ccc0f87a0f7cac25b1",
+      "name": "beach-large-05",
+      "profile": "grammar_beach",
+      "requestedSeed": 3667617587,
+      "selectedSeed": 3667617587,
+      "size": "large",
+      "sptSha256": "2511232cf756d21ab6e41cc926826411d4066e14d3d1b2f4e81b900eaee5f757"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_heartland",
+      "elapsedMs": 638.0,
+      "fractions": {
+        "building": 0.011905,
+        "cliff": 0.0,
+        "decor": 0.053075,
+        "land": 0.564484,
+        "other": 0.0,
+        "tree": 0.263641,
+        "unknown": 0.0,
+        "water": 0.106895
+      },
+      "landscape": "(none)",
+      "mapSha256": "ec232c0aa116936f35e464c1377d9d73a2b814e3075fe20ebae540da04614d45",
+      "name": "beach-normal-01",
+      "profile": "grammar_beach",
+      "requestedSeed": 420240133,
+      "selectedSeed": 420240133,
+      "size": "normal",
+      "sptSha256": "ecb3dc42b7733aecf80ada18fd36147d464a8b56f0b8aa18c6ebdaeb9972ac4b"
+    },
+    {
+      "attempts": 1,
+      "composition": "open_woods",
+      "elapsedMs": 633.0,
+      "fractions": {
+        "building": 0.011858,
+        "cliff": 0.0,
+        "decor": 0.144269,
+        "land": 0.648221,
+        "other": 0.0,
+        "tree": 0.111166,
+        "unknown": 0.0,
+        "water": 0.084486
+      },
+      "landscape": "(none)",
+      "mapSha256": "1b4d351db3c594c6da543ffcc6937a0c2cfcc49606cab1dc8930a04a29b3cd7f",
+      "name": "beach-normal-02",
+      "profile": "grammar_beach",
+      "requestedSeed": 935013501,
+      "selectedSeed": 935013501,
+      "size": "normal",
+      "sptSha256": "41275ad153939f09851c6f76beefd507ca50ac191f576765102099d679a8eb86"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 1007.0,
+      "fractions": {
+        "building": 0.011858,
+        "cliff": 0.0,
+        "decor": 0.034585,
+        "land": 0.403409,
+        "other": 0.0,
+        "tree": 0.284585,
+        "unknown": 0.0,
+        "water": 0.265563
+      },
+      "landscape": "(none)",
+      "mapSha256": "22146c209f9a5e73adc917be72a61fe8d9dcd44d451b33c9b80cefee15967940",
+      "name": "beach-normal-03",
+      "profile": "grammar_beach",
+      "requestedSeed": 817487634,
+      "selectedSeed": 817487634,
+      "size": "normal",
+      "sptSha256": "25238aad02710a12348fc675810069ea9409af1bb49e7bffcf8f89326bede61f"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 581.0,
+      "fractions": {
+        "building": 0.011858,
+        "cliff": 0.0,
+        "decor": 0.049407,
+        "land": 0.456769,
+        "other": 0.0,
+        "tree": 0.285326,
+        "unknown": 0.0,
+        "water": 0.19664
+      },
+      "landscape": "(none)",
+      "mapSha256": "f5c454908517a0a79bb6e995bdc8e6f3d8e225210af77692be02e8c402e0b38e",
+      "name": "beach-normal-04",
+      "profile": "grammar_beach",
+      "requestedSeed": 3696397822,
+      "selectedSeed": 3696397822,
+      "size": "normal",
+      "sptSha256": "fbe422db4e57abfccc7ad955cae72042e8bf77c459ee0b74aab453cf2fb3d145"
+    },
+    {
+      "attempts": 1,
+      "composition": "broken_woods",
+      "elapsedMs": 663.0,
+      "fractions": {
+        "building": 0.011917,
+        "cliff": 0.0,
+        "decor": 0.076465,
+        "land": 0.632075,
+        "other": 0.0,
+        "tree": 0.182224,
+        "unknown": 0.0,
+        "water": 0.097319
+      },
+      "landscape": "(none)",
+      "mapSha256": "8037679631161b40b30534b606a1a02b09f49c00b3e03164c562ee84ba03c829",
+      "name": "beach-normal-05",
+      "profile": "grammar_beach",
+      "requestedSeed": 199735025,
+      "selectedSeed": 199735025,
+      "size": "normal",
+      "sptSha256": "b233e0820387026e3ecdb272866f2f3c10bf3835aed81f30739ec030b697424e"
+    },
+    {
+      "attempts": 1,
+      "composition": "coastal_shelf",
+      "elapsedMs": 876.0,
+      "fractions": {
+        "building": 0.009804,
+        "cliff": 0.0,
+        "decor": 0.027778,
+        "land": 0.410131,
+        "other": 0.0,
+        "tree": 0.109069,
+        "unknown": 0.0,
+        "water": 0.443219
+      },
+      "landscape": "(none)",
+      "mapSha256": "51e87ba27f4fdecf571b613e05d04453e4b0f6683703e302ce2fb9acff37869f",
+      "name": "beach-small-01",
+      "profile": "grammar_beach",
+      "requestedSeed": 470567748,
+      "selectedSeed": 470567748,
+      "size": "small",
+      "sptSha256": "b032d15f9a507e52bfe60cb81d83d9b592ea7744c56a7d25adca262a03255d8d"
+    },
+    {
+      "attempts": 2,
+      "composition": "forest_bank",
+      "elapsedMs": 690.0,
+      "fractions": {
+        "building": 0.009796,
+        "cliff": 0.0,
+        "decor": 0.022449,
+        "land": 0.402041,
+        "other": 0.0,
+        "tree": 0.336327,
+        "unknown": 0.0,
+        "water": 0.229388
+      },
+      "landscape": "(none)",
+      "mapSha256": "007ffd3cb92e5d6b46831aa5a4b2da3cc4dffc4f7e0e09b131e5ce6302a12be9",
+      "name": "beach-small-02",
+      "profile": "grammar_beach",
+      "requestedSeed": 2357226459,
+      "selectedSeed": 3865976446,
+      "size": "small",
+      "sptSha256": "03912e9faac8d36e30033a046631e2a6dba8f046fbc7953255d2ba2d984510a7"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 541.0,
+      "fractions": {
+        "building": 0.009756,
+        "cliff": 0.0,
+        "decor": 0.00935,
+        "land": 0.44187,
+        "other": 0.0,
+        "tree": 0.373577,
+        "unknown": 0.0,
+        "water": 0.165447
+      },
+      "landscape": "(none)",
+      "mapSha256": "6bf39d9b21b3cc9dbd9f8101b45dd1f588628d9661f022bf6c8aa76ece66a95c",
+      "name": "beach-small-03",
+      "profile": "grammar_beach",
+      "requestedSeed": 2533254829,
+      "selectedSeed": 2533254829,
+      "size": "small",
+      "sptSha256": "3d6aaf34efa4def72fcc2a3ff72b7e4063334249868441ef8897492b5234ae0c"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 446.0,
+      "fractions": {
+        "building": 0.009804,
+        "cliff": 0.0,
+        "decor": 0.024918,
+        "land": 0.388889,
+        "other": 0.0,
+        "tree": 0.510621,
+        "unknown": 0.0,
+        "water": 0.065768
+      },
+      "landscape": "(none)",
+      "mapSha256": "bd846914feba8f87d1436dc9583b7cf256221f75975a564f8ea49745c0b4fb52",
+      "name": "beach-small-04",
+      "profile": "grammar_beach",
+      "requestedSeed": 1586909797,
+      "selectedSeed": 1586909797,
+      "size": "small",
+      "sptSha256": "4af869367c8ced0e0c8fc37f43aa1a51d9135423397886008c94039c3c672205"
+    },
+    {
+      "attempts": 1,
+      "composition": "coastal_shelf",
+      "elapsedMs": 475.0,
+      "fractions": {
+        "building": 0.009804,
+        "cliff": 0.0,
+        "decor": 0.033088,
+        "land": 0.446078,
+        "other": 0.0,
+        "tree": 0.140931,
+        "unknown": 0.0,
+        "water": 0.370098
+      },
+      "landscape": "(none)",
+      "mapSha256": "4cfb5ef427e185ba45b3b1711f9fa3c6b88ac9f485fd0e460c6f38b9a53af670",
+      "name": "beach-small-05",
+      "profile": "grammar_beach",
+      "requestedSeed": 536101471,
+      "selectedSeed": 536101471,
+      "size": "small",
+      "sptSha256": "4ef43b3fb3a2dc6cac45207aa7cf2b4b1de1b0e83126bdb7034a7f6528426d86"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_bank",
+      "elapsedMs": 1665.0,
+      "fractions": {
+        "building": 0.005844,
+        "cliff": 0.0,
+        "decor": 0.081406,
+        "land": 0.406866,
+        "other": 0.0,
+        "tree": 0.380002,
+        "unknown": 0.0,
+        "water": 0.125883
+      },
+      "landscape": "(none)",
+      "mapSha256": "8c3ff5f032f955fd20e55f6c84d301be57ba89dd1f4679937b048cfea9d38268",
+      "name": "beach-xl-01",
+      "profile": "grammar_beach",
+      "requestedSeed": 2590058120,
+      "selectedSeed": 2590058120,
+      "size": "xl",
+      "sptSha256": "d9d6ebf1b5aff8a5df90df0f64dfa8186eab65fb5a686f6399c41cf53a9e3ec9"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_heartland",
+      "elapsedMs": 1336.0,
+      "fractions": {
+        "building": 0.005844,
+        "cliff": 0.0,
+        "decor": 0.123214,
+        "land": 0.380844,
+        "other": 0.0,
+        "tree": 0.361526,
+        "unknown": 0.0,
+        "water": 0.128571
+      },
+      "landscape": "(none)",
+      "mapSha256": "0f7cabfd8a91b6d8ee5668fb5d42bf6b42713a7bed2c01365b906364773420c8",
+      "name": "beach-xl-02",
+      "profile": "grammar_beach",
+      "requestedSeed": 1243261107,
+      "selectedSeed": 1243261107,
+      "size": "xl",
+      "sptSha256": "f728ec1effbe45609bb632007fac9d792aa8a559b12c0f18ee7ca766616b80ae"
+    },
+    {
+      "attempts": 1,
+      "composition": "coastal_shelf",
+      "elapsedMs": 1309.0,
+      "fractions": {
+        "building": 0.005844,
+        "cliff": 0.0,
+        "decor": 0.029951,
+        "land": 0.431818,
+        "other": 0.0,
+        "tree": 0.114448,
+        "unknown": 0.0,
+        "water": 0.417938
+      },
+      "landscape": "(none)",
+      "mapSha256": "e420c46f9914e9cfce03ab10194a67e67ccd6e67ec4b6857cb683bc9f897011e",
+      "name": "beach-xl-03",
+      "profile": "grammar_beach",
+      "requestedSeed": 4151782429,
+      "selectedSeed": 4151782429,
+      "size": "xl",
+      "sptSha256": "fb758bcfbc7c8c274f68f169faf525449ca08d7a10971182c58cb73d143b6dd2"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 1234.0,
+      "fractions": {
+        "building": 0.005884,
+        "cliff": 0.0,
+        "decor": 0.0322,
+        "land": 0.304511,
+        "other": 0.0,
+        "tree": 0.523292,
+        "unknown": 0.0,
+        "water": 0.134112
+      },
+      "landscape": "(none)",
+      "mapSha256": "b934f78f7a2db812f78d3bdefc207f3cd09b73a24ca9e9cc02b47c60a0587ece",
+      "name": "beach-xl-04",
+      "profile": "grammar_beach",
+      "requestedSeed": 1010684679,
+      "selectedSeed": 1010684679,
+      "size": "xl",
+      "sptSha256": "a8e546d1194872001d57172034dca445e879845ae9090f72f7150e0c0a6d1946"
+    },
+    {
+      "attempts": 1,
+      "composition": "broken_woods",
+      "elapsedMs": 1412.0,
+      "fractions": {
+        "building": 0.005844,
+        "cliff": 0.0,
+        "decor": 0.109821,
+        "land": 0.531169,
+        "other": 0.0,
+        "tree": 0.267127,
+        "unknown": 0.0,
+        "water": 0.086039
+      },
+      "landscape": "(none)",
+      "mapSha256": "08f5cb0e649e34399c535072efe301d2d0c7f6dcf3bb3d11c755a028eca5b363",
+      "name": "beach-xl-05",
+      "profile": "grammar_beach",
+      "requestedSeed": 2603102697,
+      "selectedSeed": 2603102697,
+      "size": "xl",
+      "sptSha256": "ca004fa8405172b5eca3fa2255a97044ff5b2141e909994bf4f06f7856ac3fbe"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 859.0,
+      "fractions": {
+        "building": 0.008696,
+        "cliff": 0.0,
+        "decor": 0.028116,
+        "land": 0.414348,
+        "other": 0.0,
+        "tree": 0.493913,
+        "unknown": 0.0,
+        "water": 0.054928
+      },
+      "landscape": "(none)",
+      "mapSha256": "bd28896ba04553a337e0cb371a1fe9ce9c9eeeedd214de12c11bc8a8c4a82547",
+      "name": "fresh-beach-large-01",
+      "profile": "grammar_beach",
+      "requestedSeed": 690406984,
+      "selectedSeed": 690406984,
+      "size": "large",
+      "sptSha256": "37bd5b7f4d01691443bbef94ff7fcb2df26daec83021a70d1a120c103e05b64f"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_heartland",
+      "elapsedMs": 962.0,
+      "fractions": {
+        "building": 0.008699,
+        "cliff": 0.0,
+        "decor": 0.066551,
+        "land": 0.339568,
+        "other": 0.0,
+        "tree": 0.336233,
+        "unknown": 0.0,
+        "water": 0.248949
+      },
+      "landscape": "(none)",
+      "mapSha256": "09fad09573e949a43d6df084267aed06f455716b11c8f8e05cfc9bced5367a9d",
+      "name": "fresh-beach-large-02",
+      "profile": "grammar_beach",
+      "requestedSeed": 3865739642,
+      "selectedSeed": 3865739642,
+      "size": "large",
+      "sptSha256": "4f980796b0f94f30ec939a6ad637d8ecb7338e1cc7297abe3ad9753fb61ff1d3"
+    },
+    {
+      "attempts": 1,
+      "composition": "broken_woods",
+      "elapsedMs": 889.0,
+      "fractions": {
+        "building": 0.008696,
+        "cliff": 0.0,
+        "decor": 0.061159,
+        "land": 0.477391,
+        "other": 0.0,
+        "tree": 0.219275,
+        "unknown": 0.0,
+        "water": 0.233478
+      },
+      "landscape": "(none)",
+      "mapSha256": "59b6a14a0ddcb10ab7347ad18c3cf4297eb838c012b10e3fde800ed9c0ef8e35",
+      "name": "fresh-beach-large-03",
+      "profile": "grammar_beach",
+      "requestedSeed": 4222269766,
+      "selectedSeed": 4222269766,
+      "size": "large",
+      "sptSha256": "bf89663082c9dceed2261f0c813e501003f5ed199ff31bdfce94ff68e82c350a"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 929.0,
+      "fractions": {
+        "building": 0.00871,
+        "cliff": 0.0,
+        "decor": 0.039048,
+        "land": 0.371897,
+        "other": 0.0,
+        "tree": 0.502395,
+        "unknown": 0.0,
+        "water": 0.07795
+      },
+      "landscape": "(none)",
+      "mapSha256": "e0f55a47eeb3595b9d6865e12caf4b70c66e1e86edbc0246f026f8c4d716faa6",
+      "name": "fresh-beach-large-04",
+      "profile": "grammar_beach",
+      "requestedSeed": 1638325508,
+      "selectedSeed": 1638325508,
+      "size": "large",
+      "sptSha256": "3462a936ac924e5b9c6535dde5ccf66068bac9bdb1e3521d680be0f635c9c424"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_bank",
+      "elapsedMs": 926.0,
+      "fractions": {
+        "building": 0.008621,
+        "cliff": 0.0,
+        "decor": 0.063075,
+        "land": 0.533908,
+        "other": 0.0,
+        "tree": 0.261925,
+        "unknown": 0.0,
+        "water": 0.132471
+      },
+      "landscape": "(none)",
+      "mapSha256": "af9bf5491002908e264817f872f8ce4cf78af39c7f04e8628d3b31a9607fe70f",
+      "name": "fresh-beach-large-05",
+      "profile": "grammar_beach",
+      "requestedSeed": 2328166215,
+      "selectedSeed": 2328166215,
+      "size": "large",
+      "sptSha256": "cb35fff9d3b901176b7a4166c69039a5f8b6292ef217673a513b825c2d641301"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 747.0,
+      "fractions": {
+        "building": 0.011858,
+        "cliff": 0.0,
+        "decor": 0.037796,
+        "land": 0.428854,
+        "other": 0.0,
+        "tree": 0.268281,
+        "unknown": 0.0,
+        "water": 0.253211
+      },
+      "landscape": "(none)",
+      "mapSha256": "3177a6450a5ad065e1e2683f03aaf1f5325395bc82c900f4d54c19beb0aece54",
+      "name": "fresh-beach-normal-01",
+      "profile": "grammar_beach",
+      "requestedSeed": 1037452398,
+      "selectedSeed": 1037452398,
+      "size": "normal",
+      "sptSha256": "c9589fc2c378dffb14515726e16e1a71a0189a8913c83268ceb6c36b731e0c72"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 696.0,
+      "fractions": {
+        "building": 0.011858,
+        "cliff": 0.0,
+        "decor": 0.081028,
+        "land": 0.51581,
+        "other": 0.0,
+        "tree": 0.284091,
+        "unknown": 0.0,
+        "water": 0.107213
+      },
+      "landscape": "(none)",
+      "mapSha256": "67def564e08eb5b3eaae3577c585ad2293c07df0581c38d7c6acf60c09d8fa37",
+      "name": "fresh-beach-normal-02",
+      "profile": "grammar_beach",
+      "requestedSeed": 692715777,
+      "selectedSeed": 692715777,
+      "size": "normal",
+      "sptSha256": "256a6a82e312013e6631e871e6bba3e1fa8432fc3675be994310165b0b6acceb"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_heartland",
+      "elapsedMs": 742.0,
+      "fractions": {
+        "building": 0.011905,
+        "cliff": 0.0,
+        "decor": 0.082589,
+        "land": 0.43254,
+        "other": 0.0,
+        "tree": 0.335813,
+        "unknown": 0.0,
+        "water": 0.137153
+      },
+      "landscape": "(none)",
+      "mapSha256": "36085166f362370f25cc97860df1c35372de95e56eb1633e48ec74701e4c2d76",
+      "name": "fresh-beach-normal-03",
+      "profile": "grammar_beach",
+      "requestedSeed": 1800134799,
+      "selectedSeed": 1800134799,
+      "size": "normal",
+      "sptSha256": "47e663d94b6037df5737f7ff02b5e37f650fbbea873a80562e06a4745144903c"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 686.0,
+      "fractions": {
+        "building": 0.011905,
+        "cliff": 0.0,
+        "decor": 0.014881,
+        "land": 0.40377,
+        "other": 0.0,
+        "tree": 0.46379,
+        "unknown": 0.0,
+        "water": 0.105655
+      },
+      "landscape": "(none)",
+      "mapSha256": "110ce446584d9f344ec7ae0c659b557a990f85d8159c23f3bb242e66573afd3d",
+      "name": "fresh-beach-normal-04",
+      "profile": "grammar_beach",
+      "requestedSeed": 933408124,
+      "selectedSeed": 933408124,
+      "size": "normal",
+      "sptSha256": "07ecc572c1f33355fafe05c2784bb17857c622deacd9fc8147d3a83dc368e9df"
+    },
+    {
+      "attempts": 1,
+      "composition": "open_woods",
+      "elapsedMs": 1152.0,
+      "fractions": {
+        "building": 0.011858,
+        "cliff": 0.0,
+        "decor": 0.120306,
+        "land": 0.584239,
+        "other": 0.0,
+        "tree": 0.123024,
+        "unknown": 0.0,
+        "water": 0.160573
+      },
+      "landscape": "(none)",
+      "mapSha256": "fe50e30fced9c0da161052bd6d97c7e66487b7c767925abdb92ee57df6e43511",
+      "name": "fresh-beach-normal-05",
+      "profile": "grammar_beach",
+      "requestedSeed": 1511356127,
+      "selectedSeed": 1511356127,
+      "size": "normal",
+      "sptSha256": "f9013dcb853f9fa561a8fd55ebfa8522222b65736ce6d650e71df0a6dd6bc61d"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_heartland",
+      "elapsedMs": 512.0,
+      "fractions": {
+        "building": 0.009804,
+        "cliff": 0.0,
+        "decor": 0.066585,
+        "land": 0.459967,
+        "other": 0.0,
+        "tree": 0.330474,
+        "unknown": 0.0,
+        "water": 0.13317
+      },
+      "landscape": "(none)",
+      "mapSha256": "919ae3664c5343e6945d39116e706aa6a05866df8ea09915d11cba88f578a8d3",
+      "name": "fresh-beach-small-01",
+      "profile": "grammar_beach",
+      "requestedSeed": 3106485104,
+      "selectedSeed": 3106485104,
+      "size": "small",
+      "sptSha256": "2435acdd40787fbab2479ddec737de9b5b530de0a5653586e7697f8612105ecc"
+    },
+    {
+      "attempts": 2,
+      "composition": "forest_bank",
+      "elapsedMs": 816.0,
+      "fractions": {
+        "building": 0.009756,
+        "cliff": 0.0,
+        "decor": 0.046748,
+        "land": 0.586585,
+        "other": 0.0,
+        "tree": 0.288618,
+        "unknown": 0.0,
+        "water": 0.068293
+      },
+      "landscape": "(none)",
+      "mapSha256": "2885f02e250d742d6b9cc9f2207b888adbbf9e2f34ba43aa6adb4bfa05053b81",
+      "name": "fresh-beach-small-02",
+      "profile": "grammar_beach",
+      "requestedSeed": 4095249228,
+      "selectedSeed": 3619176821,
+      "size": "small",
+      "sptSha256": "e70ee113550175f8134c70cab292ce6bc3960d70bd4bb3b4c77789f859785451"
+    },
+    {
+      "attempts": 1,
+      "composition": "open_woods",
+      "elapsedMs": 511.0,
+      "fractions": {
+        "building": 0.009804,
+        "cliff": 0.0,
+        "decor": 0.109069,
+        "land": 0.728758,
+        "other": 0.0,
+        "tree": 0.089461,
+        "unknown": 0.0,
+        "water": 0.062908
+      },
+      "landscape": "(none)",
+      "mapSha256": "87f34e6f85a3ad6ad49129cad27631b7ea7553c29a6aea915338a3259ed7a4ae",
+      "name": "fresh-beach-small-03",
+      "profile": "grammar_beach",
+      "requestedSeed": 938136145,
+      "selectedSeed": 938136145,
+      "size": "small",
+      "sptSha256": "b5847e3d012ba7cc49ead4c75896955f6b4aa8b07322f0a6422b53eef3bc9329"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 525.0,
+      "fractions": {
+        "building": 0.009756,
+        "cliff": 0.0,
+        "decor": 0.008943,
+        "land": 0.361789,
+        "other": 0.0,
+        "tree": 0.464228,
+        "unknown": 0.0,
+        "water": 0.155285
+      },
+      "landscape": "(none)",
+      "mapSha256": "6f5f08f98be4280325de0283c03b4bec08d397ea67b2590cdc1adea4f71eda7a",
+      "name": "fresh-beach-small-04",
+      "profile": "grammar_beach",
+      "requestedSeed": 354007975,
+      "selectedSeed": 354007975,
+      "size": "small",
+      "sptSha256": "2574ee362f1cfb86e2814b601017006f388132a54e1da659e3b49f5278597e55"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 725.0,
+      "fractions": {
+        "building": 0.009804,
+        "cliff": 0.0,
+        "decor": 0.086193,
+        "land": 0.486111,
+        "other": 0.0,
+        "tree": 0.243873,
+        "unknown": 0.0,
+        "water": 0.17402
+      },
+      "landscape": "(none)",
+      "mapSha256": "84de430a50a632889e70cb7d8b5b74b604e49aac6138b771a98ae4d54d2c706b",
+      "name": "fresh-beach-small-05",
+      "profile": "grammar_beach",
+      "requestedSeed": 2979746737,
+      "selectedSeed": 2979746737,
+      "size": "small",
+      "sptSha256": "1795706e9da306d5fd01df00586fe5020f104392975afee356e60e1cf7c1686f"
+    },
+    {
+      "attempts": 1,
+      "composition": "open_woods",
+      "elapsedMs": 1457.0,
+      "fractions": {
+        "building": 0.005884,
+        "cliff": 0.0,
+        "decor": 0.12594,
+        "land": 0.62831,
+        "other": 0.0,
+        "tree": 0.101831,
+        "unknown": 0.0,
+        "water": 0.138035
+      },
+      "landscape": "(none)",
+      "mapSha256": "99c3f7725a0118eb8ba1e87c45481200890f92ef85e0343933c760df96f430c2",
+      "name": "fresh-beach-xl-01",
+      "profile": "grammar_beach",
+      "requestedSeed": 3001405339,
+      "selectedSeed": 3001405339,
+      "size": "xl",
+      "sptSha256": "a0fdd2590e15c4623c58b33437b659afd1dac4b9c904b3c7bf544f350abed692"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_heartland",
+      "elapsedMs": 1702.0,
+      "fractions": {
+        "building": 0.005844,
+        "cliff": 0.0,
+        "decor": 0.030438,
+        "land": 0.289123,
+        "other": 0.0,
+        "tree": 0.42914,
+        "unknown": 0.0,
+        "water": 0.245455
+      },
+      "landscape": "(none)",
+      "mapSha256": "a02f536891df9b934a7510b4a79f9ab1bcd9cfcd7beaa82d731e61aa168e256d",
+      "name": "fresh-beach-xl-02",
+      "profile": "grammar_beach",
+      "requestedSeed": 757389694,
+      "selectedSeed": 757389694,
+      "size": "xl",
+      "sptSha256": "d05379bb9155f87184ba5470f34711b11209ed728104d193b4480dcb23bbcfd1"
+    },
+    {
+      "attempts": 1,
+      "composition": "broken_woods",
+      "elapsedMs": 1670.0,
+      "fractions": {
+        "building": 0.005844,
+        "cliff": 0.0,
+        "decor": 0.088873,
+        "land": 0.523415,
+        "other": 0.0,
+        "tree": 0.256635,
+        "unknown": 0.0,
+        "water": 0.125233
+      },
+      "landscape": "(none)",
+      "mapSha256": "272556ba4cf0e6768092ad11dddf205d30372c36ea95a53cfd6bc0996ba41106",
+      "name": "fresh-beach-xl-03",
+      "profile": "grammar_beach",
+      "requestedSeed": 2092163407,
+      "selectedSeed": 2092163407,
+      "size": "xl",
+      "sptSha256": "d8723c4a4b7e86a6833e3449f7a89159ff1ed14b65afd1cbd05e13c5888af8e8"
+    },
+    {
+      "attempts": 1,
+      "composition": "broken_woods",
+      "elapsedMs": 1421.0,
+      "fractions": {
+        "building": 0.005844,
+        "cliff": 0.0,
+        "decor": 0.091064,
+        "land": 0.544842,
+        "other": 0.0,
+        "tree": 0.221654,
+        "unknown": 0.0,
+        "water": 0.136596
+      },
+      "landscape": "(none)",
+      "mapSha256": "64126e5a6e7ca200de9eb6751efd0af38fb8b807e81706a319fd722feac20553",
+      "name": "fresh-beach-xl-04",
+      "profile": "grammar_beach",
+      "requestedSeed": 2070155595,
+      "selectedSeed": 2070155595,
+      "size": "xl",
+      "sptSha256": "e4c46ea6ea23107a7f21768a1848ae4544ffc6429d326119e0c4a896c309ad93"
+    },
+    {
+      "attempts": 1,
+      "composition": "broken_woods",
+      "elapsedMs": 1389.0,
+      "fractions": {
+        "building": 0.005844,
+        "cliff": 0.0,
+        "decor": 0.116153,
+        "land": 0.535552,
+        "other": 0.0,
+        "tree": 0.25836,
+        "unknown": 0.0,
+        "water": 0.084091
+      },
+      "landscape": "(none)",
+      "mapSha256": "ae6c873dbdaf08d8a42f3ee85a1e8b1558f64df62de2b3bfe50e1cb878c3a2db",
+      "name": "fresh-beach-xl-05",
+      "profile": "grammar_beach",
+      "requestedSeed": 3369414324,
+      "selectedSeed": 3369414324,
+      "size": "xl",
+      "sptSha256": "9f205e995e1465f322139101454b129a2db9ec93397ffedccda08750ef69a8cc"
+    },
+    {
+      "attempts": 2,
+      "composition": "cliff_country",
+      "elapsedMs": 1170.0,
+      "fractions": {
+        "building": 0.006387,
+        "cliff": 0.059805,
+        "decor": 0.0,
+        "land": 0.780229,
+        "other": 0.00029,
+        "tree": 0.041806,
+        "unknown": 0.0,
+        "water": 0.111482
+      },
+      "landscape": "lakes",
+      "mapSha256": "45ab458aab2a62355f719b81608beeb09346631b490f44cde69958e49a266f6b",
+      "name": "fresh-ice-large-01",
+      "profile": "grammar_ice",
+      "requestedSeed": 1788413023,
+      "selectedSeed": 3747058067,
+      "size": "large",
+      "sptSha256": "f1e855db7702cc7c18db59b8d5474b07efbd905075a4cade891643422fc43b69"
+    },
+    {
+      "attempts": 1,
+      "composition": "cliff_country",
+      "elapsedMs": 842.0,
+      "fractions": {
+        "building": 0.006377,
+        "cliff": 0.049565,
+        "decor": 0.0,
+        "land": 0.716087,
+        "other": 0.00029,
+        "tree": 0.028261,
+        "unknown": 0.0,
+        "water": 0.19942
+      },
+      "landscape": "lakes",
+      "mapSha256": "376a678685b618d209f0ad8aef647a42fe29e61fab424217625ece79f6d3611b",
+      "name": "fresh-ice-large-02",
+      "profile": "grammar_ice",
+      "requestedSeed": 1543450075,
+      "selectedSeed": 1543450075,
+      "size": "large",
+      "sptSha256": "f9da42358b27ffa0cf74658be07aeb4ea1a5201f88f355613cf574d5c18b7a0b"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 838.0,
+      "fractions": {
+        "building": 0.006377,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.624058,
+        "other": 0.0,
+        "tree": 0.27029,
+        "unknown": 0.0,
+        "water": 0.099275
+      },
+      "landscape": "lakes",
+      "mapSha256": "f93dd38bc8db71b6b1d7279e90b532f0d18fd7848a57aacf6fff9e9051a3c1e4",
+      "name": "fresh-ice-large-03",
+      "profile": "grammar_ice",
+      "requestedSeed": 27633296,
+      "selectedSeed": 27633296,
+      "size": "large",
+      "sptSha256": "da6add7b6d6ba43df9279d04b2b7cf45cf67afd7820b72960553f94680e55364"
+    },
+    {
+      "attempts": 1,
+      "composition": "broken_woods",
+      "elapsedMs": 758.0,
+      "fractions": {
+        "building": 0.006377,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.615217,
+        "other": 0.0,
+        "tree": 0.072464,
+        "unknown": 0.0,
+        "water": 0.305942
+      },
+      "landscape": "lakes",
+      "mapSha256": "5fc777e8fb08cbdefec718c2fb2b11f290533288cddc80195b1159f458e9b1e0",
+      "name": "fresh-ice-large-04",
+      "profile": "grammar_ice",
+      "requestedSeed": 350198231,
+      "selectedSeed": 350198231,
+      "size": "large",
+      "sptSha256": "ebcb52e63428b118275e04ccc713eaad48b7259541153e1d4040207237214352"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_bank",
+      "elapsedMs": 778.0,
+      "fractions": {
+        "building": 0.00638,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.516311,
+        "other": 0.0,
+        "tree": 0.178338,
+        "unknown": 0.0,
+        "water": 0.298971
+      },
+      "landscape": "river_loop",
+      "mapSha256": "db086ebb9bf10fa4fd25427816668a76335eb45acc9b8021806a4803aa8bad67",
+      "name": "fresh-ice-large-05",
+      "profile": "grammar_ice",
+      "requestedSeed": 3131830317,
+      "selectedSeed": 3131830317,
+      "size": "large",
+      "sptSha256": "a2fdca2e9659c0d06bac787cf823011a1b35f2a3f42a0d6ad1d098d875dcdff4"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 576.0,
+      "fractions": {
+        "building": 0.008152,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.699111,
+        "other": 0.0,
+        "tree": 0.049407,
+        "unknown": 0.0,
+        "water": 0.24333
+      },
+      "landscape": "lakes",
+      "mapSha256": "dbb455bf228040b193d2e2af87d5a494e7bb32949e8117dd7d0e822bc3eec4f5",
+      "name": "fresh-ice-normal-01",
+      "profile": "grammar_ice",
+      "requestedSeed": 4266953674,
+      "selectedSeed": 4266953674,
+      "size": "normal",
+      "sptSha256": "6d5a793fdb61b7f522826800724b0c36a6f394194776577f39e314a5ec6cfdb0"
+    },
+    {
+      "attempts": 2,
+      "composition": "broken_woods",
+      "elapsedMs": 661.0,
+      "fractions": {
+        "building": 0.008152,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.600049,
+        "other": 0.0,
+        "tree": 0.046937,
+        "unknown": 0.0,
+        "water": 0.344862
+      },
+      "landscape": "lakes",
+      "mapSha256": "afc55bdb70384e93e1789b90f69ed392ec93f31469c785b74bcb2527d339beb2",
+      "name": "fresh-ice-normal-02",
+      "profile": "grammar_ice",
+      "requestedSeed": 1342581970,
+      "selectedSeed": 4147894688,
+      "size": "normal",
+      "sptSha256": "81448a2a5b42cfd7ffda79652e9fae563cd8295d0e8ff48a56b2c0d9c848d972"
+    },
+    {
+      "attempts": 1,
+      "composition": "cliff_country",
+      "elapsedMs": 610.0,
+      "fractions": {
+        "building": 0.008193,
+        "cliff": 0.065045,
+        "decor": 0.0,
+        "land": 0.755214,
+        "other": 0.000497,
+        "tree": 0.032522,
+        "unknown": 0.0,
+        "water": 0.13853
+      },
+      "landscape": "lakes",
+      "mapSha256": "eaae7f172d5337039e30d2154c6aea37a1eede4054aca19a1d9dd931f5e711f8",
+      "name": "fresh-ice-normal-03",
+      "profile": "grammar_ice",
+      "requestedSeed": 3253626164,
+      "selectedSeed": 3253626164,
+      "size": "normal",
+      "sptSha256": "bd13f491ca9d7d99b59cf32bf942c383197082161bb55b57c28a71c838bbf710"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_heartland",
+      "elapsedMs": 628.0,
+      "fractions": {
+        "building": 0.008193,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.736097,
+        "other": 0.0,
+        "tree": 0.1785,
+        "unknown": 0.0,
+        "water": 0.07721
+      },
+      "landscape": "lakes",
+      "mapSha256": "5b20a3f63f1f4c5f7f321f696f1ef69aa180a838fed703b140506c7d56a6da6a",
+      "name": "fresh-ice-normal-04",
+      "profile": "grammar_ice",
+      "requestedSeed": 3699169109,
+      "selectedSeed": 3699169109,
+      "size": "normal",
+      "sptSha256": "2f234fde1eb16e513ffd1bf0e69e729544dbcf13f9ee1db59096f8fc805e0e32"
+    },
+    {
+      "attempts": 1,
+      "composition": "cliff_country",
+      "elapsedMs": 621.0,
+      "fractions": {
+        "building": 0.008185,
+        "cliff": 0.077381,
+        "decor": 0.0,
+        "land": 0.778026,
+        "other": 0.000496,
+        "tree": 0.026042,
+        "unknown": 0.0,
+        "water": 0.109871
+      },
+      "landscape": "lakes",
+      "mapSha256": "396bb65c4f40bfe99b5183155e20ed8b761944d2ac0c2063b388ef08a0e9c938",
+      "name": "fresh-ice-normal-05",
+      "profile": "grammar_ice",
+      "requestedSeed": 3908244840,
+      "selectedSeed": 3908244840,
+      "size": "normal",
+      "sptSha256": "fb75a4bcacfc4e5e1d3883158d1aaaf2c0a9bd0f1a0ad57cbc45e6bdf5ac6c2b"
+    },
+    {
+      "attempts": 1,
+      "composition": "coastal_shelf",
+      "elapsedMs": 399.0,
+      "fractions": {
+        "building": 0.008943,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.522764,
+        "other": 0.0,
+        "tree": 0.0,
+        "unknown": 0.0,
+        "water": 0.468293
+      },
+      "landscape": "inlets",
+      "mapSha256": "454266aaa100edc8c3b267e177766f9cd5f9a93a49f12daaf613fd37e08dd019",
+      "name": "fresh-ice-small-01",
+      "profile": "grammar_ice",
+      "requestedSeed": 1073792075,
+      "selectedSeed": 1073792075,
+      "size": "small",
+      "sptSha256": "bf65e5aaf272d248e69308a7441760f8c9d33ea10a7c9134d980a462e133602c"
+    },
+    {
+      "attempts": 2,
+      "composition": "forest_bank",
+      "elapsedMs": 460.0,
+      "fractions": {
+        "building": 0.008987,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.698121,
+        "other": 0.0,
+        "tree": 0.044526,
+        "unknown": 0.0,
+        "water": 0.248366
+      },
+      "landscape": "river_loop",
+      "mapSha256": "90735682cbc87e3128f626e8853f4f3e31be80adea7d9d2084be5caada5f8629",
+      "name": "fresh-ice-small-02",
+      "profile": "grammar_ice",
+      "requestedSeed": 3548930480,
+      "selectedSeed": 2945908343,
+      "size": "small",
+      "sptSha256": "a2eda75485039180cb03c9ec0be40cb0d28183bbd3c97f2c5a2792d6ddf36e9c"
+    },
+    {
+      "attempts": 1,
+      "composition": "coastal_shelf",
+      "elapsedMs": 413.0,
+      "fractions": {
+        "building": 0.008943,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.488211,
+        "other": 0.0,
+        "tree": 0.029675,
+        "unknown": 0.0,
+        "water": 0.473171
+      },
+      "landscape": "inlets",
+      "mapSha256": "b70d83d18c3ea52baf93863fbd1f93230f678d1f92f6c642444263266282b451",
+      "name": "fresh-ice-small-03",
+      "profile": "grammar_ice",
+      "requestedSeed": 1394041002,
+      "selectedSeed": 1394041002,
+      "size": "small",
+      "sptSha256": "777a87de8dc86766796542a43445dd93c8065f061f9ffe683813c2e4b32cc0db"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 427.0,
+      "fractions": {
+        "building": 0.008943,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.776829,
+        "other": 0.0,
+        "tree": 0.087805,
+        "unknown": 0.0,
+        "water": 0.126423
+      },
+      "landscape": "lakes",
+      "mapSha256": "269058a543d25b2ee8b2ac45371d064345b55d01033a3b7b6370029110e40483",
+      "name": "fresh-ice-small-04",
+      "profile": "grammar_ice",
+      "requestedSeed": 1327705263,
+      "selectedSeed": 1327705263,
+      "size": "small",
+      "sptSha256": "e3946791d58c206e5aa2d519d8ff66248e0fe70223d068b09785f579cdfdebdc"
+    },
+    {
+      "attempts": 2,
+      "composition": "forest_heartland",
+      "elapsedMs": 531.0,
+      "fractions": {
+        "building": 0.008987,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.746732,
+        "other": 0.0,
+        "tree": 0.160539,
+        "unknown": 0.0,
+        "water": 0.083742
+      },
+      "landscape": "lakes",
+      "mapSha256": "347bd45b4f92f8d9743f5bda4c14c0053a77e3a00505a62ee211902f9c1781c9",
+      "name": "fresh-ice-small-05",
+      "profile": "grammar_ice",
+      "requestedSeed": 4035452496,
+      "selectedSeed": 2035998555,
+      "size": "small",
+      "sptSha256": "92458ea861f67a2b8ccc4b893784e8d86ae76a4e979facda114112df22a67014"
+    },
+    {
+      "attempts": 3,
+      "composition": "open_woods",
+      "elapsedMs": 2126.0,
+      "fractions": {
+        "building": 0.004461,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.528796,
+        "other": 0.0,
+        "tree": 0.053374,
+        "unknown": 0.0,
+        "water": 0.413368
+      },
+      "landscape": "lakes",
+      "mapSha256": "89afa3f0d621b258d5e3ee47e02d546cda7d585c95b53aaad6fe45171713b632",
+      "name": "fresh-ice-xl-01",
+      "profile": "grammar_ice",
+      "requestedSeed": 3558423832,
+      "selectedSeed": 1223938271,
+      "size": "xl",
+      "sptSha256": "bb24525ea2af22ca55d64a938f85b9ad0bdc693be10973ac1be65315321751cd"
+    },
+    {
+      "attempts": 2,
+      "composition": "forest_clearings",
+      "elapsedMs": 1238.0,
+      "fractions": {
+        "building": 0.004464,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.563834,
+        "other": 0.0,
+        "tree": 0.343641,
+        "unknown": 0.0,
+        "water": 0.088061
+      },
+      "landscape": "lakes",
+      "mapSha256": "7b59a31d99593de4be8cd8161812c65950eb66fa8e855ad3f79b6aa889de3082",
+      "name": "fresh-ice-xl-02",
+      "profile": "grammar_ice",
+      "requestedSeed": 1978273689,
+      "selectedSeed": 3583453473,
+      "size": "xl",
+      "sptSha256": "c426f034fce687e680a24deb8d5df0e9b0a172e6fd2c33a9c0a244cf305e5f13"
+    },
+    {
+      "attempts": 1,
+      "composition": "open_woods",
+      "elapsedMs": 1047.0,
+      "fractions": {
+        "building": 0.004464,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.482386,
+        "other": 0.0,
+        "tree": 0.109821,
+        "unknown": 0.0,
+        "water": 0.403328
+      },
+      "landscape": "lakes",
+      "mapSha256": "e7cd03dec07af7361826fdab8a29da3eabf1d1f30c23ec727f5ba8df696aadf9",
+      "name": "fresh-ice-xl-03",
+      "profile": "grammar_ice",
+      "requestedSeed": 1533625051,
+      "selectedSeed": 1533625051,
+      "size": "xl",
+      "sptSha256": "71bd67186bb4e6185fec1bad79d8f1a2d7866ebad59da6506f625d1b7bf0f77f"
+    },
+    {
+      "attempts": 1,
+      "composition": "cliff_country",
+      "elapsedMs": 1106.0,
+      "fractions": {
+        "building": 0.004461,
+        "cliff": 0.03707,
+        "decor": 0.0,
+        "land": 0.812946,
+        "other": 0.000162,
+        "tree": 0.02474,
+        "unknown": 0.0,
+        "water": 0.12062
+      },
+      "landscape": "lakes",
+      "mapSha256": "096167d65b973ec448e77722d64349458012b4ccc17abcbccda6c71297af94cf",
+      "name": "fresh-ice-xl-04",
+      "profile": "grammar_ice",
+      "requestedSeed": 724634356,
+      "selectedSeed": 724634356,
+      "size": "xl",
+      "sptSha256": "39c17301b1980592d29b1ffa0faf6d2577632e0e9962a9f19b3e6321afd09f19"
+    },
+    {
+      "attempts": 1,
+      "composition": "coastal_shelf",
+      "elapsedMs": 975.0,
+      "fractions": {
+        "building": 0.004464,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.491153,
+        "other": 0.0,
+        "tree": 0.070698,
+        "unknown": 0.0,
+        "water": 0.433685
+      },
+      "landscape": "inlets",
+      "mapSha256": "9e3e31b1cd53c6ea3d992bb4074a42eb3c7afd9ded644175f8cc0646e1fd9670",
+      "name": "fresh-ice-xl-05",
+      "profile": "grammar_ice",
+      "requestedSeed": 194639070,
+      "selectedSeed": 194639070,
+      "size": "xl",
+      "sptSha256": "2d636da9ace3772a23b462853855faec8abf7699bde7ec0794cb13d17bf86d8a"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_bank",
+      "elapsedMs": 676.0,
+      "fractions": {
+        "building": 0.010451,
+        "cliff": 0.0,
+        "decor": 0.070692,
+        "land": 0.527072,
+        "other": 0.0,
+        "tree": 0.391784,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "3d34d1548ad68d8537b609455060625df053d14eaa34dd11f4bfadb12dd684e3",
+      "name": "fresh-jungle-large-01",
+      "profile": "grammar_jungle",
+      "requestedSeed": 3715777927,
+      "selectedSeed": 3715777927,
+      "size": "large",
+      "sptSha256": "3d3accf2c7015bb71fd6407348a7ad3cac40b16b84454e05c328b5ea4deca2e2"
+    },
+    {
+      "attempts": 1,
+      "composition": "open_woods",
+      "elapsedMs": 861.0,
+      "fractions": {
+        "building": 0.00871,
+        "cliff": 0.0,
+        "decor": 0.099144,
+        "land": 0.504718,
+        "other": 0.0,
+        "tree": 0.113369,
+        "unknown": 0.0,
+        "water": 0.27406
+      },
+      "landscape": "river_island_chain",
+      "mapSha256": "aedaf1d6f1837d3857aa6ef85c9e04a6a452db9a6fda1e158d56d2d549bf17aa",
+      "name": "fresh-jungle-large-02",
+      "profile": "grammar_jungle",
+      "requestedSeed": 716721551,
+      "selectedSeed": 716721551,
+      "size": "large",
+      "sptSha256": "a44371fb48f129a378685add0206bc4638f18b41d8b279cb22c13f1d9b02d6c0"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 982.0,
+      "fractions": {
+        "building": 0.006897,
+        "cliff": 0.0,
+        "decor": 0.096264,
+        "land": 0.458477,
+        "other": 0.0,
+        "tree": 0.337931,
+        "unknown": 0.0,
+        "water": 0.100431
+      },
+      "landscape": "river_fork_cliffs",
+      "mapSha256": "eb11310821ac30c20d8186c371c77fbd45790c0cca7ceb748d4cc1ca2efbdb9b",
+      "name": "fresh-jungle-large-03",
+      "profile": "grammar_jungle",
+      "requestedSeed": 2859815426,
+      "selectedSeed": 2859815426,
+      "size": "large",
+      "sptSha256": "cafb8cb338d59b84b2053c81794ced0f923d42b032d0627e2f9586e312ee1ec0"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_heartland",
+      "elapsedMs": 628.0,
+      "fractions": {
+        "building": 0.008696,
+        "cliff": 0.0,
+        "decor": 0.034058,
+        "land": 0.326812,
+        "other": 0.0,
+        "tree": 0.351304,
+        "unknown": 0.0,
+        "water": 0.27913
+      },
+      "landscape": "island_chain",
+      "mapSha256": "b851913d5631a059532a7445950ab16ae147859f8a9592b3bc80f769c183c066",
+      "name": "fresh-jungle-large-04",
+      "profile": "grammar_jungle",
+      "requestedSeed": 3259386641,
+      "selectedSeed": 3259386641,
+      "size": "large",
+      "sptSha256": "68f4189f4f18a5917b6c54e1f969cdd165818d108f3c87bb00b2f55faf32f44c"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_heartland",
+      "elapsedMs": 835.0,
+      "fractions": {
+        "building": 0.008696,
+        "cliff": 0.0,
+        "decor": 0.036087,
+        "land": 0.306667,
+        "other": 0.0,
+        "tree": 0.340725,
+        "unknown": 0.0,
+        "water": 0.307826
+      },
+      "landscape": "coastal_woods",
+      "mapSha256": "bba93d0660321fbfd844e4b7e170c2968d45fbac871376fa2919d1c52c16ae90",
+      "name": "fresh-jungle-large-05",
+      "profile": "grammar_jungle",
+      "requestedSeed": 194009029,
+      "selectedSeed": 194009029,
+      "size": "large",
+      "sptSha256": "5c49ed64b79a2e7175fbef348855d21c8c46335c924b1a7e4e4bdc42505b3273"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 497.0,
+      "fractions": {
+        "building": 0.014896,
+        "cliff": 0.0,
+        "decor": 0.109235,
+        "land": 0.434211,
+        "other": 0.0,
+        "tree": 0.288481,
+        "unknown": 0.0,
+        "water": 0.153178
+      },
+      "landscape": "lake_basin",
+      "mapSha256": "5af35d2777c220cd4d35821b4bcbeca37323c80705e7b60bc7fcd237fc3655b8",
+      "name": "fresh-jungle-normal-01",
+      "profile": "grammar_jungle",
+      "requestedSeed": 23844026,
+      "selectedSeed": 23844026,
+      "size": "normal",
+      "sptSha256": "347864f035d0dd191924c49ebdbf9a0ab8beba9c1687e1a45f81d4470390f622"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 498.0,
+      "fractions": {
+        "building": 0.008893,
+        "cliff": 0.0,
+        "decor": 0.088686,
+        "land": 0.363142,
+        "other": 0.0,
+        "tree": 0.333498,
+        "unknown": 0.0,
+        "water": 0.205781
+      },
+      "landscape": "lake_basin",
+      "mapSha256": "b1b5c6bd05cf3381715f355156e469f6c960f9ae53e7f3ebd5031496c8b66988",
+      "name": "fresh-jungle-normal-02",
+      "profile": "grammar_jungle",
+      "requestedSeed": 3355952221,
+      "selectedSeed": 3355952221,
+      "size": "normal",
+      "sptSha256": "8016ee7d04a127d8efb9f12103e53b64a4a3a1c15986e7955f13c7f9f2541601"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 534.0,
+      "fractions": {
+        "building": 0.011917,
+        "cliff": 0.0,
+        "decor": 0.040467,
+        "land": 0.472691,
+        "other": 0.0,
+        "tree": 0.474926,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "forest_labyrinth",
+      "mapSha256": "fa6534ff319cecd0c935c6f36c8dd5e1d75cbbb8a4a325b74894c93732136892",
+      "name": "fresh-jungle-normal-03",
+      "profile": "grammar_jungle",
+      "requestedSeed": 3797170047,
+      "selectedSeed": 3797170047,
+      "size": "normal",
+      "sptSha256": "3520ecbe059651eaa89763c66ce3ad8d157038b689bae1a1ba5de7af8dd22cbc"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 447.0,
+      "fractions": {
+        "building": 0.014822,
+        "cliff": 0.0,
+        "decor": 0.006176,
+        "land": 0.288291,
+        "other": 0.0,
+        "tree": 0.391057,
+        "unknown": 0.0,
+        "water": 0.299654
+      },
+      "landscape": "coastal_woods",
+      "mapSha256": "3737832484d6607b51f083b0942fb2043cc029320ca96487738214fa22276543",
+      "name": "fresh-jungle-normal-04",
+      "profile": "grammar_jungle",
+      "requestedSeed": 295962205,
+      "selectedSeed": 295962205,
+      "size": "normal",
+      "sptSha256": "a4b81c94c750e346c576365601bd2b097e36dcc1c0e3c0d2a54b38bd05c5ed84"
+    },
+    {
+      "attempts": 2,
+      "composition": "open_woods",
+      "elapsedMs": 705.0,
+      "fractions": {
+        "building": 0.008893,
+        "cliff": 0.0,
+        "decor": 0.177619,
+        "land": 0.670702,
+        "other": 0.0,
+        "tree": 0.142787,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "d53641881ee737465af145ae84d2c0e4f11d3e73c313e423687f0ee41d12e759",
+      "name": "fresh-jungle-normal-05",
+      "profile": "grammar_jungle",
+      "requestedSeed": 344257241,
+      "selectedSeed": 3410087351,
+      "size": "normal",
+      "sptSha256": "886efd349da3692f6a86d6532797d0f104db08a3c8c20ff5f010826478e55116"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_bank",
+      "elapsedMs": 417.0,
+      "fractions": {
+        "building": 0.009796,
+        "cliff": 0.0,
+        "decor": 0.046939,
+        "land": 0.531837,
+        "other": 0.0,
+        "tree": 0.411429,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "61bea3e61afead83b47c9741c1ec76bd10c1a08c83d6e9be6fd0ecac83be6482",
+      "name": "fresh-jungle-small-01",
+      "profile": "grammar_jungle",
+      "requestedSeed": 30987741,
+      "selectedSeed": 30987741,
+      "size": "small",
+      "sptSha256": "46c56c772144383564bbd7d24fd4bd725a0655e7a59a18b05b7317f799843ead"
+    },
+    {
+      "attempts": 1,
+      "composition": "cliff_country",
+      "elapsedMs": 456.0,
+      "fractions": {
+        "building": 0.014706,
+        "cliff": 0.083333,
+        "decor": 0.042484,
+        "land": 0.622958,
+        "other": 0.0,
+        "tree": 0.23652,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "451c31d5772134803796b6afb893b624b0a5004913fe4c526fda45c79b3ff46e",
+      "name": "fresh-jungle-small-02",
+      "profile": "grammar_jungle",
+      "requestedSeed": 1528041092,
+      "selectedSeed": 1528041092,
+      "size": "small",
+      "sptSha256": "b0be39d3a132c1dacdecdb0ce53b08d7b9b580a52ca2880a54000d7cedd352a7"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 365.0,
+      "fractions": {
+        "building": 0.009804,
+        "cliff": 0.0,
+        "decor": 0.102533,
+        "land": 0.394199,
+        "other": 0.0,
+        "tree": 0.27165,
+        "unknown": 0.0,
+        "water": 0.221814
+      },
+      "landscape": "lake_basin",
+      "mapSha256": "053965613e9425105869d6adc58c8c61e972bece9bc1ccfaa9417907781de9d7",
+      "name": "fresh-jungle-small-03",
+      "profile": "grammar_jungle",
+      "requestedSeed": 3920882965,
+      "selectedSeed": 3920882965,
+      "size": "small",
+      "sptSha256": "403f91fab335cccddb26b8c0d6f0f2f48f34a2a3e8ab0a69fb3040956f2db415"
+    },
+    {
+      "attempts": 1,
+      "composition": "broken_woods",
+      "elapsedMs": 384.0,
+      "fractions": {
+        "building": 0.014706,
+        "cliff": 0.0,
+        "decor": 0.093137,
+        "land": 0.585376,
+        "other": 0.0,
+        "tree": 0.306781,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "94f1267451055285f7e2febfe7c9d144d3d725aef90160ae4ede30e3543693dd",
+      "name": "fresh-jungle-small-04",
+      "profile": "grammar_jungle",
+      "requestedSeed": 3492265180,
+      "selectedSeed": 3492265180,
+      "size": "small",
+      "sptSha256": "77a44de7da66f34a2f244104696b2e00a39196229a75cbe38bfb21bbc544b53d"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 361.0,
+      "fractions": {
+        "building": 0.014634,
+        "cliff": 0.0,
+        "decor": 0.04187,
+        "land": 0.472358,
+        "other": 0.0,
+        "tree": 0.471138,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "forest_labyrinth",
+      "mapSha256": "61721b8ef914798176e9cea858ddfa7914ba216541cfdc6160fbe99508042ff3",
+      "name": "fresh-jungle-small-05",
+      "profile": "grammar_jungle",
+      "requestedSeed": 1771509187,
+      "selectedSeed": 1771509187,
+      "size": "small",
+      "sptSha256": "4809826ede4a3420cdc5c6d4bb1d8e4c20fc4c20c319c555ca7fd9c5c30854a1"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 1131.0,
+      "fractions": {
+        "building": 0.006818,
+        "cliff": 0.0,
+        "decor": 0.080519,
+        "land": 0.607386,
+        "other": 0.0,
+        "tree": 0.305276,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "736707fc7e83ca4d41ef11cb9ac9f6ac4d7d8154f90cdd6c9825ab0f25d34c70",
+      "name": "fresh-jungle-xl-01",
+      "profile": "grammar_jungle",
+      "requestedSeed": 1073379199,
+      "selectedSeed": 1073379199,
+      "size": "xl",
+      "sptSha256": "27255bdc19ecfc726a9ea2aba486edde8bc439db32195ecde5147e0ec4d26e06"
+    },
+    {
+      "attempts": 2,
+      "composition": "forest_clearings",
+      "elapsedMs": 1542.0,
+      "fractions": {
+        "building": 0.00487,
+        "cliff": 0.0,
+        "decor": 0.043101,
+        "land": 0.41526,
+        "other": 0.0,
+        "tree": 0.536769,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "b25c5d58d8c7a58c94290f25a70bf3b4c99d7df38d9da06d96a9583a26f94e33",
+      "name": "fresh-jungle-xl-02",
+      "profile": "grammar_jungle",
+      "requestedSeed": 2299416674,
+      "selectedSeed": 2480983819,
+      "size": "xl",
+      "sptSha256": "f8c4aee6734580d38cbc843fe98d70ad796be8ddedf2c2b394a63e8b8c254867"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 919.0,
+      "fractions": {
+        "building": 0.005844,
+        "cliff": 0.0,
+        "decor": 0.087175,
+        "land": 0.306169,
+        "other": 0.0,
+        "tree": 0.30974,
+        "unknown": 0.0,
+        "water": 0.291071
+      },
+      "landscape": "island_chain",
+      "mapSha256": "556d362ecfb3831fe5f2de6a938b78ec99cab3a970e72e0c506391b70bd3935f",
+      "name": "fresh-jungle-xl-03",
+      "profile": "grammar_jungle",
+      "requestedSeed": 79345978,
+      "selectedSeed": 79345978,
+      "size": "xl",
+      "sptSha256": "e8da3186e75342ae3fcd7fc2ee26005f18ad174d61a33f34881519837fc0ab74"
+    },
+    {
+      "attempts": 2,
+      "composition": "forest_heartland",
+      "elapsedMs": 1187.0,
+      "fractions": {
+        "building": 0.00487,
+        "cliff": 0.0,
+        "decor": 0.063631,
+        "land": 0.255823,
+        "other": 0.0,
+        "tree": 0.441928,
+        "unknown": 0.0,
+        "water": 0.233747
+      },
+      "landscape": "lake_basin",
+      "mapSha256": "7502aaa1b58a83e4505db3d73c0f6e423d5276e928e1e0a1df2f08317a1a54c0",
+      "name": "fresh-jungle-xl-04",
+      "profile": "grammar_jungle",
+      "requestedSeed": 3413167692,
+      "selectedSeed": 2095415592,
+      "size": "xl",
+      "sptSha256": "4e63a5c3f5c0fe4b0da893f8127cdf28c96c0e447834b75808f07843ab448ba3"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 1524.0,
+      "fractions": {
+        "building": 0.005844,
+        "cliff": 0.0,
+        "decor": 0.122961,
+        "land": 0.41133,
+        "other": 0.0,
+        "tree": 0.31426,
+        "unknown": 0.0,
+        "water": 0.145605
+      },
+      "landscape": "river_valley",
+      "mapSha256": "9176b61a0f01eb1e9a52e8df3b20d8045ac2a085d5ba82c5e800ee5fed953062",
+      "name": "fresh-jungle-xl-05",
+      "profile": "grammar_jungle",
+      "requestedSeed": 1814648255,
+      "selectedSeed": 1814648255,
+      "size": "xl",
+      "sptSha256": "7ce23214d57ac860153a42350cf10fff06d26411d8bb7a09cb3cae4d33d6f9cb"
+    },
+    {
+      "attempts": 1,
+      "composition": "cliff_country",
+      "elapsedMs": 775.0,
+      "fractions": {
+        "building": 0.006377,
+        "cliff": 0.072029,
+        "decor": 0.0,
+        "land": 0.704783,
+        "other": 0.00029,
+        "tree": 0.047971,
+        "unknown": 0.0,
+        "water": 0.168551
+      },
+      "landscape": "lakes",
+      "mapSha256": "b5947b8589870ac2c2b3b22599f4d0a6b799a27e95d9b17c35784db213225f30",
+      "name": "ice-large-01",
+      "profile": "grammar_ice",
+      "requestedSeed": 1512171373,
+      "selectedSeed": 1512171373,
+      "size": "large",
+      "sptSha256": "020d7cef7d250275f699d9f8b710288993874902175790cc28041ec3496dc3ae"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 754.0,
+      "fractions": {
+        "building": 0.006377,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.736377,
+        "other": 0.0,
+        "tree": 0.109275,
+        "unknown": 0.0,
+        "water": 0.147971
+      },
+      "landscape": "lakes",
+      "mapSha256": "f9eb6ea4302dc6652f80010fe8085c24fe0956bbf1629c8338198306fc9a19a9",
+      "name": "ice-large-02",
+      "profile": "grammar_ice",
+      "requestedSeed": 3526150462,
+      "selectedSeed": 3526150462,
+      "size": "large",
+      "sptSha256": "5d119d21e96d6aa63e8e3fe5f4ff052cb98fdde293ccfe4f17b6f84c0d7305d4"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 775.0,
+      "fractions": {
+        "building": 0.006322,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.756178,
+        "other": 0.0,
+        "tree": 0.044109,
+        "unknown": 0.0,
+        "water": 0.193391
+      },
+      "landscape": "lakes",
+      "mapSha256": "8b76e750818cb7af19a648ca42ea478898a899780711bfc9a2dd65cfd32248a1",
+      "name": "ice-large-03",
+      "profile": "grammar_ice",
+      "requestedSeed": 3451058124,
+      "selectedSeed": 3451058124,
+      "size": "large",
+      "sptSha256": "f1aeee64123ee5e84c3349fa3bf4d20ce8512334bcb6d222a70f0ba85c525958"
+    },
+    {
+      "attempts": 1,
+      "composition": "coastal_shelf",
+      "elapsedMs": 701.0,
+      "fractions": {
+        "building": 0.006322,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.489655,
+        "other": 0.0,
+        "tree": 0.035057,
+        "unknown": 0.0,
+        "water": 0.468966
+      },
+      "landscape": "inlets",
+      "mapSha256": "18e6bed52a6f22ea0bec3da34a0ffd3a0bd8bd6b9ff66208747224b5bb97d6ec",
+      "name": "ice-large-04",
+      "profile": "grammar_ice",
+      "requestedSeed": 2698765644,
+      "selectedSeed": 2698765644,
+      "size": "large",
+      "sptSha256": "3497280850986d940f68e2cd331f029d7e28da629ed0a2f1b3ed55bb32310da3"
+    },
+    {
+      "attempts": 1,
+      "composition": "cliff_country",
+      "elapsedMs": 800.0,
+      "fractions": {
+        "building": 0.00638,
+        "cliff": 0.040887,
+        "decor": 0.0,
+        "land": 0.749891,
+        "other": 0.00029,
+        "tree": 0.047847,
+        "unknown": 0.0,
+        "water": 0.154705
+      },
+      "landscape": "lakes",
+      "mapSha256": "2db0b84843289fa195dccd051165fda712188367ebc801d9a8617e7575706a5f",
+      "name": "ice-large-05",
+      "profile": "grammar_ice",
+      "requestedSeed": 1397205204,
+      "selectedSeed": 1397205204,
+      "size": "large",
+      "sptSha256": "f8764470a21b73c01300df5b704fd0bd19b2ea5fa6b94ce55f6111c6da6826a5"
+    },
+    {
+      "attempts": 1,
+      "composition": "cliff_country",
+      "elapsedMs": 571.0,
+      "fractions": {
+        "building": 0.008193,
+        "cliff": 0.093595,
+        "decor": 0.0,
+        "land": 0.724677,
+        "other": 0.000497,
+        "tree": 0.033267,
+        "unknown": 0.0,
+        "water": 0.139772
+      },
+      "landscape": "lakes",
+      "mapSha256": "3cb87cb1e1c9549f1e31c9b16a96574e28f7103de88b20bdcc118333711a3527",
+      "name": "ice-normal-01",
+      "profile": "grammar_ice",
+      "requestedSeed": 216666622,
+      "selectedSeed": 216666622,
+      "size": "normal",
+      "sptSha256": "fa858c28444d3bc94a92763df32dddde16ebe8cb661fc0e60715c9f27038a158"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_heartland",
+      "elapsedMs": 572.0,
+      "fractions": {
+        "building": 0.008193,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.774081,
+        "other": 0.0,
+        "tree": 0.161619,
+        "unknown": 0.0,
+        "water": 0.056107
+      },
+      "landscape": "lakes",
+      "mapSha256": "162073b821fdeef3246273e1e294aec94436cb61c0ac8a7d4dbf3368d9f86089",
+      "name": "ice-normal-02",
+      "profile": "grammar_ice",
+      "requestedSeed": 4286839034,
+      "selectedSeed": 4286839034,
+      "size": "normal",
+      "sptSha256": "b5f39d14cc590895519381819f128d61be063a65e42a229e81eb6d0d8423cc25"
+    },
+    {
+      "attempts": 1,
+      "composition": "cliff_country",
+      "elapsedMs": 575.0,
+      "fractions": {
+        "building": 0.0,
+        "cliff": 0.065045,
+        "decor": 0.0,
+        "land": 0.792949,
+        "other": 0.000497,
+        "tree": 0.029047,
+        "unknown": 0.0,
+        "water": 0.112463
+      },
+      "landscape": "lakes",
+      "mapSha256": "898113fe30c089c1cfea470933884148f9b616fb9480092b5977c76e1f97c002",
+      "name": "ice-normal-03",
+      "profile": "grammar_ice",
+      "requestedSeed": 2605592368,
+      "selectedSeed": 2605592368,
+      "size": "normal",
+      "sptSha256": "97ad65b7340bb2ff9791b9ff126f1cdc7c8f8dc56188b1c2e78d378e1cf323d6"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 619.0,
+      "fractions": {
+        "building": 0.008185,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.706349,
+        "other": 0.0,
+        "tree": 0.12748,
+        "unknown": 0.0,
+        "water": 0.157986
+      },
+      "landscape": "lakes",
+      "mapSha256": "4214f4e827cd06e6be88b82426259ab383449e244055dfe6b9d29c06a85b9d7c",
+      "name": "ice-normal-04",
+      "profile": "grammar_ice",
+      "requestedSeed": 3933242044,
+      "selectedSeed": 3933242044,
+      "size": "normal",
+      "sptSha256": "4dd9a28be66e7aa0572ca787fad82b3d6614a46ee531f0b776ae5fdd495bed23"
+    },
+    {
+      "attempts": 1,
+      "composition": "open_woods",
+      "elapsedMs": 563.0,
+      "fractions": {
+        "building": 0.008193,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.560328,
+        "other": 0.0,
+        "tree": 0.016634,
+        "unknown": 0.0,
+        "water": 0.414846
+      },
+      "landscape": "lakes",
+      "mapSha256": "0bb780c854849c5ffd6e9d05cb703ff4673410ccb2196fc7ada74170ef0c65cf",
+      "name": "ice-normal-05",
+      "profile": "grammar_ice",
+      "requestedSeed": 1852032700,
+      "selectedSeed": 1852032700,
+      "size": "normal",
+      "sptSha256": "2d7feefa990ffe1d833d8e14b713bca5d503b6e0884eec6358ba470dbc1de0eb"
+    },
+    {
+      "attempts": 3,
+      "composition": "coastal_shelf",
+      "elapsedMs": 623.0,
+      "fractions": {
+        "building": 0.008943,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.476829,
+        "other": 0.0,
+        "tree": 0.04187,
+        "unknown": 0.0,
+        "water": 0.472358
+      },
+      "landscape": "inlets",
+      "mapSha256": "55181fde54576f4190cf80294829f551eeb4d0ead6f18976410c37b9e763332f",
+      "name": "ice-small-01",
+      "profile": "grammar_ice",
+      "requestedSeed": 3781979309,
+      "selectedSeed": 3232735250,
+      "size": "small",
+      "sptSha256": "19116f37b8bc29694201c2dc2ded2fc11008d149c8fa8815369345a9308f0d0c"
+    },
+    {
+      "attempts": 3,
+      "composition": "branching_woods",
+      "elapsedMs": 489.0,
+      "fractions": {
+        "building": 0.008987,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.667484,
+        "other": 0.0,
+        "tree": 0.131127,
+        "unknown": 0.0,
+        "water": 0.192402
+      },
+      "landscape": "lakes",
+      "mapSha256": "5eca4a8c6d3f83c8cc10d383418152c5a080a7e388e4e7457baeb0d026114d9f",
+      "name": "ice-small-02",
+      "profile": "grammar_ice",
+      "requestedSeed": 1323130704,
+      "selectedSeed": 33793799,
+      "size": "small",
+      "sptSha256": "5242e0acabaff8d8deb4350279eb2191cad81bd51e83611f14b3f55382ba576e"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 447.0,
+      "fractions": {
+        "building": 0.008943,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.797154,
+        "other": 0.0,
+        "tree": 0.069512,
+        "unknown": 0.0,
+        "water": 0.12439
+      },
+      "landscape": "lakes",
+      "mapSha256": "e17f68a569de75087fd71631ae3ef2078e5b75c1941970dc4587865e3c6237fa",
+      "name": "ice-small-03",
+      "profile": "grammar_ice",
+      "requestedSeed": 3729158364,
+      "selectedSeed": 3729158364,
+      "size": "small",
+      "sptSha256": "efc5e16f38193fab7d6f0a0a974ca4460126b2a0aa668e72eb0398f7031f0d1e"
+    },
+    {
+      "attempts": 2,
+      "composition": "broken_woods",
+      "elapsedMs": 462.0,
+      "fractions": {
+        "building": 0.008987,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.612745,
+        "other": 0.0,
+        "tree": 0.035539,
+        "unknown": 0.0,
+        "water": 0.342729
+      },
+      "landscape": "lakes",
+      "mapSha256": "5bbba5c8f79ccdcc5eb9d24dcb75e53b23412635ca880aea68c1e5f3e73b6261",
+      "name": "ice-small-04",
+      "profile": "grammar_ice",
+      "requestedSeed": 661786820,
+      "selectedSeed": 657066703,
+      "size": "small",
+      "sptSha256": "627515c97cca2f77825b7ed5dbaec8392242a3fe3852b611610ff1b70b36a443"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_maze",
+      "elapsedMs": 487.0,
+      "fractions": {
+        "building": 0.008987,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.752859,
+        "other": 0.0,
+        "tree": 0.238154,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "(none)",
+      "mapSha256": "9e7241dea12b5024a9058da7312ea1aba8bfbcaa57f6fa9d2fb0b328c68af067",
+      "name": "ice-small-05",
+      "profile": "grammar_ice",
+      "requestedSeed": 2653636711,
+      "selectedSeed": 2653636711,
+      "size": "small",
+      "sptSha256": "df18846eeffbd3bcd26258465905e62db45ee54d3a23faae94dbfa6b11ff8337"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 1163.0,
+      "fractions": {
+        "building": 0.004461,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.595798,
+        "other": 0.0,
+        "tree": 0.309296,
+        "unknown": 0.0,
+        "water": 0.090445
+      },
+      "landscape": "lakes",
+      "mapSha256": "fff7059a7cea12fefa594f0061621f8aaa792fa2ef4029c5f8783f84acecce8d",
+      "name": "ice-xl-01",
+      "profile": "grammar_ice",
+      "requestedSeed": 2831541451,
+      "selectedSeed": 2831541451,
+      "size": "xl",
+      "sptSha256": "c15c9699efec0a12ca1397e159616d6b661f0f19deb6636b628e5e38bdc0644f"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_maze",
+      "elapsedMs": 1480.0,
+      "fractions": {
+        "building": 0.004495,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.58189,
+        "other": 0.0,
+        "tree": 0.413616,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "(none)",
+      "mapSha256": "1a28a2a7323fd4adb40be0a2386a3cec812fc0527782093f870ca0809c69192a",
+      "name": "ice-xl-02",
+      "profile": "grammar_ice",
+      "requestedSeed": 673183141,
+      "selectedSeed": 673183141,
+      "size": "xl",
+      "sptSha256": "933a1f682e26a0a6b13ddb0915510e15709e1ef730c867d66a4c62b1b8e3df21"
+    },
+    {
+      "attempts": 1,
+      "composition": "broken_woods",
+      "elapsedMs": 1076.0,
+      "fractions": {
+        "building": 0.004461,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.510626,
+        "other": 0.0,
+        "tree": 0.105694,
+        "unknown": 0.0,
+        "water": 0.379218
+      },
+      "landscape": "lakes",
+      "mapSha256": "3299d3401cc79bdf7d234956aa5fbd81c2e55b5b5902f86e6fa0381c1d6a1daf",
+      "name": "ice-xl-03",
+      "profile": "grammar_ice",
+      "requestedSeed": 1538070937,
+      "selectedSeed": 1538070937,
+      "size": "xl",
+      "sptSha256": "0ca84ce86af93198d4b11ab4113a2f45d123739201bf9bd87e8286fbbad07574"
+    },
+    {
+      "attempts": 2,
+      "composition": "cliff_country",
+      "elapsedMs": 1090.0,
+      "fractions": {
+        "building": 0.004495,
+        "cliff": 0.054103,
+        "decor": 0.0,
+        "land": 0.727771,
+        "other": 0.000163,
+        "tree": 0.055002,
+        "unknown": 0.0,
+        "water": 0.158467
+      },
+      "landscape": "lakes",
+      "mapSha256": "60c9a84ad80c4cc7787ae2245170d27b86475da2d7fa5f8f860da0486661a98f",
+      "name": "ice-xl-04",
+      "profile": "grammar_ice",
+      "requestedSeed": 3553969637,
+      "selectedSeed": 2677577994,
+      "size": "xl",
+      "sptSha256": "7c7f3a15bc0e7fe1a55b214f1e3adc7f53c9d1c0525dcd997282ac0a9ccc1229"
+    },
+    {
+      "attempts": 2,
+      "composition": "broken_woods",
+      "elapsedMs": 1173.0,
+      "fractions": {
+        "building": 0.004464,
+        "cliff": 0.0,
+        "decor": 0.0,
+        "land": 0.491356,
+        "other": 0.0,
+        "tree": 0.128155,
+        "unknown": 0.0,
+        "water": 0.376025
+      },
+      "landscape": "lakes",
+      "mapSha256": "c1228576e001a211aac329d2a323eb5a108b424c7363dd41c723bc8d0785f0b9",
+      "name": "ice-xl-05",
+      "profile": "grammar_ice",
+      "requestedSeed": 3171100065,
+      "selectedSeed": 2540559475,
+      "size": "xl",
+      "sptSha256": "108b98e7130886fb413e9976d77d795d7d4651d3cefa51550fa381a2246675cd"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 673.0,
+      "fractions": {
+        "building": 0.008696,
+        "cliff": 0.0,
+        "decor": 0.031449,
+        "land": 0.388406,
+        "other": 0.0,
+        "tree": 0.571449,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "forest_labyrinth",
+      "mapSha256": "a9b48b5aa518450e5d540e82b64ef2d42a1a8fd6a9d222ee7dfdedeb9f20f5a4",
+      "name": "jungle-large-01",
+      "profile": "grammar_jungle",
+      "requestedSeed": 4264034148,
+      "selectedSeed": 4264034148,
+      "size": "large",
+      "sptSha256": "05ee0506302159f9e59f34177d5d46216a42af304200dfd4980ca1ad41abf956"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_bank",
+      "elapsedMs": 648.0,
+      "fractions": {
+        "building": 0.010345,
+        "cliff": 0.0,
+        "decor": 0.072989,
+        "land": 0.558621,
+        "other": 0.0,
+        "tree": 0.358046,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "d8d41f78b2391459993d3b3c947bea4c3f0cc83ae104015162c8d1d47fc59bc6",
+      "name": "jungle-large-02",
+      "profile": "grammar_jungle",
+      "requestedSeed": 2174924186,
+      "selectedSeed": 2174924186,
+      "size": "large",
+      "sptSha256": "a16f4d1eb154acba7fd2d754d1275c42c7358be4904c04296c64eb91d2d0c113"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 732.0,
+      "fractions": {
+        "building": 0.006968,
+        "cliff": 0.072289,
+        "decor": 0.125272,
+        "land": 0.518363,
+        "other": 0.0,
+        "tree": 0.277108,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "2e3aa8537c49ad711d50aba8e0d784cb6afb5ae53e8f7a82bbd7072420b2793b",
+      "name": "jungle-large-03",
+      "profile": "grammar_jungle",
+      "requestedSeed": 278503160,
+      "selectedSeed": 278503160,
+      "size": "large",
+      "sptSha256": "0fbf71b64bd821de039ad000e73a0f6b3d83ea1940508936b36adc1cc713f457"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_heartland",
+      "elapsedMs": 847.0,
+      "fractions": {
+        "building": 0.010345,
+        "cliff": 0.0,
+        "decor": 0.116667,
+        "land": 0.343247,
+        "other": 0.0,
+        "tree": 0.359339,
+        "unknown": 0.0,
+        "water": 0.170402
+      },
+      "landscape": "river_valley",
+      "mapSha256": "321bb74f9784dc19eaf37fcbcbe1ca7c2a69fdb3a594e52d327658a31d6b7828",
+      "name": "jungle-large-04",
+      "profile": "grammar_jungle",
+      "requestedSeed": 2386717530,
+      "selectedSeed": 2386717530,
+      "size": "large",
+      "sptSha256": "743d92e03795521fbce777cb6576b4562f219cf77a115711c8c585b3ef9cc0de"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_heartland",
+      "elapsedMs": 769.0,
+      "fractions": {
+        "building": 0.006957,
+        "cliff": 0.0,
+        "decor": 0.125942,
+        "land": 0.507971,
+        "other": 0.0,
+        "tree": 0.35913,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "1df0c3172ef2fda788a357d470a269e71053eb3abf2630416b5a32b9fce2ef39",
+      "name": "jungle-large-05",
+      "profile": "grammar_jungle",
+      "requestedSeed": 672919804,
+      "selectedSeed": 672919804,
+      "size": "large",
+      "sptSha256": "556fa251eb66c6a1ccb4a9321c94545ad2a567a5e7338018402de8b7420c93a3"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_bank",
+      "elapsedMs": 483.0,
+      "fractions": {
+        "building": 0.014822,
+        "cliff": 0.0,
+        "decor": 0.045208,
+        "land": 0.37747,
+        "other": 0.0,
+        "tree": 0.353014,
+        "unknown": 0.0,
+        "water": 0.209486
+      },
+      "landscape": "lake_basin",
+      "mapSha256": "c00a82a323e051f916f01c12c99a3be1c6a0a0632294c168dc813e125ed7e741",
+      "name": "jungle-normal-01",
+      "profile": "grammar_jungle",
+      "requestedSeed": 2388137588,
+      "selectedSeed": 2388137588,
+      "size": "normal",
+      "sptSha256": "6da1ce0404aae378bf17617eac9ee8da898afc70510c19d797e63692789d041d"
+    },
+    {
+      "attempts": 2,
+      "composition": "cliff_country",
+      "elapsedMs": 705.0,
+      "fractions": {
+        "building": 0.008937,
+        "cliff": 0.113208,
+        "decor": 0.043694,
+        "land": 0.655164,
+        "other": 0.0,
+        "tree": 0.178997,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "36420adc943402dd128bdd31eb3c19d8cdf4276dd2abe25e0692647c4a1f113e",
+      "name": "jungle-normal-02",
+      "profile": "grammar_jungle",
+      "requestedSeed": 963766813,
+      "selectedSeed": 997365272,
+      "size": "normal",
+      "sptSha256": "a9e38d916a8d881837222c9c0a8418078db8735d875c11220fce4469c9e4f45b"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 492.0,
+      "fractions": {
+        "building": 0.011917,
+        "cliff": 0.0,
+        "decor": 0.073486,
+        "land": 0.414598,
+        "other": 0.0,
+        "tree": 0.229891,
+        "unknown": 0.0,
+        "water": 0.270109
+      },
+      "landscape": "island_chain",
+      "mapSha256": "d477f797666a5289ff953dad83c4242958e134822673bdd52b633e50aba99d18",
+      "name": "jungle-normal-03",
+      "profile": "grammar_jungle",
+      "requestedSeed": 2867219987,
+      "selectedSeed": 2867219987,
+      "size": "normal",
+      "sptSha256": "50e8e327576c9805f54fbe1edbb3122251cd65c2862f70fce46be75f260e2954"
+    },
+    {
+      "attempts": 2,
+      "composition": "forest_clearings",
+      "elapsedMs": 805.0,
+      "fractions": {
+        "building": 0.014896,
+        "cliff": 0.0,
+        "decor": 0.030785,
+        "land": 0.463257,
+        "other": 0.0,
+        "tree": 0.491063,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "forest_labyrinth",
+      "mapSha256": "4e113412740294a51007f8a730196b25cffb3303f532655e9edd5231b2c60470",
+      "name": "jungle-normal-04",
+      "profile": "grammar_jungle",
+      "requestedSeed": 2346069788,
+      "selectedSeed": 451859123,
+      "size": "normal",
+      "sptSha256": "d8f3db29f932b30b025da3dfe64c45c4ceb717d5ee2e6b027c1faf40f5c7ce21"
+    },
+    {
+      "attempts": 1,
+      "composition": "open_woods",
+      "elapsedMs": 622.0,
+      "fractions": {
+        "building": 0.011905,
+        "cliff": 0.0,
+        "decor": 0.158482,
+        "land": 0.572421,
+        "other": 0.0,
+        "tree": 0.098958,
+        "unknown": 0.0,
+        "water": 0.158234
+      },
+      "landscape": "river_valley",
+      "mapSha256": "098e9b679145b13ddf0e2bf7a2bf857bf26dabc0dad9579c903f9a3548829c4b",
+      "name": "jungle-normal-05",
+      "profile": "grammar_jungle",
+      "requestedSeed": 2124075711,
+      "selectedSeed": 2124075711,
+      "size": "normal",
+      "sptSha256": "0a37db1b0e7227621910b4597998b74d682b7231f73abf353a8275156efc2776"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_heartland",
+      "elapsedMs": 373.0,
+      "fractions": {
+        "building": 0.014634,
+        "cliff": 0.146341,
+        "decor": 0.05122,
+        "land": 0.43252,
+        "other": 0.0,
+        "tree": 0.355285,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "c36bac4ed626ff29973930360dd9f9e531e87ceadc64a9ce42a7dca62d6b5412",
+      "name": "jungle-small-01",
+      "profile": "grammar_jungle",
+      "requestedSeed": 2697626231,
+      "selectedSeed": 2697626231,
+      "size": "small",
+      "sptSha256": "a021c580f0f63ea6d223d2a00823947717360d55d54051677ab2893b969f2c72"
+    },
+    {
+      "attempts": 1,
+      "composition": "broken_woods",
+      "elapsedMs": 361.0,
+      "fractions": {
+        "building": 0.009796,
+        "cliff": 0.122449,
+        "decor": 0.070204,
+        "land": 0.520408,
+        "other": 0.0,
+        "tree": 0.277143,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "070019429c53f3cfc16b4f3ec35ebcc81498cbc2ddca9cc45fada554e2693394",
+      "name": "jungle-small-02",
+      "profile": "grammar_jungle",
+      "requestedSeed": 3261644373,
+      "selectedSeed": 3261644373,
+      "size": "small",
+      "sptSha256": "e159c07923118927f256a3a07d09f599359cae7a0257d6437c5ae75b5ab295ad"
+    },
+    {
+      "attempts": 1,
+      "composition": "open_woods",
+      "elapsedMs": 356.0,
+      "fractions": {
+        "building": 0.009796,
+        "cliff": 0.0,
+        "decor": 0.140408,
+        "land": 0.66,
+        "other": 0.0,
+        "tree": 0.189796,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "1896b3b67520c4caf6fda58fb5e2656a43d0b83522a5ba5ef84648735a029946",
+      "name": "jungle-small-03",
+      "profile": "grammar_jungle",
+      "requestedSeed": 2136336644,
+      "selectedSeed": 2136336644,
+      "size": "small",
+      "sptSha256": "b8b4754496b4aee40cb480d1b2e1e2c79b8b9e8c5e01d31c92d20218ef2dc7a8"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_heartland",
+      "elapsedMs": 392.0,
+      "fractions": {
+        "building": 0.009796,
+        "cliff": 0.0,
+        "decor": 0.095102,
+        "land": 0.48449,
+        "other": 0.0,
+        "tree": 0.410612,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "e69064acca13ad5f14f4e4e2198f3da5dae1e70f04f359a389ed53d2961b41da",
+      "name": "jungle-small-04",
+      "profile": "grammar_jungle",
+      "requestedSeed": 2943387658,
+      "selectedSeed": 2943387658,
+      "size": "small",
+      "sptSha256": "06d7c8b380f68f79f2331341fe4d475b1392585e0a528953a035d3ca8d1d54c7"
+    },
+    {
+      "attempts": 1,
+      "composition": "branching_woods",
+      "elapsedMs": 360.0,
+      "fractions": {
+        "building": 0.014706,
+        "cliff": 0.0,
+        "decor": 0.034314,
+        "land": 0.391748,
+        "other": 0.0,
+        "tree": 0.276961,
+        "unknown": 0.0,
+        "water": 0.282271
+      },
+      "landscape": "coastal_woods",
+      "mapSha256": "3f4b48c335fa2371110383d614f3d180c10e8663afc8181f14a0c2a974d1fde7",
+      "name": "jungle-small-05",
+      "profile": "grammar_jungle",
+      "requestedSeed": 1195137274,
+      "selectedSeed": 1195137274,
+      "size": "small",
+      "sptSha256": "a7eacc9ccc3190e5d3a2b285852ac689d791d343f3a66cbd0bea61c9c397fda4"
+    },
+    {
+      "attempts": 1,
+      "composition": "cliff_country",
+      "elapsedMs": 1165.0,
+      "fractions": {
+        "building": 0.007792,
+        "cliff": 0.077922,
+        "decor": 0.055438,
+        "land": 0.682224,
+        "other": 0.0,
+        "tree": 0.176623,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "6095a3ee07a904dff30eb21b80fbb7d8134d76c97c70c7a10d92986ea2bacdc2",
+      "name": "jungle-xl-01",
+      "profile": "grammar_jungle",
+      "requestedSeed": 863898313,
+      "selectedSeed": 863898313,
+      "size": "xl",
+      "sptSha256": "d132ca081fcfd20cd22e7a4060194a7db4284b1228cb18f936b33ae203fc3eef"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_heartland",
+      "elapsedMs": 1093.0,
+      "fractions": {
+        "building": 0.005844,
+        "cliff": 0.0,
+        "decor": 0.124828,
+        "land": 0.26329,
+        "other": 0.0,
+        "tree": 0.462381,
+        "unknown": 0.0,
+        "water": 0.143657
+      },
+      "landscape": "river_fork_cliffs",
+      "mapSha256": "dfd5e8643e7c94f607e4def3e788d5728993e0a87d1d0e40395807294dd39679",
+      "name": "jungle-xl-02",
+      "profile": "grammar_jungle",
+      "requestedSeed": 554436973,
+      "selectedSeed": 554436973,
+      "size": "xl",
+      "sptSha256": "71a4710a413617e4ee4061b3e4796be56d0dc602b708b3cea1386ee8727351fe"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 1131.0,
+      "fractions": {
+        "building": 0.005884,
+        "cliff": 0.0,
+        "decor": 0.038493,
+        "land": 0.477525,
+        "other": 0.0,
+        "tree": 0.478097,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "forest_labyrinth",
+      "mapSha256": "adcc43b4dedc8b27969be8fdc43657744878daf124411ae8509761dc4f88614d",
+      "name": "jungle-xl-03",
+      "profile": "grammar_jungle",
+      "requestedSeed": 1051199698,
+      "selectedSeed": 1051199698,
+      "size": "xl",
+      "sptSha256": "97ed64c97e7d8faf7595f80778924e34a7e88ffdad879ebcb25d25936810f337"
+    },
+    {
+      "attempts": 1,
+      "composition": "cliff_country",
+      "elapsedMs": 1345.0,
+      "fractions": {
+        "building": 0.007792,
+        "cliff": 0.0375,
+        "decor": 0.055032,
+        "land": 0.7125,
+        "other": 0.0,
+        "tree": 0.187175,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "inland_trails",
+      "mapSha256": "4c20686e1577093b9920933b3826b70865e8edb30e4dce01c51c7d230a86e0ee",
+      "name": "jungle-xl-04",
+      "profile": "grammar_jungle",
+      "requestedSeed": 2774227065,
+      "selectedSeed": 2774227065,
+      "size": "xl",
+      "sptSha256": "ae04abd396911558b9ab02b0ccbdc4c75ce0f911a322f980ace74b3463bceac3"
+    },
+    {
+      "attempts": 1,
+      "composition": "forest_clearings",
+      "elapsedMs": 985.0,
+      "fractions": {
+        "building": 0.007792,
+        "cliff": 0.0,
+        "decor": 0.040747,
+        "land": 0.444156,
+        "other": 0.0,
+        "tree": 0.507305,
+        "unknown": 0.0,
+        "water": 0.0
+      },
+      "landscape": "forest_labyrinth",
+      "mapSha256": "2348175eb33b512ee9d475d12aa095732a4936d96cdfd6cef86d270195697a23",
+      "name": "jungle-xl-05",
+      "profile": "grammar_jungle",
+      "requestedSeed": 2567296286,
+      "selectedSeed": 2567296286,
+      "size": "xl",
+      "sptSha256": "3a09e4036ccd26511e06abed0663aaf3479afa8cda399b225f730d59ca7ce30d"
+    }
+  ],
+  "schema": 1,
+  "sources": {
+    "count": 160,
+    "entries": [
+      {
+        "path": "Run\\Scripts\\MapGen\\Connectivity.js",
+        "sha256": "717316B2525DF116AAD50588968A8FCFB84E3CF1A8934F884C9BD0F84C90B6E6"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Context.js",
+        "sha256": "06A3E9899A1557E84886B998FCE86E3D8272A6B31FC74E4761997265775AF15F"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Decor.js",
+        "sha256": "5574A2405EC414E7636742C2568333A104F413A6776E10AD45DD7F59B58F3D69"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Generator.js",
+        "sha256": "6EDD5C13B2E39ED70FA79C7DB0CC460564B7209C99D8E7BDB7AB686234DA707B"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar.js",
+        "sha256": "3A6C177E4F9EA30ED8A0153CA0CE23F18F6145ED27A669F3867DE6269169F67E"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layers.js",
+        "sha256": "95C4622CBF524AA7812DFD9C68A7FB940E98FFD0EF9E79046EFD7076EA918288"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Metrics.js",
+        "sha256": "7FF76928DACA6001DE2BAE292B0B58796281AE30FE69AE25E9213334AA7DCAFD"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\OriginalTerrainTemplates.js",
+        "sha256": "97B6F7D09201BEC0852D84E1929894ACF5AAFF492CFDFC770774F835AD9EA438"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\ProfileCompositions.js",
+        "sha256": "2505C7E33B44F6E38FD5F6829A5DEF49941E535C7D5A87E5B8CB34A123C94CFC"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\ProfileOwnership.js",
+        "sha256": "4BA37299972986E313E5D903335AB29C421CA067F7DA0CDE84AF963C74857A8A"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Profiles.js",
+        "sha256": "6A4C4B8E47C5746A4DB5B48C614ECACBC022BBD8290515F4FBB6BE30A8D70410"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Random.js",
+        "sha256": "FD2DF9DC1770A31C790D7A97D5F2957ADA26B29287F7F34F48A1FA3843E2F1E9"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Render.js",
+        "sha256": "D51A31E6202847DA222F3952003AE7392FF5AAE5ECA2B31ECF927EA9F3D33303"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Repair.js",
+        "sha256": "3B9D650D64D309981BAFFF81A05BD3B333F49C1DDC00711E950C6C10B54B0EF5"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Retry.js",
+        "sha256": "3F2C9DD84A9CFC86B2C2C7EC8BD26FA1405B02894413F86F58DDD321C776E8CE"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\TargetPack.js",
+        "sha256": "295E765551608C31849D4D65EAD1BE93A96CA604D356E933AC68C6AD0AD24084"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Validate.js",
+        "sha256": "30C017ED97C4F77D671F65D4B7BE66F11C676FCC6EED58AAFFBE10E95B09094A"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Variation.js",
+        "sha256": "0232A873CB7D4E28D6EF4423587CB173A03427230E7A935EC0E6208556BE04D2"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\VisualCompositions.js",
+        "sha256": "3A794FCA963E750A30C5922269AD2727191D21D397628AA538366AF8FF1031F6"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Decor\\Ice.js",
+        "sha256": "EE99DA87578795C8EA591A8EB7D38D3B8CB74C43C8124BD16ED69283021919C3"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Decor\\Jungle.js",
+        "sha256": "2827BF9F16FA749D220F5BB0E8F2560DDB47B719B8C6B77A5EB26524F6CBF450"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Encounters\\Index.js",
+        "sha256": "004D5375987168FD84C8AF1522D9DB46C3DA34DF8D6E4C3E9AC723251CAEDAEA"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Features\\Bridges.js",
+        "sha256": "1D282BDC5290BAF0DD809C9248E69BBC058CC0AA5792924AEE3260DDF544A579"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Features\\CliffHelicopter.js",
+        "sha256": "E31F721FAB5FF2AEC44E378E07D1BDFB4150D37C31CF760B0FC1D2A110E4FB93"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Features\\Index.js",
+        "sha256": "781E5126A5C48B1C832B7CAEBDB855F2AE95E0635304582279F6AB82780E1B6C"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Features\\Plateau.js",
+        "sha256": "5FFA3E75BB20C4A7070578D3CCBC696ECF1BE77C0B0EB3394CC7871A8AA80070"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Features\\PlateauCliffs.js",
+        "sha256": "466D1451B4A1B88112F70D909F2EE68CA88E94B29C323CE10DCF1E5705205351"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\BeachInteriorWater.js",
+        "sha256": "C937863CE640D0EC5335DBDB622BEE3CE0CDF24C690F60671BA9293FC0F9A833"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\DynamicTerrain.js",
+        "sha256": "AB2A6DDD2B29EC20E0413DFD33AD7C0B92764AA0C92C3C4A2CD75F90AC2376DE"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\Intent.js",
+        "sha256": "9D1995D94A02EE1F7AF1BE05DE7299B839EF6B683428B58B30A9D8699BEC1524"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\LiveBeachTerrain.js",
+        "sha256": "F5B93F1AFE8EC498F7EC08AC0D6BF1B68BADA53C0C1EFAC3A6CAE8D1A2ECC78B"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\LiveMaterialization.js",
+        "sha256": "82E7D206E13E290C3FD4B3235AC21D90657B59B70D4C5DE2623C2EA0F9B2B537"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\Materialize.js",
+        "sha256": "3C5C6A1B80CCAEF2DB109D697B2E85EA72BBE898C475AB8C9E76F81D28E331D6"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\Objectives.js",
+        "sha256": "E7A31BB9D378BA3F6100E931CC8AF3B19959937C4D7DF60C08B44DDC36661609"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\Plan.js",
+        "sha256": "D84745A35AA6877EDA9B260A37EE1849C7F120866B7DF01661193D78CEB0DA18"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\PostpassPolicy.js",
+        "sha256": "ACF625BC8BF771457CE7E2A90F067A9D8298D0396A8AE671B18AFD6F8C20118D"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\Profile.js",
+        "sha256": "AECFD41CF6F1EB20FB35BB4EA870CC341546C366FCED98C318AC30F17A9E516E"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\Route.js",
+        "sha256": "AC12F7BE02BF7C767435469E555EE0412A78D07E9DD7B58D737E9F861FD67554"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\Sprites.js",
+        "sha256": "094674EB806D41127D8A04F61B8FB40033C2FDB475CA76C910CBE6276C9C2C7F"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\StyleMaterialize.js",
+        "sha256": "126D651C90BA0FC5FDF7F0E99BF4DBD6151DFAF594854C6C64F39537E9C48F2F"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\StyleTileSets.js",
+        "sha256": "D21FDDC192A987235DDD13A644A8B80791A1682DDCEF0796A56C15D6E4825EC9"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\Terrain.js",
+        "sha256": "C3F9124A305A86342B81697F97D240CC547BB089FEF852D1A0A9BC4BA751460F"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\Util.js",
+        "sha256": "6799E7B840C002D32919FEB13AC38EA44AD3D8ECAA07D71CD58DA893E331BB1E"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Grammar\\Viewport.js",
+        "sha256": "831CA7F9E2BA347E8141A6668F0AB40884A8F8E017170AA4604C4F803D565ADC"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\BuildingRequirements.js",
+        "sha256": "1E5F3C36E32D2412BC59121285578D307CDDEAA92601ED7D0EEA6E041DF6CC72"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\CampaignSprites.js",
+        "sha256": "472219806AFCC1F0CE032C10ED93A213E71BA79D81785E2E1682EE32B71FD769"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\EscortValidation.js",
+        "sha256": "DC2C1ABB76797A9A2CC1D4D5CE848128C6F287556DC585BC281ABDF5ED03CA2C"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\Index.js",
+        "sha256": "4EBA35F38A3B07E15273E880DF1A015B62D631EB22E42F6F26A170A3AF7C1388"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\ItemsDecor.js",
+        "sha256": "15925B9922E0513EEE9AE202CC518C625CD2F881C4FB35FDFD82172F888C4593"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\LiveValidation.js",
+        "sha256": "02BB5606C36B3E1AC2466DB488F10EF9FEC0029205E17AD560F0D448BD6A3348"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\Materialization.js",
+        "sha256": "E75281B81B64E51A98C7FF82E455787E9634E9904B3D2274E16E01A1D263695F"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\Metadata.js",
+        "sha256": "B0993C96FD379CAE753F766644F26C89B9A68D4A100A5C17130D79A325F83F17"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\Multiplayer.js",
+        "sha256": "2F530D4BF86812026FAC9A0E203967671E9FAEB9ECA58ED237AC6753331F8BC6"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\Objectives.js",
+        "sha256": "4C086432E855B37ADE5DC88281E232D02CCC9281BAC81D23AB11D4453573D03F"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\Options.js",
+        "sha256": "2FC4F67D56721EAB5F553B2A7D9C07B372F6A3E708F2EAF9B4898C67D3B8A6FF"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\PlannedStructures.js",
+        "sha256": "CA6AC3922FCFE50FD91B4C056B8CE93F27B6184FA0AC377D42A2DC3FCDA17D78"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\ReachableActors.js",
+        "sha256": "16C3ADEAF56FDC9068E10221CF0C6D63E31E9B8C1ECDEEFFF778DFBFDC48B90C"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\StructureAccess.js",
+        "sha256": "DD5B9D21BFFA3080614197E1F82F71EB559ADDC8838788C2C6D244780030B49E"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\StructureContext.js",
+        "sha256": "CC0A3E12418F7D0ED16D23A3918C2BF22DA9DAE28A2965321F088397204F2299"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\StructureCover.js",
+        "sha256": "9AA28E122040C18AF651819FF9E3502AAE79EFA00AADD92C2103E01B849A4709"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\Structures.js",
+        "sha256": "68219DB169DEB5EC25EAE171D981D9725BE62A4FDDB000E9CFE1E1A248678661"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\StructureSearch.js",
+        "sha256": "F3BCD9D4504A17D29B32CB4511A8C903AC3790C9F9426E55BE3771401B2AFFB7"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\StructureTerrainRender.js",
+        "sha256": "90DA36D3FAFD2763F9C852E2F4980DE605AD45185491C52F1F9F7196EFF899C7"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Integration\\StructureTiles.js",
+        "sha256": "C701786199E9A46BD16552C65BA2D430BB655AA2A9E5F48154110974E4EB9CB9"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\AuthorResult.js",
+        "sha256": "A09555A957D3A4AD543FE43B41F6EEFCFCE32B4A594829D19BBD6F4942D4E7AE"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\CampaignTopology.js",
+        "sha256": "E541E49DA92A7AFB0ACFCC67743A95C21201243CD9F38B380FBEE1BBD1AB1493"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\CliffCourse.js",
+        "sha256": "7034A8AB2ADB51AA15541C7463FB3E38BE72BE1BC6E9CD93D1ADC87EFF692AD1"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\CliffTiles.js",
+        "sha256": "7B8BE2757C3AC38C26368EED63A3A76D063B75249A39A0CF11BB750A949408A4"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\Composite.js",
+        "sha256": "337D4F163EC6168A37C24777743ADC79030266321519EA1A37CB66A66F18004A"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\Concept.js",
+        "sha256": "22CA17312F2B97B85EF15956F504AB317C9AAF13DCD2DE7BAD530B85A63971D6"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\Drift.js",
+        "sha256": "0689F3AF7022A21F87BAF4626D52CCE820684CDF7691197B43E6803EA29A7762"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\FinaliseRenderedMap.js",
+        "sha256": "4E232A255F6840B7B3F7ECEF1DED633A01943331DBFA5C99ACEC5A75C6C6313E"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\IceForestAxis.js",
+        "sha256": "EDF4DD012019BE35AE414EFA833A94A1AD7462F271EDCB89C13D63115E311DC3"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\Index.js",
+        "sha256": "7989B991E1F2D92AE8D2D2757D64A043B71B8B6684EF3EBB8DCC56EFEB365D79"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\IntentClaims.js",
+        "sha256": "93CA939D90B7EA9309BB6976D4AB88136C250D58007B48ACBA1E28C478D4DA59"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\IntentMap.js",
+        "sha256": "7159743738B36D14D868F215CB6FF4DEBE7775D42AD09C75374B2793E34C065E"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\IntentMapEnums.js",
+        "sha256": "067EEBCF6C093ADB97C193598C9B6009A7919DC41AADB6983F7698C847B3E271"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\Pipeline.js",
+        "sha256": "56324620156390A38BE3C1C90AF1B9372F53F4DA341E79456B4D6F7F588216E9"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\RegionalTerrain.js",
+        "sha256": "A55F3F4A2C807105265B1C7BFB72630DDB6BA1CFDB7359ACECE43942348BC764"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\TerrainDetail.js",
+        "sha256": "8EF5C5E299FC0677A5CCA0330470A2A011813E5AE8954185F7E01F13C3A0C66F"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\Validate.js",
+        "sha256": "C9E63EDDD22242C2D7E44EBD5295D26DC6D664D4864F5A068D272687DE739939"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\Variety.js",
+        "sha256": "6185BB793E6AFD4053CAE8C3F544D3C0A44A6139AD3E4FD1878C64139A5BB7A2"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\Concepts\\IceBisectingCliff.js",
+        "sha256": "80D6023A584F6E1C64599C3ADD72054B0D3BB6AE2154CE3A06E6CCA646D6C050"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\Concepts\\IceCompoundSiege.js",
+        "sha256": "90984A1EA18301C222B33D665EC6668E77A424DF8A276C0C3224BAC800BDA3DE"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\Concepts\\IceForestCorridor.js",
+        "sha256": "92A9DECAE9C6CFF72A76DC9E6BA18F1EE3B626A6671C2F38E12648827CA8D41F"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\Concepts\\IceOpenArena.js",
+        "sha256": "1D0939E0BB6A8C092DEF0B6A87BFA2616898FEDB98A2C8B96581C25EE6ACDBCB"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\Concepts\\IceRegional.js",
+        "sha256": "2DDFF8F2D4AA56EA187B6E26E62C3B311BA404921070FDF6461331ECFEA34AE8"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Intent\\Concepts\\IceRiverFork.js",
+        "sha256": "1F71FA7A3AB127F451E344A76938BB440B9893EB3454EBFA1360E1115D55ABC8"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Anchors.js",
+        "sha256": "79F4BC458D62A9AAC163CB8F0323158D669F2D71FCAE7854363DF834B1106029"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Archipelago.js",
+        "sha256": "7338CED313B7D669DB417A7B03AC31F520C2301F32D046748977BE8E71CEC889"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\BuildingSites.js",
+        "sha256": "9FE1B895CA524720AD9B10CDA3A9BB6567140BA68F8500C301E9A6F43A578642"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Clearings.js",
+        "sha256": "F72E4FFBC94A6EFC2E654674376C947B54AA471CD96907889FC9D64CB4D4C676"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Coast.js",
+        "sha256": "DBFE5DAE01BF00A9E69A779DFCB02FF944781FD6BCB505B79C48743A1ED9BA52"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Continent.js",
+        "sha256": "9D461892954232D088B2498A2F6D7C84A57C10D482154BF574DA83C5E79B3B62"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\CriticalSites.js",
+        "sha256": "93F4BD020ACD36DD023E98FBEC3E24D3822F59B1CE298D45F5A95ACD13D01D02"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\DefensiveLines.js",
+        "sha256": "0E33433D3630BBB0FBDD793BC5B36B52849ECCD80102BF7EEC9FA81024A0E1D6"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\EdgeBiomes.js",
+        "sha256": "DF80AFD478C6C4AEEA9147FD7DFA3B20FA8695B656B4448F62B6D472E7C088FD"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\ForestGeography.js",
+        "sha256": "71B148908FE2D11E4A53676E96968EFFB5B9BF78F4F9254320864E5B43433231"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\GameplayPlan.js",
+        "sha256": "D87484ECFDE083ABCACD41E728AA266CF9F33A10A48ED0A4C633B833C6263B56"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Index.js",
+        "sha256": "E963DD359B31710C828BB05568649FF54B38DF4DA1521CAD780BA7A06821CA16"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Landforms.js",
+        "sha256": "887CE0536A69EF0E93CB21E1D2C11595AB50244722A7BD88E353512C9CA7542C"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\MissionLayout.js",
+        "sha256": "76E9F0DC4D0AF2265C7920AA5914BBDF585561CE42915294700F463C728E1804"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Outcrops.js",
+        "sha256": "8A34EC8BA6ADB3717A1C5A15EBBE71565C83245DEBBDA937C3E43FA19D25B13E"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\PlacementRepair.js",
+        "sha256": "179B263CC9CA00848E97CAD3FF88FB62F27CA9DDF6FD644B9CE8E9ADAEF925CC"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Preflight.js",
+        "sha256": "449792148670B92E49BFA97D8E19F8EF888615BEE761E3020B685EAE26425648"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\RegionIntents.js",
+        "sha256": "106B3612B0BB9AFC07C60E735B81A759164475D6C569DB25422CFB1D215B920D"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Reservations.js",
+        "sha256": "A0DFAA8BA40F1A6816EBD90BE7E35BF811AB9F48F3E8F9224A1EB02CDF97148A"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Rivers.js",
+        "sha256": "C532E4A9DCD72F9B9760127DF2174ADC58A8ECE6D0C3B7DD63C0F75D7DA6CC33"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\RouteArchetypes.js",
+        "sha256": "01E0A2D898EECD04A9A1C0A1FE28F1E4C74AD22E8865158F91C9ECD3D3E38512"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\RouteSiteSearch.js",
+        "sha256": "62A2F3B273514D24697AD5E3BD1B0D71973C81F8EF56693EEB38A4CA3D3F26A1"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Skeleton.js",
+        "sha256": "7B8E1A11A7A9D24D1B87E58EE2B6CBB8EBB5EE2AF246AD39FF7E2E207342ABE6"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\TerrainSpace.js",
+        "sha256": "FAE204D9B62DC449F6F6CAA32DD09F56AAC8C13B9DFE96677CC7ED34F8681E37"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\WaterGeography.js",
+        "sha256": "A62182800F42E872673866CC077892313C2C991489F0F35AC7AB98B415D61698"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Templates\\Bootstrap.js",
+        "sha256": "00372162C8E4D6B00EEA38D69D21A8ABE6C507521D076299FEE41AF2408DB0B6"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Templates\\Classic.js",
+        "sha256": "26933BD9F99ED689A07BD83D0BC415D1276B25248C2E3075717F36852881D2C7"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Templates\\Compositions.js",
+        "sha256": "6A87D97E556039909CD1F9517EEBFA14CC99B3E5BD5D66B30B46159CC5269518"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Templates\\IceCompound.js",
+        "sha256": "C861F4EA1D4FFD182AA72348D214C6E97F88E3EC9733CA0DEAE91C2AB3735C19"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Layout\\Templates\\LocalisedZone.js",
+        "sha256": "2041B5ABAB5EE41BC7D02C5F7E5F2EC5F66D0AEF6A1D7C3323F1AFE1C6BF7F7C"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\BiomeStrategy.js",
+        "sha256": "0A0B568782533F9F1B017D5A711E1FAF8B1375965AFCC8BA92F8B3789C761EF5"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Index.js",
+        "sha256": "7CBAD96C20F2FBE03AADB639EF3642C2A85838F55C9BD2E55F2F86C7E1EEB480"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Jungle.js",
+        "sha256": "D68D230AA5CBDF62F1ECBE483FF703536DCAA70797235F1D85DF5E3BD9E1D8B3"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\JungleBuild.js",
+        "sha256": "23DC836D88A4607C413FDA3F3B68E0A36B217D6915978BB5B21FFF399E1AD1E4"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\JungleCore.js",
+        "sha256": "371DB818587EC50C41EC0EE2CDED24FC42E4DD4E3451093805D4F6DEC4FB18CA"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\JungleForestFill.js",
+        "sha256": "D778B4D43FE96915ED641F185CF1CA2796B4C040515FE95CD33C54359F7FE5AE"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\JungleOpenAreaCover.js",
+        "sha256": "4458800D0B078041DE0175D8F3BD6F45647A34682969A878B771EFA1C7F3D0FB"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\JunglePerimeterCover.js",
+        "sha256": "B47ED0E795032B20A4FEF71DAD05ACFFBB20C5C2D193A0681C69117AA31F8D12"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\JungleTacticalCover.js",
+        "sha256": "D9983D4985DFDF17AE1188322328A545346F1FB7A372E5F226FCF16C973E7038"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\RouteCoverRepair.js",
+        "sha256": "347B0896B7C3626325917C4862DA4B00CC57F191640F7D102852493E05FABA78"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\SurfaceDetail.js",
+        "sha256": "FF4B9F48FD7CB8FA4ACB7FC00E845AE9BAAAA09C51EB4EC0AE203D2EB215E0A0"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\TileCatalog.js",
+        "sha256": "1049FF2567F9023257D6D1CFE980645E0E988F236F7175B29DF69A087D2A8D70"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\TilePolish.js",
+        "sha256": "AFCCA50E3C9EA931029ED907273A40219E2473EE01498FA644E92354A475EA91"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Water.js",
+        "sha256": "5F07C22C3DE2A697EC40DBCA3A78C3E841AF6DEF9E1B6648EE3B5D78606B2991"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Core.js",
+        "sha256": "884F108B3DAABBA792F3CB2CB11E7603D0196C67B1ECFB4B4198A11792D4DAFA"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\GrassVariantSmoother.js",
+        "sha256": "70A931FF977B07846B4EE473695CADE18CA2D0741AD32CC534BF7824ABE0D854"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Ice.js",
+        "sha256": "242A578FA60C035AE13EA4B2BD8D5DDDA69D38DBD9C40D16AF76B80640A7A217"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceCharMap.js",
+        "sha256": "2965D4A99DD5B3A365F512FADC54D6FE7FB6749164D725A8DB6E071E1AEF5195"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceCharTerrain.js",
+        "sha256": "CC655D971908A717635505328806A770CE40D7F8406416829F3B4153EA5A2508"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceCharTerrainShore.js",
+        "sha256": "39C93E03DE76009EC88A9D9E83FFF69900D48C9E66FCE7CC3B98C6046E56EEE7"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceCharTerrainTreeEdges.js",
+        "sha256": "9747015010659FC2BDB85B7223EF7B23B311D6F7D0436C9946350E5338B371B1"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceCharTerrainTreeFragments.js",
+        "sha256": "2D7BE6E8B57D5787DDF6470F21E86342D9749A5E2BA2CC034F95B1A457E10C84"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceCharTerrainTreePruning.js",
+        "sha256": "1E271EF21D3072A5E0540F0C4673D58D8E9FB5BA6F723E7DEF506CBAED91AF6E"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceCharTerrainTreeTopology.js",
+        "sha256": "147644371695C20174527E08033BC199D5BC1F416F866A668F66CECAF67F5FE8"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceRenderPipeline.js",
+        "sha256": "3810D2B3154D9920A8F85424AA91CBD0EC1A69EE4C3E78D98391065208B1E5B6"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceStructures.js",
+        "sha256": "87F9D3C0A2F6B59CECD6A48AADCF0B21CEDCE5262DBAA783894207B2DEEFA435"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceTree.js",
+        "sha256": "3B1DD6F4D6E88A4204CB5B130903B9A236BD4A6FA39331A2995DD2B3936CF18F"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Jungle.js",
+        "sha256": "51A629289EE52AEDFD8B6E6C44A32FF98C18296794928B5082554D426671B091"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleBeach.js",
+        "sha256": "F69ADE3F3D770AB4D7FFB2F6720D4D78CEDCB80EBE835800B7C4A378449A5DCB"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleGrammarBeach.js",
+        "sha256": "1920FCEE853B92A1CD32845BD3B1748547309322CB2B2AE6BF7D3328AFB91043"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleGrammarBeachContours.js",
+        "sha256": "BD38390D14DD4DFB82049D8F52A2D6AEF65BAE4A79605979C6A422CD4AEFED31"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleGrammarBeachGrass.js",
+        "sha256": "B0F5962D5AD55DFB07AF3414D2B3DCAFE4562EC755F8D144EBCE52D9ABE7BADE"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleGrammarBeachGrassRepair.js",
+        "sha256": "A5DEB16D58B40DD5C22DA9618561665212BC6AA2D01F03E5DE25AB441B61AC8F"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleGrammarBeachSeams.js",
+        "sha256": "F5FF905FF495D380F5F3D29A0FC63CC2457D394E98A4C8B13C665641D0F77190"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleGrammarBeachSolver.js",
+        "sha256": "69A583D32ADD72159D34456E909B39F0B53FD7BCDB90EB1EB34D28617B5AE839"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleGrammarBeachTemplates.js",
+        "sha256": "F545020F6A21AC2C3053D473F109DC9C8DA7B08333B46E206A307A942287F34E"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Render.js",
+        "sha256": "0E964F21BBE202D74B189EC0C355E55155B12CC02D8D321120065EA39B717885"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Data\\IceData.js",
+        "sha256": "6D243C144861E9F6301D3DEF9472CC7F0E062013E205C32185F517797119BA2C"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Data\\IceTileEdges.js",
+        "sha256": "D6A0B53E57C96F8D8AA5BC118A3D616092752C0071E65D8C37C1C5EB818D4DEC"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Data\\JungleData.js",
+        "sha256": "16C13EF2DAED348F3BF4AFCE5D6FBF6284AA9880E9E5D586C46B41376F553B74"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Data\\JungleGrassEdges.js",
+        "sha256": "929FA25F2C3317A31EE48C6343A61520B6EF5A09D4A238C442D95FF7A3558C74"
+      },
+      {
+        "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Data\\JungleTileEdges.js",
+        "sha256": "EF60306FDC1402237A31B8A4445D8C183EDA4B97E4397AD54E7376E7B532F1F1"
+      }
+    ],
+    "executableSha256": "cc137fd1ebf78ef7a9f20c0c9552a7af5e7e82772099b10ef248c669b01d072b",
+    "manifestSha256": "fe08f6e4aa8d6b33bc31663b5ad5817497628bdc7a0bf04ad212aa03bc1e02f4",
+    "verified": true
+  },
+  "timing": {
+    "firstAttemptMaps": 102,
+    "maxMs": 2126.0,
+    "medianMs": 744.5,
+    "p95Ms": 1480.0,
+    "under2000ms": 119
+  },
+  "timingNote": "Native attempt time including retries and materialization; excludes process startup, wrapper and PNG rendering. Separate runs are not a causal speedup benchmark.",
+  "verification": {
+    "audit": {
+      "review": 15767
+    },
+    "contracts": {
+      "Mission-Interpreter.contracts.json": {
+        "checks": 26,
+        "generatedProfile": "grammar_jungle",
+        "ok": true
+      },
+      "Mission-Jit.contracts.json": {
+        "checks": 26,
+        "generatedProfile": "grammar_jungle",
+        "ok": true
+      },
+      "Regional-Interpreter.contracts.json": {
+        "checks": 491,
+        "distinctSeedPlans": 32,
+        "generated": true,
+        "ok": true
+      },
+      "Regional-Jit.contracts.json": {
+        "checks": 491,
+        "distinctSeedPlans": 32,
+        "generated": true,
+        "ok": true
+      },
+      "VisualComposition-Interpreter.contracts.json": {
+        "bankRange": 1.0000000080476203,
+        "checks": 64,
+        "clearingBodies": 3,
+        "composition": "forest_clearings",
+        "generated": true,
+        "ok": true
+      },
+      "VisualComposition-Jit.contracts.json": {
+        "bankRange": 1.0000000080476203,
+        "checks": 64,
+        "clearingBodies": 3,
+        "composition": "forest_clearings",
+        "generated": true,
+        "ok": true
+      }
+    },
+    "legacyMatchesPreviousBaseline": true,
+    "nativeParity": {
+      "LegacyFixtures": [
+        {
+          "hashes": {
+            ".map": "b11ce506b5733250c700e64a85198ee3d3df2fa5a02f18ab33691b0fe6ac2986",
+            ".spt": "20f4601c974c74d4e4766bbe95026f766c8d3448cae4aa0c86514fa625daf0ac"
+          },
+          "name": "ice-inlets"
+        },
+        {
+          "hashes": {
+            ".map": "ec54ccd5a7c3fcae4f7434bb4580c9c84eb30a743a67593450605118f2112a9d",
+            ".spt": "ed2348d3843e4b6d3ffed5f4311c4124112d953922bc8fd60dae3e36ee90aff6"
+          },
+          "name": "ice-terrace"
+        },
+        {
+          "hashes": {
+            ".map": "d78b7c3915897193b959b5aea19abf332f9773862c2b51b0afa267ab9a8d8f03",
+            ".spt": "595cfa0c59e0220626c909226ed16e7e3f68c255c8f6ffd90c606a1875b2019a"
+          },
+          "name": "jungle-inland-cover-retry"
+        },
+        {
+          "hashes": {
+            ".map": "2ddaa6e93dfa8a9fff92f0a3fb7e3fbd55c8409d6b3a08db082a4bc0180a7dd4",
+            ".spt": "28ee6c6985bca38fe0d96e82871ab9630c4b947e8ab96058120f6672f04d26f9"
+          },
+          "name": "jungle-lake-compound-retry"
+        },
+        {
+          "hashes": {
+            ".map": "99f08d06b42097e962eb9287bf565cb7d29c8f56359926b2e0e1c448daea8ca0",
+            ".spt": "d5f6305febafe72a2c2c1570af0bed65a9020681d9825290bc02c185f0647fa7"
+          },
+          "name": "named-ice-maze"
+        },
+        {
+          "hashes": {
+            ".map": "08d5ca6bce8b606c2108dc71063d14cb7c97d9896ac22c0b54a85eb2e3b18e23",
+            ".spt": "04ccf189fdc4d4ba5dcdf5f033e97a244e8bb030a778290824e0244f08e61781"
+          },
+          "name": "named-ice-skidoo"
+        }
+      ],
+      "VisualFixtures": [
+        {
+          "hashes": {
+            ".map": "b86b2e9ae2118a72d8d2f1723d557a24173a86ff81bb26933e3312161caab2a4",
+            ".spt": "1adb4307e6f445b7aa0960468776407f2cef03dd9d456c3fc409f80f247c3999"
+          },
+          "name": "beach-branching_woods"
+        },
+        {
+          "hashes": {
+            ".map": "eac93907fb2435839bac2f9796e52a64ff1a30a4c191bc234b75690aaf8605d9",
+            ".spt": "658ebdaf5a333e56f5e33d31fc8265d43f829aaac342ddce1a0535f75de57298"
+          },
+          "name": "beach-broken_woods"
+        },
+        {
+          "hashes": {
+            ".map": "6858e7ac15a5ec6e416cbc2e557ab32f0ba48427cf42c2266f4dc20aaa71c9e9",
+            ".spt": "bf702e7c950224758a1ef5665b73333203b4a1810256d1f90f6aedd480b359e4"
+          },
+          "name": "beach-coastal_shelf"
+        },
+        {
+          "hashes": {
+            ".map": "64010e45481cae7092fe42574405b019f13bfab004f6ec1dd24ae5b55d2cc453",
+            ".spt": "658ebdaf5a333e56f5e33d31fc8265d43f829aaac342ddce1a0535f75de57298"
+          },
+          "name": "beach-forest_bank"
+        },
+        {
+          "hashes": {
+            ".map": "cb4ca566f8da0289f2cedf5ac97eaa8af828337ce4e4bceb13047649a59d0009",
+            ".spt": "ae03b48c24702edd4a4345d613d19e307b45214037e974856c6f6291166534c1"
+          },
+          "name": "beach-forest_clearings"
+        },
+        {
+          "hashes": {
+            ".map": "34a24fe9e6f364de501c3c88ad4c0d42b637f3e9ee96ab7aa368d4cc62b24e65",
+            ".spt": "658ebdaf5a333e56f5e33d31fc8265d43f829aaac342ddce1a0535f75de57298"
+          },
+          "name": "beach-forest_heartland"
+        },
+        {
+          "hashes": {
+            ".map": "865b7a50f3bce0ef8fdf8aa0d921158a0c427808b5e40dc8b1b1bbacbe4bdf17",
+            ".spt": "658ebdaf5a333e56f5e33d31fc8265d43f829aaac342ddce1a0535f75de57298"
+          },
+          "name": "beach-open_woods"
+        },
+        {
+          "hashes": {
+            ".map": "5ea898fe86072b079f661d62c3202a89a343d68e5523e019e351af59ac6b0d99",
+            ".spt": "c4ab2e8a8d28e10a454d6ee557d78ad9919ac8ff678e92c8989a6ad1a7e7da5e"
+          },
+          "name": "ice-branching_woods"
+        },
+        {
+          "hashes": {
+            ".map": "4277d856c39197c8b7e666529a1e9ae308cded7e8f905534ad9843b51430bb28",
+            ".spt": "7e7720163ecccd361617979fd84f29199303c310fb095d9dc23fc1f677d4eeef"
+          },
+          "name": "ice-broken_woods"
+        },
+        {
+          "hashes": {
+            ".map": "e0e3e2cf0da1f84d65898af50e12199b1871803b59110152e1b025f630e4b80d",
+            ".spt": "5434c2199ed4a0359f6888336ab4d1ed6a09fb650e4ff56b7ecbbf3bbc3607d3"
+          },
+          "name": "ice-cliff_country-falling"
+        },
+        {
+          "hashes": {
+            ".map": "c60b093e0436be89efe13ee0605bf667f3f2677d738aebf624a69505dfe52390",
+            ".spt": "08d08fff8a04893d688c11ad9fb8aad271aa04e73f0680cbe4f65333c74108f3"
+          },
+          "name": "ice-cliff_country-flat"
+        },
+        {
+          "hashes": {
+            ".map": "1c8328ef2f71562a0810eccdb63651df07d0b4e728472bc0626c36bfd901605e",
+            ".spt": "f54aea1e8f4a5889ffb9516f87117d48cf3832afdf54e2f966088806ea7a735c"
+          },
+          "name": "ice-cliff_country-ridge"
+        },
+        {
+          "hashes": {
+            ".map": "76f68a865b8daa8269f0034e5320224896b0663774cea0700a67879b567f5b33",
+            ".spt": "a95fe46e2898ff01a92e0f256a65c4b4dec7fc102d1722f442aac24e03476139"
+          },
+          "name": "ice-cliff_country-rising"
+        },
+        {
+          "hashes": {
+            ".map": "b5947b8589870ac2c2b3b22599f4d0a6b799a27e95d9b17c35784db213225f30",
+            ".spt": "020d7cef7d250275f699d9f8b710288993874902175790cc28041ec3496dc3ae"
+          },
+          "name": "ice-cliff_country-valley"
+        },
+        {
+          "hashes": {
+            ".map": "446a3bd38d7216f7172e2da39319f91f5ce7a55e608091e5118fced4723f46fc",
+            ".spt": "8e9b38f049db90ea53b58d3e5e33c5f5a435cc125c4ce5c79a99fbbae1ded7ce"
+          },
+          "name": "ice-coastal_shelf"
+        },
+        {
+          "hashes": {
+            ".map": "f58a4094a6f8f251932482f7fbf729e90aac8bb0026084c78da4229be2cf1a95",
+            ".spt": "72b404b238f09d6666da4dfeadcffd6367f616bcefc69f7f60e5f6d0a7de6418"
+          },
+          "name": "ice-forest_bank"
+        },
+        {
+          "hashes": {
+            ".map": "b4b5067ce69e574478786e970b2b9f9295c933d1d309c20e5b8b62db2052fd6a",
+            ".spt": "3244129f9849c7927d5814d94c2178fe9339c384ee2dd0109a91977cbc77d5c6"
+          },
+          "name": "ice-forest_clearings"
+        },
+        {
+          "hashes": {
+            ".map": "6fb41bf71edf8c06607b73941bf875c8b4fb1adc3f2a1250abc26d8e82a6b27b",
+            ".spt": "42edc9a5933dde6275983bcff5fa98dab563265304653f0271294d23337286fc"
+          },
+          "name": "ice-forest_heartland"
+        },
+        {
+          "hashes": {
+            ".map": "1585870684722d8271cf564d96105ecf9427deea3a6d6f920d4b5f59ba6baae5",
+            ".spt": "f12eb0119f0f8ed66de533b8bb6c2c148baf9c4a087774d2dda07e0a2e180773"
+          },
+          "name": "ice-forest_maze"
+        },
+        {
+          "hashes": {
+            ".map": "c8c1c4f5e7a712fa3f2bf8344d076561248f97706965b740adc987ee186df98a",
+            ".spt": "c478dffb13b18a557ee92db4301389fbcbaa82d8eff68cf1e7d1421a1dd8fda0"
+          },
+          "name": "ice-open_woods"
+        },
+        {
+          "hashes": {
+            ".map": "587ae6a918828df46d007ded3d4c8866e7eaf937f33c9ed24c430949b45a63a7",
+            ".spt": "a16f4d1eb154acba7fd2d754d1275c42c7358be4904c04296c64eb91d2d0c113"
+          },
+          "name": "jungle-branching_woods"
+        },
+        {
+          "hashes": {
+            ".map": "39395a8453cd72d6112ca6f1c7ee431ed755ccc7883a178d6d5b6115bd6a14ca",
+            ".spt": "a16f4d1eb154acba7fd2d754d1275c42c7358be4904c04296c64eb91d2d0c113"
+          },
+          "name": "jungle-broken_woods"
+        },
+        {
+          "hashes": {
+            ".map": "76bba92ae51d022464ef44d45a16bc4b18a8de1acd911a6bfbd02650ac6cfc8f",
+            ".spt": "25d489bbce9406156df323cf5342409df706ddee31471161955f53968981bce7"
+          },
+          "name": "jungle-cliff_country"
+        },
+        {
+          "hashes": {
+            ".map": "d8d41f78b2391459993d3b3c947bea4c3f0cc83ae104015162c8d1d47fc59bc6",
+            ".spt": "a16f4d1eb154acba7fd2d754d1275c42c7358be4904c04296c64eb91d2d0c113"
+          },
+          "name": "jungle-forest_bank"
+        },
+        {
+          "hashes": {
+            ".map": "2fff74bf039cf800d96dfe4de5d8e88f5c6d84c814c9c3ed6c324ea89ad572ac",
+            ".spt": "ca842036c03fc445ce18d0b1c394abe8bdb2fb13a14b2cb47af313aaa56ae279"
+          },
+          "name": "jungle-forest_clearings"
+        },
+        {
+          "hashes": {
+            ".map": "c2ab910581be7a9b0ea09a2e2ae3d74ebcf9397d4710e3dad85e141abed43c4f",
+            ".spt": "67cf5c0a9c357105beff048facada38359bb900c132c0f2b0edc5490601d1bc9"
+          },
+          "name": "jungle-forest_heartland"
+        },
+        {
+          "hashes": {
+            ".map": "684d356183c61268d2f02c282d96ad857dd952458b7b832c67706360763c1ed7",
+            ".spt": "a16f4d1eb154acba7fd2d754d1275c42c7358be4904c04296c64eb91d2d0c113"
+          },
+          "name": "jungle-open_woods"
+        }
+      ],
+      "contracts": [
+        {
+          "hashes": {
+            ".map": "9b40f72dacef7e3bee3ae8a73d286f53e6b4c9a7a8a8b7a49aebe2647c86686c",
+            ".spt": "615342d70296408a68597308d8592cf2c7a660e391a0a17fbac760631459f67b"
+          },
+          "name": "Mission"
+        },
+        {
+          "hashes": {
+            ".map": "b2f70eb6c428a5b1b5fab3c83c7c943465298cd4d49f172a921cfddb9b800860",
+            ".spt": "99df674f20aa1ae28085d8d0bc36fba79875a675a2aabbc1f3825ea891d8cdcd"
+          },
+          "name": "Regional"
+        },
+        {
+          "hashes": {
+            ".map": "9b40f72dacef7e3bee3ae8a73d286f53e6b4c9a7a8a8b7a49aebe2647c86686c",
+            ".spt": "615342d70296408a68597308d8592cf2c7a660e391a0a17fbac760631459f67b"
+          },
+          "name": "VisualComposition"
+        }
+      ]
+    }
+  }
+}

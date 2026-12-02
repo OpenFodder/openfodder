@@ -1,0 +1,47 @@
+{
+  "acceptance": {
+    "passed": 66,
+    "total": 66
+  },
+  "retry": {
+    "passed": 21,
+    "total": 21
+  },
+  "runtimeParity": {
+    "total": 5,
+    "identicalMapsSpritesAndRetrySeeds": 5
+  },
+  "customHeight": {
+    "width": 128,
+    "height": 94,
+    "acceptedBothBackends": true,
+    "mapAndSpritesIdentical": true,
+    "retrySeedsIdentical": true
+  },
+  "finalCoverGuard": {
+    "total": 16,
+    "unchangedMapsSpritesAndRetrySeeds": 16
+  },
+  "savedMapAudit": {
+    "maps": 281,
+    "strictErrors": 0
+  },
+  "previewAudit": {
+    "maps": 6,
+    "strictErrors": 0,
+    "fullPngsInspected": 6,
+    "advisoryCropsInspected": 4
+  },
+  "pythonTests": {
+    "benchmark": 13,
+    "visualAudit": 25
+  },
+  "nativeChecks": {
+    "anchor": 98,
+    "repair": 18
+  },
+  "timingLimitations": [
+    "Fresh216 p95 2315ms exceeds 2000ms target.",
+    "Jungle XL 804109 still retries for route exposure after its original building-row failure was fixed."
+  ]
+}

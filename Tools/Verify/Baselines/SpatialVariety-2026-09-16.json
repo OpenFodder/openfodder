@@ -1,0 +1,264 @@
+{
+  "timingScope": "Sum of generation attempts; excludes process startup and artifact publication. Batches are sequential and machine load varied.",
+  "pairedBefore": {
+    "maps": 12,
+    "accepted": 12,
+    "firstAttempt": 10,
+    "attempts": 14,
+    "generationMs": {
+      "p50": 574.5,
+      "p95": 977,
+      "maximum": 977
+    },
+    "compositions": {
+      "inland_trails": 3,
+      "pond_clearings": 4,
+      "river_valley": 4,
+      "coastal_woods": 1
+    },
+    "layouts": {
+      "hub_and_spoke": 2,
+      "crossroads": 3,
+      "valley": 2,
+      "corner_to_corner": 3,
+      "linear_gauntlet": 2
+    }
+  },
+  "pairedAfter": {
+    "maps": 12,
+    "accepted": 12,
+    "firstAttempt": 12,
+    "attempts": 12,
+    "generationMs": {
+      "p50": 573.5,
+      "p95": 874,
+      "maximum": 874
+    },
+    "compositions": {
+      "inland_trails": 3,
+      "river_valley": 6,
+      "pond_clearings": 2,
+      "coastal_woods": 1
+    },
+    "layouts": {
+      "linear_gauntlet": 1,
+      "parallel_lanes": 2,
+      "corner_to_corner": 2,
+      "peninsula": 1,
+      "valley": 2,
+      "hub_and_spoke": 2,
+      "siege": 1,
+      "crossroads": 1
+    }
+  },
+  "allCurrent": {
+    "maps": 48,
+    "accepted": 48,
+    "firstAttempt": 43,
+    "attempts": 54,
+    "generationMs": {
+      "p50": 932.0,
+      "p95": 3154,
+      "maximum": 3394
+    },
+    "compositions": {
+      "inland_trails": 13,
+      "river_valley": 18,
+      "pond_clearings": 7,
+      "coastal_woods": 10
+    },
+    "layouts": {
+      "linear_gauntlet": 7,
+      "parallel_lanes": 2,
+      "corner_to_corner": 11,
+      "peninsula": 2,
+      "valley": 2,
+      "hub_and_spoke": 13,
+      "siege": 4,
+      "crossroads": 7
+    }
+  },
+  "spatialProxy": {
+    "metric": "mean L1 distance of 8x8 water/tree fractions; minimum over flips and rotations",
+    "metricProxy": true,
+    "profile": "grammar_jungle",
+    "size": [
+      72,
+      56
+    ],
+    "baselineCount": 12,
+    "afterCount": 12,
+    "meanNearestDistanceWithinBaseline": 0.1339802414021164,
+    "meanNearestDistanceWithinAfter": 0.15600198412698413,
+    "meanNearestDistanceAfterToBaseline": 0.15259176587301587,
+    "mostSimilarPairs": [
+      {
+        "after": "MapDumps\\SpatialVarietyReview\\After\\jungle_normal_913719785.map",
+        "baseline": "MapDumps\\DiversityReview\\Final\\jungle_normal_913689866.map",
+        "distance": 0.10243055555555555
+      },
+      {
+        "after": "MapDumps\\SpatialVarietyReview\\After\\jungle_normal_913640001.map",
+        "baseline": "MapDumps\\DiversityReview\\Final\\jungle_normal_913719785.map",
+        "distance": 0.12053571428571429
+      },
+      {
+        "after": "MapDumps\\SpatialVarietyReview\\After\\jungle_normal_913739731.map",
+        "baseline": "MapDumps\\DiversityReview\\Final\\jungle_normal_913640001.map",
+        "distance": 0.12375992063492064
+      },
+      {
+        "after": "MapDumps\\SpatialVarietyReview\\After\\jungle_normal_913699839.map",
+        "baseline": "MapDumps\\DiversityReview\\Final\\jungle_normal_913739731.map",
+        "distance": 0.12686011904761904
+      },
+      {
+        "after": "MapDumps\\SpatialVarietyReview\\After\\jungle_normal_913649974.map",
+        "baseline": "MapDumps\\DiversityReview\\Final\\jungle_normal_913669920.map",
+        "distance": 0.13219246031746032
+      },
+      {
+        "after": "MapDumps\\SpatialVarietyReview\\After\\jungle_normal_913679893.map",
+        "baseline": "MapDumps\\DiversityReview\\Final\\jungle_normal_913649974.map",
+        "distance": 0.13640873015873015
+      },
+      {
+        "after": "MapDumps\\SpatialVarietyReview\\After\\jungle_normal_913669920.map",
+        "baseline": "MapDumps\\DiversityReview\\Final\\jungle_normal_913729758.map",
+        "distance": 0.1609623015873016
+      },
+      {
+        "after": "MapDumps\\SpatialVarietyReview\\After\\jungle_normal_913729758.map",
+        "baseline": "MapDumps\\DiversityReview\\Final\\jungle_normal_913739731.map",
+        "distance": 0.17038690476190477
+      },
+      {
+        "after": "MapDumps\\SpatialVarietyReview\\After\\jungle_normal_913659947.map",
+        "baseline": "MapDumps\\DiversityReview\\Final\\jungle_normal_913739731.map",
+        "distance": 0.1728670634920635
+      },
+      {
+        "after": "MapDumps\\SpatialVarietyReview\\After\\jungle_normal_913709812.map",
+        "baseline": "MapDumps\\DiversityReview\\Final\\jungle_normal_913709812.map",
+        "distance": 0.1783234126984127
+      }
+    ]
+  },
+  "timingControls": [
+    {
+      "file": "after_normal_913640001.map",
+      "attempts": 1,
+      "generationMs": 738
+    },
+    {
+      "file": "after_xl_482610001.map",
+      "attempts": 1,
+      "generationMs": 2006
+    },
+    {
+      "file": "after_xl_482719704.map",
+      "attempts": 1,
+      "generationMs": 2038
+    },
+    {
+      "file": "before_normal_913640001.map",
+      "attempts": 1,
+      "generationMs": 950
+    },
+    {
+      "file": "before_xl_482610001.map",
+      "attempts": 1,
+      "generationMs": 2377
+    },
+    {
+      "file": "before_xl_482719704.map",
+      "attempts": 2,
+      "generationMs": 5133
+    }
+  ],
+  "visual": {
+    "maps": 48,
+    "findings": {
+      "review": 324
+    },
+    "inspectedReviewGroups": 3
+  },
+  "sources": {
+    "MapGen/Variation.js": "271a84668265a9c54674e0adc19007f10e0ba591cff47efbe5b50bada501bceb",
+    "MapGen/ProfileCompositions.js": "109231495aabb57855a19fd15b9c1a3e8f17ae33dcddae54ff149a275983c54e",
+    "MapGen/Profiles.js": "5dec844e1c7d5612a354eda6de89c91842a793fd6c29574fd1e38c800138a168",
+    "MapGen/Layout/BuildingSites.js": "a5db614b3a0a876728d4d4fee7e35a3d37e4788d054d389e7b8bd10751c61209",
+    "MapGen/Layout/Index.js": "2a784bfea87431c49d828130de62a98368675f5252cbe0fec32c9dbd1b7a1a8a",
+    "MapGen/Terrain/JungleCore.js": "598645b6ef13b0ca211a5b44b8341deb1a79133ec9f203d550d1fc016b3009e3",
+    "Tests/MapGenDiversityContracts.js": "d8f0847e72f7aeda4c42189bccedab5692a1c643061db6a03084fd6928f0bcd0",
+    "Tests/MapGenNeckRepairContracts.js": "a088b289dd9430e0354236f1be6f59c8cb8c65f0055c6af2c9be240db6c14473",
+    "Tools/Verify/MapGenDiversityRegression.ps1": "0c81a561798ba5bd89eb1bf327d16321a0d1d5a4fead8d1e169ca352be6ca628",
+    "Tools/Verify/MapGenNeckRegression.ps1": "c93297aba53bf34492c8d1e21232d1b2f6a222dacb2f0e5a5806402e422cbbc8"
+  },
+  "backendParity": [
+    {
+      "variant": "inland_trails",
+      "seed": 913640001,
+      "backendParity": true
+    },
+    {
+      "variant": "pond_clearings",
+      "seed": 913679893,
+      "backendParity": true
+    },
+    {
+      "variant": "river_valley",
+      "seed": 913659947,
+      "backendParity": true
+    },
+    {
+      "variant": "coastal_woods",
+      "seed": 913709812,
+      "backendParity": true
+    }
+  ],
+  "nativeProfileChecksPerBackend": 405,
+  "neckRegression": [
+    {
+      "name": "neck",
+      "passed": true,
+      "backendParity": true
+    },
+    {
+      "name": "neck_260908106",
+      "passed": true,
+      "backendParity": true
+    },
+    {
+      "name": "neck_732015812",
+      "passed": true,
+      "backendParity": true
+    },
+    {
+      "name": "neck_732045731",
+      "passed": true,
+      "backendParity": true
+    },
+    {
+      "name": "neck_732065677",
+      "passed": true,
+      "backendParity": true
+    },
+    {
+      "name": "neck_732205299",
+      "passed": true,
+      "backendParity": true
+    },
+    {
+      "name": "failure_record",
+      "passed": true,
+      "backendParity": true
+    }
+  ],
+  "neighbourProfiles": {
+    "cases": 20,
+    "accepted": 20,
+    "skidooBaselineMapSpriteParity": true,
+    "retainedJumpRouteRanking": true
+  }
+}

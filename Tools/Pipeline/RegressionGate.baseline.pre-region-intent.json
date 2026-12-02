@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "capturedAtUtc": "2026-06-13T20:48:04.2740598Z",
+  "profiles": [
+    "grammar_jungle",
+    "grammar_ice",
+    "grammar_beach"
+  ],
+  "seeds": [
+    3156408432,
+    3156408433,
+    101,
+    202,
+    4242
+  ],
+  "runs": 2,
+  "cells": {
+    "grammar_jungle|3156408432": {
+      "profile": "grammar_jungle",
+      "seed": 3156408432,
+      "ok": true,
+      "map": "C7D0D0E1763DAB11D710F3C4742E8413356DB3DE26BE7EDED4F1B472CA6960C6",
+      "spt": "1D68DA91C59DF11E0536716A37E3C1430F7B292A6F3F96DD662FDEA848B942C9",
+      "attempt": 0,
+      "deterministic": true
+    },
+    "grammar_jungle|3156408433": {
+      "profile": "grammar_jungle",
+      "seed": 3156408433,
+      "ok": true,
+      "map": "1618D98186445B8AAF4B35BD8328495D7BF3EF55A48F7CD36B92EB0E28E944C4",
+      "spt": "2897636FC4FE33AAD02BCE2DEBD7E965BC524EC223593A5334773DC06A302456",
+      "attempt": 0,
+      "deterministic": true
+    },
+    "grammar_jungle|101": {
+      "profile": "grammar_jungle",
+      "seed": 101,
+      "ok": true,
+      "map": "52B8D0436D36BFF989DD71BA6F5063B47528F5F3B65EB27F3C49A4E9F8816FC6",
+      "spt": "7B6C9F4EC878CC7B1FC02D6FAA8E804C65E064BF45A6777628B019950EBCAB0E",
+      "attempt": 0,
+      "deterministic": true
+    },
+    "grammar_jungle|202": {
+      "profile": "grammar_jungle",
+      "seed": 202,
+      "ok": true,
+      "map": "BDE959AB9D5D4DE8EC8D40C9D4F1076EAE1195790099F706F1852CDEFEE80523",
+      "spt": "B07254D382F803BDF8782CC8CAD8807A755B08C95DEEB2D3C6F5190605D3D5AA",
+      "attempt": 0,
+      "deterministic": true
+    },
+    "grammar_jungle|4242": {
+      "profile": "grammar_jungle",
+      "seed": 4242,
+      "ok": true,
+      "map": "03F53682C87EDE0E60CF38659B3E1BFE44DBA839CAF1CCDBE0112823A69AB961",
+      "spt": "8CEA07ECB615665F5B8E402B0707C78F53C991DAFD4C618B22C38841B7DD6EF5",
+      "attempt": 0,
+      "deterministic": true
+    },
+    "grammar_ice|3156408432": {
+      "profile": "grammar_ice",
+      "seed": 3156408432,
+      "ok": true,
+      "map": "CF3E5E3F9187878D033E11B4CC5E6D15DFD6432670600CFA40ECF15A293C43E3",
+      "spt": "8BF8C15358F0BEDA604AAFA64BBE7626988CC7CC27F9DDD26CB7F2CFEF784CA4",
+      "attempt": 0,
+      "deterministic": true
+    },
+    "grammar_ice|3156408433": {
+      "profile": "grammar_ice",
+      "seed": 3156408433,
+      "ok": true,
+      "map": "FD4979ABFA878D0BC450F3980206CCB2DAC749D810453599C976CF7E9A8EE880",
+      "spt": "9F4C9C3FADAEDD792DBF2728F38BCACC56292D49EB786D17EFDAF068419B3973",
+      "attempt": 0,
+      "deterministic": true
+    },
+    "grammar_ice|101": {
+      "profile": "grammar_ice",
+      "seed": 101,
+      "ok": true,
+      "map": "21DE143291A50CD96E1CFFF9161E651D9F72C2985678915BEF7A63D6D13BA23F",
+      "spt": "26BED0DE1CDF0EE914E64378850507098703E359BFE88B4BB734DBB6ACD14288",
+      "attempt": 0,
+      "deterministic": true
+    },
+    "grammar_ice|202": {
+      "profile": "grammar_ice",
+      "seed": 202,
+      "ok": true,
+      "map": "8F3A74B5D603CDAFF1DCF003DEA79B8C2EC6EF854673B09361122F82DF668695",
+      "spt": "CE1822D3651C3BB054648FAF50FB74957EA77EE56836772D3859A567DB65E0A6",
+      "attempt": 0,
+      "deterministic": true
+    },
+    "grammar_ice|4242": {
+      "profile": "grammar_ice",
+      "seed": 4242,
+      "ok": true,
+      "map": "D5C473011373B0760157666A2FCAD9A9AF30A41B12106476CC726DBD4DD635F7",
+      "spt": "683FF05CA70B692B6DCA7F43EFFABAB394C2E26C9B05990C7BDA906B2AEEA3FB",
+      "attempt": 0,
+      "deterministic": true
+    },
+    "grammar_beach|3156408432": {
+      "profile": "grammar_beach",
+      "seed": 3156408432,
+      "ok": true,
+      "map": "7E8416EB027B2417CA728606B81D4B15637E2A87ACC1E8FCBA4E99F04647E5DB",
+      "spt": "DFF35971FFB97B0F60B591404BF3E61D709D2AB36D08A2163B69D30254941F2F",
+      "attempt": 0,
+      "deterministic": true
+    },
+    "grammar_beach|3156408433": {
+      "profile": "grammar_beach",
+      "seed": 3156408433,
+      "ok": true,
+      "map": "ED907D1E0B38B09105EDE8D99C2CE8660456EA3A88FFD8338BD158A6C716155E",
+      "spt": "4750D03FCD21EE4E0D91A40282D60C5F4427B42ADDBF329ED72325F8883FA372",
+      "attempt": 0,
+      "deterministic": true
+    },
+    "grammar_beach|101": {
+      "profile": "grammar_beach",
+      "seed": 101,
+      "ok": true,
+      "map": "54E5A59FBE64242EF217160145FD659DD392310C17CC186F207F11CDFA67DFDB",
+      "spt": "AD2E9FDA20559DC85EF1479ABC8EAFA049D831EC665B452415B4B10E34570776",
+      "attempt": 0,
+      "deterministic": true
+    },
+    "grammar_beach|202": {
+      "profile": "grammar_beach",
+      "seed": 202,
+      "ok": true,
+      "map": "DBEF293D35517AADB34521A1D571698B1D74182B87EA63B0A8DF84BE2C4FD22F",
+      "spt": "42B32BD25A3CA46F40FCD5522EF7979C1898D497D213AD2B70CCAED99306FC42",
+      "attempt": 0,
+      "deterministic": true
+    },
+    "grammar_beach|4242": {
+      "profile": "grammar_beach",
+      "seed": 4242,
+      "ok": true,
+      "map": "D7573D30E18C5DFA1179957ABEAD84D1B1815B7959C0D11C8F6FB3B9D096731D",
+      "spt": "92FCA70A40AD16E5794F9FEC60AED0E9709A86C32C2E4A3232E82C0D3729DD8A",
+      "attempt": 0,
+      "deterministic": true
+    }
+  }
+}

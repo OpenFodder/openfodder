@@ -1,0 +1,1075 @@
+{
+  "date": "2026-09-28",
+  "scope": "Original forest silhouettes around clearings; distinct open and dense stands; ice woodland and building edge preference; unequal regional lake basins. Prior clutter/settlement work is recorded separately in CompoundDetails-2026-09-28.json.",
+  "previews": "MapDumps/CompoundStudy/scenes.html",
+  "cases": [
+    {
+      "name": "fresh-beach-large-01",
+      "seed": 690406984,
+      "selectedSeed": 690406984,
+      "size": "large",
+      "profile": "grammar_beach",
+      "composition": "forest_clearings",
+      "ms": 1249,
+      "attempts": 1,
+      "sceneBodies": null,
+      "ok": true,
+      "mapSHA256": "113524b0c27078577729853cf3b1d9e6d29cb20fd7e62540b0c1ff1bc91e2149"
+    },
+    {
+      "name": "fresh-beach-large-02",
+      "seed": 3865739642,
+      "selectedSeed": 3865739642,
+      "size": "large",
+      "profile": "grammar_beach",
+      "composition": "forest_heartland",
+      "ms": 1118,
+      "attempts": 1,
+      "sceneBodies": 9,
+      "ok": true,
+      "mapSHA256": "2326e598eedfe8ab43e22e5f6603fbfcf700c1ac0f710a5d6af8b6b51c69d652"
+    },
+    {
+      "name": "fresh-beach-normal-01",
+      "seed": 1037452398,
+      "selectedSeed": 1037452398,
+      "size": "normal",
+      "profile": "grammar_beach",
+      "composition": "branching_woods",
+      "ms": 1109,
+      "attempts": 1,
+      "sceneBodies": null,
+      "ok": true,
+      "mapSHA256": "bd375228499842f2e6deaeff33a8700861545c912b2d24dad91d29c693082996"
+    },
+    {
+      "name": "fresh-beach-normal-02",
+      "seed": 692715777,
+      "selectedSeed": 692715777,
+      "size": "normal",
+      "profile": "grammar_beach",
+      "composition": "branching_woods",
+      "ms": 756,
+      "attempts": 1,
+      "sceneBodies": null,
+      "ok": true,
+      "mapSHA256": "a07ec451f5e18d88825b32fd7ced21fd0fa0bc1c358d9e47bd825d7c5d14a17b"
+    },
+    {
+      "name": "fresh-beach-small-01",
+      "seed": 3106485104,
+      "selectedSeed": 3106485104,
+      "size": "small",
+      "profile": "grammar_beach",
+      "composition": "forest_heartland",
+      "ms": 751,
+      "attempts": 1,
+      "sceneBodies": 3,
+      "ok": true,
+      "mapSHA256": "9e829c85f51e321b9fb4e908240188a10b89715d163d5f84416704edae9f6c5a"
+    },
+    {
+      "name": "fresh-beach-small-02",
+      "seed": 4095249228,
+      "selectedSeed": 4095249228,
+      "size": "small",
+      "profile": "grammar_beach",
+      "composition": "broken_woods",
+      "ms": 670,
+      "attempts": 1,
+      "sceneBodies": 7,
+      "ok": true,
+      "mapSHA256": "c7d4d2d1b54843f8eff29d1935ca479202848f5b7c89f8dbafc9ae93e3ff0b58"
+    },
+    {
+      "name": "fresh-beach-xl-01",
+      "seed": 3001405339,
+      "selectedSeed": 3001405339,
+      "size": "xl",
+      "profile": "grammar_beach",
+      "composition": "open_woods",
+      "ms": 1964,
+      "attempts": 1,
+      "sceneBodies": 29,
+      "ok": true,
+      "mapSHA256": "5ad23ac237a95e1881df8899339aa7a300c7c74b7dccd5b144fbdd96aa4d9b43"
+    },
+    {
+      "name": "fresh-beach-xl-02",
+      "seed": 757389694,
+      "selectedSeed": 757389694,
+      "size": "xl",
+      "profile": "grammar_beach",
+      "composition": "forest_heartland",
+      "ms": 2118,
+      "attempts": 1,
+      "sceneBodies": 17,
+      "ok": true,
+      "mapSHA256": "6ca49e1f3d3df0a2347752ade1c6b8dd89725d8a21129bccd276fc94fb56aebe"
+    },
+    {
+      "name": "fresh-ice-large-01",
+      "seed": 1788413023,
+      "selectedSeed": 1788413023,
+      "size": "large",
+      "profile": "grammar_ice",
+      "composition": "open_woods",
+      "ms": 1025,
+      "attempts": 1,
+      "sceneBodies": 5,
+      "ok": true,
+      "mapSHA256": "f83c6792f5de2dfb0a57c70d54564ba37fd8ef17672678bb30f766c521a6f1b4"
+    },
+    {
+      "name": "fresh-ice-large-02",
+      "seed": 1543450075,
+      "selectedSeed": 1543450075,
+      "size": "large",
+      "profile": "grammar_ice",
+      "composition": "cliff_country",
+      "ms": 979,
+      "attempts": 1,
+      "sceneBodies": 8,
+      "ok": true,
+      "mapSHA256": "c81b66f635a547c7a3440de7308f49fb0ab1a95dbb289ff09f8cb1dcaf5052e0"
+    },
+    {
+      "name": "fresh-ice-normal-01",
+      "seed": 4266953674,
+      "selectedSeed": 4266953674,
+      "size": "normal",
+      "profile": "grammar_ice",
+      "composition": "branching_woods",
+      "ms": 603,
+      "attempts": 1,
+      "sceneBodies": null,
+      "ok": true,
+      "mapSHA256": "104f126e80d8586aba628185bf7063caad18d9b78a4aa3209e18fff829bb6716"
+    },
+    {
+      "name": "fresh-ice-normal-02",
+      "seed": 1342581970,
+      "selectedSeed": 1342581970,
+      "size": "normal",
+      "profile": "grammar_ice",
+      "composition": "cliff_country",
+      "ms": 690,
+      "attempts": 1,
+      "sceneBodies": 4,
+      "ok": true,
+      "mapSHA256": "f042fa06c7d9ed956ef79dd979d221f14f01d483e4fd3215abfc4185e6e7f233"
+    },
+    {
+      "name": "fresh-ice-small-01",
+      "seed": 1073792075,
+      "selectedSeed": 3391152096,
+      "size": "small",
+      "profile": "grammar_ice",
+      "composition": "broken_woods",
+      "ms": 677,
+      "attempts": 2,
+      "sceneBodies": 2,
+      "ok": true,
+      "mapSHA256": "9df61ef92364b4b9156d60b0dc5186051028b8aa1e8746f288ce4203c6cbdf11"
+    },
+    {
+      "name": "fresh-ice-small-02",
+      "seed": 3548930480,
+      "selectedSeed": 2945908343,
+      "size": "small",
+      "profile": "grammar_ice",
+      "composition": "forest_bank",
+      "ms": 503,
+      "attempts": 2,
+      "sceneBodies": null,
+      "ok": true,
+      "mapSHA256": "68d3899e1e6c819b0d42e5a4e610d64ad4e1b76d4d78026a0600e5b5a3f8e189"
+    },
+    {
+      "name": "fresh-ice-xl-01",
+      "seed": 3558423832,
+      "selectedSeed": 3682876845,
+      "size": "xl",
+      "profile": "grammar_ice",
+      "composition": "forest_clearings",
+      "ms": 2005,
+      "attempts": 2,
+      "sceneBodies": null,
+      "ok": true,
+      "mapSHA256": "00ed4c32c79eb6880a51bdaa6e032caf97f9a1f33c737ca29afeadc3952cc2bb"
+    },
+    {
+      "name": "fresh-ice-xl-02",
+      "seed": 1978273689,
+      "selectedSeed": 3583453473,
+      "size": "xl",
+      "profile": "grammar_ice",
+      "composition": "forest_clearings",
+      "ms": 1450,
+      "attempts": 2,
+      "sceneBodies": null,
+      "ok": true,
+      "mapSHA256": "d465815b10c03d7ebef27dac72cd43860045b046a3e480eb20372374d787a868"
+    },
+    {
+      "name": "fresh-jungle-large-01",
+      "seed": 3715777927,
+      "selectedSeed": 3715777927,
+      "size": "large",
+      "profile": "grammar_jungle",
+      "composition": "forest_bank",
+      "ms": 703,
+      "attempts": 1,
+      "sceneBodies": null,
+      "ok": true,
+      "mapSHA256": "e3091b368f28d19092eef6198679e31ef3cc184ca434a2ef64e24a73b7c26149"
+    },
+    {
+      "name": "fresh-jungle-large-02",
+      "seed": 716721551,
+      "selectedSeed": 716721551,
+      "size": "large",
+      "profile": "grammar_jungle",
+      "composition": "open_woods",
+      "ms": 756,
+      "attempts": 1,
+      "sceneBodies": 8,
+      "ok": true,
+      "mapSHA256": "37b079815298ef4bafca8621878d7cd508b33f166235496fc410e2378a46deca"
+    },
+    {
+      "name": "fresh-jungle-normal-01",
+      "seed": 23844026,
+      "selectedSeed": 23844026,
+      "size": "normal",
+      "profile": "grammar_jungle",
+      "composition": "branching_woods",
+      "ms": 467,
+      "attempts": 1,
+      "sceneBodies": null,
+      "ok": true,
+      "mapSHA256": "521c490817ad0fb88f507a3264cb1555848f89a98a815394e8d0afb1bbc8f2fa"
+    },
+    {
+      "name": "fresh-jungle-normal-02",
+      "seed": 3355952221,
+      "selectedSeed": 3355952221,
+      "size": "normal",
+      "profile": "grammar_jungle",
+      "composition": "branching_woods",
+      "ms": 473,
+      "attempts": 1,
+      "sceneBodies": null,
+      "ok": true,
+      "mapSHA256": "457bc231ea92609b264b550e3229ea687f63aee53add581729fd55e7dd1c220e"
+    },
+    {
+      "name": "fresh-jungle-small-01",
+      "seed": 30987741,
+      "selectedSeed": 3720938980,
+      "size": "small",
+      "profile": "grammar_jungle",
+      "composition": "cliff_country",
+      "ms": 544,
+      "attempts": 3,
+      "sceneBodies": 6,
+      "ok": true,
+      "mapSHA256": "91de442abbd2b926eb263248f9522938c3361700f62aa597e7484af9c09ac81a"
+    },
+    {
+      "name": "fresh-jungle-small-02",
+      "seed": 1528041092,
+      "selectedSeed": 1528041092,
+      "size": "small",
+      "profile": "grammar_jungle",
+      "composition": "cliff_country",
+      "ms": 407,
+      "attempts": 1,
+      "sceneBodies": null,
+      "ok": true,
+      "mapSHA256": "28d3d679ba90db28ea6576803a41033ffb91217276fe3d47151d760cac1b446c"
+    },
+    {
+      "name": "fresh-jungle-xl-01",
+      "seed": 1073379199,
+      "selectedSeed": 1073379199,
+      "size": "xl",
+      "profile": "grammar_jungle",
+      "composition": "branching_woods",
+      "ms": 1127,
+      "attempts": 1,
+      "sceneBodies": null,
+      "ok": true,
+      "mapSHA256": "6507dd4d681a815356e9450ac50018d9e5267fda683ad723d3ec68ee6341cbe4"
+    },
+    {
+      "name": "fresh-jungle-xl-02",
+      "seed": 2299416674,
+      "selectedSeed": 2299416674,
+      "size": "xl",
+      "profile": "grammar_jungle",
+      "composition": "open_woods",
+      "ms": 1128,
+      "attempts": 1,
+      "sceneBodies": 20,
+      "ok": true,
+      "mapSHA256": "03cd76cba260c806241b9b8b228581b3c4f138795b2f312ea744cfa922253c58"
+    }
+  ],
+  "timingsMs": {
+    "medianIncludingRetries": 756.0,
+    "maxIncludingRetries": 2118
+  },
+  "contracts": [
+    {
+      "name": "SceneForest",
+      "checks": 18,
+      "runtimeParity": true
+    },
+    {
+      "name": "VisualComposition",
+      "checks": 67,
+      "runtimeParity": true
+    },
+    {
+      "name": "Regional",
+      "checks": 491,
+      "runtimeParity": true
+    },
+    {
+      "name": "SettlementDetail",
+      "checks": 15,
+      "runtimeParity": true
+    }
+  ],
+  "legacy": [
+    {
+      "name": "ice-inlets-Interpreter",
+      "matchesPreviousMap": true,
+      "matchesPreviousSprites": true
+    },
+    {
+      "name": "ice-inlets-Jit",
+      "matchesPreviousMap": true,
+      "matchesPreviousSprites": true
+    },
+    {
+      "name": "ice-terrace-Interpreter",
+      "matchesPreviousMap": true,
+      "matchesPreviousSprites": true
+    },
+    {
+      "name": "ice-terrace-Jit",
+      "matchesPreviousMap": true,
+      "matchesPreviousSprites": true
+    },
+    {
+      "name": "jungle-inland-cover-retry-Interpreter",
+      "matchesPreviousMap": true,
+      "matchesPreviousSprites": true
+    },
+    {
+      "name": "jungle-inland-cover-retry-Jit",
+      "matchesPreviousMap": true,
+      "matchesPreviousSprites": true
+    },
+    {
+      "name": "jungle-lake-compound-retry-Interpreter",
+      "matchesPreviousMap": true,
+      "matchesPreviousSprites": true
+    },
+    {
+      "name": "jungle-lake-compound-retry-Jit",
+      "matchesPreviousMap": true,
+      "matchesPreviousSprites": true
+    },
+    {
+      "name": "named-ice-maze-Interpreter",
+      "matchesPreviousMap": true,
+      "matchesPreviousSprites": true
+    },
+    {
+      "name": "named-ice-maze-Jit",
+      "matchesPreviousMap": true,
+      "matchesPreviousSprites": true
+    },
+    {
+      "name": "named-ice-skidoo-Interpreter",
+      "matchesPreviousMap": true,
+      "matchesPreviousSprites": true
+    },
+    {
+      "name": "named-ice-skidoo-Jit",
+      "matchesPreviousMap": true,
+      "matchesPreviousSprites": true
+    }
+  ],
+  "visualAudit": {
+    "maps": 6,
+    "strictPassed": true,
+    "reviewFindings": 803,
+    "note": "Strict gates passed; edge review findings are not a proof of defect-free art."
+  },
+  "sources": [
+    {
+      "path": "Run\\Scripts\\MapGen\\Connectivity.js",
+      "sha256": "717316B2525DF116AAD50588968A8FCFB84E3CF1A8934F884C9BD0F84C90B6E6"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Context.js",
+      "sha256": "06A3E9899A1557E84886B998FCE86E3D8272A6B31FC74E4761997265775AF15F"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Decor.js",
+      "sha256": "5574A2405EC414E7636742C2568333A104F413A6776E10AD45DD7F59B58F3D69"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\ForestSilhouettes.js",
+      "sha256": "36FB4D9C3C44FD512780915A3EAD4FF259DD9465E417470ECA50FF46535D0945"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Generator.js",
+      "sha256": "8F4876A3F9E8490425EC7D9F7D63A8681A749CB6D866F9858D81E79BA38AE59C"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar.js",
+      "sha256": "3A6C177E4F9EA30ED8A0153CA0CE23F18F6145ED27A669F3867DE6269169F67E"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layers.js",
+      "sha256": "95C4622CBF524AA7812DFD9C68A7FB940E98FFD0EF9E79046EFD7076EA918288"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Metrics.js",
+      "sha256": "7FF76928DACA6001DE2BAE292B0B58796281AE30FE69AE25E9213334AA7DCAFD"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\OriginalTerrainTemplates.js",
+      "sha256": "97B6F7D09201BEC0852D84E1929894ACF5AAFF492CFDFC770774F835AD9EA438"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\ProfileCompositions.js",
+      "sha256": "2505C7E33B44F6E38FD5F6829A5DEF49941E535C7D5A87E5B8CB34A123C94CFC"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\ProfileOwnership.js",
+      "sha256": "4BA37299972986E313E5D903335AB29C421CA067F7DA0CDE84AF963C74857A8A"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Profiles.js",
+      "sha256": "6A4C4B8E47C5746A4DB5B48C614ECACBC022BBD8290515F4FBB6BE30A8D70410"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Random.js",
+      "sha256": "FD2DF9DC1770A31C790D7A97D5F2957ADA26B29287F7F34F48A1FA3843E2F1E9"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Render.js",
+      "sha256": "D51A31E6202847DA222F3952003AE7392FF5AAE5ECA2B31ECF927EA9F3D33303"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Repair.js",
+      "sha256": "C9A4D87927ED64E45466C5B0D49925DFAD41677AAE153A5C2AC36C2EC6D01F6F"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Retry.js",
+      "sha256": "3F2C9DD84A9CFC86B2C2C7EC8BD26FA1405B02894413F86F58DDD321C776E8CE"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\TargetPack.js",
+      "sha256": "295E765551608C31849D4D65EAD1BE93A96CA604D356E933AC68C6AD0AD24084"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Validate.js",
+      "sha256": "74B929B85863852EB22B71DF4A404BC00581C766D464392322C1871250992CDC"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Variation.js",
+      "sha256": "0232A873CB7D4E28D6EF4423587CB173A03427230E7A935EC0E6208556BE04D2"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\VisualCompositions.js",
+      "sha256": "9DE5754F45E992EE1993DBE9743DD06AD1A93E4E5B5F389CF57AF3450F76F0C9"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Decor\\Ice.js",
+      "sha256": "EE99DA87578795C8EA591A8EB7D38D3B8CB74C43C8124BD16ED69283021919C3"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Decor\\Jungle.js",
+      "sha256": "2827BF9F16FA749D220F5BB0E8F2560DDB47B719B8C6B77A5EB26524F6CBF450"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Encounters\\Index.js",
+      "sha256": "004D5375987168FD84C8AF1522D9DB46C3DA34DF8D6E4C3E9AC723251CAEDAEA"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Features\\Bridges.js",
+      "sha256": "1D282BDC5290BAF0DD809C9248E69BBC058CC0AA5792924AEE3260DDF544A579"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Features\\CliffHelicopter.js",
+      "sha256": "E31F721FAB5FF2AEC44E378E07D1BDFB4150D37C31CF760B0FC1D2A110E4FB93"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Features\\Index.js",
+      "sha256": "781E5126A5C48B1C832B7CAEBDB855F2AE95E0635304582279F6AB82780E1B6C"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Features\\Plateau.js",
+      "sha256": "5FFA3E75BB20C4A7070578D3CCBC696ECF1BE77C0B0EB3394CC7871A8AA80070"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Features\\PlateauCliffs.js",
+      "sha256": "466D1451B4A1B88112F70D909F2EE68CA88E94B29C323CE10DCF1E5705205351"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\BeachInteriorWater.js",
+      "sha256": "C937863CE640D0EC5335DBDB622BEE3CE0CDF24C690F60671BA9293FC0F9A833"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\DynamicTerrain.js",
+      "sha256": "AB2A6DDD2B29EC20E0413DFD33AD7C0B92764AA0C92C3C4A2CD75F90AC2376DE"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\Intent.js",
+      "sha256": "9D1995D94A02EE1F7AF1BE05DE7299B839EF6B683428B58B30A9D8699BEC1524"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\LiveBeachTerrain.js",
+      "sha256": "F5B93F1AFE8EC498F7EC08AC0D6BF1B68BADA53C0C1EFAC3A6CAE8D1A2ECC78B"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\LiveMaterialization.js",
+      "sha256": "82E7D206E13E290C3FD4B3235AC21D90657B59B70D4C5DE2623C2EA0F9B2B537"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\Materialize.js",
+      "sha256": "3C5C6A1B80CCAEF2DB109D697B2E85EA72BBE898C475AB8C9E76F81D28E331D6"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\Objectives.js",
+      "sha256": "E7A31BB9D378BA3F6100E931CC8AF3B19959937C4D7DF60C08B44DDC36661609"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\Plan.js",
+      "sha256": "D84745A35AA6877EDA9B260A37EE1849C7F120866B7DF01661193D78CEB0DA18"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\PostpassPolicy.js",
+      "sha256": "ACF625BC8BF771457CE7E2A90F067A9D8298D0396A8AE671B18AFD6F8C20118D"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\Profile.js",
+      "sha256": "AECFD41CF6F1EB20FB35BB4EA870CC341546C366FCED98C318AC30F17A9E516E"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\Route.js",
+      "sha256": "AC12F7BE02BF7C767435469E555EE0412A78D07E9DD7B58D737E9F861FD67554"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\Sprites.js",
+      "sha256": "094674EB806D41127D8A04F61B8FB40033C2FDB475CA76C910CBE6276C9C2C7F"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\StyleMaterialize.js",
+      "sha256": "126D651C90BA0FC5FDF7F0E99BF4DBD6151DFAF594854C6C64F39537E9C48F2F"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\StyleTileSets.js",
+      "sha256": "D21FDDC192A987235DDD13A644A8B80791A1682DDCEF0796A56C15D6E4825EC9"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\Terrain.js",
+      "sha256": "C3F9124A305A86342B81697F97D240CC547BB089FEF852D1A0A9BC4BA751460F"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\Util.js",
+      "sha256": "6799E7B840C002D32919FEB13AC38EA44AD3D8ECAA07D71CD58DA893E331BB1E"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Grammar\\Viewport.js",
+      "sha256": "831CA7F9E2BA347E8141A6668F0AB40884A8F8E017170AA4604C4F803D565ADC"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\BuildingRequirements.js",
+      "sha256": "9AD12919D6E5607D84D0DEAFBD3FFBC7314FE3FDF40F7661D6221F89E3EC8480"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\CampaignSprites.js",
+      "sha256": "472219806AFCC1F0CE032C10ED93A213E71BA79D81785E2E1682EE32B71FD769"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\EscortValidation.js",
+      "sha256": "DC2C1ABB76797A9A2CC1D4D5CE848128C6F287556DC585BC281ABDF5ED03CA2C"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\Index.js",
+      "sha256": "4EBA35F38A3B07E15273E880DF1A015B62D631EB22E42F6F26A170A3AF7C1388"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\ItemsDecor.js",
+      "sha256": "15925B9922E0513EEE9AE202CC518C625CD2F881C4FB35FDFD82172F888C4593"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\LiveValidation.js",
+      "sha256": "20F1D64AF8AC87A267A9D596CA0AE2D534A8725B2A4EC2C5003662E25B4272C6"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\Materialization.js",
+      "sha256": "4472DC9691D6380A6D9025DE9398169988DC6485BED2080923B4550C975148C7"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\Metadata.js",
+      "sha256": "404CCF466E5750F506833797CD2BA8E113785D381551A3E1838AB85F35DD6470"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\Multiplayer.js",
+      "sha256": "2F530D4BF86812026FAC9A0E203967671E9FAEB9ECA58ED237AC6753331F8BC6"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\Objectives.js",
+      "sha256": "4C086432E855B37ADE5DC88281E232D02CCC9281BAC81D23AB11D4453573D03F"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\Options.js",
+      "sha256": "2FC4F67D56721EAB5F553B2A7D9C07B372F6A3E708F2EAF9B4898C67D3B8A6FF"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\PlannedStructures.js",
+      "sha256": "CA6AC3922FCFE50FD91B4C056B8CE93F27B6184FA0AC377D42A2DC3FCDA17D78"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\ReachableActors.js",
+      "sha256": "16C3ADEAF56FDC9068E10221CF0C6D63E31E9B8C1ECDEEFFF778DFBFDC48B90C"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\StructureAccess.js",
+      "sha256": "DD5B9D21BFFA3080614197E1F82F71EB559ADDC8838788C2C6D244780030B49E"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\StructureContext.js",
+      "sha256": "CC0A3E12418F7D0ED16D23A3918C2BF22DA9DAE28A2965321F088397204F2299"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\StructureCover.js",
+      "sha256": "9AA28E122040C18AF651819FF9E3502AAE79EFA00AADD92C2103E01B849A4709"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\Structures.js",
+      "sha256": "B400F1C2117B1965B71347F03327C3B59B9357ACB4CA140EAD5832D2F56D6849"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\StructureSearch.js",
+      "sha256": "F3BCD9D4504A17D29B32CB4511A8C903AC3790C9F9426E55BE3771401B2AFFB7"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\StructureTerrainRender.js",
+      "sha256": "90DA36D3FAFD2763F9C852E2F4980DE605AD45185491C52F1F9F7196EFF899C7"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Integration\\StructureTiles.js",
+      "sha256": "C701786199E9A46BD16552C65BA2D430BB655AA2A9E5F48154110974E4EB9CB9"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\AuthorResult.js",
+      "sha256": "A09555A957D3A4AD543FE43B41F6EEFCFCE32B4A594829D19BBD6F4942D4E7AE"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\CampaignTopology.js",
+      "sha256": "E541E49DA92A7AFB0ACFCC67743A95C21201243CD9F38B380FBEE1BBD1AB1493"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\CliffCourse.js",
+      "sha256": "7034A8AB2ADB51AA15541C7463FB3E38BE72BE1BC6E9CD93D1ADC87EFF692AD1"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\CliffTiles.js",
+      "sha256": "7B8BE2757C3AC38C26368EED63A3A76D063B75249A39A0CF11BB750A949408A4"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\Composite.js",
+      "sha256": "337D4F163EC6168A37C24777743ADC79030266321519EA1A37CB66A66F18004A"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\Concept.js",
+      "sha256": "22CA17312F2B97B85EF15956F504AB317C9AAF13DCD2DE7BAD530B85A63971D6"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\Drift.js",
+      "sha256": "0689F3AF7022A21F87BAF4626D52CCE820684CDF7691197B43E6803EA29A7762"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\FinaliseRenderedMap.js",
+      "sha256": "984B9EF8C41D07B8CC6D27525BAB69CEBD453FEE9757081FED02B6229DB62ADC"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\IceForestAxis.js",
+      "sha256": "EDF4DD012019BE35AE414EFA833A94A1AD7462F271EDCB89C13D63115E311DC3"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\Index.js",
+      "sha256": "7989B991E1F2D92AE8D2D2757D64A043B71B8B6684EF3EBB8DCC56EFEB365D79"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\IntentClaims.js",
+      "sha256": "93CA939D90B7EA9309BB6976D4AB88136C250D58007B48ACBA1E28C478D4DA59"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\IntentMap.js",
+      "sha256": "7159743738B36D14D868F215CB6FF4DEBE7775D42AD09C75374B2793E34C065E"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\IntentMapEnums.js",
+      "sha256": "067EEBCF6C093ADB97C193598C9B6009A7919DC41AADB6983F7698C847B3E271"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\Pipeline.js",
+      "sha256": "56324620156390A38BE3C1C90AF1B9372F53F4DA341E79456B4D6F7F588216E9"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\RegionalTerrain.js",
+      "sha256": "A55F3F4A2C807105265B1C7BFB72630DDB6BA1CFDB7359ACECE43942348BC764"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\TerrainDetail.js",
+      "sha256": "8EF5C5E299FC0677A5CCA0330470A2A011813E5AE8954185F7E01F13C3A0C66F"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\Validate.js",
+      "sha256": "C9E63EDDD22242C2D7E44EBD5295D26DC6D664D4864F5A068D272687DE739939"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\Variety.js",
+      "sha256": "6185BB793E6AFD4053CAE8C3F544D3C0A44A6139AD3E4FD1878C64139A5BB7A2"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\Concepts\\IceBisectingCliff.js",
+      "sha256": "80D6023A584F6E1C64599C3ADD72054B0D3BB6AE2154CE3A06E6CCA646D6C050"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\Concepts\\IceCompoundSiege.js",
+      "sha256": "90984A1EA18301C222B33D665EC6668E77A424DF8A276C0C3224BAC800BDA3DE"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\Concepts\\IceForestCorridor.js",
+      "sha256": "92A9DECAE9C6CFF72A76DC9E6BA18F1EE3B626A6671C2F38E12648827CA8D41F"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\Concepts\\IceOpenArena.js",
+      "sha256": "1D0939E0BB6A8C092DEF0B6A87BFA2616898FEDB98A2C8B96581C25EE6ACDBCB"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\Concepts\\IceRegional.js",
+      "sha256": "1A823B180CA2CE63ACB516DC0FFB8B271B1098CAD0D9C069BF52C27698770C34"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Intent\\Concepts\\IceRiverFork.js",
+      "sha256": "1F71FA7A3AB127F451E344A76938BB440B9893EB3454EBFA1360E1115D55ABC8"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Anchors.js",
+      "sha256": "79F4BC458D62A9AAC163CB8F0323158D669F2D71FCAE7854363DF834B1106029"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Archipelago.js",
+      "sha256": "7338CED313B7D669DB417A7B03AC31F520C2301F32D046748977BE8E71CEC889"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\BuildingSites.js",
+      "sha256": "D9D4F519E2E97C8BC55C8B066CAE553F0CBADCA48E035EA1FF89D097FA9835F3"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Clearings.js",
+      "sha256": "F72E4FFBC94A6EFC2E654674376C947B54AA471CD96907889FC9D64CB4D4C676"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Coast.js",
+      "sha256": "DBFE5DAE01BF00A9E69A779DFCB02FF944781FD6BCB505B79C48743A1ED9BA52"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Continent.js",
+      "sha256": "9D461892954232D088B2498A2F6D7C84A57C10D482154BF574DA83C5E79B3B62"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\CriticalSites.js",
+      "sha256": "93F4BD020ACD36DD023E98FBEC3E24D3822F59B1CE298D45F5A95ACD13D01D02"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\DefensiveLines.js",
+      "sha256": "0E33433D3630BBB0FBDD793BC5B36B52849ECCD80102BF7EEC9FA81024A0E1D6"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\EdgeBiomes.js",
+      "sha256": "DF80AFD478C6C4AEEA9147FD7DFA3B20FA8695B656B4448F62B6D472E7C088FD"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\ForestGeography.js",
+      "sha256": "1CA22CA01ED56561005CD5D55CADDE5E061B549EB54162FF5C8408ED2789A2C5"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\GameplayPlan.js",
+      "sha256": "1D799A3257B42C1D4B2F68A54494810BB33E4254AF34B72E6FF9158F3FBE044D"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Index.js",
+      "sha256": "E963DD359B31710C828BB05568649FF54B38DF4DA1521CAD780BA7A06821CA16"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Landforms.js",
+      "sha256": "6BAA65F53D853EEE9D92023DC17646BCA6EEA2AAEB5AFC760583E66EF7A66E04"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\MissionLayout.js",
+      "sha256": "8F37BE6CB65EE8A95BD562802F23A51C6794B73BF6D4D6720704141AC3D84F67"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Outcrops.js",
+      "sha256": "8A34EC8BA6ADB3717A1C5A15EBBE71565C83245DEBBDA937C3E43FA19D25B13E"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\PlacementRepair.js",
+      "sha256": "179B263CC9CA00848E97CAD3FF88FB62F27CA9DDF6FD644B9CE8E9ADAEF925CC"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Preflight.js",
+      "sha256": "6E47930569088FE57AF6EBCFD4EC1BC5E13C16071995FF6B24B154DA1E3BBDEA"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\RegionIntents.js",
+      "sha256": "EE2A90DFAD92F43C47AB5F34BA9DFFEA25AF047DAE9735E40B73B53FF942B67B"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Reservations.js",
+      "sha256": "963967F8B39C6E630B2358FC46CBD21AC895464B82EBD3B08B7ED773E7CB83EE"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Rivers.js",
+      "sha256": "C532E4A9DCD72F9B9760127DF2174ADC58A8ECE6D0C3B7DD63C0F75D7DA6CC33"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\RouteArchetypes.js",
+      "sha256": "01E0A2D898EECD04A9A1C0A1FE28F1E4C74AD22E8865158F91C9ECD3D3E38512"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\RouteSiteSearch.js",
+      "sha256": "62A2F3B273514D24697AD5E3BD1B0D71973C81F8EF56693EEB38A4CA3D3F26A1"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\SceneForests.js",
+      "sha256": "AE3654E021A7606C837040930F82D875BA15D67D2F9FE2228DFD141CF2A7CBFD"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\SettlementDetails.js",
+      "sha256": "92D6DEA7C037D1E6445DC85FBA0903CFF13861D1DB5972DF9961B300B40458CA"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Settlements.js",
+      "sha256": "07471AF5F38BFAEF62F2A13B16F1A94FF19C552B44C99366755C6E0DBE032456"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\SettlementTerrain.js",
+      "sha256": "F464D152803AA92727EE9E4537CEB970F6EA3AB72E9618A8A5207C801149D401"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Skeleton.js",
+      "sha256": "7B8E1A11A7A9D24D1B87E58EE2B6CBB8EBB5EE2AF246AD39FF7E2E207342ABE6"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\TerrainSpace.js",
+      "sha256": "FAE204D9B62DC449F6F6CAA32DD09F56AAC8C13B9DFE96677CC7ED34F8681E37"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\WaterGeography.js",
+      "sha256": "0C903D8C860AB1755C15DD8973205AE8FBB0708419565F9EF79D5426A61677EB"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Templates\\Bootstrap.js",
+      "sha256": "00372162C8E4D6B00EEA38D69D21A8ABE6C507521D076299FEE41AF2408DB0B6"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Templates\\Classic.js",
+      "sha256": "26933BD9F99ED689A07BD83D0BC415D1276B25248C2E3075717F36852881D2C7"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Templates\\Compositions.js",
+      "sha256": "6A87D97E556039909CD1F9517EEBFA14CC99B3E5BD5D66B30B46159CC5269518"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Templates\\IceCompound.js",
+      "sha256": "C861F4EA1D4FFD182AA72348D214C6E97F88E3EC9733CA0DEAE91C2AB3735C19"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Layout\\Templates\\LocalisedZone.js",
+      "sha256": "2041B5ABAB5EE41BC7D02C5F7E5F2EC5F66D0AEF6A1D7C3323F1AFE1C6BF7F7C"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\BiomeStrategy.js",
+      "sha256": "0A0B568782533F9F1B017D5A711E1FAF8B1375965AFCC8BA92F8B3789C761EF5"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Index.js",
+      "sha256": "7CBAD96C20F2FBE03AADB639EF3642C2A85838F55C9BD2E55F2F86C7E1EEB480"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Jungle.js",
+      "sha256": "D68D230AA5CBDF62F1ECBE483FF703536DCAA70797235F1D85DF5E3BD9E1D8B3"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\JungleBuild.js",
+      "sha256": "FF63CBA5291F60A72B5F5C59BC62410CF95B161B85BF4787C9E66FED93359920"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\JungleCore.js",
+      "sha256": "371DB818587EC50C41EC0EE2CDED24FC42E4DD4E3451093805D4F6DEC4FB18CA"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\JungleForestFill.js",
+      "sha256": "D778B4D43FE96915ED641F185CF1CA2796B4C040515FE95CD33C54359F7FE5AE"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\JungleOpenAreaCover.js",
+      "sha256": "4458800D0B078041DE0175D8F3BD6F45647A34682969A878B771EFA1C7F3D0FB"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\JunglePerimeterCover.js",
+      "sha256": "B47ED0E795032B20A4FEF71DAD05ACFFBB20C5C2D193A0681C69117AA31F8D12"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\JungleTacticalCover.js",
+      "sha256": "D9983D4985DFDF17AE1188322328A545346F1FB7A372E5F226FCF16C973E7038"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\RouteCoverRepair.js",
+      "sha256": "347B0896B7C3626325917C4862DA4B00CC57F191640F7D102852493E05FABA78"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\SurfaceDetail.js",
+      "sha256": "3CAB9D5AEBF69C101A2DF8BA1AC887CE18D3B622A5B4D15B1B154C18FE29BBB3"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\TileCatalog.js",
+      "sha256": "080A5344174BD6816330A76D643423E610FBDDB89B526D8077876F9490B07C7E"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\TilePolish.js",
+      "sha256": "AFCCA50E3C9EA931029ED907273A40219E2473EE01498FA644E92354A475EA91"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Water.js",
+      "sha256": "5F07C22C3DE2A697EC40DBCA3A78C3E841AF6DEF9E1B6648EE3B5D78606B2991"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Core.js",
+      "sha256": "884F108B3DAABBA792F3CB2CB11E7603D0196C67B1ECFB4B4198A11792D4DAFA"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\GrassVariantSmoother.js",
+      "sha256": "A5854D3260E60C53C35095D855B61B5102435C62AB108F44496780D032FF2004"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Ice.js",
+      "sha256": "242A578FA60C035AE13EA4B2BD8D5DDDA69D38DBD9C40D16AF76B80640A7A217"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceCharMap.js",
+      "sha256": "2965D4A99DD5B3A365F512FADC54D6FE7FB6749164D725A8DB6E071E1AEF5195"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceCharTerrain.js",
+      "sha256": "CC655D971908A717635505328806A770CE40D7F8406416829F3B4153EA5A2508"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceCharTerrainShore.js",
+      "sha256": "39C93E03DE76009EC88A9D9E83FFF69900D48C9E66FCE7CC3B98C6046E56EEE7"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceCharTerrainTreeEdges.js",
+      "sha256": "9747015010659FC2BDB85B7223EF7B23B311D6F7D0436C9946350E5338B371B1"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceCharTerrainTreeFragments.js",
+      "sha256": "2D7BE6E8B57D5787DDF6470F21E86342D9749A5E2BA2CC034F95B1A457E10C84"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceCharTerrainTreePruning.js",
+      "sha256": "1E271EF21D3072A5E0540F0C4673D58D8E9FB5BA6F723E7DEF506CBAED91AF6E"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceCharTerrainTreeTopology.js",
+      "sha256": "147644371695C20174527E08033BC199D5BC1F416F866A668F66CECAF67F5FE8"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceRenderPipeline.js",
+      "sha256": "3810D2B3154D9920A8F85424AA91CBD0EC1A69EE4C3E78D98391065208B1E5B6"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceStructures.js",
+      "sha256": "87F9D3C0A2F6B59CECD6A48AADCF0B21CEDCE5262DBAA783894207B2DEEFA435"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\IceTree.js",
+      "sha256": "3B1DD6F4D6E88A4204CB5B130903B9A236BD4A6FA39331A2995DD2B3936CF18F"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Jungle.js",
+      "sha256": "51A629289EE52AEDFD8B6E6C44A32FF98C18296794928B5082554D426671B091"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleBeach.js",
+      "sha256": "F69ADE3F3D770AB4D7FFB2F6720D4D78CEDCB80EBE835800B7C4A378449A5DCB"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleGrammarBeach.js",
+      "sha256": "1920FCEE853B92A1CD32845BD3B1748547309322CB2B2AE6BF7D3328AFB91043"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleGrammarBeachContours.js",
+      "sha256": "BD38390D14DD4DFB82049D8F52A2D6AEF65BAE4A79605979C6A422CD4AEFED31"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleGrammarBeachGrass.js",
+      "sha256": "B0F5962D5AD55DFB07AF3414D2B3DCAFE4562EC755F8D144EBCE52D9ABE7BADE"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleGrammarBeachGrassRepair.js",
+      "sha256": "A5DEB16D58B40DD5C22DA9618561665212BC6AA2D01F03E5DE25AB441B61AC8F"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleGrammarBeachSeams.js",
+      "sha256": "F5FF905FF495D380F5F3D29A0FC63CC2457D394E98A4C8B13C665641D0F77190"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleGrammarBeachSolver.js",
+      "sha256": "69A583D32ADD72159D34456E909B39F0B53FD7BCDB90EB1EB34D28617B5AE839"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\JungleGrammarBeachTemplates.js",
+      "sha256": "F545020F6A21AC2C3053D473F109DC9C8DA7B08333B46E206A307A942287F34E"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Render.js",
+      "sha256": "0E964F21BBE202D74B189EC0C355E55155B12CC02D8D321120065EA39B717885"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Data\\IceData.js",
+      "sha256": "6D243C144861E9F6301D3DEF9472CC7F0E062013E205C32185F517797119BA2C"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Data\\IceTileEdges.js",
+      "sha256": "D6A0B53E57C96F8D8AA5BC118A3D616092752C0071E65D8C37C1C5EB818D4DEC"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Data\\JungleData.js",
+      "sha256": "16C13EF2DAED348F3BF4AFCE5D6FBF6284AA9880E9E5D586C46B41376F553B74"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Data\\JungleGrassEdges.js",
+      "sha256": "929FA25F2C3317A31EE48C6343A61520B6EF5A09D4A238C442D95FF7A3558C74"
+    },
+    {
+      "path": "Run\\Scripts\\MapGen\\Terrain\\Smoothing\\Data\\JungleTileEdges.js",
+      "sha256": "EF60306FDC1402237A31B8A4445D8C183EDA4B97E4397AD54E7376E7B532F1F1"
+    }
+  ]
+}

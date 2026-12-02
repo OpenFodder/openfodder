@@ -1,0 +1,714 @@
+{
+  "date": "2026-09-28",
+  "scope": "Sparse, tileset-checked flying birds and native-art PNG previews",
+  "supported": {
+    "jun_sub0": [
+      66,
+      67
+    ],
+    "jun_sub1": [
+      66,
+      67
+    ],
+    "ice_sub0": [
+      66,
+      67
+    ],
+    "des_sub0": [
+      66,
+      67
+    ]
+  },
+  "policy": {
+    "zeroProbability": 0.4,
+    "oneProbability": 0.5,
+    "twoProbability": 0.1,
+    "compactAreaLimit": 4096,
+    "compactCap": 1,
+    "cap": 2,
+    "initialGap": 20
+  },
+  "cases": [
+    {
+      "name": "fresh-jungle-small-01",
+      "profile": "grammar_jungle",
+      "size": "small",
+      "seed": 30987741,
+      "beforeBirds": 2,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 457,
+      "mapSHA256": "286861bf11490578ab0e6513e106709d37f7526dc0697728338636b335a9ce51",
+      "spriteSHA256": "d5247110d1bdf544640e8aef1feade20b7967c794b1adde1b772795204d32510"
+    },
+    {
+      "name": "fresh-jungle-small-02",
+      "profile": "grammar_jungle",
+      "size": "small",
+      "seed": 1528041092,
+      "beforeBirds": 0,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 630,
+      "mapSHA256": "ea06b5c8c51c66fbc3046276c5e900d8896520d2a7fcf60676b61678093f78d6",
+      "spriteSHA256": "9b2579b8ca4a87b982e1bbca71aeb014de27681951e5f36984a43e75919bb01d"
+    },
+    {
+      "name": "fresh-jungle-small-03",
+      "profile": "grammar_jungle",
+      "size": "small",
+      "seed": 3920882965,
+      "beforeBirds": 2,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 417,
+      "mapSHA256": "4c5cdee235f5af464ca8bde37f9bfa0f22a2b891001c6902487044309934b9fc",
+      "spriteSHA256": "974bc4d218a73d1112f664cf573fa4b1c703af9076c983798a204732ba79e08f"
+    },
+    {
+      "name": "fresh-jungle-normal-01",
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "seed": 23844026,
+      "beforeBirds": 0,
+      "birds": 1,
+      "birdTypes": [
+        66
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 598,
+      "mapSHA256": "3ed1242f4700a1277bdcfe78c02a020f12fd389cd6066d122767a651e653e15b",
+      "spriteSHA256": "911d86f937f47e729d609220ad9258c8ac004cddb2a721623f428339c8b5329d"
+    },
+    {
+      "name": "fresh-jungle-normal-02",
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "seed": 3355952221,
+      "beforeBirds": 0,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 2,
+      "ms": 882,
+      "mapSHA256": "355347a95a8150a656afed643527b8521694f372e59ef8e7ef17344d2c22003d",
+      "spriteSHA256": "3d38ddc6c2280fe4c3635414a20b04ae7fc6042635a06a45498233897f4d8956"
+    },
+    {
+      "name": "fresh-jungle-normal-03",
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "seed": 3797170047,
+      "beforeBirds": 1,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 570,
+      "mapSHA256": "b9fa00e1d9afbd56649114295f58c14e414c2e3d8403a88d270a077fd46c646a",
+      "spriteSHA256": "a3215aae55a146f7fb3c36e4d3c2f15580aec756cf3d046d120e8af882071330"
+    },
+    {
+      "name": "fresh-jungle-large-01",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 3715777927,
+      "beforeBirds": 2,
+      "birds": 1,
+      "birdTypes": [
+        66
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 811,
+      "mapSHA256": "18f392307cb9de3001b1a984b44f6bea55a51efd32793e78da605e44ceeb5a8c",
+      "spriteSHA256": "b41f74004c4628d1197d9931dc698d6a981bcb5fa7d3b04d3683a206e8b3d4db"
+    },
+    {
+      "name": "fresh-jungle-large-02",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 716721551,
+      "beforeBirds": 0,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 2,
+      "ms": 1170,
+      "mapSHA256": "135aa208595de8fede8bd7b46e9adccd1d7486e6f756f210521d933fe1a00338",
+      "spriteSHA256": "1482f1cbfa24e807c5e66ab9e624fe61b1e7207cb9ce1f7449196403304fbd0d"
+    },
+    {
+      "name": "fresh-jungle-large-03",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 2859815426,
+      "beforeBirds": 2,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 1646,
+      "mapSHA256": "3177f13ae0da2c81a48a9990487cab50afed78c6df6bdbb7837c019b5743b6bc",
+      "spriteSHA256": "7f2a117b7c6459c5ff1ef538b3e6d8c32047fc13974105ebc8d4c8b695f6ab24"
+    },
+    {
+      "name": "fresh-jungle-xl-01",
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "seed": 1073379199,
+      "beforeBirds": 1,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 1486,
+      "mapSHA256": "f8e88c59d228c56f5fe7c5dcc155a8febbabffa5f5117faa7760662a8b91adbf",
+      "spriteSHA256": "9817eca432bd992f4d6f7a171fd0a3dde2537688c08730716f48adad9333fed6"
+    },
+    {
+      "name": "fresh-jungle-xl-02",
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "seed": 2299416674,
+      "beforeBirds": 0,
+      "birds": 1,
+      "birdTypes": [
+        66
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 1301,
+      "mapSHA256": "65099c786be5d173f58620d5d794b90feaa010559f7fa7ce8aaadc5c90d650d8",
+      "spriteSHA256": "2301044ca37335e49cc67276dca73e9bb42a5e8745586cf8e2e699bf80265d92"
+    },
+    {
+      "name": "fresh-jungle-xl-03",
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "seed": 79345978,
+      "beforeBirds": 0,
+      "birds": 1,
+      "birdTypes": [
+        67
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 1127,
+      "mapSHA256": "c92009a44440b69ded07cced99a1addf5764408fcedb441fbd7255e8f53b4ee3",
+      "spriteSHA256": "b389e23abc2a2efb33389da1a2052635adf103a3ed1981fa08351753012c0f3c"
+    },
+    {
+      "name": "fresh-ice-small-01",
+      "profile": "grammar_ice",
+      "size": "small",
+      "seed": 1073792075,
+      "beforeBirds": 1,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 3,
+      "ms": 967,
+      "mapSHA256": "fa4f4aed64e71f26790ea71c5b564be4cc4f21bfb25be8d3256899df140d7a95",
+      "spriteSHA256": "a050ca6fe1aeb65b0440b21a68e641a9d8701a8d55081c2d91679dcac2243ab5"
+    },
+    {
+      "name": "fresh-ice-small-02",
+      "profile": "grammar_ice",
+      "size": "small",
+      "seed": 3548930480,
+      "beforeBirds": 1,
+      "birds": 1,
+      "birdTypes": [
+        66
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 554,
+      "mapSHA256": "ddade5e500c85eacd4412a6be0b03019077743c5e5aded8a8d65501e3c99ef43",
+      "spriteSHA256": "9a73a4b541428116fd8ced17ec542bed14ecf1aeb5024d7b040a38b7fd77326d"
+    },
+    {
+      "name": "fresh-ice-small-03",
+      "profile": "grammar_ice",
+      "size": "small",
+      "seed": 1394041002,
+      "beforeBirds": 2,
+      "birds": 1,
+      "birdTypes": [
+        66
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 2,
+      "ms": 623,
+      "mapSHA256": "70462f5c96d95683fdebfa97d12561a8c53e27772560991c04636d20a0a70b5b",
+      "spriteSHA256": "d2dc09800f54937103e84d308dabd723c94deadf3206e98e479aceac59fae171"
+    },
+    {
+      "name": "fresh-ice-normal-01",
+      "profile": "grammar_ice",
+      "size": "normal",
+      "seed": 4266953674,
+      "beforeBirds": 3,
+      "birds": 1,
+      "birdTypes": [
+        67
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 690,
+      "mapSHA256": "44ac7e7bf2259d8cb9fea6857c236855869b998cd42989e9e17538dea4c97c29",
+      "spriteSHA256": "bb109bf44bb5c9b583abad62d216bcc786094df950132481c9a872c006114453"
+    },
+    {
+      "name": "fresh-ice-normal-02",
+      "profile": "grammar_ice",
+      "size": "normal",
+      "seed": 1342581970,
+      "beforeBirds": 0,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 714,
+      "mapSHA256": "4605da42539e3ec5b1fac5c18c4e90f4d2d315a6fb72ef4f41eaf3f53d716657",
+      "spriteSHA256": "66b1b0104ad643e9276ab9597338ef73909403779bd7f23e50bcd919a87963e6"
+    },
+    {
+      "name": "fresh-ice-normal-03",
+      "profile": "grammar_ice",
+      "size": "normal",
+      "seed": 3253626164,
+      "beforeBirds": 3,
+      "birds": 1,
+      "birdTypes": [
+        66
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 723,
+      "mapSHA256": "816ed73dc79e0e0656d30512d59887e15cb8ea78efec87d14d8254643d27bfad",
+      "spriteSHA256": "3c54130eb716ff28d46f072b6db7d4f63f2eb38c55e5246f1526bf572dd3a93b"
+    },
+    {
+      "name": "fresh-ice-large-01",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1788413023,
+      "beforeBirds": 2,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 1348,
+      "mapSHA256": "f6723a1c72d012383bb837986943f12d6ec0a888e8a4341b35dd52f53f5e6565",
+      "spriteSHA256": "eaccca774f6bab1d9c5925e74f5a29104115666a39043cd2239338ece6524aee"
+    },
+    {
+      "name": "fresh-ice-large-02",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1543450075,
+      "beforeBirds": 0,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 1279,
+      "mapSHA256": "431bb5b609b64d8a5a29b4cd2405e8c58844a7a3a99769938e32efae017103ae",
+      "spriteSHA256": "a0436e4b54ed8e507d55384cb41a652456b63d96220ac004594ff60ea3b4a5d1"
+    },
+    {
+      "name": "fresh-ice-large-03",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 27633296,
+      "beforeBirds": 0,
+      "birds": 1,
+      "birdTypes": [
+        67
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 1119,
+      "mapSHA256": "3fd39aebbad007be3ad202c407b7b202dfb05683edc4ee59211dc151c4630b96",
+      "spriteSHA256": "c546bfc1199e52126ca7f6379113755a0faaa2ba95b3ff7854cf0208d8aea861"
+    },
+    {
+      "name": "fresh-ice-xl-01",
+      "profile": "grammar_ice",
+      "size": "xl",
+      "seed": 3558423832,
+      "beforeBirds": 2,
+      "birds": 1,
+      "birdTypes": [
+        66
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 1404,
+      "mapSHA256": "eb60270c0364f527f55757d697d649090f7b2906401ffd9e2d8413bce21321c2",
+      "spriteSHA256": "ed8dbb38df99e04acdd7d4eb7ac620e15239eafae47424008ba7b3b59dab1417"
+    },
+    {
+      "name": "fresh-ice-xl-02",
+      "profile": "grammar_ice",
+      "size": "xl",
+      "seed": 1978273689,
+      "beforeBirds": 0,
+      "birds": 1,
+      "birdTypes": [
+        66
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 2,
+      "ms": 1485,
+      "mapSHA256": "5dcbad9560095adfa44db0384296c7f049965a080ad1ecb96242e4a74d9105b3",
+      "spriteSHA256": "1a8ec4516ac98f78d31882fc45b942d77918bfee82b7b9977410f42e1f58f421"
+    },
+    {
+      "name": "fresh-ice-xl-03",
+      "profile": "grammar_ice",
+      "size": "xl",
+      "seed": 1533625051,
+      "beforeBirds": 1,
+      "birds": 1,
+      "birdTypes": [
+        67
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 2,
+      "ms": 3574,
+      "mapSHA256": "df11a81d97a7e1e4f97fd2b3f72887c017b8772d50ae90d636947e1ca2cc01c3",
+      "spriteSHA256": "0f9a51c6bb13258deef6723124e0c43d68d36e557918255b0dcafb0e00e5761f"
+    },
+    {
+      "name": "fresh-beach-small-01",
+      "profile": "grammar_beach",
+      "size": "small",
+      "seed": 3106485104,
+      "beforeBirds": 1,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 2,
+      "ms": 1246,
+      "mapSHA256": "a43b38f48dfdbead8dafce2e5ae83face66aa40a4fcd0eb118ed6bb66527d3b4",
+      "spriteSHA256": "ca1af6515fc6eb3c31d256457b5bc3064f9fdece1b0f238b2c7fad953c1d3ecb"
+    },
+    {
+      "name": "fresh-beach-small-02",
+      "profile": "grammar_beach",
+      "size": "small",
+      "seed": 4095249228,
+      "beforeBirds": 0,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 719,
+      "mapSHA256": "c57590fa0ce0ccf11d5e2e426027ccb75968f35dc32c1161c1056e2e04ca45a9",
+      "spriteSHA256": "d13e215282f8b1017e99b7971eb1ad4b55cbb9df710376fdd79113302e84a495"
+    },
+    {
+      "name": "fresh-beach-small-03",
+      "profile": "grammar_beach",
+      "size": "small",
+      "seed": 938136145,
+      "beforeBirds": 0,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 687,
+      "mapSHA256": "a4dd6c46f6d5e8941a1bad27eb6fd89ebb6c26be7be4a297e2a024f6f1a70f27",
+      "spriteSHA256": "092c0e5d802e62fa6bba5e4f6e1f25a70287cf07ee86f614dd9962f95ff44ef1"
+    },
+    {
+      "name": "fresh-beach-normal-01",
+      "profile": "grammar_beach",
+      "size": "normal",
+      "seed": 1037452398,
+      "beforeBirds": 2,
+      "birds": 1,
+      "birdTypes": [
+        67
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 1374,
+      "mapSHA256": "a8f5266f5370c6315733c63c945887af0d963779129ea52ed97b7530f3b6911f",
+      "spriteSHA256": "17c2c7f606cf6b6bad70d575f8b640aba6b41586be648b13327ddda354f38551"
+    },
+    {
+      "name": "fresh-beach-normal-02",
+      "profile": "grammar_beach",
+      "size": "normal",
+      "seed": 692715777,
+      "beforeBirds": 0,
+      "birds": 1,
+      "birdTypes": [
+        67
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 749,
+      "mapSHA256": "4c22e75165d3c83485037b381898277af2df68d30f68451b5d37aae47e3c4b0c",
+      "spriteSHA256": "269fa645538797cf07d22c59927c37af4467497cf039bc1918d9c180a05c493d"
+    },
+    {
+      "name": "fresh-beach-normal-03",
+      "profile": "grammar_beach",
+      "size": "normal",
+      "seed": 1800134799,
+      "beforeBirds": 4,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 1013,
+      "mapSHA256": "bbe3522892313a05d46d58f347619ffd574981c9cbdffdb3e0446d2a0f57e90f",
+      "spriteSHA256": "34c7344c8d593b00cdd721f964a020932ae9f12d8bb0083efa80531aee75ddd3"
+    },
+    {
+      "name": "fresh-beach-large-01",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 690406984,
+      "beforeBirds": 1,
+      "birds": 1,
+      "birdTypes": [
+        67
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 2,
+      "ms": 1939,
+      "mapSHA256": "9fdffa0301fc7c4cb902dc01da4e01049d5da8b9017a3d047e252011118ab00d",
+      "spriteSHA256": "f8ae7a3077dc46d7315ea1bd3717fab20823228342a46e8de75ad78c1f6e85e3"
+    },
+    {
+      "name": "fresh-beach-large-02",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 3865739642,
+      "beforeBirds": 1,
+      "birds": 1,
+      "birdTypes": [
+        67
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 1236,
+      "mapSHA256": "74c53a277bf99c828f92957214437295f7bcfc0665fe4ad8f801f82d6fc34525",
+      "spriteSHA256": "8c5cb7bb54f8a9df621bfcbbd2ab0db8e0b77d306823013f48223ac5d12cda2b"
+    },
+    {
+      "name": "fresh-beach-large-03",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 4222269766,
+      "beforeBirds": 0,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 1388,
+      "mapSHA256": "3ca8d817a6b814292db363cdabcac57f53ecaea6e58d7377ee1ea70d63af2b91",
+      "spriteSHA256": "dad2af19c80feb4ed1013fb85dca6cc5c2f7c7414adb1dc5822952e23a83afba"
+    },
+    {
+      "name": "fresh-beach-xl-01",
+      "profile": "grammar_beach",
+      "size": "xl",
+      "seed": 3001405339,
+      "beforeBirds": 0,
+      "birds": 1,
+      "birdTypes": [
+        67
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 2016,
+      "mapSHA256": "7f8b4e95f8e470bf9838aeebc5b05a75b873645805805ed965e29afb1210db18",
+      "spriteSHA256": "8791278a2cb226c9fe026abbf4ffb691e681fc3925ce5fc3ab21ce786b53c077"
+    },
+    {
+      "name": "fresh-beach-xl-02",
+      "profile": "grammar_beach",
+      "size": "xl",
+      "seed": 757389694,
+      "beforeBirds": 1,
+      "birds": 2,
+      "birdTypes": [
+        67,
+        67
+      ],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 1692,
+      "mapSHA256": "e3061c8423b04a57a8a2e281a3127bc7f79f8e3e13948a77294d4363b3f9b516",
+      "spriteSHA256": "6b904eb4b24489d119e8f0c5a52587c45608e8c196b0bbaa09d945d71f84f8bf"
+    },
+    {
+      "name": "fresh-beach-xl-03",
+      "profile": "grammar_beach",
+      "size": "xl",
+      "seed": 2092163407,
+      "beforeBirds": 1,
+      "birds": 0,
+      "birdTypes": [],
+      "terrainByteIdentical": true,
+      "gameplaySpritesUnchanged": true,
+      "nonBirdTypeCountsUnchanged": true,
+      "attempts": 1,
+      "ms": 1879,
+      "mapSHA256": "312f33bb773a4f96eaf7279445dfefb503e904410e959d7f54241a71f18a1054",
+      "spriteSHA256": "79741b26b04bdfa5b87a278250ea2d840ee69d54b2b008bc6bb6a0c9f14b0ed6"
+    }
+  ],
+  "contracts": [
+    {
+      "name": "jungle-small",
+      "bothRuntimesPassed": true,
+      "byteIdentical": true,
+      "ok": true,
+      "checks": 28,
+      "birds": 0
+    },
+    {
+      "name": "ice-small",
+      "bothRuntimesPassed": true,
+      "byteIdentical": true,
+      "ok": true,
+      "checks": 28,
+      "birds": 1
+    },
+    {
+      "name": "beach-xl",
+      "bothRuntimesPassed": true,
+      "byteIdentical": true,
+      "ok": true,
+      "checks": 28,
+      "birds": 2
+    }
+  ],
+  "distribution": {
+    "0": 18,
+    "1": 17,
+    "2": 1
+  },
+  "timing": {
+    "medianMs": 1123.0,
+    "maxMs": 3574,
+    "includesRetries": true
+  },
+  "sources": [
+    {
+      "path": "Run/Scripts/MapGen/Grammar/Birds.js",
+      "sha256": "05c5e19d935c8a9f3a9022d197a0bc0b9ca4d3536760e8f36ea9cd90e9d44896"
+    },
+    {
+      "path": "Run/Scripts/MapGen/Grammar/Sprites.js",
+      "sha256": "d2990720c9aea630fc598684af7e355907d88c330e3d5da4d4992b4a11bc2a0b"
+    },
+    {
+      "path": "Run/Scripts/MapGen/Integration/Materialization.js",
+      "sha256": "496e18f7b75b2b695e673171d32f200e8e1e14614bab664fe33dcf6596b15e7e"
+    },
+    {
+      "path": "Run/Scripts/Tests/MapGenBirdContracts.js",
+      "sha256": "cc4200f0881fb7d13d4cedcdec53290791955e173c05f3c6440309f0a4c78186"
+    },
+    {
+      "path": "Tools/Render/CompositeMapSprites.py",
+      "sha256": "8a22ab08e38958f9dbb39aa202a2c1c4d90c226812931b12bca2f5ef55d9cabc"
+    },
+    {
+      "path": "Tools/Pipeline/RenderMapWithTileIds.ps1",
+      "sha256": "1bea6c6c67f1e50ea8337a3921669689f1706a4275eaa0e155d1ed3a794804a3"
+    }
+  ],
+  "evidence": [
+    "Source/Sprites/Sprite_Civilian.cpp",
+    "Source/Amiga/SpriteData_Amiga.hpp",
+    "Run/Data/Amiga/*.spt"
+  ],
+  "preview": "MapDumps/Birds/index.html"
+}

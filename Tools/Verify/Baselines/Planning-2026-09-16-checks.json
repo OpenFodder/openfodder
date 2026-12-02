@@ -1,0 +1,26 @@
+{
+  "acceptance": {
+    "passed": 64,
+    "total": 64
+  },
+  "retry": {
+    "passed": 21,
+    "total": 21
+  },
+  "runtimeParity": {
+    "identicalMapAndSprites": 5,
+    "total": 5
+  },
+  "savedMapAudit": {
+    "maps": 142,
+    "strictErrors": 0
+  },
+  "pythonTests": {
+    "benchmark": 13,
+    "visualAudit": 25
+  },
+  "finalEmptyLiveGuard": {
+    "nativeCases": 6,
+    "unchangedMapAndSprites": 6
+  }
+}

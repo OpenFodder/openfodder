@@ -1,0 +1,1789 @@
+{
+  "method": "Frozen 50 native requests for one generic jungle profile, stratified across four sizes; failures retained.",
+  "timingIncludes": "elapsedMs includes internal retries; startup and PNG rendering are excluded.",
+  "timing": {
+    "cases": 50,
+    "accepted": 50,
+    "firstAttemptAccepted": 43,
+    "medianMs": 817.5,
+    "p95Ms": 2060.0,
+    "maxMs": 6234.0
+  },
+  "acceptedFrequencies": {
+    "topology": {
+      "circuit": 22,
+      "branching": 19,
+      "hub": 9
+    },
+    "forestShape": {
+      "heartwood": 8,
+      "groves": 13,
+      "belts": 19,
+      "rim": 10
+    },
+    "settlement": {
+      "compound": 15,
+      "scattered": 18,
+      "camps": 17
+    }
+  },
+  "terrainLayerCoverage": {
+    "treeBlocked": [
+      0.18872549019607843,
+      0.48659384309831183,
+      0.33695652173913043,
+      0.4999182739457339,
+      0.28489795918367344,
+      0.4428997020854022,
+      0.5625,
+      0.5185344827586207,
+      0.3827751196172249,
+      0.5381245944192083,
+      0.31495098039215685,
+      0.3480635551142006,
+      0.4708695652173913,
+      0.4906716417910448,
+      0.3737745098039216,
+      0.22616683217477657,
+      0.5788793103448275,
+      0.4660123296560675,
+      0.3022875816993464,
+      0.37524703557312256,
+      0.44681159420289857,
+      0.2831980519480519,
+      0.4657142857142857,
+      0.25271739130434784,
+      0.5057337784874437,
+      0.5036776724419745,
+      0.4223856209150327,
+      0.5948361469712016,
+      0.42844827586206896,
+      0.5393231068906744,
+      0.45302287581699346,
+      0.29021847070506457,
+      0.5799623024503407,
+      0.6657467532467533,
+      0.3638211382113821,
+      0.44246031746031744,
+      0.4915082014806213,
+      0.5395292207792208,
+      0.5395918367346939,
+      0.3416501976284585,
+      0.49282296650717705,
+      0.5855044233422612,
+      0.29183673469387755,
+      0.633893280632411,
+      0.38782608695652177,
+      0.4950519143413368,
+      0.3016260162601626,
+      0.4149305555555556,
+      0.5092753623188406,
+      0.49182739457339
+    ],
+    "keepClear": [
+      0.3349673202614379,
+      0.26166832174776566,
+      0.22202898550724637,
+      0.18707093821510298,
+      0.3212244897959184,
+      0.20431976166832175,
+      0.3359683794466403,
+      0.2336206896551724,
+      0.20226185297955632,
+      0.20141142115509408,
+      0.34395424836601307,
+      0.3125620655412115,
+      0.2684057971014493,
+      0.23710253082414018,
+      0.27124183006535946,
+      0.32224428997020854,
+      0.2908045977011494,
+      0.19735561323815703,
+      0.2369281045751634,
+      0.3448616600790514,
+      0.26260869565217393,
+      0.2070616883116883,
+      0.28285714285714286,
+      0.3028656126482213,
+      0.222383509943388,
+      0.2268715266426937,
+      0.3602941176470588,
+      0.28922542204568025,
+      0.2625,
+      0.18927035143251358,
+      0.31985294117647056,
+      0.30759682224428997,
+      0.22067565608235465,
+      0.20819805194805194,
+      0.23170731707317074,
+      0.3005952380952381,
+      0.28480185803454783,
+      0.16217532467532467,
+      0.3346938775510204,
+      0.262598814229249,
+      0.2808467449615775,
+      0.204366528690853,
+      0.31673469387755104,
+      0.2628458498023715,
+      0.2530434782608696,
+      0.16847826086956522,
+      0.30528455284552847,
+      0.31374007936507936,
+      0.28956521739130436,
+      0.20398823144818568
+    ],
+    "water": [
+      0.31985294117647056,
+      0.1618669314796425,
+      0.32,
+      0.17718208564890486,
+      0.32,
+      0.2599304865938431,
+      0,
+      0.14267241379310344,
+      0.25996810207336524,
+      0.1654769630110318,
+      0.2798202614379085,
+      0.2797914597815293,
+      0.1555072463768116,
+      0.1473069435431538,
+      0.2761437908496732,
+      0.31976166832174774,
+      0,
+      0.2349935107073329,
+      0.31985294117647056,
+      0.21640316205533597,
+      0.17072463768115942,
+      0.31996753246753246,
+      0.17877551020408164,
+      0.3199110671936759,
+      0.18159384526056033,
+      0.12536776724419746,
+      0.127859477124183,
+      0,
+      0.19511494252873562,
+      0.17376836295755216,
+      0.17401960784313725,
+      0.31976166832174774,
+      0.10134841235319704,
+      0,
+      0.2597560975609756,
+      0.2269345238095238,
+      0.1469008564377994,
+      0.20405844155844155,
+      0,
+      0.3016304347826087,
+      0.1320864143830651,
+      0.10891973054135216,
+      0.32,
+      0,
+      0.26,
+      0.22720635950681375,
+      0.3170731707317073,
+      0.1765873015873016,
+      0.12014492753623189,
+      0.17701863354037267
+    ]
+  },
+  "caveat": "Topology, forestShape and settlement are planner labels. They do not prove visible grouping or gameplay variety; no exact uniqueness claim is made.",
+  "cases": [
+    {
+      "name": "01_grammar_jungle_small_590204318",
+      "seed": 590204318,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        34
+      ],
+      "composition": "island_chain",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 542.0,
+      "index": 1,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "heartwood",
+        "settlement": "compound",
+        "regions": 4,
+        "treeBlocked": 0.18872549019607843,
+        "keepClear": 0.3349673202614379,
+        "water": 0.31985294117647056
+      }
+    },
+    {
+      "name": "20_grammar_jungle_normal_2612627554",
+      "seed": 2612627554,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        76,
+        53
+      ],
+      "composition": "river_valley",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 640.0,
+      "index": 20,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "groves",
+        "settlement": "scattered",
+        "regions": 3,
+        "treeBlocked": 0.48659384309831183,
+        "keepClear": 0.26166832174776566,
+        "water": 0.1618669314796425
+      }
+    },
+    {
+      "name": "28_grammar_jungle_large_1060980586",
+      "seed": 1060980586,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        69,
+        100
+      ],
+      "composition": "island_chain",
+      "regions": 3,
+      "attempts": 2,
+      "elapsedMs": 1337.0,
+      "index": 28,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "belts",
+        "settlement": "camps",
+        "regions": 3,
+        "treeBlocked": 0.33695652173913043,
+        "keepClear": 0.22202898550724637,
+        "water": 0.32
+      }
+    },
+    {
+      "name": "36_grammar_jungle_xl_1118074457",
+      "seed": 1118074457,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        133,
+        92
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 1241.0,
+      "index": 36,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "rim",
+        "settlement": "camps",
+        "regions": 6,
+        "treeBlocked": 0.4999182739457339,
+        "keepClear": 0.18707093821510298,
+        "water": 0.17718208564890486
+      }
+    },
+    {
+      "name": "45_grammar_jungle_small_2577821168",
+      "seed": 2577821168,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        50,
+        49
+      ],
+      "composition": "coastal_woods",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 505.0,
+      "index": 45,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "groves",
+        "settlement": "camps",
+        "regions": 4,
+        "treeBlocked": 0.28489795918367344,
+        "keepClear": 0.3212244897959184,
+        "water": 0.32
+      }
+    },
+    {
+      "name": "46_grammar_jungle_normal_348528625",
+      "seed": 348528625,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        76,
+        53
+      ],
+      "composition": "lake_basin",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 643.0,
+      "index": 46,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "belts",
+        "settlement": "compound",
+        "regions": 3,
+        "treeBlocked": 0.4428997020854022,
+        "keepClear": 0.20431976166832175,
+        "water": 0.2599304865938431
+      }
+    },
+    {
+      "name": "47_grammar_jungle_normal_2978649608",
+      "seed": 2978649608,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        44,
+        92
+      ],
+      "composition": "inland_trails",
+      "regions": 3,
+      "attempts": 2,
+      "elapsedMs": 875.0,
+      "index": 47,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "belts",
+        "settlement": "compound",
+        "regions": 3,
+        "treeBlocked": 0.5625,
+        "keepClear": 0.3359683794466403,
+        "water": 0
+      }
+    },
+    {
+      "name": "48_grammar_jungle_large_834382168",
+      "seed": 834382168,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        120,
+        58
+      ],
+      "composition": "river_valley",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 932.0,
+      "index": 48,
+      "metadata": {
+        "topology": "hub",
+        "forestShape": "heartwood",
+        "settlement": "camps",
+        "regions": 4,
+        "treeBlocked": 0.5185344827586207,
+        "keepClear": 0.2336206896551724,
+        "water": 0.14267241379310344
+      }
+    },
+    {
+      "name": "49_grammar_jungle_large_870240650",
+      "seed": 870240650,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        57,
+        121
+      ],
+      "composition": "lake_basin",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 839.0,
+      "index": 49,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "belts",
+        "settlement": "camps",
+        "regions": 3,
+        "treeBlocked": 0.3827751196172249,
+        "keepClear": 0.20226185297955632,
+        "water": 0.25996810207336524
+      }
+    },
+    {
+      "name": "50_grammar_jungle_xl_2223196827",
+      "seed": 2223196827,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        134
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 1360.0,
+      "index": 50,
+      "metadata": {
+        "topology": "hub",
+        "forestShape": "belts",
+        "settlement": "compound",
+        "regions": 5,
+        "treeBlocked": 0.5381245944192083,
+        "keepClear": 0.20141142115509408,
+        "water": 0.1654769630110318
+      }
+    },
+    {
+      "name": "101_jungle_small_2648538101",
+      "seed": 2648538101,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        34
+      ],
+      "composition": "river_valley",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 573.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "heartwood",
+        "settlement": "scattered",
+        "regions": 3,
+        "treeBlocked": 0.31495098039215685,
+        "keepClear": 0.34395424836601307,
+        "water": 0.2798202614379085
+      }
+    },
+    {
+      "name": "102_jungle_normal_561393328",
+      "seed": 561393328,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        53,
+        76
+      ],
+      "composition": "river_valley",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 630.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "heartwood",
+        "settlement": "scattered",
+        "regions": 3,
+        "treeBlocked": 0.3480635551142006,
+        "keepClear": 0.3125620655412115,
+        "water": 0.2797914597815293
+      }
+    },
+    {
+      "name": "103_jungle_large_2812684192",
+      "seed": 2812684192,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        69,
+        100
+      ],
+      "composition": "river_valley",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 856.0,
+      "index": null,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "heartwood",
+        "settlement": "camps",
+        "regions": 5,
+        "treeBlocked": 0.4708695652173913,
+        "keepClear": 0.2684057971014493,
+        "water": 0.1555072463768116
+      }
+    },
+    {
+      "name": "104_jungle_xl_4197717284",
+      "seed": 4197717284,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        134
+      ],
+      "composition": "river_valley",
+      "regions": 5,
+      "attempts": 5,
+      "elapsedMs": 6234.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "belts",
+        "settlement": "scattered",
+        "regions": 5,
+        "treeBlocked": 0.4906716417910448,
+        "keepClear": 0.23710253082414018,
+        "water": 0.1473069435431538
+      }
+    },
+    {
+      "name": "105_jungle_small_4198485266",
+      "seed": 4198485266,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        34,
+        72
+      ],
+      "composition": "coastal_woods",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 447.0,
+      "index": null,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "rim",
+        "settlement": "camps",
+        "regions": 3,
+        "treeBlocked": 0.3737745098039216,
+        "keepClear": 0.27124183006535946,
+        "water": 0.2761437908496732
+      }
+    },
+    {
+      "name": "106_jungle_normal_3234047042",
+      "seed": 3234047042,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        53,
+        76
+      ],
+      "composition": "island_chain",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 630.0,
+      "index": null,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "belts",
+        "settlement": "scattered",
+        "regions": 4,
+        "treeBlocked": 0.22616683217477657,
+        "keepClear": 0.32224428997020854,
+        "water": 0.31976166832174774
+      }
+    },
+    {
+      "name": "107_jungle_large_3804261718",
+      "seed": 3804261718,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        120,
+        58
+      ],
+      "composition": "inland_trails",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 878.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "groves",
+        "settlement": "compound",
+        "regions": 6,
+        "treeBlocked": 0.5788793103448275,
+        "keepClear": 0.2908045977011494,
+        "water": 0
+      }
+    },
+    {
+      "name": "108_jungle_xl_1333289222",
+      "seed": 1333289222,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        134
+      ],
+      "composition": "lake_basin",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 1286.0,
+      "index": null,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "heartwood",
+        "settlement": "camps",
+        "regions": 6,
+        "treeBlocked": 0.4660123296560675,
+        "keepClear": 0.19735561323815703,
+        "water": 0.2349935107073329
+      }
+    },
+    {
+      "name": "109_jungle_small_1117691389",
+      "seed": 1117691389,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        34,
+        72
+      ],
+      "composition": "coastal_woods",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 509.0,
+      "index": null,
+      "metadata": {
+        "topology": "hub",
+        "forestShape": "belts",
+        "settlement": "scattered",
+        "regions": 4,
+        "treeBlocked": 0.3022875816993464,
+        "keepClear": 0.2369281045751634,
+        "water": 0.31985294117647056
+      }
+    },
+    {
+      "name": "110_jungle_normal_2387492962",
+      "seed": 2387492962,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        44
+      ],
+      "composition": "river_valley",
+      "regions": 4,
+      "attempts": 2,
+      "elapsedMs": 938.0,
+      "index": null,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "belts",
+        "settlement": "camps",
+        "regions": 4,
+        "treeBlocked": 0.37524703557312256,
+        "keepClear": 0.3448616600790514,
+        "water": 0.21640316205533597
+      }
+    },
+    {
+      "name": "111_jungle_large_1015156682",
+      "seed": 1015156682,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        69,
+        100
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 817.0,
+      "index": null,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "groves",
+        "settlement": "compound",
+        "regions": 5,
+        "treeBlocked": 0.44681159420289857,
+        "keepClear": 0.26260869565217393,
+        "water": 0.17072463768115942
+      }
+    },
+    {
+      "name": "112_jungle_xl_19751166",
+      "seed": 19751166,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        160,
+        77
+      ],
+      "composition": "island_chain",
+      "regions": 6,
+      "attempts": 2,
+      "elapsedMs": 2060.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "belts",
+        "settlement": "scattered",
+        "regions": 6,
+        "treeBlocked": 0.2831980519480519,
+        "keepClear": 0.2070616883116883,
+        "water": 0.31996753246753246
+      }
+    },
+    {
+      "name": "113_jungle_small_614138877",
+      "seed": 614138877,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        50,
+        49
+      ],
+      "composition": "lake_basin",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 477.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "belts",
+        "settlement": "scattered",
+        "regions": 3,
+        "treeBlocked": 0.4657142857142857,
+        "keepClear": 0.28285714285714286,
+        "water": 0.17877551020408164
+      }
+    },
+    {
+      "name": "114_jungle_normal_3733933716",
+      "seed": 3733933716,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        44
+      ],
+      "composition": "island_chain",
+      "regions": 4,
+      "attempts": 3,
+      "elapsedMs": 993.0,
+      "index": null,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "groves",
+        "settlement": "camps",
+        "regions": 4,
+        "treeBlocked": 0.25271739130434784,
+        "keepClear": 0.3028656126482213,
+        "water": 0.3199110671936759
+      }
+    },
+    {
+      "name": "115_jungle_large_1602018927",
+      "seed": 1602018927,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        83,
+        83
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 829.0,
+      "index": null,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "groves",
+        "settlement": "scattered",
+        "regions": 3,
+        "treeBlocked": 0.5057337784874437,
+        "keepClear": 0.222383509943388,
+        "water": 0.18159384526056033
+      }
+    },
+    {
+      "name": "116_jungle_xl_2364668467",
+      "seed": 2364668467,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        133,
+        92
+      ],
+      "composition": "river_valley",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 1897.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "belts",
+        "settlement": "scattered",
+        "regions": 5,
+        "treeBlocked": 0.5036776724419745,
+        "keepClear": 0.2268715266426937,
+        "water": 0.12536776724419746
+      }
+    },
+    {
+      "name": "117_jungle_small_1410031706",
+      "seed": 1410031706,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        72,
+        34
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 490.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "belts",
+        "settlement": "camps",
+        "regions": 3,
+        "treeBlocked": 0.4223856209150327,
+        "keepClear": 0.3602941176470588,
+        "water": 0.127859477124183
+      }
+    },
+    {
+      "name": "118_jungle_normal_3253553341",
+      "seed": 3253553341,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        53,
+        76
+      ],
+      "composition": "inland_trails",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 675.0,
+      "index": null,
+      "metadata": {
+        "topology": "hub",
+        "forestShape": "groves",
+        "settlement": "camps",
+        "regions": 4,
+        "treeBlocked": 0.5948361469712016,
+        "keepClear": 0.28922542204568025,
+        "water": 0
+      }
+    },
+    {
+      "name": "119_jungle_large_3735441773",
+      "seed": 3735441773,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        120,
+        58
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 810.0,
+      "index": null,
+      "metadata": {
+        "topology": "hub",
+        "forestShape": "groves",
+        "settlement": "compound",
+        "regions": 5,
+        "treeBlocked": 0.42844827586206896,
+        "keepClear": 0.2625,
+        "water": 0.19511494252873562
+      }
+    },
+    {
+      "name": "120_jungle_xl_2336871100",
+      "seed": 2336871100,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        111,
+        111
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 1101.0,
+      "index": null,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "groves",
+        "settlement": "compound",
+        "regions": 4,
+        "treeBlocked": 0.5393231068906744,
+        "keepClear": 0.18927035143251358,
+        "water": 0.17376836295755216
+      }
+    },
+    {
+      "name": "121_jungle_small_4011287731",
+      "seed": 4011287731,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        34,
+        72
+      ],
+      "composition": "river_valley",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 524.0,
+      "index": null,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "rim",
+        "settlement": "camps",
+        "regions": 3,
+        "treeBlocked": 0.45302287581699346,
+        "keepClear": 0.31985294117647056,
+        "water": 0.17401960784313725
+      }
+    },
+    {
+      "name": "122_jungle_normal_2234170535",
+      "seed": 2234170535,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        76,
+        53
+      ],
+      "composition": "island_chain",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 642.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "groves",
+        "settlement": "compound",
+        "regions": 3,
+        "treeBlocked": 0.29021847070506457,
+        "keepClear": 0.30759682224428997,
+        "water": 0.31976166832174774
+      }
+    },
+    {
+      "name": "123_jungle_large_896956102",
+      "seed": 896956102,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        57,
+        121
+      ],
+      "composition": "river_valley",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 817.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "rim",
+        "settlement": "compound",
+        "regions": 3,
+        "treeBlocked": 0.5799623024503407,
+        "keepClear": 0.22067565608235465,
+        "water": 0.10134841235319704
+      }
+    },
+    {
+      "name": "124_jungle_xl_2790454459",
+      "seed": 2790454459,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        77,
+        160
+      ],
+      "composition": "inland_trails",
+      "regions": 6,
+      "attempts": 1,
+      "elapsedMs": 1099.0,
+      "index": null,
+      "metadata": {
+        "topology": "hub",
+        "forestShape": "groves",
+        "settlement": "scattered",
+        "regions": 6,
+        "treeBlocked": 0.6657467532467533,
+        "keepClear": 0.20819805194805194,
+        "water": 0
+      }
+    },
+    {
+      "name": "125_jungle_small_918469700",
+      "seed": 918469700,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        41,
+        60
+      ],
+      "composition": "lake_basin",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 516.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "heartwood",
+        "settlement": "compound",
+        "regions": 3,
+        "treeBlocked": 0.3638211382113821,
+        "keepClear": 0.23170731707317074,
+        "water": 0.2597560975609756
+      }
+    },
+    {
+      "name": "126_jungle_normal_3477650336",
+      "seed": 3477650336,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        63,
+        64
+      ],
+      "composition": "river_valley",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 655.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "rim",
+        "settlement": "scattered",
+        "regions": 4,
+        "treeBlocked": 0.44246031746031744,
+        "keepClear": 0.3005952380952381,
+        "water": 0.2269345238095238
+      }
+    },
+    {
+      "name": "127_jungle_large_3655406366",
+      "seed": 3655406366,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        83,
+        83
+      ],
+      "composition": "river_valley",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 1081.0,
+      "index": null,
+      "metadata": {
+        "topology": "hub",
+        "forestShape": "groves",
+        "settlement": "camps",
+        "regions": 5,
+        "treeBlocked": 0.4915082014806213,
+        "keepClear": 0.28480185803454783,
+        "water": 0.1469008564377994
+      }
+    },
+    {
+      "name": "128_jungle_xl_2066326590",
+      "seed": 2066326590,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        160,
+        77
+      ],
+      "composition": "lake_basin",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 1346.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "rim",
+        "settlement": "compound",
+        "regions": 3,
+        "treeBlocked": 0.5395292207792208,
+        "keepClear": 0.16217532467532467,
+        "water": 0.20405844155844155
+      }
+    },
+    {
+      "name": "129_jungle_small_3854877477",
+      "seed": 3854877477,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        50,
+        49
+      ],
+      "composition": "inland_trails",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 444.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "groves",
+        "settlement": "camps",
+        "regions": 3,
+        "treeBlocked": 0.5395918367346939,
+        "keepClear": 0.3346938775510204,
+        "water": 0
+      }
+    },
+    {
+      "name": "130_jungle_normal_2865210889",
+      "seed": 2865210889,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        44
+      ],
+      "composition": "coastal_woods",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 644.0,
+      "index": null,
+      "metadata": {
+        "topology": "hub",
+        "forestShape": "rim",
+        "settlement": "camps",
+        "regions": 4,
+        "treeBlocked": 0.3416501976284585,
+        "keepClear": 0.262598814229249,
+        "water": 0.3016304347826087
+      }
+    },
+    {
+      "name": "131_jungle_large_3541125146",
+      "seed": 3541125146,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        57,
+        121
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 818.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "belts",
+        "settlement": "scattered",
+        "regions": 3,
+        "treeBlocked": 0.49282296650717705,
+        "keepClear": 0.2808467449615775,
+        "water": 0.1320864143830651
+      }
+    },
+    {
+      "name": "132_jungle_xl_1702399098",
+      "seed": 1702399098,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        111,
+        111
+      ],
+      "composition": "river_valley",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 1832.0,
+      "index": null,
+      "metadata": {
+        "topology": "hub",
+        "forestShape": "rim",
+        "settlement": "scattered",
+        "regions": 4,
+        "treeBlocked": 0.5855044233422612,
+        "keepClear": 0.204366528690853,
+        "water": 0.10891973054135216
+      }
+    },
+    {
+      "name": "133_jungle_small_89808087",
+      "seed": 89808087,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        50,
+        49
+      ],
+      "composition": "coastal_woods",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 441.0,
+      "index": null,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "heartwood",
+        "settlement": "compound",
+        "regions": 4,
+        "treeBlocked": 0.29183673469387755,
+        "keepClear": 0.31673469387755104,
+        "water": 0.32
+      }
+    },
+    {
+      "name": "134_jungle_normal_1604896082",
+      "seed": 1604896082,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        44
+      ],
+      "composition": "inland_trails",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 736.0,
+      "index": null,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "belts",
+        "settlement": "scattered",
+        "regions": 3,
+        "treeBlocked": 0.633893280632411,
+        "keepClear": 0.2628458498023715,
+        "water": 0
+      }
+    },
+    {
+      "name": "135_jungle_large_3106119328",
+      "seed": 3106119328,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        100,
+        69
+      ],
+      "composition": "lake_basin",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 820.0,
+      "index": null,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "belts",
+        "settlement": "compound",
+        "regions": 5,
+        "treeBlocked": 0.38782608695652177,
+        "keepClear": 0.2530434782608696,
+        "water": 0.26
+      }
+    },
+    {
+      "name": "136_jungle_xl_3157625271",
+      "seed": 3157625271,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        92,
+        134
+      ],
+      "composition": "lake_basin",
+      "regions": 6,
+      "attempts": 2,
+      "elapsedMs": 2978.0,
+      "index": null,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "rim",
+        "settlement": "scattered",
+        "regions": 6,
+        "treeBlocked": 0.4950519143413368,
+        "keepClear": 0.16847826086956522,
+        "water": 0.22720635950681375
+      }
+    },
+    {
+      "name": "137_jungle_small_179961516",
+      "seed": 179961516,
+      "profile": "grammar_jungle",
+      "size": "small",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        60,
+        41
+      ],
+      "composition": "coastal_woods",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 496.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "belts",
+        "settlement": "compound",
+        "regions": 4,
+        "treeBlocked": 0.3016260162601626,
+        "keepClear": 0.30528455284552847,
+        "water": 0.3170731707317073
+      }
+    },
+    {
+      "name": "138_jungle_normal_648023106",
+      "seed": 648023106,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        63,
+        64
+      ],
+      "composition": "forest_labyrinth",
+      "regions": 3,
+      "attempts": 1,
+      "elapsedMs": 608.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "belts",
+        "settlement": "scattered",
+        "regions": 3,
+        "treeBlocked": 0.4149305555555556,
+        "keepClear": 0.31374007936507936,
+        "water": 0.1765873015873016
+      }
+    },
+    {
+      "name": "139_jungle_large_3561642668",
+      "seed": 3561642668,
+      "profile": "grammar_jungle",
+      "size": "large",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        69,
+        100
+      ],
+      "composition": "river_valley",
+      "regions": 4,
+      "attempts": 1,
+      "elapsedMs": 1039.0,
+      "index": null,
+      "metadata": {
+        "topology": "branching",
+        "forestShape": "rim",
+        "settlement": "scattered",
+        "regions": 4,
+        "treeBlocked": 0.5092753623188406,
+        "keepClear": 0.28956521739130436,
+        "water": 0.12014492753623189
+      }
+    },
+    {
+      "name": "140_jungle_xl_2478924714",
+      "seed": 2478924714,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "runtime": "Jit",
+      "ok": true,
+      "dimensions": [
+        133,
+        92
+      ],
+      "composition": "lake_basin",
+      "regions": 5,
+      "attempts": 1,
+      "elapsedMs": 1213.0,
+      "index": null,
+      "metadata": {
+        "topology": "circuit",
+        "forestShape": "belts",
+        "settlement": "camps",
+        "regions": 5,
+        "treeBlocked": 0.49182739457339,
+        "keepClear": 0.20398823144818568,
+        "water": 0.17701863354037267
+      }
+    }
+  ],
+  "matched10Comparison": {
+    "cases": [
+      {
+        "name": "01_grammar_jungle_small_590204318",
+        "before": {
+          "treeBlocked": 0.18668300653594772,
+          "keepClear": 0.3284313725490196,
+          "water": 0.31985294117647056
+        },
+        "after": {
+          "treeBlocked": 0.18872549019607843,
+          "keepClear": 0.3349673202614379,
+          "water": 0.31985294117647056
+        },
+        "delta": {
+          "treeBlocked": 0.0020424836601307117,
+          "keepClear": 0.006535947712418277,
+          "water": 0.0
+        },
+        "clearingCount": {
+          "before": 6,
+          "after": 3
+        }
+      },
+      {
+        "name": "20_grammar_jungle_normal_2612627554",
+        "before": {
+          "treeBlocked": 0.3741310824230387,
+          "keepClear": 0.3085898709036743,
+          "water": 0.19041708043694142
+        },
+        "after": {
+          "treeBlocked": 0.48659384309831183,
+          "keepClear": 0.26166832174776566,
+          "water": 0.1618669314796425
+        },
+        "delta": {
+          "treeBlocked": 0.11246276067527311,
+          "keepClear": -0.046921549155908626,
+          "water": -0.028550148957298904
+        },
+        "clearingCount": {
+          "before": 8,
+          "after": 3
+        }
+      },
+      {
+        "name": "28_grammar_jungle_large_1060980586",
+        "before": {
+          "treeBlocked": 0.49376811594202896,
+          "keepClear": 0.2289855072463768,
+          "water": 0.2081159420289855
+        },
+        "after": {
+          "treeBlocked": 0.33695652173913043,
+          "keepClear": 0.22202898550724637,
+          "water": 0.32
+        },
+        "delta": {
+          "treeBlocked": -0.15681159420289853,
+          "keepClear": -0.006956521739130445,
+          "water": 0.1118840579710145
+        },
+        "clearingCount": {
+          "before": 12,
+          "after": 4
+        }
+      },
+      {
+        "name": "36_grammar_jungle_xl_1118074457",
+        "before": {
+          "treeBlocked": 0.5193690748610658,
+          "keepClear": 0.2100359594638771,
+          "water": 0.17750898986596927
+        },
+        "after": {
+          "treeBlocked": 0.4999182739457339,
+          "keepClear": 0.18707093821510298,
+          "water": 0.17718208564890486
+        },
+        "delta": {
+          "treeBlocked": -0.019450800915331856,
+          "keepClear": -0.022965021248774115,
+          "water": -0.000326904217064411
+        },
+        "clearingCount": {
+          "before": 11,
+          "after": 6
+        }
+      },
+      {
+        "name": "45_grammar_jungle_small_2577821168",
+        "before": {
+          "treeBlocked": 0.2861224489795918,
+          "keepClear": 0.31183673469387757,
+          "water": 0.32
+        },
+        "after": {
+          "treeBlocked": 0.28489795918367344,
+          "keepClear": 0.3212244897959184,
+          "water": 0.32
+        },
+        "delta": {
+          "treeBlocked": -0.001224489795918382,
+          "keepClear": 0.009387755102040818,
+          "water": 0.0
+        },
+        "clearingCount": {
+          "before": 6,
+          "after": 3
+        }
+      },
+      {
+        "name": "46_grammar_jungle_normal_348528625",
+        "before": {
+          "treeBlocked": 0.3584905660377358,
+          "keepClear": 0.3016385302879841,
+          "water": 0.24528301886792453
+        },
+        "after": {
+          "treeBlocked": 0.4428997020854022,
+          "keepClear": 0.20431976166832175,
+          "water": 0.2599304865938431
+        },
+        "delta": {
+          "treeBlocked": 0.08440913604766637,
+          "keepClear": -0.09731876861966235,
+          "water": 0.014647467725918573
+        },
+        "clearingCount": {
+          "before": 7,
+          "after": 4
+        }
+      },
+      {
+        "name": "47_grammar_jungle_normal_2978649608",
+        "before": {
+          "treeBlocked": 0.5234683794466403,
+          "keepClear": 0.3769762845849802,
+          "water": 0
+        },
+        "after": {
+          "treeBlocked": 0.5625,
+          "keepClear": 0.3359683794466403,
+          "water": 0
+        },
+        "delta": {
+          "treeBlocked": 0.039031620553359736,
+          "keepClear": -0.041007905138339906,
+          "water": 0
+        },
+        "clearingCount": {
+          "before": 8,
+          "after": 4
+        }
+      },
+      {
+        "name": "48_grammar_jungle_large_834382168",
+        "before": {
+          "treeBlocked": 0.482183908045977,
+          "keepClear": 0.3538793103448276,
+          "water": 0.10646551724137931
+        },
+        "after": {
+          "treeBlocked": 0.5185344827586207,
+          "keepClear": 0.2336206896551724,
+          "water": 0.14267241379310344
+        },
+        "delta": {
+          "treeBlocked": 0.03635057471264369,
+          "keepClear": -0.1202586206896552,
+          "water": 0.03620689655172413
+        },
+        "clearingCount": {
+          "before": 12,
+          "after": 5
+        }
+      },
+      {
+        "name": "49_grammar_jungle_large_870240650",
+        "before": {
+          "treeBlocked": 0.33449325793823403,
+          "keepClear": 0.3508771929824561,
+          "water": 0.23328983616064955
+        },
+        "after": {
+          "treeBlocked": 0.3827751196172249,
+          "keepClear": 0.20226185297955632,
+          "water": 0.25996810207336524
+        },
+        "delta": {
+          "treeBlocked": 0.048281861678990845,
+          "keepClear": -0.1486153400028998,
+          "water": 0.026678265912715687
+        },
+        "clearingCount": {
+          "before": 12,
+          "after": 5
+        }
+      },
+      {
+        "name": "50_grammar_jungle_xl_2223196827",
+        "before": {
+          "treeBlocked": 0.5253893575600259,
+          "keepClear": 0.21950032446463336,
+          "water": 0.14803698896820247
+        },
+        "after": {
+          "treeBlocked": 0.5381245944192083,
+          "keepClear": 0.20141142115509408,
+          "water": 0.1654769630110318
+        },
+        "delta": {
+          "treeBlocked": 0.01273523685918243,
+          "keepClear": -0.018088903309539273,
+          "water": 0.01743997404282932
+        },
+        "clearingCount": {
+          "before": 25,
+          "after": 8
+        }
+      }
+    ],
+    "coverageDeltaMeanMedian": {
+      "treeBlocked": {
+        "mean": 0.015782678927309814,
+        "median": 0.02454290578591306
+      },
+      "keepClear": {
+        "mean": -0.04862089270894506,
+        "median": -0.03198646319355701
+      },
+      "water": {
+        "mean": 0.01779796090298389,
+        "median": 0.007323733862959286
+      }
+    },
+    "clearingCountBeforeMeanMedian": {
+      "mean": 10.7,
+      "median": 9.5
+    },
+    "clearingCountAfterMeanMedian": {
+      "mean": 4.5,
+      "median": 4.0
+    }
+  },
+  "matchedPrevious": [
+    {
+      "name": "01_grammar_jungle_small_590204318",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "20_grammar_jungle_normal_2612627554",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "28_grammar_jungle_large_1060980586",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "36_grammar_jungle_xl_1118074457",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "45_grammar_jungle_small_2577821168",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "46_grammar_jungle_normal_348528625",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "47_grammar_jungle_normal_2978649608",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "48_grammar_jungle_large_834382168",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "49_grammar_jungle_large_870240650",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "50_grammar_jungle_xl_2223196827",
+      "before": true,
+      "after": true
+    }
+  ]
+}

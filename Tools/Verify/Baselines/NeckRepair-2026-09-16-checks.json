@@ -1,0 +1,75 @@
+{
+  "establishedBefore": {
+    "cases": 12,
+    "accepted": 11,
+    "firstAttempt": 6,
+    "attempts": 32,
+    "p50Ms": 692,
+    "p95Ms": 1951,
+    "maxMs": 1951,
+    "measured": 12
+  },
+  "establishedAfter": {
+    "cases": 12,
+    "accepted": 12,
+    "firstAttempt": 9,
+    "attempts": 18,
+    "p50Ms": 657,
+    "p95Ms": 1374,
+    "maxMs": 1374,
+    "measured": 12
+  },
+  "fresh32": {
+    "cases": 32,
+    "accepted": 32,
+    "firstAttempt": 18,
+    "attempts": 59,
+    "p50Ms": 724,
+    "p95Ms": 1766,
+    "maxMs": 2019,
+    "measured": 32
+  },
+  "nativeBackendPairs": {
+    "passed": 6,
+    "total": 6
+  },
+  "neckContractChecksPerBackend": 16,
+  "savedMapAudit": {
+    "maps": 76,
+    "strictErrors": 0,
+    "inspectedPngs": 2
+  },
+  "otherRandomMenuProfiles": {
+    "cases": 30,
+    "accepted": 29,
+    "firstAttempt": 24,
+    "attempts": 44,
+    "p50Ms": 639,
+    "p95Ms": 1306,
+    "maxMs": 1368,
+    "measured": 30
+  },
+  "knownLimits": {
+    "iceSkidooNormal731946001": {
+      "failsBeforeAndAfter": true,
+      "rejections": [
+        "rendered_tree_tiles_too_low:95/141",
+        "rendered_tree_tiles_too_low:95/141",
+        "rendered_tree_tiles_too_low:24/141",
+        "rendered_tree_tiles_too_low:33/141",
+        "live_structure_regions_too_low:2/3",
+        "building_site_missing:2/3"
+      ]
+    },
+    "jungleNeckLarge260908106": {
+      "baseline": {
+        "attempts": 1,
+        "generationMs": 973
+      },
+      "current": {
+        "attempts": 4,
+        "generationMs": 2576
+      }
+    }
+  }
+}

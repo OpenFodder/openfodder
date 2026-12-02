@@ -1,0 +1,37 @@
+{
+  "date": "2026-09-16",
+  "baselineScriptsCommit": "486f0bcbb29ad537c814b67793b6192bc8ee95ce",
+  "runtime": "chakra-jit",
+  "executableSha256": "a2e5a9387caef6dedbab8e771250288384804284d6b12130aba2c676159da478",
+  "method": "48 alternating native control/current runs; order reversed per case. Generation includes rejected attempts; process startup and artifact publication excluded.",
+  "controlMatchesInitialMapAndSprites": 48,
+  "unchangedCurrentMapAndSprites": 37,
+  "files": {
+    "Layout/BuildingSites.js": {
+      "before": "c519a0a4240bf0236620fea8fbffecc91e350a210db31c51e14667edc1aae032",
+      "after": "1b1e1337a61b771240818d86b1311e2543298ded8a19a8f48597eca4b81b7af4"
+    },
+    "Layout/CriticalSites.js": {
+      "before": "49b7965151704d6b0c1ba9d9ff62a28fd7317a6123841c5674b9e52bcab2bb7a",
+      "after": "44c7c962fe483d0c079e42bf423c79f4b0ffd0f1a7bf57ff21917d6a5155d1a5"
+    },
+    "Layout/GameplayPlan.js": {
+      "before": "04e2695401b92059bd4f0ecc12a5de0f066628ad60020391b29dce9c69df42e6",
+      "after": "181c451036a97489af5ba614588943aaeab474160a70ae8ed6e2383b3cc5a1a3"
+    },
+    "Layout/RouteSiteSearch.js": {
+      "before": "88d76e5a0c1673df0d2da32997d5299aa00e8a1767b979a42e74879afca282d9",
+      "after": "7c2539e370a8192433f4731ba8e0976415f43e13dbac3c1df5206581f42bf167"
+    },
+    "Metrics.js": {
+      "before": "f924d25166cf3a3b85376c77abf58561e9c2e09b836ce80b144b8617e037690f",
+      "benchmarkAfter": "291a6bda83bc36f726f14275299080fd5f9b7a888780cb5344488ecafb6f0450",
+      "finalAfter": "436a0fa53767c86d172d48db2a310553547cef0109e99d062ee7cd0f640f4520"
+    },
+    "Terrain/RouteCoverRepair.js": {
+      "before": "f6777f25c8c1741e26848e4417b2d2f74ee211ec3c2f8604cfac539306bc71e8",
+      "after": "28ba97d2d58dbda9f0362b3d74b6bf4f1df19a3624dda076d2f8d5e331a94207"
+    }
+  },
+  "finalGuardVerification": "After the timed run, native InAttempt/empty-live proxy guarding was tightened. Activity passed on both runtimes with identical map/sprite bytes. Rescue and three multiplayer cases were rerun."
+}

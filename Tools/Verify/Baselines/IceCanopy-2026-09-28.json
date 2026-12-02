@@ -1,0 +1,2449 @@
+{
+  "maps": 50,
+  "valid": 50,
+  "meanMs": 1222,
+  "maxMs": 4248,
+  "maxAttempts": 2,
+  "rooms": 88,
+  "routePatches": 12,
+  "cases": [
+    {
+      "name": "beach-branching_woods",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1614,
+      "attempts": 1,
+      "coverage": 0.267,
+      "largestShare": 0.332,
+      "components": 10,
+      "buildings": 5,
+      "minimumGap": 15.620499351813308,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "067654687e016d6f773b89df1709222b6ff102c3ffd648815121e96f24f61d04",
+      "sptSha256": "1055ece3acf4e4ebd368f25fde9d0b252c82ce85ea6575dbfda19a1f576fdc4e"
+    },
+    {
+      "name": "beach-broken_woods",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "broken_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1587,
+      "attempts": 1,
+      "coverage": 0.104,
+      "largestShare": 0.171,
+      "components": 18,
+      "buildings": 5,
+      "minimumGap": 14.0,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "09b1c6b0efc5b1aa16e7d788b0f00beb29a0131ece99e0a3c333d17fce4800ab",
+      "sptSha256": "b7ca51d1e1d040ebdbb2e121393a7c9d7bae364581324164cac257f0e6e60150"
+    },
+    {
+      "name": "beach-forest_bank",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_bank",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1146,
+      "attempts": 1,
+      "coverage": 0.236,
+      "largestShare": 0.473,
+      "components": 14,
+      "buildings": 5,
+      "minimumGap": 15.0,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "33420848313fc5b985a7618d534acd1304466c817a4ac86fd49a7d602897fec4",
+      "sptSha256": "39bb5463d7402a2612fbee79c35d427b059b7454e5458b841f96a838addc5f71"
+    },
+    {
+      "name": "beach-forest_clearings",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1558,
+      "attempts": 1,
+      "coverage": 0.269,
+      "largestShare": 0.656,
+      "components": 14,
+      "buildings": 5,
+      "minimumGap": 14.0,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "7ecb3b8dbaeade2e98c4437f458640812fd7feb6c825fedba41cbfa4143c2123",
+      "sptSha256": "544eba66a680b74e5ed951e1d3792c70f120f0fb4a05bdf599b275c28eec6b91"
+    },
+    {
+      "name": "beach-forest_heartland",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_heartland",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1342,
+      "attempts": 1,
+      "coverage": 0.274,
+      "largestShare": 0.812,
+      "components": 11,
+      "buildings": 5,
+      "minimumGap": 15.033296378372908,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "9c845ba8e832943257360c68527345965997bf242af4a695aaa1c4b65af26285",
+      "sptSha256": "5575842ebe7681c550a92277d73e182a217a920174a7d76342dcd33fcb2d89c9"
+    },
+    {
+      "name": "beach-open_woods",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "open_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1466,
+      "attempts": 1,
+      "coverage": 0.083,
+      "largestShare": 0.21,
+      "components": 23,
+      "buildings": 5,
+      "minimumGap": 16.15549442140351,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "99ecc6b27482acd67104231dd272033a57b2624df107d70dafa766c460cb51ed",
+      "sptSha256": "2c218c4a2a6caed9e20f1f3aa7dccb30ad5774b768914bf159ac20b5f3be0eb6"
+    },
+    {
+      "name": "fresh-beach-large-01",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 690406984,
+      "selectedSeed": 690406984,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 69,
+      "height": 100,
+      "ms": 1088,
+      "attempts": 1,
+      "coverage": 0.386,
+      "largestShare": 0.332,
+      "components": 6,
+      "buildings": 5,
+      "minimumGap": 15.524174696260024,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "2a7f4fd3e9521dd5e77a23056a51876fdff153ad470ce48fc42d953595d15375",
+      "sptSha256": "312dd064b764e4b6b1068dd49cd714826b6982d50becffe32f3c2a94798f9e65"
+    },
+    {
+      "name": "fresh-beach-large-02",
+      "profile": "grammar_beach",
+      "size": "large",
+      "seed": 3865739642,
+      "selectedSeed": 3865739642,
+      "composition": "forest_heartland",
+      "valid": true,
+      "width": 57,
+      "height": 121,
+      "ms": 1280,
+      "attempts": 1,
+      "coverage": 0.234,
+      "largestShare": 0.521,
+      "components": 8,
+      "buildings": 5,
+      "minimumGap": 13.416407864998739,
+      "requiredGap": 12,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "c360af56b325f705909136b72eb4e4425e9f479fb3ffe0f5ca72b868ab7d79b9",
+      "sptSha256": "5c480416048ee5a3740ca8cd6021bbcb28f64507ed83d894badb3482c466626e"
+    },
+    {
+      "name": "fresh-beach-normal-01",
+      "profile": "grammar_beach",
+      "size": "normal",
+      "seed": 1037452398,
+      "selectedSeed": 1037452398,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 44,
+      "height": 92,
+      "ms": 1059,
+      "attempts": 1,
+      "coverage": 0.196,
+      "largestShare": 0.372,
+      "components": 11,
+      "buildings": 4,
+      "minimumGap": 12.0,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "5837b86e339c0f2d7dc1168c13739b0e140881c561e33e466e1e8dfe3a3eb9ca",
+      "sptSha256": "3486a6af6a87e9fb4afeb42eb78b71912bb045da84925bde85111ef73585f4a9"
+    },
+    {
+      "name": "fresh-beach-normal-02",
+      "profile": "grammar_beach",
+      "size": "normal",
+      "seed": 692715777,
+      "selectedSeed": 692715777,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 92,
+      "height": 44,
+      "ms": 999,
+      "attempts": 1,
+      "coverage": 0.231,
+      "largestShare": 0.853,
+      "components": 10,
+      "buildings": 4,
+      "minimumGap": 12.0,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "30fa0313ecd7c8032f0bd6f023722cbc71f0b01505f4b852a2202793b92d2de6",
+      "sptSha256": "7585c072c1b198921c0fb88ec896f7a4bdbe52307528281d39977a26bbf00249"
+    },
+    {
+      "name": "fresh-beach-normal-03",
+      "profile": "grammar_beach",
+      "size": "normal",
+      "seed": 1800134799,
+      "selectedSeed": 1800134799,
+      "composition": "forest_heartland",
+      "valid": true,
+      "width": 63,
+      "height": 64,
+      "ms": 836,
+      "attempts": 1,
+      "coverage": 0.154,
+      "largestShare": 0.532,
+      "components": 6,
+      "buildings": 4,
+      "minimumGap": 13.416407864998739,
+      "requiredGap": 13,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "ed8fd4c2842ed859688d31e2dedc339888f6c13b6a35cb3f1cfe28c57cd329a0",
+      "sptSha256": "f87b09c5452b23810606e88c96de9a5e563cacd17eeda4376fe8eb32fce60f3f"
+    },
+    {
+      "name": "fresh-beach-small-01",
+      "profile": "grammar_beach",
+      "size": "small",
+      "seed": 3106485104,
+      "selectedSeed": 3106485104,
+      "composition": "forest_heartland",
+      "valid": true,
+      "width": 34,
+      "height": 72,
+      "ms": 760,
+      "attempts": 1,
+      "coverage": 0.179,
+      "largestShare": 0.636,
+      "components": 5,
+      "buildings": 2,
+      "minimumGap": 31.0,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "ab7a4264ed2077f58386aa9e5dae2fa3158dcecd619d930ab2816c3282bb4fa6",
+      "sptSha256": "47ff9968eb1735668010b8a6229dee5a32f08fbc709d497e8e69ccc5de75ca0f"
+    },
+    {
+      "name": "fresh-beach-small-02",
+      "profile": "grammar_beach",
+      "size": "small",
+      "seed": 4095249228,
+      "selectedSeed": 4095249228,
+      "composition": "broken_woods",
+      "valid": true,
+      "width": 41,
+      "height": 60,
+      "ms": 962,
+      "attempts": 1,
+      "coverage": 0.066,
+      "largestShare": 0.358,
+      "components": 5,
+      "buildings": 2,
+      "minimumGap": 20.248456731316587,
+      "requiredGap": 12,
+      "rooms": 0,
+      "routePatches": 0,
+      "mapSha256": "c116bc815518f7294b7e9fdb854850d1e43453214f706cf113ec1d12daddb292",
+      "sptSha256": "c4d699d5b81a9894221e2609bd35bbd9325f17d5dba3c5d28f87a0b23afbb1f1"
+    },
+    {
+      "name": "fresh-beach-xl-01",
+      "profile": "grammar_beach",
+      "size": "xl",
+      "seed": 3001405339,
+      "selectedSeed": 3001405339,
+      "composition": "open_woods",
+      "valid": true,
+      "width": 133,
+      "height": 92,
+      "ms": 1812,
+      "attempts": 1,
+      "coverage": 0.133,
+      "largestShare": 0.232,
+      "components": 31,
+      "buildings": 6,
+      "minimumGap": 19.0,
+      "requiredGap": 18,
+      "rooms": 3,
+      "routePatches": 0,
+      "mapSha256": "5f5553f34edb56603d1f4baa2cf3f369c3a36e0564a0bf180bc5d89fa7c2a012",
+      "sptSha256": "bc82bd3e5f7f2b441f808db49c8d26853131c1b861cb0d0f7ec596051957d6be"
+    },
+    {
+      "name": "fresh-beach-xl-02",
+      "profile": "grammar_beach",
+      "size": "xl",
+      "seed": 757389694,
+      "selectedSeed": 757389694,
+      "composition": "forest_heartland",
+      "valid": true,
+      "width": 77,
+      "height": 160,
+      "ms": 1766,
+      "attempts": 1,
+      "coverage": 0.289,
+      "largestShare": 0.366,
+      "components": 16,
+      "buildings": 6,
+      "minimumGap": 15.0,
+      "requiredGap": 15,
+      "rooms": 3,
+      "routePatches": 0,
+      "mapSha256": "eabba4bafc734e6f4659d9546921a0e3322866c8cf0bd8d97f540f037f92c368",
+      "sptSha256": "7ddb95348d9122d5fd896cf4c4839c979c51fc311b53b0ed8c58cbdd74222ffe"
+    },
+    {
+      "name": "fresh-beach-xl-03",
+      "profile": "grammar_beach",
+      "size": "xl",
+      "seed": 2092163407,
+      "selectedSeed": 2092163407,
+      "composition": "broken_woods",
+      "valid": true,
+      "width": 111,
+      "height": 111,
+      "ms": 1711,
+      "attempts": 1,
+      "coverage": 0.192,
+      "largestShare": 0.098,
+      "components": 36,
+      "buildings": 6,
+      "minimumGap": 24.186773244895647,
+      "requiredGap": 20,
+      "rooms": 3,
+      "routePatches": 0,
+      "mapSha256": "f8ce4cd473e8faab36c9758871515d9949e465c08d8339ce54a88d4744f96afb",
+      "sptSha256": "60345fd56342fdfeecc95210109a5839d09dcbc070de7581a97b58a1e5833787"
+    },
+    {
+      "name": "fresh-ice-large-01",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1788413023,
+      "selectedSeed": 1788413023,
+      "composition": "open_woods",
+      "valid": true,
+      "width": 83,
+      "height": 83,
+      "ms": 1012,
+      "attempts": 1,
+      "coverage": 0.062,
+      "largestShare": 0.727,
+      "components": 4,
+      "buildings": 4,
+      "minimumGap": 18.439088914585774,
+      "requiredGap": 17,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "e566b40aca38e7b8cf68a79d20d53b9e77cbdc875d452b7ff0a886dceaa24074",
+      "sptSha256": "af5dc1b590562c9157ab0fb79f82c63234e6c2f1c23e25a673295e3ea246670d"
+    },
+    {
+      "name": "fresh-ice-large-02",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1543450075,
+      "selectedSeed": 1543450075,
+      "composition": "cliff_country",
+      "valid": true,
+      "width": 69,
+      "height": 100,
+      "ms": 1041,
+      "attempts": 1,
+      "coverage": 0.079,
+      "largestShare": 0.2,
+      "components": 7,
+      "buildings": 4,
+      "minimumGap": 17.46424919657298,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 2,
+      "mapSha256": "e35954d3454edd103b85c321ca505271d126124d02b6bafbf2852ffc9fb70b5c",
+      "sptSha256": "f0d90de7ac2746d20888a5eed00886cb0bbad05ea9ec9a789b456b1f7a955ca7"
+    },
+    {
+      "name": "fresh-ice-large-03",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 27633296,
+      "selectedSeed": 27633296,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 69,
+      "height": 100,
+      "ms": 1192,
+      "attempts": 1,
+      "coverage": 0.202,
+      "largestShare": 0.26,
+      "components": 10,
+      "buildings": 4,
+      "minimumGap": 19.6468827043885,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 1,
+      "mapSha256": "31ff923880b59910ce638406b6cdd74d51c0470adccea77ef6153b70b187c494",
+      "sptSha256": "9a7761f14d9ac891573457300e2cb25f1d935fe005b6ba96fe927b5d1ad54504"
+    },
+    {
+      "name": "fresh-ice-normal-01",
+      "profile": "grammar_ice",
+      "size": "normal",
+      "seed": 4266953674,
+      "selectedSeed": 4266953674,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 44,
+      "height": 92,
+      "ms": 684,
+      "attempts": 1,
+      "coverage": 0.077,
+      "largestShare": 0.381,
+      "components": 5,
+      "buildings": 3,
+      "minimumGap": 20.0,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "55a9c060c62fc4e4e6b8f1496ee778aa01120f15f6fa62770eb52f920077a128",
+      "sptSha256": "785c5912523214e0d6e2e65c380bab3b3863f11d3eca2cd695a3bdb21cc7e57d"
+    },
+    {
+      "name": "fresh-ice-normal-02",
+      "profile": "grammar_ice",
+      "size": "normal",
+      "seed": 1342581970,
+      "selectedSeed": 1342581970,
+      "composition": "cliff_country",
+      "valid": true,
+      "width": 44,
+      "height": 92,
+      "ms": 782,
+      "attempts": 1,
+      "coverage": 0.058,
+      "largestShare": 0.446,
+      "components": 4,
+      "buildings": 3,
+      "minimumGap": 15.556349186104045,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 1,
+      "mapSha256": "5b37897c3c66ed2fa2e8c3612d3555e4319b1fc3bf5f1585d7152edce5ee65e6",
+      "sptSha256": "4e63da691631bfc665245cc649f925116be7e344af809cd32f7f456924fdf8aa"
+    },
+    {
+      "name": "fresh-ice-normal-03",
+      "profile": "grammar_ice",
+      "size": "normal",
+      "seed": 3253626164,
+      "selectedSeed": 3253626164,
+      "composition": "cliff_country",
+      "valid": true,
+      "width": 53,
+      "height": 76,
+      "ms": 740,
+      "attempts": 1,
+      "coverage": 0.064,
+      "largestShare": 0.59,
+      "components": 4,
+      "buildings": 3,
+      "minimumGap": 27.0,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 1,
+      "mapSha256": "9d2c54365bb33f087832e0b130533b96e5f5e5866bcd5ed3b5469110066828c6",
+      "sptSha256": "72cd1d2440d5ff9408373647839c2e8e4a7c4af5a99ad2d11f1fd12d1dbd9f83"
+    },
+    {
+      "name": "fresh-ice-small-01",
+      "profile": "grammar_ice",
+      "size": "small",
+      "seed": 1073792075,
+      "selectedSeed": 1073792075,
+      "composition": "coastal_shelf",
+      "valid": true,
+      "width": 60,
+      "height": 41,
+      "ms": 578,
+      "attempts": 1,
+      "coverage": 0.084,
+      "largestShare": 0.558,
+      "components": 3,
+      "buildings": 2,
+      "minimumGap": 21.0,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "102f3bccf388ad5ad6491b94596cd55575ae412c780d82c7233bc1e84af1dd4b",
+      "sptSha256": "2000f12055451f537837caf8f1ca96fba583423cf99d7488893b67952f0dce2e"
+    },
+    {
+      "name": "fresh-ice-small-02",
+      "profile": "grammar_ice",
+      "size": "small",
+      "seed": 3548930480,
+      "selectedSeed": 3548930480,
+      "composition": "broken_woods",
+      "valid": true,
+      "width": 72,
+      "height": 34,
+      "ms": 552,
+      "attempts": 1,
+      "coverage": 0.053,
+      "largestShare": 0.531,
+      "components": 2,
+      "buildings": 2,
+      "minimumGap": 34.0147027033899,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "71a9774a7e90ddb44b10e98b86a0232edecd4bdbd2f680e5a5d7ebdae7d739b0",
+      "sptSha256": "d0eaeec6b27cc42c673c9c9949e06c07c7a4563f33ebb6f8f55b31b41176ad68"
+    },
+    {
+      "name": "fresh-ice-xl-01",
+      "profile": "grammar_ice",
+      "size": "xl",
+      "seed": 3558423832,
+      "selectedSeed": 3558423832,
+      "composition": "broken_woods",
+      "valid": true,
+      "width": 92,
+      "height": 134,
+      "ms": 1501,
+      "attempts": 1,
+      "coverage": 0.112,
+      "largestShare": 0.31,
+      "components": 9,
+      "buildings": 5,
+      "minimumGap": 18.0,
+      "requiredGap": 18,
+      "rooms": 3,
+      "routePatches": 2,
+      "mapSha256": "4f1e79c4a65bf86ab8c87fd9edfdd0c479e6e0d375bd5024d2c5a02c9dbfc3d7",
+      "sptSha256": "994d6d1c7815c6d52387e7edebd4df171222bd33c0ab7fa81c1716d87c82a9d9"
+    },
+    {
+      "name": "fresh-ice-xl-02",
+      "profile": "grammar_ice",
+      "size": "xl",
+      "seed": 1978273689,
+      "selectedSeed": 1978273689,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 111,
+      "height": 111,
+      "ms": 1488,
+      "attempts": 1,
+      "coverage": 0.255,
+      "largestShare": 0.425,
+      "components": 7,
+      "buildings": 5,
+      "minimumGap": 21.37755832643195,
+      "requiredGap": 20,
+      "rooms": 3,
+      "routePatches": 0,
+      "mapSha256": "e4e4f2e7f855118665e6f18cfecf01db249c47614c71180f20680bee38b93f68",
+      "sptSha256": "690ee1c74cfe0de6d03137ff356f9b0d9e3fc384211c1a04df66d188ab1df480"
+    },
+    {
+      "name": "fresh-ice-xl-03",
+      "profile": "grammar_ice",
+      "size": "xl",
+      "seed": 1533625051,
+      "selectedSeed": 753651707,
+      "composition": "cliff_country",
+      "valid": true,
+      "width": 160,
+      "height": 77,
+      "ms": 2088,
+      "attempts": 2,
+      "coverage": 0.116,
+      "largestShare": 0.271,
+      "components": 9,
+      "buildings": 5,
+      "minimumGap": 19.924858845171276,
+      "requiredGap": 15,
+      "rooms": 3,
+      "routePatches": 1,
+      "mapSha256": "3a5ad34b2debb2bf954406ee8970cd7ccac22764517b2579830ee46fb39a4b51",
+      "sptSha256": "b2ec209c596f38b403118ebbb34c789140668f0ccffec79238c02024f6edab15"
+    },
+    {
+      "name": "fresh-jungle-large-01",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 3715777927,
+      "selectedSeed": 3715777927,
+      "composition": "forest_bank",
+      "valid": true,
+      "width": 83,
+      "height": 83,
+      "ms": 1199,
+      "attempts": 1,
+      "coverage": 0.235,
+      "largestShare": 0.341,
+      "components": 16,
+      "buildings": 6,
+      "minimumGap": 17.26267650163207,
+      "requiredGap": 17,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "62bd06c93888c6fc1ca607af87cc3dc42dba258eb35f9d560263f6964e8e14f9",
+      "sptSha256": "23ab581868fc4d2f623818c22a669fb12f25feaf0fe1620e676f4e5d9d2945cb"
+    },
+    {
+      "name": "fresh-jungle-large-02",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 716721551,
+      "selectedSeed": 716721551,
+      "composition": "open_woods",
+      "valid": true,
+      "width": 83,
+      "height": 83,
+      "ms": 908,
+      "attempts": 1,
+      "coverage": 0.129,
+      "largestShare": 0.459,
+      "components": 11,
+      "buildings": 5,
+      "minimumGap": 17.804493814764857,
+      "requiredGap": 17,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "0f243e350b743c1017ac6bfbd661611b11e457043ddd4ef6e7014095ebd14d26",
+      "sptSha256": "8f13b08b3ab62487e2065c0e4070fc66d6a5ddbd8cc7f655f632db217b0cb62b"
+    },
+    {
+      "name": "fresh-jungle-large-03",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 2859815426,
+      "selectedSeed": 2859815426,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 120,
+      "height": 58,
+      "ms": 1037,
+      "attempts": 1,
+      "coverage": 0.241,
+      "largestShare": 0.374,
+      "components": 15,
+      "buildings": 4,
+      "minimumGap": 14.035668847618199,
+      "requiredGap": 12,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "f7535c8c13fce0355728a5078ec91992a6f02e0e35eb2a42f1698af1f1bf9b6f",
+      "sptSha256": "8a08723797552a939e197ec5110334bc54dc8aeba299d78d1da9bbaffd5b83b3"
+    },
+    {
+      "name": "fresh-jungle-normal-01",
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "seed": 23844026,
+      "selectedSeed": 23844026,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 53,
+      "height": 76,
+      "ms": 1130,
+      "attempts": 1,
+      "coverage": 0.142,
+      "largestShare": 0.37,
+      "components": 9,
+      "buildings": 5,
+      "minimumGap": 13.601470508735444,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "2c17c6cf214dbe4b87563fd550722258cd5183ed1f8cb663e8c4e521a80ae4c2",
+      "sptSha256": "9dd7d13240b6ee0656ecded3bc99eeacf2c54bef00f323fdfc29d0c2512093b0"
+    },
+    {
+      "name": "fresh-jungle-normal-02",
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "seed": 3355952221,
+      "selectedSeed": 3355952221,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 92,
+      "height": 44,
+      "ms": 701,
+      "attempts": 1,
+      "coverage": 0.235,
+      "largestShare": 0.689,
+      "components": 8,
+      "buildings": 3,
+      "minimumGap": 12.529964086141668,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "39efd4cf3f87e7b73064d1fb5a7aec27d66eb5e6a221b3603b47540f9189610f",
+      "sptSha256": "dc5606c8559ab92c8ed384566749d836ed6aa940997e083b0da16fd525133416"
+    },
+    {
+      "name": "fresh-jungle-normal-03",
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "seed": 3797170047,
+      "selectedSeed": 3797170047,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 76,
+      "height": 53,
+      "ms": 678,
+      "attempts": 1,
+      "coverage": 0.335,
+      "largestShare": 0.305,
+      "components": 12,
+      "buildings": 4,
+      "minimumGap": 17.08800749063506,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "fd03eed35ab37740736b5612a8e96a3e4e7fcf0e808165fac5a3f63015bdcda9",
+      "sptSha256": "8878f45abe687c513c93d5d575e9a2ad9ef22a2918cbdc5ebcbc438a685f446f"
+    },
+    {
+      "name": "fresh-jungle-small-01",
+      "profile": "grammar_jungle",
+      "size": "small",
+      "seed": 30987741,
+      "selectedSeed": 30987741,
+      "composition": "forest_bank",
+      "valid": true,
+      "width": 50,
+      "height": 49,
+      "ms": 501,
+      "attempts": 1,
+      "coverage": 0.145,
+      "largestShare": 0.645,
+      "components": 8,
+      "buildings": 2,
+      "minimumGap": 18.35755975068582,
+      "requiredGap": 12,
+      "rooms": 1,
+      "routePatches": 0,
+      "mapSha256": "0e8ef7d38a1e7d8b7894d9a556db715436468100feb794485bbae25eca04e8e1",
+      "sptSha256": "53501e259a978c0cf6481215b038c7df1c06b46604cdb811bc0fbd5fbd8318d6"
+    },
+    {
+      "name": "fresh-jungle-small-02",
+      "profile": "grammar_jungle",
+      "size": "small",
+      "seed": 1528041092,
+      "selectedSeed": 1528041092,
+      "composition": "cliff_country",
+      "valid": true,
+      "width": 34,
+      "height": 72,
+      "ms": 542,
+      "attempts": 1,
+      "coverage": 0.299,
+      "largestShare": 0.454,
+      "components": 9,
+      "buildings": 3,
+      "minimumGap": 16.278820596099706,
+      "requiredGap": 12,
+      "rooms": 0,
+      "routePatches": 0,
+      "mapSha256": "e3097b37f24496e8b5d99138cb0af78f3def1207f5b14aeda1cf4b0911b919fd",
+      "sptSha256": "26f42a7ca56da29fc36548fadb6f915804af79aee626b7a37f0bf0c7f71a8f8e"
+    },
+    {
+      "name": "fresh-jungle-xl-01",
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "seed": 1073379199,
+      "selectedSeed": 1073379199,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 160,
+      "height": 77,
+      "ms": 1745,
+      "attempts": 1,
+      "coverage": 0.262,
+      "largestShare": 0.605,
+      "components": 12,
+      "buildings": 7,
+      "minimumGap": 20.0,
+      "requiredGap": 15,
+      "rooms": 3,
+      "routePatches": 0,
+      "mapSha256": "74f969edeeae368bc96159c61a6eeebde49f33c4685b6841b51eee51198d94cf",
+      "sptSha256": "85646e9eaba9475c694ae2c37ab5ba86d6a010198d2db31e59fe10127d6c57c2"
+    },
+    {
+      "name": "fresh-jungle-xl-02",
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "seed": 2299416674,
+      "selectedSeed": 2480983819,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 160,
+      "height": 77,
+      "ms": 4248,
+      "attempts": 2,
+      "coverage": 0.46,
+      "largestShare": 0.53,
+      "components": 14,
+      "buildings": 5,
+      "minimumGap": 15.0,
+      "requiredGap": 15,
+      "rooms": 3,
+      "routePatches": 0,
+      "mapSha256": "36959a6397a23a23c9387d9aca8dfe1e581beec14d50b205cdf87daab86494f5",
+      "sptSha256": "99ef26cf4d8a69c7cb567049f2d05f6618223522c55b6863d681f078a7ee644b"
+    },
+    {
+      "name": "fresh-jungle-xl-03",
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "seed": 79345978,
+      "selectedSeed": 3397350812,
+      "composition": "forest_bank",
+      "valid": true,
+      "width": 160,
+      "height": 77,
+      "ms": 2702,
+      "attempts": 2,
+      "coverage": 0.288,
+      "largestShare": 0.585,
+      "components": 7,
+      "buildings": 5,
+      "minimumGap": 15.132745950421556,
+      "requiredGap": 15,
+      "rooms": 1,
+      "routePatches": 1,
+      "mapSha256": "65c1b08a15a02e6e5a4e6b1a50e8b7d67220bee288fa8cfcde58c3b7a1327992",
+      "sptSha256": "00869f61c8f500c69edf21b7b4490e3f36168afdcce46bed05fb2a522796b6d7"
+    },
+    {
+      "name": "ice-branching_woods",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1344,
+      "attempts": 1,
+      "coverage": 0.113,
+      "largestShare": 0.421,
+      "components": 6,
+      "buildings": 4,
+      "minimumGap": 20.223748416156685,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 1,
+      "mapSha256": "dfb4610b327ed67d4703fef4619240d2bbeb1c2b9bedf9e54acee46cdbad645d",
+      "sptSha256": "479bc40834891bcba1f67287a3fe9826946df6f66a89188fba5845d7e57e6028"
+    },
+    {
+      "name": "ice-broken_woods",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "broken_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1225,
+      "attempts": 1,
+      "coverage": 0.176,
+      "largestShare": 0.299,
+      "components": 8,
+      "buildings": 4,
+      "minimumGap": 19.235384061671343,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "77d02f1307ea38e152cc556999f47822ceecd966d9f5393a73d64ae831513fff",
+      "sptSha256": "3bebc2cc5751ae8d189d60a152b1dde1127c661958d19fcecb0830a06c689129"
+    },
+    {
+      "name": "ice-forest_bank",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_bank",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 981,
+      "attempts": 1,
+      "coverage": 0.144,
+      "largestShare": 0.321,
+      "components": 7,
+      "buildings": 4,
+      "minimumGap": 23.08679276123039,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 1,
+      "mapSha256": "b7bcb7a8124cc0b470c2d163de623205be8bb729c45e9658aa3273f8ca9f3bcd",
+      "sptSha256": "99c5ebf35689f082563e5562f42fb631217272f370fbc61a12b3fe204f967ffe"
+    },
+    {
+      "name": "ice-forest_clearings",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1132,
+      "attempts": 1,
+      "coverage": 0.217,
+      "largestShare": 0.508,
+      "components": 5,
+      "buildings": 4,
+      "minimumGap": 19.0,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "250e158cd166c9f0196ceab8d5777bc769db785c93e7660069d17adf95212faf",
+      "sptSha256": "f8d8b8d1c3a1a9a368b2c92f78ede12f524d9307236731fc4edc9501721a39b1"
+    },
+    {
+      "name": "ice-forest_heartland",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_heartland",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1039,
+      "attempts": 1,
+      "coverage": 0.161,
+      "largestShare": 0.272,
+      "components": 11,
+      "buildings": 4,
+      "minimumGap": 16.0,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 1,
+      "mapSha256": "698a8ebd74f81038d8be9765cd57c22794ddc7704d389846bb301d80583126b8",
+      "sptSha256": "12a4983330818364042a3a7a26ca5b3306073ddc16d40679a81ee30a0474ebed"
+    },
+    {
+      "name": "ice-open_woods",
+      "profile": "grammar_ice",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "open_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 995,
+      "attempts": 1,
+      "coverage": 0.139,
+      "largestShare": 0.4,
+      "components": 8,
+      "buildings": 4,
+      "minimumGap": 14.7648230602334,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "c42bd3a58607a9a01f1c91c87c1c8d433cbdca59ae261017d64b28cd768cdb7b",
+      "sptSha256": "dd77b9de0f1769d00a9fbb63592134c4b6358956fef1d4efe9e9d29508a4f454"
+    },
+    {
+      "name": "jungle-branching_woods",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "branching_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 995,
+      "attempts": 1,
+      "coverage": 0.256,
+      "largestShare": 0.281,
+      "components": 13,
+      "buildings": 6,
+      "minimumGap": 14.317821063276353,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "0677694fee4fc3886fbccbec6ba6d124beb2e6ea380d802b65119cfe6499fa56",
+      "sptSha256": "c51a5f89e4e2edd32d371de856a141eb6b9eaa7a32721a7aabeef406edb94033"
+    },
+    {
+      "name": "jungle-broken_woods",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 3223366234,
+      "composition": "broken_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1537,
+      "attempts": 2,
+      "coverage": 0.037,
+      "largestShare": 0.282,
+      "components": 9,
+      "buildings": 5,
+      "minimumGap": 18.0,
+      "requiredGap": 14,
+      "rooms": 0,
+      "routePatches": 0,
+      "mapSha256": "cf64dd65315aff18784f9f0bc08afb74faa19afcf781968c0dc1d5e357fd0a56",
+      "sptSha256": "eafb780aa1a48b0450d695a96143f89e32bc186783ec7576ff69357e9dfd0aa1"
+    },
+    {
+      "name": "jungle-forest_bank",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_bank",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 906,
+      "attempts": 1,
+      "coverage": 0.197,
+      "largestShare": 0.402,
+      "components": 11,
+      "buildings": 6,
+      "minimumGap": 16.76305461424021,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "c8664867d70b766e43ce37f6e475e48f7f2e6acc283898e41f9058ca540ba050",
+      "sptSha256": "8ed9ee93db17ffe50ec89957197ff72b912c848b37295fefeed02a0c619c749f"
+    },
+    {
+      "name": "jungle-forest_clearings",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_clearings",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 889,
+      "attempts": 1,
+      "coverage": 0.284,
+      "largestShare": 0.589,
+      "components": 12,
+      "buildings": 6,
+      "minimumGap": 18.110770276274835,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "490fda225978d9aab7e528ac268f05e63f3a5938a3cf55d747f5cb9c13715cdc",
+      "sptSha256": "3be15213455248959f816d397da0100a6da99a85899bd23fa73624f2930e3363"
+    },
+    {
+      "name": "jungle-forest_heartland",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "forest_heartland",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 1041,
+      "attempts": 1,
+      "coverage": 0.292,
+      "largestShare": 0.303,
+      "components": 17,
+      "buildings": 6,
+      "minimumGap": 17.69180601295413,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "82db73fc62bdfc76bc07534c42f25c1dc44b0b57efe24f3cc18f2ba299eb0a04",
+      "sptSha256": "016b32d26ffec7a1915038241fff81b1429eba336e309b965474d2db7af4e131"
+    },
+    {
+      "name": "jungle-open_woods",
+      "profile": "grammar_jungle",
+      "size": "large",
+      "seed": 1512171373,
+      "selectedSeed": 1512171373,
+      "composition": "open_woods",
+      "valid": true,
+      "width": 100,
+      "height": 69,
+      "ms": 981,
+      "attempts": 1,
+      "coverage": 0.11,
+      "largestShare": 0.247,
+      "components": 17,
+      "buildings": 6,
+      "minimumGap": 14.560219778561036,
+      "requiredGap": 14,
+      "rooms": 2,
+      "routePatches": 0,
+      "mapSha256": "72a4df8bd39956bc8d79e5c37b7b598c90823e868c5f158d0eca04d66e97ae37",
+      "sptSha256": "0df98020a93036dfae1a1734ecde496e5436b875ce5c8db9c2f4eb049b3c4ba4"
+    }
+  ],
+  "date": "2026-09-28",
+  "change": "Preserve lower ice grove sides when the existing original-atlas canopy/trunk stack rules fit. Three trimming sites reuse the same atlas check; unsupported tabs and route cuts remain active.",
+  "sameAcceptedSeeds": 50,
+  "sameSettlementPlans": 50,
+  "sameNonIceMapAndSpritePairs": [
+    "beach-branching_woods",
+    "beach-broken_woods",
+    "beach-forest_bank",
+    "beach-forest_clearings",
+    "beach-forest_heartland",
+    "beach-open_woods",
+    "fresh-beach-large-01",
+    "fresh-beach-large-02",
+    "fresh-beach-normal-01",
+    "fresh-beach-normal-02",
+    "fresh-beach-normal-03",
+    "fresh-beach-small-01",
+    "fresh-beach-small-02",
+    "fresh-beach-xl-01",
+    "fresh-beach-xl-02",
+    "fresh-beach-xl-03",
+    "fresh-jungle-large-01",
+    "fresh-jungle-large-02",
+    "fresh-jungle-large-03",
+    "fresh-jungle-normal-01",
+    "fresh-jungle-normal-02",
+    "fresh-jungle-normal-03",
+    "fresh-jungle-small-01",
+    "fresh-jungle-small-02",
+    "fresh-jungle-xl-01",
+    "fresh-jungle-xl-02",
+    "fresh-jungle-xl-03",
+    "jungle-branching_woods",
+    "jungle-broken_woods",
+    "jungle-forest_bank",
+    "jungle-forest_clearings",
+    "jungle-forest_heartland",
+    "jungle-open_woods"
+  ],
+  "iceBuildingViews": {
+    "statistics": {
+      "Before": {
+        "maps": 17,
+        "shelters": 52,
+        "shelterSourceCells": 2288,
+        "buildings": 64,
+        "treeTilesInViews": 1330,
+        "viewsWith10TreeTiles": 39,
+        "viewsOver90PercentPlainSnow": 17
+      },
+      "Final": {
+        "maps": 17,
+        "shelters": 52,
+        "shelterSourceCells": 2288,
+        "buildings": 64,
+        "treeTilesInViews": 1831,
+        "viewsWith10TreeTiles": 48,
+        "viewsOver90PercentPlainSnow": 13
+      }
+    },
+    "shelterShapes": {
+      "Before": {
+        "7x7": 39,
+        "5x9": 10,
+        "9x5": 3
+      },
+      "Final": {
+        "7x7": 39,
+        "5x9": 10,
+        "9x5": 3
+      }
+    },
+    "sameAcceptedSeeds": 17,
+    "views": [
+      {
+        "name": "fresh-ice-large-01",
+        "building": 0,
+        "treeChange": 0,
+        "before": {
+          "trees": 0,
+          "plainFraction": 0.99,
+          "crop": "fresh-ice-large-01-0-Before.png"
+        },
+        "after": {
+          "trees": 0,
+          "plainFraction": 0.99,
+          "crop": "fresh-ice-large-01-0-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-large-01",
+        "building": 1,
+        "treeChange": 0,
+        "before": {
+          "trees": 36,
+          "plainFraction": 0.722,
+          "crop": "fresh-ice-large-01-1-Before.png"
+        },
+        "after": {
+          "trees": 36,
+          "plainFraction": 0.729,
+          "crop": "fresh-ice-large-01-1-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-large-01",
+        "building": 2,
+        "treeChange": 7,
+        "before": {
+          "trees": 28,
+          "plainFraction": 0.726,
+          "crop": "fresh-ice-large-01-2-Before.png"
+        },
+        "after": {
+          "trees": 35,
+          "plainFraction": 0.691,
+          "crop": "fresh-ice-large-01-2-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-large-01",
+        "building": 3,
+        "treeChange": 7,
+        "before": {
+          "trees": 25,
+          "plainFraction": 0.736,
+          "crop": "fresh-ice-large-01-3-Before.png"
+        },
+        "after": {
+          "trees": 32,
+          "plainFraction": 0.691,
+          "crop": "fresh-ice-large-01-3-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-large-02",
+        "building": 0,
+        "treeChange": 0,
+        "before": {
+          "trees": 0,
+          "plainFraction": 0.656,
+          "crop": "fresh-ice-large-02-0-Before.png"
+        },
+        "after": {
+          "trees": 0,
+          "plainFraction": 0.656,
+          "crop": "fresh-ice-large-02-0-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-large-02",
+        "building": 1,
+        "treeChange": 1,
+        "before": {
+          "trees": 53,
+          "plainFraction": 0.604,
+          "crop": "fresh-ice-large-02-1-Before.png"
+        },
+        "after": {
+          "trees": 54,
+          "plainFraction": 0.597,
+          "crop": "fresh-ice-large-02-1-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-large-02",
+        "building": 2,
+        "treeChange": 5,
+        "before": {
+          "trees": 6,
+          "plainFraction": 0.955,
+          "crop": "fresh-ice-large-02-2-Before.png"
+        },
+        "after": {
+          "trees": 11,
+          "plainFraction": 0.924,
+          "crop": "fresh-ice-large-02-2-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-large-02",
+        "building": 3,
+        "treeChange": 3,
+        "before": {
+          "trees": 3,
+          "plainFraction": 0.948,
+          "crop": "fresh-ice-large-02-3-Before.png"
+        },
+        "after": {
+          "trees": 6,
+          "plainFraction": 0.927,
+          "crop": "fresh-ice-large-02-3-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-large-03",
+        "building": 0,
+        "treeChange": 6,
+        "before": {
+          "trees": 13,
+          "plainFraction": 0.934,
+          "crop": "fresh-ice-large-03-0-Before.png"
+        },
+        "after": {
+          "trees": 19,
+          "plainFraction": 0.913,
+          "crop": "fresh-ice-large-03-0-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-large-03",
+        "building": 1,
+        "treeChange": 7,
+        "before": {
+          "trees": 27,
+          "plainFraction": 0.781,
+          "crop": "fresh-ice-large-03-1-Before.png"
+        },
+        "after": {
+          "trees": 34,
+          "plainFraction": 0.753,
+          "crop": "fresh-ice-large-03-1-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-large-03",
+        "building": 2,
+        "treeChange": 0,
+        "before": {
+          "trees": 31,
+          "plainFraction": 0.837,
+          "crop": "fresh-ice-large-03-2-Before.png"
+        },
+        "after": {
+          "trees": 31,
+          "plainFraction": 0.837,
+          "crop": "fresh-ice-large-03-2-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-large-03",
+        "building": 3,
+        "treeChange": 20,
+        "before": {
+          "trees": 64,
+          "plainFraction": 0.75,
+          "crop": "fresh-ice-large-03-3-Before.png"
+        },
+        "after": {
+          "trees": 84,
+          "plainFraction": 0.66,
+          "crop": "fresh-ice-large-03-3-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-normal-01",
+        "building": 0,
+        "treeChange": 1,
+        "before": {
+          "trees": 8,
+          "plainFraction": 0.972,
+          "crop": "fresh-ice-normal-01-0-Before.png"
+        },
+        "after": {
+          "trees": 9,
+          "plainFraction": 0.965,
+          "crop": "fresh-ice-normal-01-0-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-normal-01",
+        "building": 1,
+        "treeChange": 6,
+        "before": {
+          "trees": 12,
+          "plainFraction": 0.674,
+          "crop": "fresh-ice-normal-01-1-Before.png"
+        },
+        "after": {
+          "trees": 18,
+          "plainFraction": 0.646,
+          "crop": "fresh-ice-normal-01-1-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-normal-01",
+        "building": 2,
+        "treeChange": 2,
+        "before": {
+          "trees": 3,
+          "plainFraction": 0.493,
+          "crop": "fresh-ice-normal-01-2-Before.png"
+        },
+        "after": {
+          "trees": 5,
+          "plainFraction": 0.479,
+          "crop": "fresh-ice-normal-01-2-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-normal-02",
+        "building": 0,
+        "treeChange": 0,
+        "before": {
+          "trees": 0,
+          "plainFraction": 0.976,
+          "crop": "fresh-ice-normal-02-0-Before.png"
+        },
+        "after": {
+          "trees": 0,
+          "plainFraction": 0.976,
+          "crop": "fresh-ice-normal-02-0-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-normal-02",
+        "building": 1,
+        "treeChange": 0,
+        "before": {
+          "trees": 0,
+          "plainFraction": 0.694,
+          "crop": "fresh-ice-normal-02-1-Before.png"
+        },
+        "after": {
+          "trees": 0,
+          "plainFraction": 0.694,
+          "crop": "fresh-ice-normal-02-1-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-normal-02",
+        "building": 2,
+        "treeChange": 6,
+        "before": {
+          "trees": 21,
+          "plainFraction": 0.927,
+          "crop": "fresh-ice-normal-02-2-Before.png"
+        },
+        "after": {
+          "trees": 27,
+          "plainFraction": 0.899,
+          "crop": "fresh-ice-normal-02-2-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-normal-03",
+        "building": 0,
+        "treeChange": 0,
+        "before": {
+          "trees": 0,
+          "plainFraction": 0.556,
+          "crop": "fresh-ice-normal-03-0-Before.png"
+        },
+        "after": {
+          "trees": 0,
+          "plainFraction": 0.556,
+          "crop": "fresh-ice-normal-03-0-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-normal-03",
+        "building": 1,
+        "treeChange": 10,
+        "before": {
+          "trees": 8,
+          "plainFraction": 0.951,
+          "crop": "fresh-ice-normal-03-1-Before.png"
+        },
+        "after": {
+          "trees": 18,
+          "plainFraction": 0.913,
+          "crop": "fresh-ice-normal-03-1-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-normal-03",
+        "building": 2,
+        "treeChange": 16,
+        "before": {
+          "trees": 34,
+          "plainFraction": 0.674,
+          "crop": "fresh-ice-normal-03-2-Before.png"
+        },
+        "after": {
+          "trees": 50,
+          "plainFraction": 0.622,
+          "crop": "fresh-ice-normal-03-2-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-small-01",
+        "building": 0,
+        "treeChange": 19,
+        "before": {
+          "trees": 6,
+          "plainFraction": 0.972,
+          "crop": "fresh-ice-small-01-0-Before.png"
+        },
+        "after": {
+          "trees": 25,
+          "plainFraction": 0.889,
+          "crop": "fresh-ice-small-01-0-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-small-01",
+        "building": 1,
+        "treeChange": 19,
+        "before": {
+          "trees": 35,
+          "plainFraction": 0.84,
+          "crop": "fresh-ice-small-01-1-Before.png"
+        },
+        "after": {
+          "trees": 54,
+          "plainFraction": 0.767,
+          "crop": "fresh-ice-small-01-1-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-small-02",
+        "building": 0,
+        "treeChange": 15,
+        "before": {
+          "trees": 24,
+          "plainFraction": 0.656,
+          "crop": "fresh-ice-small-02-0-Before.png"
+        },
+        "after": {
+          "trees": 39,
+          "plainFraction": 0.583,
+          "crop": "fresh-ice-small-02-0-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-small-02",
+        "building": 1,
+        "treeChange": 0,
+        "before": {
+          "trees": 0,
+          "plainFraction": 0.997,
+          "crop": "fresh-ice-small-02-1-Before.png"
+        },
+        "after": {
+          "trees": 0,
+          "plainFraction": 0.997,
+          "crop": "fresh-ice-small-02-1-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-xl-01",
+        "building": 0,
+        "treeChange": 0,
+        "before": {
+          "trees": 0,
+          "plainFraction": 0.774,
+          "crop": "fresh-ice-xl-01-0-Before.png"
+        },
+        "after": {
+          "trees": 0,
+          "plainFraction": 0.774,
+          "crop": "fresh-ice-xl-01-0-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-xl-01",
+        "building": 1,
+        "treeChange": 9,
+        "before": {
+          "trees": 57,
+          "plainFraction": 0.688,
+          "crop": "fresh-ice-xl-01-1-Before.png"
+        },
+        "after": {
+          "trees": 66,
+          "plainFraction": 0.649,
+          "crop": "fresh-ice-xl-01-1-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-xl-01",
+        "building": 2,
+        "treeChange": 13,
+        "before": {
+          "trees": 0,
+          "plainFraction": 0.712,
+          "crop": "fresh-ice-xl-01-2-Before.png"
+        },
+        "after": {
+          "trees": 13,
+          "plainFraction": 0.667,
+          "crop": "fresh-ice-xl-01-2-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-xl-01",
+        "building": 3,
+        "treeChange": 0,
+        "before": {
+          "trees": 0,
+          "plainFraction": 0.656,
+          "crop": "fresh-ice-xl-01-3-Before.png"
+        },
+        "after": {
+          "trees": 0,
+          "plainFraction": 0.656,
+          "crop": "fresh-ice-xl-01-3-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-xl-01",
+        "building": 4,
+        "treeChange": 16,
+        "before": {
+          "trees": 25,
+          "plainFraction": 0.726,
+          "crop": "fresh-ice-xl-01-4-Before.png"
+        },
+        "after": {
+          "trees": 41,
+          "plainFraction": 0.656,
+          "crop": "fresh-ice-xl-01-4-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-xl-02",
+        "building": 0,
+        "treeChange": 0,
+        "before": {
+          "trees": 45,
+          "plainFraction": 0.771,
+          "crop": "fresh-ice-xl-02-0-Before.png"
+        },
+        "after": {
+          "trees": 45,
+          "plainFraction": 0.771,
+          "crop": "fresh-ice-xl-02-0-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-xl-02",
+        "building": 1,
+        "treeChange": 0,
+        "before": {
+          "trees": 38,
+          "plainFraction": 0.778,
+          "crop": "fresh-ice-xl-02-1-Before.png"
+        },
+        "after": {
+          "trees": 38,
+          "plainFraction": 0.778,
+          "crop": "fresh-ice-xl-02-1-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-xl-02",
+        "building": 2,
+        "treeChange": 20,
+        "before": {
+          "trees": 21,
+          "plainFraction": 0.677,
+          "crop": "fresh-ice-xl-02-2-Before.png"
+        },
+        "after": {
+          "trees": 41,
+          "plainFraction": 0.604,
+          "crop": "fresh-ice-xl-02-2-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-xl-02",
+        "building": 3,
+        "treeChange": 5,
+        "before": {
+          "trees": 73,
+          "plainFraction": 0.524,
+          "crop": "fresh-ice-xl-02-3-Before.png"
+        },
+        "after": {
+          "trees": 78,
+          "plainFraction": 0.497,
+          "crop": "fresh-ice-xl-02-3-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-xl-02",
+        "building": 4,
+        "treeChange": 13,
+        "before": {
+          "trees": 29,
+          "plainFraction": 0.861,
+          "crop": "fresh-ice-xl-02-4-Before.png"
+        },
+        "after": {
+          "trees": 42,
+          "plainFraction": 0.806,
+          "crop": "fresh-ice-xl-02-4-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-xl-03",
+        "building": 0,
+        "treeChange": 2,
+        "before": {
+          "trees": 4,
+          "plainFraction": 0.972,
+          "crop": "fresh-ice-xl-03-0-Before.png"
+        },
+        "after": {
+          "trees": 6,
+          "plainFraction": 0.965,
+          "crop": "fresh-ice-xl-03-0-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-xl-03",
+        "building": 1,
+        "treeChange": 19,
+        "before": {
+          "trees": 21,
+          "plainFraction": 0.889,
+          "crop": "fresh-ice-xl-03-1-Before.png"
+        },
+        "after": {
+          "trees": 40,
+          "plainFraction": 0.802,
+          "crop": "fresh-ice-xl-03-1-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-xl-03",
+        "building": 2,
+        "treeChange": 14,
+        "before": {
+          "trees": 6,
+          "plainFraction": 0.976,
+          "crop": "fresh-ice-xl-03-2-Before.png"
+        },
+        "after": {
+          "trees": 20,
+          "plainFraction": 0.927,
+          "crop": "fresh-ice-xl-03-2-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-xl-03",
+        "building": 3,
+        "treeChange": 8,
+        "before": {
+          "trees": 29,
+          "plainFraction": 0.875,
+          "crop": "fresh-ice-xl-03-3-Before.png"
+        },
+        "after": {
+          "trees": 37,
+          "plainFraction": 0.826,
+          "crop": "fresh-ice-xl-03-3-Final.png"
+        }
+      },
+      {
+        "name": "fresh-ice-xl-03",
+        "building": 4,
+        "treeChange": 10,
+        "before": {
+          "trees": 20,
+          "plainFraction": 0.924,
+          "crop": "fresh-ice-xl-03-4-Before.png"
+        },
+        "after": {
+          "trees": 30,
+          "plainFraction": 0.889,
+          "crop": "fresh-ice-xl-03-4-Final.png"
+        }
+      },
+      {
+        "name": "ice-branching_woods",
+        "building": 0,
+        "treeChange": 9,
+        "before": {
+          "trees": 18,
+          "plainFraction": 0.938,
+          "crop": "ice-branching_woods-0-Before.png"
+        },
+        "after": {
+          "trees": 27,
+          "plainFraction": 0.906,
+          "crop": "ice-branching_woods-0-Final.png"
+        }
+      },
+      {
+        "name": "ice-branching_woods",
+        "building": 1,
+        "treeChange": 11,
+        "before": {
+          "trees": 32,
+          "plainFraction": 0.771,
+          "crop": "ice-branching_woods-1-Before.png"
+        },
+        "after": {
+          "trees": 43,
+          "plainFraction": 0.726,
+          "crop": "ice-branching_woods-1-Final.png"
+        }
+      },
+      {
+        "name": "ice-branching_woods",
+        "building": 2,
+        "treeChange": 11,
+        "before": {
+          "trees": 25,
+          "plainFraction": 0.899,
+          "crop": "ice-branching_woods-2-Before.png"
+        },
+        "after": {
+          "trees": 36,
+          "plainFraction": 0.84,
+          "crop": "ice-branching_woods-2-Final.png"
+        }
+      },
+      {
+        "name": "ice-branching_woods",
+        "building": 3,
+        "treeChange": 5,
+        "before": {
+          "trees": 27,
+          "plainFraction": 0.694,
+          "crop": "ice-branching_woods-3-Before.png"
+        },
+        "after": {
+          "trees": 32,
+          "plainFraction": 0.677,
+          "crop": "ice-branching_woods-3-Final.png"
+        }
+      },
+      {
+        "name": "ice-broken_woods",
+        "building": 0,
+        "treeChange": 7,
+        "before": {
+          "trees": 20,
+          "plainFraction": 0.622,
+          "crop": "ice-broken_woods-0-Before.png"
+        },
+        "after": {
+          "trees": 27,
+          "plainFraction": 0.587,
+          "crop": "ice-broken_woods-0-Final.png"
+        }
+      },
+      {
+        "name": "ice-broken_woods",
+        "building": 1,
+        "treeChange": 21,
+        "before": {
+          "trees": 27,
+          "plainFraction": 0.778,
+          "crop": "ice-broken_woods-1-Before.png"
+        },
+        "after": {
+          "trees": 48,
+          "plainFraction": 0.694,
+          "crop": "ice-broken_woods-1-Final.png"
+        }
+      },
+      {
+        "name": "ice-broken_woods",
+        "building": 2,
+        "treeChange": 22,
+        "before": {
+          "trees": 28,
+          "plainFraction": 0.767,
+          "crop": "ice-broken_woods-2-Before.png"
+        },
+        "after": {
+          "trees": 50,
+          "plainFraction": 0.677,
+          "crop": "ice-broken_woods-2-Final.png"
+        }
+      },
+      {
+        "name": "ice-broken_woods",
+        "building": 3,
+        "treeChange": 16,
+        "before": {
+          "trees": 37,
+          "plainFraction": 0.847,
+          "crop": "ice-broken_woods-3-Before.png"
+        },
+        "after": {
+          "trees": 53,
+          "plainFraction": 0.778,
+          "crop": "ice-broken_woods-3-Final.png"
+        }
+      },
+      {
+        "name": "ice-forest_bank",
+        "building": 0,
+        "treeChange": 0,
+        "before": {
+          "trees": 38,
+          "plainFraction": 0.76,
+          "crop": "ice-forest_bank-0-Before.png"
+        },
+        "after": {
+          "trees": 38,
+          "plainFraction": 0.76,
+          "crop": "ice-forest_bank-0-Final.png"
+        }
+      },
+      {
+        "name": "ice-forest_bank",
+        "building": 1,
+        "treeChange": 2,
+        "before": {
+          "trees": 3,
+          "plainFraction": 0.691,
+          "crop": "ice-forest_bank-1-Before.png"
+        },
+        "after": {
+          "trees": 5,
+          "plainFraction": 0.681,
+          "crop": "ice-forest_bank-1-Final.png"
+        }
+      },
+      {
+        "name": "ice-forest_bank",
+        "building": 2,
+        "treeChange": 9,
+        "before": {
+          "trees": 33,
+          "plainFraction": 0.851,
+          "crop": "ice-forest_bank-2-Before.png"
+        },
+        "after": {
+          "trees": 42,
+          "plainFraction": 0.816,
+          "crop": "ice-forest_bank-2-Final.png"
+        }
+      },
+      {
+        "name": "ice-forest_bank",
+        "building": 3,
+        "treeChange": 8,
+        "before": {
+          "trees": 5,
+          "plainFraction": 0.733,
+          "crop": "ice-forest_bank-3-Before.png"
+        },
+        "after": {
+          "trees": 13,
+          "plainFraction": 0.708,
+          "crop": "ice-forest_bank-3-Final.png"
+        }
+      },
+      {
+        "name": "ice-forest_clearings",
+        "building": 0,
+        "treeChange": 5,
+        "before": {
+          "trees": 36,
+          "plainFraction": 0.764,
+          "crop": "ice-forest_clearings-0-Before.png"
+        },
+        "after": {
+          "trees": 41,
+          "plainFraction": 0.75,
+          "crop": "ice-forest_clearings-0-Final.png"
+        }
+      },
+      {
+        "name": "ice-forest_clearings",
+        "building": 1,
+        "treeChange": 6,
+        "before": {
+          "trees": 9,
+          "plainFraction": 0.854,
+          "crop": "ice-forest_clearings-1-Before.png"
+        },
+        "after": {
+          "trees": 15,
+          "plainFraction": 0.826,
+          "crop": "ice-forest_clearings-1-Final.png"
+        }
+      },
+      {
+        "name": "ice-forest_clearings",
+        "building": 2,
+        "treeChange": 0,
+        "before": {
+          "trees": 0,
+          "plainFraction": 0.833,
+          "crop": "ice-forest_clearings-2-Before.png"
+        },
+        "after": {
+          "trees": 0,
+          "plainFraction": 0.833,
+          "crop": "ice-forest_clearings-2-Final.png"
+        }
+      },
+      {
+        "name": "ice-forest_clearings",
+        "building": 3,
+        "treeChange": 0,
+        "before": {
+          "trees": 30,
+          "plainFraction": 0.851,
+          "crop": "ice-forest_clearings-3-Before.png"
+        },
+        "after": {
+          "trees": 30,
+          "plainFraction": 0.851,
+          "crop": "ice-forest_clearings-3-Final.png"
+        }
+      },
+      {
+        "name": "ice-forest_heartland",
+        "building": 0,
+        "treeChange": 16,
+        "before": {
+          "trees": 78,
+          "plainFraction": 0.681,
+          "crop": "ice-forest_heartland-0-Before.png"
+        },
+        "after": {
+          "trees": 94,
+          "plainFraction": 0.625,
+          "crop": "ice-forest_heartland-0-Final.png"
+        }
+      },
+      {
+        "name": "ice-forest_heartland",
+        "building": 1,
+        "treeChange": 10,
+        "before": {
+          "trees": 9,
+          "plainFraction": 0.816,
+          "crop": "ice-forest_heartland-1-Before.png"
+        },
+        "after": {
+          "trees": 19,
+          "plainFraction": 0.771,
+          "crop": "ice-forest_heartland-1-Final.png"
+        }
+      },
+      {
+        "name": "ice-forest_heartland",
+        "building": 2,
+        "treeChange": 13,
+        "before": {
+          "trees": 23,
+          "plainFraction": 0.792,
+          "crop": "ice-forest_heartland-2-Before.png"
+        },
+        "after": {
+          "trees": 36,
+          "plainFraction": 0.747,
+          "crop": "ice-forest_heartland-2-Final.png"
+        }
+      },
+      {
+        "name": "ice-forest_heartland",
+        "building": 3,
+        "treeChange": 4,
+        "before": {
+          "trees": 3,
+          "plainFraction": 0.681,
+          "crop": "ice-forest_heartland-3-Before.png"
+        },
+        "after": {
+          "trees": 7,
+          "plainFraction": 0.656,
+          "crop": "ice-forest_heartland-3-Final.png"
+        }
+      },
+      {
+        "name": "ice-open_woods",
+        "building": 0,
+        "treeChange": 14,
+        "before": {
+          "trees": 22,
+          "plainFraction": 0.826,
+          "crop": "ice-open_woods-0-Before.png"
+        },
+        "after": {
+          "trees": 36,
+          "plainFraction": 0.774,
+          "crop": "ice-open_woods-0-Final.png"
+        }
+      },
+      {
+        "name": "ice-open_woods",
+        "building": 1,
+        "treeChange": 11,
+        "before": {
+          "trees": 2,
+          "plainFraction": 0.993,
+          "crop": "ice-open_woods-1-Before.png"
+        },
+        "after": {
+          "trees": 13,
+          "plainFraction": 0.955,
+          "crop": "ice-open_woods-1-Final.png"
+        }
+      },
+      {
+        "name": "ice-open_woods",
+        "building": 2,
+        "treeChange": 19,
+        "before": {
+          "trees": 17,
+          "plainFraction": 0.938,
+          "crop": "ice-open_woods-2-Before.png"
+        },
+        "after": {
+          "trees": 36,
+          "plainFraction": 0.858,
+          "crop": "ice-open_woods-2-Final.png"
+        }
+      },
+      {
+        "name": "ice-open_woods",
+        "building": 3,
+        "treeChange": 3,
+        "before": {
+          "trees": 3,
+          "plainFraction": 0.979,
+          "crop": "ice-open_woods-3-Before.png"
+        },
+        "after": {
+          "trees": 6,
+          "plainFraction": 0.962,
+          "crop": "ice-open_woods-3-Final.png"
+        }
+      }
+    ],
+    "method": "20x15 saved-tile views centred on each building, excluding its footprint. Shared visual classifier identifies trees; snow tile IDs 0 and 1 identify plain snow. Counts describe terrain presence, not artistic quality."
+  },
+  "nativeTrace": {
+    "seed": 3253626164,
+    "profile": "grammar_ice",
+    "size": "normal",
+    "groveBounds": {
+      "minX": 13,
+      "minY": 30,
+      "maxX": 19,
+      "maxY": 36
+    },
+    "countsWithinTwoTileMargin": {
+      "before": [
+        {
+          "stage": "BuildCharMap",
+          "treeCells": 45
+        },
+        {
+          "stage": "FixCharMap",
+          "treeCells": 45
+        },
+        {
+          "stage": "SmoothCharMap",
+          "treeCells": 45
+        },
+        {
+          "stage": "TrimUnsupportedTreeProtrusionChars",
+          "treeCells": 41
+        },
+        {
+          "stage": "TrimUnsupportedTreeTopSideTabs",
+          "treeCells": 31
+        },
+        {
+          "stage": "CompleteNarrowLowerTreeBottoms",
+          "treeCells": 34
+        },
+        {
+          "stage": "RepairDiagonalTreeEdgeStairChars",
+          "treeCells": 38
+        },
+        {
+          "stage": "TrimUnsupportedTreeProtrusionChars",
+          "treeCells": 38
+        },
+        {
+          "stage": "NormalizeIceTreeTopology",
+          "treeCells": 38
+        },
+        {
+          "stage": "PruneUnsupportedShortTreeSideColumns",
+          "treeCells": 38
+        },
+        {
+          "stage": "RestoreIntentRouteChars",
+          "treeCells": 38
+        },
+        {
+          "stage": "TrimUnsupportedTreeTopSideTabs",
+          "treeCells": 34
+        },
+        {
+          "stage": "NormalizeIceTreeTopology",
+          "treeCells": 34
+        },
+        {
+          "stage": "FinalizeIceCharMap",
+          "treeCells": 34
+        }
+      ],
+      "after": [
+        {
+          "stage": "BuildCharMap",
+          "treeCells": 45
+        },
+        {
+          "stage": "FixCharMap",
+          "treeCells": 45
+        },
+        {
+          "stage": "SmoothCharMap",
+          "treeCells": 45
+        },
+        {
+          "stage": "CompleteNarrowLowerTreeBottoms",
+          "treeCells": 50
+        },
+        {
+          "stage": "RepairDiagonalTreeEdgeStairChars",
+          "treeCells": 52
+        },
+        {
+          "stage": "NormalizeIceTreeTopology",
+          "treeCells": 52
+        },
+        {
+          "stage": "RestoreIntentRouteChars",
+          "treeCells": 52
+        },
+        {
+          "stage": "PruneUnsupportedShortTreeSideColumns",
+          "treeCells": 50
+        },
+        {
+          "stage": "NormalizeIceTreeTopology",
+          "treeCells": 50
+        },
+        {
+          "stage": "FinalizeIceCharMap",
+          "treeCells": 50
+        }
+      ]
+    }
+  },
+  "contracts": [
+    {
+      "checks": 14,
+      "runtime": "Jit",
+      "suite": "IceCanopy"
+    },
+    {
+      "checks": 35,
+      "runtime": "Jit",
+      "suite": "SceneForest"
+    },
+    {
+      "checks": 21,
+      "runtime": "Jit",
+      "suite": "SettlementScene"
+    },
+    {
+      "checks": 26,
+      "runtime": "Jit",
+      "suite": "LandmarkPacing"
+    },
+    {
+      "checks": 412,
+      "runtime": "Jit",
+      "suite": "Biome"
+    },
+    {
+      "checks": 14,
+      "runtime": "Interpreter",
+      "suite": "IceCanopy"
+    },
+    {
+      "checks": 35,
+      "runtime": "Interpreter",
+      "suite": "SceneForest"
+    },
+    {
+      "checks": 21,
+      "runtime": "Interpreter",
+      "suite": "SettlementScene"
+    },
+    {
+      "checks": 26,
+      "runtime": "Interpreter",
+      "suite": "LandmarkPacing"
+    },
+    {
+      "checks": 412,
+      "runtime": "Interpreter",
+      "suite": "Biome"
+    }
+  ],
+  "runtimeParity": [
+    {
+      "byteIdentical": true,
+      "name": "jungle-forest_bank"
+    },
+    {
+      "byteIdentical": true,
+      "name": "ice-forest_clearings"
+    },
+    {
+      "byteIdentical": true,
+      "name": "jungle-broken_woods"
+    },
+    {
+      "byteIdentical": true,
+      "name": "ice-forest_heartland"
+    },
+    {
+      "byteIdentical": true,
+      "name": "beach-branching_woods"
+    },
+    {
+      "byteIdentical": true,
+      "name": "beach-open_woods"
+    },
+    {
+      "byteIdentical": true,
+      "name": "fresh-ice-small-01"
+    },
+    {
+      "byteIdentical": true,
+      "name": "fresh-ice-normal-03"
+    },
+    {
+      "byteIdentical": true,
+      "name": "fresh-ice-xl-02"
+    },
+    {
+      "byteIdentical": true,
+      "name": "fresh-ice-xl-03"
+    }
+  ],
+  "slowestCaseReplays": [
+    {
+      "name": "timing-xl-1",
+      "ms": 2135,
+      "attempts": 2,
+      "byteIdentical": true
+    },
+    {
+      "name": "timing-xl-2",
+      "ms": 2109,
+      "attempts": 2,
+      "byteIdentical": true
+    },
+    {
+      "name": "timing-xl-3",
+      "ms": 2155,
+      "attempts": 2,
+      "byteIdentical": true
+    }
+  ],
+  "tileAudit": {
+    "maps": 50,
+    "definiteErrors": 0,
+    "reviewWarnings": 7315,
+    "previousReviewWarnings": 7271,
+    "joinClassifications": {
+      "unexpected": 3531,
+      "observed_in_corpus": 3784
+    },
+    "additionalJoinSamplesReviewed": 6
+  },
+  "sourceSha256": {
+    "Terrain/Smoothing/IceCharTerrainTreeEdges.js": "252b434bc8db5e2165248795f0a20f697aa4310d16575d13412f9e9cb6491cfe",
+    "README.md": "8e9eb0f9e0f33077ce87170780fec8329a95302b10aab28f9c45b41b5b9fed45"
+  },
+  "testSha256": "3e5a79df30404836c7449502372514a213616041c2d62d3ea82a756121e5ca10",
+  "gallery": "MapDumps/IceCanopy/index.html",
+  "limits": [
+    "Fifty requests across jungle, ice and beach are a regression sample, not an exhaustive seed-space guarantee.",
+    "The planned 52 ice shelter patches and 2288 source cells are unchanged; retaining their contours increases visible tree art. Tree presence is not a standalone artistic-quality score.",
+    "Thirteen of 64 ice building views remain over 90 percent plain snow; this patch fixes canopy loss, not all sparse site settings.",
+    "Generation timing includes retries but excludes executable startup and PNG rendering. The 4248ms worst batch result is an unchanged jungle map; three identical native replays are recorded separately rather than replacing the batch outlier.",
+    "Material-edge review warnings increased by 44, mainly at snow/ice shading beside retained canopies. Six representative joins were visually reviewed; warnings remain enabled and are not treated as certified correct."
+  ]
+}

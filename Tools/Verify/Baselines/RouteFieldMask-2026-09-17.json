@@ -1,0 +1,128 @@
+{
+  "scope": "BuildingSites routeField candidate rectangle mask only; measured before subsequent lagoon/tributary changes. Six fixed native JIT requests. Includes retries, excludes process startup. One run per case: timing noise remains.",
+  "cases": [
+    {
+      "name": "ice-xl-01",
+      "seed": 2831541451,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "beforeMs": 2147,
+      "afterMs": 2083,
+      "retrySeedsMatch": true,
+      "hashes": {
+        "map": {
+          "Before": "87c3672c0f5b4e09f9a62f8ee2c14ab2e5f2a7090ccb5fca89e6b5ec485081f2",
+          "AfterOptimization": "87c3672c0f5b4e09f9a62f8ee2c14ab2e5f2a7090ccb5fca89e6b5ec485081f2"
+        },
+        "spt": {
+          "Before": "3898d2ca2adfbb752b5910db7b37809fc0d0a11dfca590876316031596a16606",
+          "AfterOptimization": "3898d2ca2adfbb752b5910db7b37809fc0d0a11dfca590876316031596a16606"
+        }
+      },
+      "identical": true
+    },
+    {
+      "name": "ice-xl-04",
+      "seed": 3553969637,
+      "profile": "grammar_ice",
+      "size": "xl",
+      "beforeMs": 2136,
+      "afterMs": 1900,
+      "retrySeedsMatch": true,
+      "hashes": {
+        "map": {
+          "Before": "d5f72c786663b1a48e8773c17f4605388aef1007fa38f3574f50e9de6957a99c",
+          "AfterOptimization": "d5f72c786663b1a48e8773c17f4605388aef1007fa38f3574f50e9de6957a99c"
+        },
+        "spt": {
+          "Before": "3472fff767b61a8b3a6346957e045f2a7182292453cc1e1f728226606b877981",
+          "AfterOptimization": "3472fff767b61a8b3a6346957e045f2a7182292453cc1e1f728226606b877981"
+        }
+      },
+      "identical": true
+    },
+    {
+      "name": "beach-large-01",
+      "seed": 1444516810,
+      "profile": "grammar_beach",
+      "size": "large",
+      "beforeMs": 1225,
+      "afterMs": 1234,
+      "retrySeedsMatch": true,
+      "hashes": {
+        "map": {
+          "Before": "d72189eba25fdc8cdca40be7e66965406e0a1a497f2fb778afca5550d73af666",
+          "AfterOptimization": "d72189eba25fdc8cdca40be7e66965406e0a1a497f2fb778afca5550d73af666"
+        },
+        "spt": {
+          "Before": "bc58c780cec5a537ba37d28e4d87088cd73a96de697efe0291954cad83d90cac",
+          "AfterOptimization": "bc58c780cec5a537ba37d28e4d87088cd73a96de697efe0291954cad83d90cac"
+        }
+      },
+      "identical": true
+    },
+    {
+      "name": "beach-xl-04",
+      "seed": 1010684679,
+      "profile": "grammar_beach",
+      "size": "xl",
+      "beforeMs": 2278,
+      "afterMs": 2257,
+      "retrySeedsMatch": true,
+      "hashes": {
+        "map": {
+          "Before": "989369780271734f133102f6ea28533f8a98f0d2ebe716f7eba5292a1bc7c623",
+          "AfterOptimization": "989369780271734f133102f6ea28533f8a98f0d2ebe716f7eba5292a1bc7c623"
+        },
+        "spt": {
+          "Before": "1b7ed5b93b84cfe6a53c9c7d672b8fe370622bafb04fe9e7bc0cb1f69f2b880d",
+          "AfterOptimization": "1b7ed5b93b84cfe6a53c9c7d672b8fe370622bafb04fe9e7bc0cb1f69f2b880d"
+        }
+      },
+      "identical": true
+    },
+    {
+      "name": "jungle-normal-01",
+      "seed": 2388137588,
+      "profile": "grammar_jungle",
+      "size": "normal",
+      "beforeMs": 887,
+      "afterMs": 727,
+      "retrySeedsMatch": true,
+      "hashes": {
+        "map": {
+          "Before": "5d2cd4c12643bae17ca685bd397fed5fadf75f83e0b9930f32463a8ad46553a5",
+          "AfterOptimization": "5d2cd4c12643bae17ca685bd397fed5fadf75f83e0b9930f32463a8ad46553a5"
+        },
+        "spt": {
+          "Before": "a226c06baf1cb5c9bf88a453f2d7b9f2986e57ee80b6d5a093a06195e12c8598",
+          "AfterOptimization": "a226c06baf1cb5c9bf88a453f2d7b9f2986e57ee80b6d5a093a06195e12c8598"
+        }
+      },
+      "identical": true
+    },
+    {
+      "name": "jungle-xl-02",
+      "seed": 554436973,
+      "profile": "grammar_jungle",
+      "size": "xl",
+      "beforeMs": 2759,
+      "afterMs": 2523,
+      "retrySeedsMatch": true,
+      "hashes": {
+        "map": {
+          "Before": "44e0bd98940ed9ac42f1bb60e49ad2b1d626907b2d51ea7ecb3a12d8d6646860",
+          "AfterOptimization": "44e0bd98940ed9ac42f1bb60e49ad2b1d626907b2d51ea7ecb3a12d8d6646860"
+        },
+        "spt": {
+          "Before": "3ef0e36c0c2b6a3950cf0653f4dac090887b6eb5f64c9fc7aa71e605299fef04",
+          "AfterOptimization": "3ef0e36c0c2b6a3950cf0653f4dac090887b6eb5f64c9fc7aa71e605299fef04"
+        }
+      },
+      "identical": true
+    }
+  ],
+  "allOutputsIdentical": true,
+  "beforeTotalMs": 11432,
+  "afterTotalMs": 10724
+}
