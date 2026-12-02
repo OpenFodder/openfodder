@@ -394,6 +394,14 @@ if(EMSCRIPTEN)
     include(cmake/WebAssets.cmake)
 else()
     target_link_libraries(openfodder PRIVATE SDL3::SDL3 SDL3_mixer::SDL3_mixer Threads::Threads)
+    find_package(FluidSynth QUIET CONFIG)
+    if(TARGET FluidSynth::libfluidsynth AND FluidSynth_VERSION VERSION_GREATER_EQUAL 2.4)
+        get_target_property(_fluidsynth_includes FluidSynth::libfluidsynth INTERFACE_INCLUDE_DIRECTORIES)
+        set_source_files_properties(Source/PC/DosCdTitle.cpp PROPERTIES
+            COMPILE_DEFINITIONS OPENFODDER_DOS_CD_MIDI
+            INCLUDE_DIRECTORIES "${_fluidsynth_includes}")
+        target_link_libraries(openfodder PRIVATE $<LINK_ONLY:FluidSynth::libfluidsynth>)
+    endif()
     if(WIN32)
         target_link_libraries(openfodder PRIVATE libcurl)
     else()
@@ -414,7 +422,7 @@ if(WIN32)
     # (including FFmpeg when enabled). libxmp uses SDL_LoadObject, so it is not
     # discoverable from the executable's import table and must be copied here.
     set(_runtime_dlls "")
-    foreach(_runtime_target IN ITEMS SDL3::SDL3 SDL3_mixer::SDL3_mixer libxmp::xmp_shared)
+    foreach(_runtime_target IN ITEMS SDL3::SDL3 SDL3_mixer::SDL3_mixer libxmp::xmp_shared FluidSynth::libfluidsynth)
         if(TARGET ${_runtime_target})
             get_target_property(_runtime_type ${_runtime_target} TYPE)
             if(_runtime_type STREQUAL "SHARED_LIBRARY")

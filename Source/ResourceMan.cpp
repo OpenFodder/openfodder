@@ -746,16 +746,6 @@ std::string cResourceMan::GetAboutFile() const {
 	return "";
 }
 
-std::string cResourceMan::GetWavPath(const std::string& pFile) const {
-	for (auto& ValidPath : mValidPaths) {
-		auto basepath = ValidPath + PathGenerate("WAV/" + pFile, eData);
-		if (FileExists(basepath))
-			return FileSystem::Resolve(basepath).u8string();
-	}
-
-	return "";
-}
-
 std::string cResourceMan::GetMapPath(const std::string& pName) const {
 	for (auto& Map : mMaps) {
 		if (FileSystem::Equal(Map.first, pName))

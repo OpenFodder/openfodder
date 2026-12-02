@@ -22,6 +22,8 @@
 
 #include "stdafx.hpp"
 
+#include <limits>
+
 const sSoundData Tracks1[] = {
 	{ "JON.SNG", "JON.INS" },
 	{ "WARX4.SNG", "WARX1.INS" },
@@ -96,6 +98,14 @@ void cSound_Amiga::audioBufferFill( short *pBuffer, int pBufferSize ) {
 
 		if (mCurrentMusic && !mCurrentMusic->endOfData())
 			mCurrentMusic->readBuffer( pBuffer, pBufferSize / 2 );
+
+		if (!mDosCdTitle.empty()) {
+			for (int i = 0; i < pBufferSize / static_cast<int>(sizeof(int16)); ++i) {
+				pBuffer[i] = static_cast<int16>(mDosCdTitle[mDosCdTitlePosition] * mDosCdTitleVolume / 0x40);
+				if (++mDosCdTitlePosition == mDosCdTitle.size())
+					mDosCdTitlePosition = 0;
+			}
+		}
 
 		if (mCurrentSfx.size()) {
 			for ( auto SfxIT : mCurrentSfx) {
@@ -206,20 +216,63 @@ void cSound_Amiga::Sound_Play( int16 pTileset, int16 pSoundEffect, int16 pVolume
     }
 }
 
+bool cSound_Amiga::PlayDosCdTitle(int16 pTrack) {
+    const auto title = LoadDosCdTitle(pTrack);
+    if (!title || !mLock)
+        return false;
+
+    auto* io = SDL_IOFromConstMem(title->data(), title->size());
+    if (!io)
+        return false;
+
+    SDL_AudioSpec sourceSpec;
+    Uint8* source = nullptr;
+    Uint32 sourceSize = 0;
+    if (!SDL_LoadWAV_IO(io, true, &sourceSpec, &source, &sourceSize))
+        return false;
+    const std::unique_ptr<Uint8, decltype(&SDL_free)> sourceSamples(source, SDL_free);
+    if (!sourceSize || sourceSize > std::numeric_limits<int>::max())
+        return false;
+
+    Uint8* converted = nullptr;
+    int convertedSize = 0;
+    if (!SDL_ConvertAudioSamples(&sourceSpec, source, static_cast<int>(sourceSize),
+                                 &mAudioSpec, &converted, &convertedSize))
+        return false;
+    const std::unique_ptr<Uint8, decltype(&SDL_free)> convertedSamples(converted, SDL_free);
+    if (convertedSize < static_cast<int>(sizeof(int16)))
+        return false;
+
+    std::vector<int16> samples(convertedSize / sizeof(int16));
+    std::memcpy(samples.data(), converted, samples.size() * sizeof(int16));
+    SDL_LockMutex(mLock);
+    mDosCdTitle.swap(samples);
+    mDosCdTitlePosition = 0;
+    mDosCdTitleVolume = 0x40;
+    SDL_UnlockMutex(mLock);
+    return true;
+}
+
 void cSound_Amiga::Music_Play( int16 pTrack, int16 pSong) {
 	
 	if (mPlayingTrack == pTrack && mPlayingSong == pSong)
 		return;
 
-	int16 Number = Track_Load( &mSound_Music, pTrack, pSong);
-		
 	Music_Stop();
 	mPlayingTrack = pTrack;
 	mPlayingSong = pSong;
 
-    if (mSound_Music.mCurrentMusicSongData && mSound_Music.mCurrentMusicInstrumentData) {
-        if (mSound_Music.mCurrentMusicSongData->size() && mSound_Music.mCurrentMusicInstrumentData->size())
-            mCurrentMusic = Audio::makeRjp1Stream(mSound_Music.mCurrentMusicSongData, mSound_Music.mCurrentMusicInstrumentData, Number);
+    if (!PlayDosCdTitle(pTrack)) {
+        const int16 number = Track_Load(&mSound_Music, pTrack, pSong);
+        if (mSound_Music.mCurrentMusicSongData && mSound_Music.mCurrentMusicInstrumentData &&
+            !mSound_Music.mCurrentMusicSongData->empty() && !mSound_Music.mCurrentMusicInstrumentData->empty()) {
+            auto* music = Audio::makeRjp1Stream(mSound_Music.mCurrentMusicSongData, mSound_Music.mCurrentMusicInstrumentData, number);
+            if (mLock)
+                SDL_LockMutex(mLock);
+            mCurrentMusic = music;
+            if (mLock)
+                SDL_UnlockMutex(mLock);
+        }
     }
 
     if (mAudioStream) {
@@ -236,12 +289,23 @@ void cSound_Amiga::Music_Stop() {
 
 		delete mCurrentMusic;
 		mCurrentMusic = 0;
+		std::vector<int16> samples;
+		mDosCdTitle.swap(samples);
 
 		SDL_UnlockMutex(mLock);
 	}
 }
 
 void cSound_Amiga::Music_SetVolume(int16 pChannel, int16 pVolume) {
+	if (!mDosCdTitle.empty()) {
+		if (pChannel <= 0) {
+			SDL_LockMutex(mLock);
+			mDosCdTitleVolume = pVolume;
+			SDL_UnlockMutex(mLock);
+		}
+		return;
+	}
+
 	if (!mCurrentMusic)
 		return;
 
@@ -256,6 +320,9 @@ void cSound_Amiga::Music_SetVolume(int16 pChannel, int16 pVolume) {
 }
 
 int16 cSound_Amiga::Music_GetVolume(int16 pChannel) {
+	if (!mDosCdTitle.empty())
+		return pChannel <= 0 ? mDosCdTitleVolume : 0;
+
 	if (!mCurrentMusic)
 		return 0;
 

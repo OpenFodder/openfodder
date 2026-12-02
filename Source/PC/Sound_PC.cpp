@@ -191,47 +191,29 @@ void cSound_PC::Sound_Play( int16 pTileset, int16 pSoundEffect, int16 pVolume, i
     mMixerTracks.push_back({ track, audio });
 }
 
-void cSound_PC::Music_PlayFile( const std::string& pFilename ) {
-
-	if (mSound == false)
-		return;
-
+bool cSound_PC::Music_PlayAudio(MIX_Audio* pAudio) {
     if (mMusicTrack) {
         MIX_StopTrack(mMusicTrack, 0);
+        MIX_SetTrackAudio(mMusicTrack, nullptr);
     }
-    if (mMusicAudio) {
-        MIX_DestroyAudio(mMusicAudio);
-        mMusicAudio = nullptr;
-    }
+    MIX_DestroyAudio(mMusicAudio);
+    mMusicAudio = pAudio;
+    if (!mMusicAudio)
+        return false;
 
-	if(g_ResourceMan->FileExists(pFilename.c_str())) {
-        mMusicAudio = MIX_LoadAudio(mMixer, pFilename.c_str(), false);
-    }
+    if (!mMusicTrack)
+        mMusicTrack = MIX_CreateTrack(mMixer);
+    if (!mMusicTrack || !MIX_SetTrackAudio(mMusicTrack, mMusicAudio))
+        return false;
 
-    if (mMusicAudio) {
-        if (!mMusicTrack) {
-            mMusicTrack = MIX_CreateTrack(mMixer);
-        }
-        if (mMusicTrack) {
-            SDL_PropertiesID options = SDL_CreateProperties();
-            MIX_SetTrackAudio(mMusicTrack, mMusicAudio);
-            MIX_SetTrackGain(mMusicTrack, 0x70 / 128.0f);
-            if (options) {
-                SDL_SetNumberProperty(options, MIX_PROP_PLAY_LOOPS_NUMBER, -1);
-                MIX_PlayTrack(mMusicTrack, options);
-                SDL_DestroyProperties(options);
-            } else {
-                MIX_PlayTrack(mMusicTrack, 0);
-            }
-        } else {
-            MIX_DestroyAudio(mMusicAudio);
-            mMusicAudio = nullptr;
-        }
-	}
-	else {
-		if(pFilename.size())
-			g_Debugger->Error(SDL_GetError());
-	}
+    SDL_PropertiesID options = SDL_CreateProperties();
+    if (options)
+        SDL_SetNumberProperty(options, MIX_PROP_PLAY_LOOPS_NUMBER, -1);
+    MIX_SetTrackGain(mMusicTrack, 0x70 / 128.0f);
+    const bool playing = MIX_PlayTrack(mMusicTrack, options);
+    if (options)
+        SDL_DestroyProperties(options);
+    return playing;
 }
 
 void cSound_PC::Music_Stop() {
@@ -245,79 +227,24 @@ void cSound_PC::Music_Stop() {
     }
 }
 
-void cSound_PC::Music_Play( int16 pTrack, int16 pSong) {
-	
-	if (mPlayingTrack == pTrack)
-		return;
+void cSound_PC::Music_Play(int16 pTrack, int16) {
+    if (!mSound || mPlayingTrack == pTrack)
+        return;
 
-	mPlayingTrack = pTrack;
+    mPlayingTrack = pTrack;
 
-	static std::string Tracks[] = {
-		"rjp.JON(1)",
-		"rjp.JON(2)",
-		"rjp.JON(3)",
-		"rjp.JON(4)",
-		"rjp.JON(5)",
-		"rjp.JON(6)",
-		"rjp.JON(7)",
-		"rjp.JON(8)",
-		"rjp.JON(9)",
-		"rjp.JON(10)",
-		"rjp.JON(11)",
-		"rjp.JON(12)",
-		"rjp.JON(13)",
-		"rjp.JON(14)",
-		"rjp.JON(15)",
-		"rjp.JON(16)",
-		"rjp.WARX4(1)",
-		"rjp.WARX4(2)",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"rjp.JUNBASE(2)",
-		"rjp.DESBASE(2)",
-		"rjp.ICEBASE(2)",
-		"rjp.MORBASE(2)",
-		"rjp.INTBASE(2)",
-		"",
-		"",
-		"",
-	};
-
-	if (g_Fodder->mVersionCurrent->isPCFormat() && pTrack == 16)
-		Music_PlayFile(g_ResourceMan->GetFilePath(g_Fodder->mVersionCurrent, "CANNON2.DAT"));
-	else {
-		Music_PlayFile(g_ResourceMan->GetWavPath(Tracks[pTrack] + ".wav"));
-	}
-
-
+    if (const auto title = LoadDosCdTitle(pTrack)) {
+        auto* io = SDL_IOFromConstMem(title->data(), title->size());
+        if (io && Music_PlayAudio(MIX_LoadAudio_IO(mMixer, io, true, true)))
+            return;
+    }
+    if (pTrack == 16 && g_Fodder->mVersionCurrent->isPCFormat()) {
+        const auto path = g_ResourceMan->GetFilePath(g_Fodder->mVersionCurrent, "CANNON2.DAT");
+        if (!path.empty()) {
+            if (!Music_PlayAudio(MIX_LoadAudio(mMixer, path.c_str(), false)))
+                g_Debugger->Error(SDL_GetError());
+            return;
+        }
+    }
+    Music_PlayAudio(nullptr);
 }

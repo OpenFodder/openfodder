@@ -119,7 +119,6 @@ public:
 	std::string PathGenerate(const std::string& pFile, eDataType pDataType) const;
 
 	std::string GetAboutFile() const;
-	std::string GetWavPath(const std::string& pFile) const;
 
 	std::string GetCampaignData(const std::string& pName);
 	std::string GetMapPath(const std::string& pName) const;

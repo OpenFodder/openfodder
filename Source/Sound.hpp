@@ -48,8 +48,12 @@ class cSound {
 	virtual bool		devicePrepare() = 0;
 
 protected:
+	tSharedBuffer		LoadDosCdTitle(int16 pTrack);
 	int16				mPlayingTrack;
 	int16				mPlayingSong;
+
+private:
+    tSharedBuffer mDosCdTitleAudio;
 
 	public:
 

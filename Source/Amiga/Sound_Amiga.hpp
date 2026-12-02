@@ -47,11 +47,15 @@ class cSound_Amiga : public cSound {
 	SDL_Mutex*							mLock;
 
 	std::vector<Audio::AudioStream*>	mCurrentSfx;
+	std::vector<int16>                  mDosCdTitle;
+	size_t                              mDosCdTitlePosition = 0;
+	int16                               mDosCdTitleVolume = 0x40;
 
 
 private:
 
 	bool				devicePrepare();
+	bool                PlayDosCdTitle(int16 pTrack);
 
 public:
 

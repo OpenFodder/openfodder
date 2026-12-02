@@ -25,3 +25,19 @@
 cSound::cSound() {
 	mPlayingTrack = -1;
 }
+
+tSharedBuffer RenderDosCdTitle(const cResources& pResources);
+
+tSharedBuffer cSound::LoadDosCdTitle(int16 pTrack) {
+    const auto* version = g_Fodder->mVersionCurrent;
+    if (pTrack != 16 || !version || !version->isPC() || !version->isRetail() || !version->isCannonFodder1())
+        return nullptr;
+
+    if (!mDosCdTitleAudio && g_Resource)
+        mDosCdTitleAudio = RenderDosCdTitle(*g_Resource);
+    if (mDosCdTitleAudio)
+        return mDosCdTitleAudio;
+
+    auto overrideAudio = g_ResourceMan->FileRead(version->getDataPath() + "FODTITLE.WAV");
+    return overrideAudio->empty() ? nullptr : overrideAudio;
+}
