@@ -2,13 +2,10 @@
 
 class cResource_PC_CD : public cResources {
 public:
-    cResource_PC_CD(const std::string& pDataFile);
+    cResource_PC_CD(const sGameVersion& pVersion, const std::string& pDataFile);
 
     tSharedBuffer fileGet(std::string pFilename) override;
-    tSharedBuffer FindPackFile(const std::string& pFilename) const;
-
-    std::vector<cResource_File>* filesGet() { return &mFiles; }
-    void ExtractFiles();
+    tSharedBuffer FindPackFile(const std::string& pFilename) const override;
 
 private:
     bool LoadDirectory();

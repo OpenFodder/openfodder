@@ -223,8 +223,8 @@ struct sSprite
 	int16 mPosXFrac;
 	int16 mPosY;		// Y
 	int16 mPosYFrac;
-	int16 mSheetIndex;	// Animation   mSprite_SheetPtr[mSheetIndex][mFrameIndex]
-	int16 mFrameIndex;	// FrameNumber mSprite_SheetPtr[mSheetIndex][mFrameIndex]
+	int16 mSheetIndex;	// Animation   active sprite table[animation][frame]
+	int16 mFrameIndex;	// FrameNumber active sprite table[animation][frame]
 	int16 field_C;		// unused
 	int16 field_E;		// unused
 	int16 mDirection;	// Next Direction

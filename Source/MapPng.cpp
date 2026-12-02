@@ -22,7 +22,6 @@
 
 #include "stdafx.hpp"
 #include "FileSystem.hpp"
-#include "Amiga/dernc.hpp"
 
 #if defined(_WIN32) || defined(WIN32)
 #include <windows.h>
@@ -98,50 +97,6 @@ static std::string MapPng_ResolveMapPath(const std::string& pPath) {
 	return pPath;
 }
 
-static tSharedBuffer MapPng_ReadFileRaw(const std::string& pPath) {
-	auto Buffer = std::make_shared<std::vector<uint8>>();
-	std::ifstream File(FileSystem::Resolve(pPath), std::ios::binary);
-	if (!File.is_open())
-		return Buffer;
-
-	File.seekg(0, std::ios::end);
-	const std::streamoff Size = File.tellg();
-	File.seekg(0, std::ios::beg);
-	if (Size <= 0)
-		return Buffer;
-
-	Buffer->resize((size_t)Size);
-	File.read((char*)Buffer->data(), Size);
-	if (!File.good() && !File.eof())
-		Buffer->clear();
-
-	return Buffer;
-}
-
-static tSharedBuffer MapPng_DeRnc(tSharedBuffer pBuffer) {
-	if (!pBuffer || pBuffer->size() < 8)
-		return pBuffer;
-
-	if (readBEDWord(pBuffer->data()) != 0x524E4301)
-		return pBuffer;
-
-	const uint32 Size = readBEDWord(pBuffer->data() + 4);
-	auto Unpacked = std::make_shared<std::vector<uint8>>();
-	Unpacked->resize(Size);
-
-	if (rnc_unpack(pBuffer->data(), Unpacked->data()) < 0)
-		Unpacked->clear();
-
-	return Unpacked;
-}
-
-static tSharedBuffer MapPng_ReadFileMaybeRnc(const std::string& pPath) {
-	if (!MapPng_FileExists(pPath))
-		return std::make_shared<std::vector<uint8>>();
-
-	return MapPng_DeRnc(MapPng_ReadFileRaw(pPath));
-}
-
 static std::string MapPng_ReadAsciiAt(tSharedBuffer pBuffer, size_t pOffset, size_t pLength) {
 	if (!pBuffer || pOffset >= pBuffer->size())
 		return "";
@@ -162,13 +117,18 @@ static uint16 MapPng_ReadMapTileId(tSharedBuffer pMap, size_t pOffset, bool pLit
 		(readBEWord(pMap->data() + pOffset) & 0x1FF);
 }
 
-static std::string MapPng_FindDataFile(const std::string& pMapPath, const std::string& pName) {
+static std::string MapPng_FindDataFile(const std::string& pMapPath, const std::string& pName, eGame pGame) {
 	const std::string MapDir = MapPng_DirName(pMapPath);
+	const std::string DataDir = MapPng_ToLower(pName).rfind("afx", 0) == 0 ? "Data/AmigaFormat_XMAS" :
+		pGame == eGame::CF2 ? "Data/Amiga2" : "Data/Amiga";
 	std::vector<std::string> Dirs;
-	Dirs.push_back(MapDir);
-	Dirs.push_back(MapPng_JoinPath(MapDir, "Data/Amiga"));
-	Dirs.push_back("Run/Data/Amiga");
-	Dirs.push_back("Data/Amiga");
+	if (pGame != eGame::CF2)
+		Dirs.push_back(MapDir);
+	Dirs.push_back(MapPng_JoinPath(MapDir, DataDir));
+	Dirs.push_back(MapPng_JoinPath("Run", DataDir));
+	Dirs.push_back(DataDir);
+	if (pGame == eGame::CF2)
+		Dirs.push_back(MapDir);
 
 	for (size_t dirIndex = 0; dirIndex < Dirs.size(); ++dirIndex) {
 		const std::string& Dir = Dirs[dirIndex];
@@ -500,18 +460,20 @@ static void MapPng_OverlayLabels(cSurface& pSurface, tSharedBuffer pMap, int pMa
 	SDL_UnlockSurface(Surface);
 }
 
-static bool MapPng_LoadPalette(const std::string& pMapPath, const std::string& pBaseName, tSharedBuffer pBaseBlk, std::vector<uint32>& pPalette, bool& pAmigaFormat) {
+static bool MapPng_LoadPalette(const std::string& pBasePath, tSharedBuffer pBaseBlk, std::vector<uint32>& pPalette, bool& pAmigaFormat) {
 	pPalette.assign(256, 0);
 	pAmigaFormat = false;
 
-	const std::string BaseStem = MapPng_WithExtension(pBaseName, "");
-	std::string PalPath = MapPng_FindDataFile(pMapPath, BaseStem + ".pal");
-	if (!PalPath.size())
-		PalPath = MapPng_FindDataFile(pMapPath, BaseStem + ".PAL");
+	std::filesystem::path PalPath;
+	if (!pBasePath.empty()) {
+		PalPath = FileSystem::Resolve(MapPng_WithExtension(pBasePath, ".pal"));
+		if (PalPath.empty())
+			PalPath = FileSystem::Resolve(MapPng_WithExtension(pBasePath, ".PAL"));
+	}
 
-	if (PalPath.size()) {
-		tSharedBuffer PalBytes = MapPng_ReadFileMaybeRnc(PalPath);
-		if (!PalBytes || PalBytes->size() < 2)
+	if (!PalPath.empty()) {
+		const auto PalBytes = cResources::ReadFile(PalPath.u8string());
+		if (PalBytes->size() < 2)
 			return false;
 
 		pAmigaFormat = true;
@@ -539,10 +501,16 @@ static bool MapPng_LoadPalette(const std::string& pMapPath, const std::string& p
 	return true;
 }
 
-static std::vector<uint8> MapPng_DecodeTile(tSharedBuffer pBlk, int pTileId, bool pAmigaFormat) {
+static std::vector<uint8> MapPng_DecodeTile(tSharedBuffer pBase, tSharedBuffer pSub, int pTileId, bool pAmigaFormat) {
 	std::vector<uint8> Pixels(16 * 16, 0);
-	if (!pBlk || pTileId < 0)
+	if (pTileId < 0)
 		return Pixels;
+	const bool subBank = pTileId >= 240;
+	const auto& pBlk = subBank ? pSub : pBase;
+	if (!pBlk)
+		return Pixels;
+	if (subBank)
+		pTileId -= 240;
 
 	if (pAmigaFormat) {
 		const size_t Offset = (size_t)pTileId << 7;
@@ -563,7 +531,7 @@ static std::vector<uint8> MapPng_DecodeTile(tSharedBuffer pBlk, int pTileId, boo
 	else {
 		const int Col = pTileId % 20;
 		const int RowGroup = pTileId / 20;
-		const size_t Base = ((size_t)RowGroup * 0x12C0) + ((size_t)Col * 0x10);
+		const size_t Base = ((size_t)RowGroup * 16 * 320) + ((size_t)Col * 16);
 		if (Base >= pBlk->size())
 			return Pixels;
 
@@ -578,8 +546,21 @@ static std::vector<uint8> MapPng_DecodeTile(tSharedBuffer pBlk, int pTileId, boo
 }
 
 bool cFodder::Map_RenderPng(const std::string& pMapPath, const std::string& pOutputPath, bool pAddCoords, bool pAddTileIds, size_t pScale) {
-	std::string MapPath = MapPng_ResolveMapPath(pMapPath);
-	tSharedBuffer MapFile = MapPng_ReadFileMaybeRnc(MapPath);
+	const sGameVersion* atlasVersion = nullptr;
+	if (!mParams->mAtlasPack.empty()) {
+		g_ResourceMan->refresh();
+		atlasVersion = mVersions->GetForAtlasPack(mParams->mAtlasPack);
+		if (!atlasVersion) {
+			g_Debugger->Error("Map PNG atlas pack unavailable: " + mParams->mAtlasPack);
+			return false;
+		}
+	}
+	const auto atlas = atlasVersion ? atlasVersion->GetResources() : nullptr;
+	const bool archivedAtlas = atlasVersion && atlasVersion->isPC();
+	const std::string MapPath = MapPng_ResolveMapPath(pMapPath);
+	auto MapFile = cResources::ReadFile(MapPath);
+	if (MapFile->empty() && atlas && archivedAtlas && MapPng_BaseName(pMapPath) == pMapPath)
+		MapFile = atlas->FindPackFile(pMapPath);
 	const int OutputScale = (int)std::max<size_t>(1, std::min<size_t>(4, pScale));
 
 	if (!MapFile || MapFile->size() < 0x60) {
@@ -598,29 +579,22 @@ bool cFodder::Map_RenderPng(const std::string& pMapPath, const std::string& pOut
 
 	const std::string BaseName = MapPng_ReadAsciiAt(MapFile, 0x00, 11);
 	const std::string SubName = MapPng_ReadAsciiAt(MapFile, 0x10, 11);
-	const std::string BasePath = MapPng_FindDataFile(MapPath, BaseName);
-	const std::string SubPath = MapPng_FindDataFile(MapPath, SubName);
-
-	if (!BasePath.size() || !SubPath.size()) {
-		g_Debugger->Error("Map PNG render failed: could not find map tilesets: " + BaseName + " / " + SubName);
+	const auto Game = mParams->mDefaultGame;
+	const auto readTileset = [&](const std::string& name) {
+		return atlas ? atlas->FindPackFile(name) : cResources::ReadFile(MapPng_FindDataFile(MapPath, name, Game));
+	};
+	const auto BaseBlk = readTileset(BaseName);
+	const auto SubBlk = readTileset(SubName);
+	if (!BaseBlk || BaseBlk->empty() || !SubBlk || SubBlk->empty()) {
+		g_Debugger->Error("Map PNG render failed: could not read map tilesets: " + BaseName + " / " + SubName);
 		return false;
 	}
 
-	tSharedBuffer BaseBlk = MapPng_ReadFileMaybeRnc(BasePath);
-	tSharedBuffer SubBlk = MapPng_ReadFileMaybeRnc(SubPath);
-	if (!BaseBlk || !BaseBlk->size() || !SubBlk || !SubBlk->size()) {
-		g_Debugger->Error("Map PNG render failed: could not read map tilesets: " + BasePath + " / " + SubPath);
-		return false;
-	}
-
-	auto TileBlk = std::make_shared<std::vector<uint8>>();
-	TileBlk->reserve(BaseBlk->size() + SubBlk->size());
-	TileBlk->insert(TileBlk->end(), BaseBlk->begin(), BaseBlk->end());
-	TileBlk->insert(TileBlk->end(), SubBlk->begin(), SubBlk->end());
-
+	const std::string BasePath = archivedAtlas ? std::string() :
+		atlasVersion ? atlasVersion->getDataFilePath(BaseName) : MapPng_FindDataFile(MapPath, BaseName, Game);
 	bool AmigaFormat = false;
 	std::vector<uint32> Palette;
-	if (!MapPng_LoadPalette(MapPath, BaseName, BaseBlk, Palette, AmigaFormat)) {
+	if (!MapPng_LoadPalette(BasePath, BaseBlk, Palette, AmigaFormat)) {
 		g_Debugger->Error("Map PNG render failed: could not load palette for " + BaseName);
 		return false;
 	}
@@ -650,7 +624,7 @@ bool cFodder::Map_RenderPng(const std::string& pMapPath, const std::string& pOut
 
 			const uint16 TileId = MapPng_ReadMapTileId(MapFile, Offset, false);
 			if (!TileCache.count((int)TileId))
-				TileCache[(int)TileId] = MapPng_DecodeTile(TileBlk, (int)TileId, AmigaFormat);
+				TileCache[(int)TileId] = MapPng_DecodeTile(BaseBlk, SubBlk, (int)TileId, AmigaFormat);
 			const std::vector<uint8>& TilePixels = TileCache[(int)TileId];
 
 			for (int ty = 0; ty < 16; ++ty) {

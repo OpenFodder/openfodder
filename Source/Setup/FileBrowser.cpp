@@ -382,15 +382,10 @@ void cFileBrowser::Tick() {
 }
 
 void cFileBrowser::Draw() {
-    g_Fodder->mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
     g_Fodder->GUI_Element_Reset();
 
-    auto* pixels = g_Fodder->mSurface->GetSurfaceBuffer();
-    const size_t size = g_Fodder->mSurface->GetSurfaceBufferSize();
-    const size_t stride = g_Fodder->mSurface->GetWidth();
-    const std::vector<uint8> background(pixels, pixels + size);
-    constexpr uint8 transparent = 0xFF;
-    std::fill(pixels, pixels + size, transparent);
+    cSurface::OutlinedOverlay overlay(*g_Fodder->mSurface);
+
     const int extraHeight = PLATFORM_BASED(0, 25);
 
     const auto hint = [&](const std::string& text, int x, int y) {
@@ -467,20 +462,6 @@ void cFileBrowser::Draw() {
     button("BACK", 14, 145, footerY, GUIACT_FB_CANCEL);
     if (!mShowingDrives)
         button("USE THIS FOLDER", 165, 306, footerY, GUIACT_FB_USE_HERE);
-
-    const std::vector<uint8> foreground(pixels, pixels + size);
-    std::copy(background.begin(), background.end(), pixels);
-    for (size_t y = 1; y + 1 < g_Fodder->mSurface->GetHeight(); ++y) {
-        for (size_t x = 1; x + 1 < stride; ++x) {
-            const size_t index = y * stride + x;
-            if (foreground[index] == transparent) continue;
-            for (int dy = -1; dy <= 1; ++dy)
-                for (int dx = -1; dx <= 1; ++dx)
-                    pixels[(y + dy) * stride + x + dx] = 0;
-        }
-    }
-    for (size_t index = 0; index < size; ++index)
-        if (foreground[index] != transparent) pixels[index] = foreground[index];
 }
 
 } // namespace Setup

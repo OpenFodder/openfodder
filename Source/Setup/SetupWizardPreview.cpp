@@ -18,7 +18,7 @@ static bool VerifyOptionsDataFlow(const std::string& image, const std::string& o
     game.mParams->mMouseAlternative = true;
     game.mParams->mCheatsEnabled = false;
     game.mStartParams->SaveIni();
-    game.mGraphics->MapTiles_Draw();
+    game.mGraphics->DrawVisibleMap();
     game.Sprites_Draw();
     cOptionsMenu preview;
     preview.Open(); preview.Draw();
@@ -219,7 +219,7 @@ static bool VerifyRandomMenu(const std::string& output) {
     menu.Open(initial, cRandomMapOptionsMenu::eContext::Campaign);
     const int extra = game.mVersionCurrent->isAmiga() ? 25 : 0;
     const auto capture = [&](const char* name) {
-        game.mGraphics->MapTiles_Draw(); game.Sprites_Draw(); menu.Draw();
+        game.mGraphics->DrawVisibleMap(); game.Sprites_Draw(); menu.Draw();
         game.mSurface->palette_SetFromNew(); game.mSurface->surfaceSetToPalette(); game.mSurface->draw();
         return game.mSurface->SavePng((std::filesystem::path(output) / (std::string(name) + ".png")).u8string());
     };
@@ -262,10 +262,29 @@ static bool VerifyRandomMenu(const std::string& output) {
     specialized.mMapTerrain = eNetworkMapTerrain_Desert;
     specialized.mProfileName.clear();
     menu.Open(specialized, cRandomMapOptionsMenu::eContext::Campaign);
-    if (menu.GetOptions().mMapTerrain != eNetworkMapTerrain_Jungle) return false;
+    const bool desertAvailable = game.mVersions->GetForTileset(eTileTypes_Desert, eTileSub_0, false) != nullptr;
+    if (menu.GetOptions().mMapTerrain != (desertAvailable ? eNetworkMapTerrain_Desert : eNetworkMapTerrain_Jungle))
+        return false;
+    menu.Open(initial, cRandomMapOptionsMenu::eContext::Campaign);
     capture("random-supported-terrain"); click(215, 79 + extra / 2);
     if (menu.GetOptions().mMapTerrain != eNetworkMapTerrain_Ice) return false;
-    capture("random-supported-ice"); click(215, 79 + extra / 2);
+    capture("random-supported-ice");
+    const std::tuple<eTileTypes, const char*, const char*> additionalTerrains[] = {
+        { eTileTypes_Desert, "desert_patrol", "cf2_desert" },
+        { eTileTypes_Moors, "moors_wetlands", "cf2_moors" },
+        { eTileTypes_Int, "interior_compound", "cf2_interior" },
+    };
+    for (const auto& [tileset, profile, cf2Profile] : additionalTerrains) {
+        const auto* version = game.mVersionDefault;
+        if (!version || version->isDemo() || !version->hasTileset(tileset))
+            version = game.mVersions->GetForTileset(tileset, eTileSub_0, false);
+        if (!version)
+            continue;
+        click(215, 79 + extra / 2);
+        if (menu.GetOptions().mProfileName != (version->isCannonFodder2() ? cf2Profile : profile))
+            return false;
+    }
+    click(215, 79 + extra / 2);
     if (menu.GetOptions().mMapTerrain != eNetworkMapTerrain_Jungle) return false;
 
     // Exercise the real main-menu button, Back, reopen, and Start transition.

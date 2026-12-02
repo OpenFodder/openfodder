@@ -85,6 +85,8 @@ protected:
 	int networkPickupDensity() const;
 	int networkCoverDensity() const;
 	bool randomMapOptionsEnabled() const;
+	int mapTilesetGame(eTileTypes pTerrain, eTileSub pSub) const;
+	std::string mapTilesetPack() const;
 	uint32_t randomMapSeed() const;
 	int randomMapSize() const;
 	bool randomMapSizeExplicit() const;

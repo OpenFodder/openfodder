@@ -20,6 +20,10 @@
 *
 */
 
+class cGraphics;
+struct SpriteDraw;
+struct SpriteSource;
+
 struct sSpriteSheet {
 	uint16 mLoadOffset;
 	uint16 mLoadSegment;
@@ -31,7 +35,8 @@ struct sSpriteSheet {
 	int8 mModX;
 	int8 mModY;
 
-	uint8* GetGraphicsPtr() const;
+	SpriteSource GetDrawSource(cGraphics& pGraphics) const;
+	SpriteDraw MakeDraw(cGraphics& pGraphics, int pX, int pY) const;
 };
 
 struct sSpriteSheet_pstuff {
@@ -39,6 +44,4 @@ struct sSpriteSheet_pstuff {
 	int16	mY;
 	int16	mColumns;
 	int16	mRows;
-
-	uint8* GetGraphicsPtr(uint16 pOffset) const;
 };

@@ -25,38 +25,19 @@ inline std::string FitText(const std::string& text, int width) {
 // Compose outlined menu text over a freshly drawn scene. Keep the mask local
 // so nested menus never inherit another page's lettering or hit targets.
 class Frame {
-    cFodder& mGame;
-    std::vector<uint8> mBackground;
-public:
-    explicit Frame(cFodder& game) : mGame(game) {
-        if (game.mMapLoaded && game.mMap && !game.mMap->empty()) {
-            if (!game.mStartParams->mDisableVideo) game.mGraphics->MapTiles_Draw();
-            game.Sprites_Draw();
-        } else game.mSurface->clearBuffer();
-        game.mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
+    static cSurface& Prepare(cFodder& game) {
+        if (game.mMapLoaded && game.mMap && !game.mMap->empty())
+            game.DrawWorld();
+        else
+            game.mSurface->clearBuffer();
         game.GUI_Element_Reset();
-        auto* pixels = game.mSurface->GetSurfaceBuffer();
-        const auto size = game.mSurface->GetSurfaceBufferSize();
-        mBackground.assign(pixels, pixels + size);
-        std::fill(pixels, pixels + size, uint8(0xFF));
+        return *game.mSurface;
     }
-    ~Frame() {
-        auto* pixels = mGame.mSurface->GetSurfaceBuffer();
-        const size_t stride = mGame.mSurface->GetWidth();
-        const std::vector<uint8> foreground(pixels, pixels + mBackground.size());
-        std::copy(mBackground.begin(), mBackground.end(), pixels);
-        for (size_t y = 1; y + 1 < mGame.mSurface->GetHeight(); ++y)
-            for (size_t x = 1; x + 1 < stride; ++x) {
-                if (foreground[y * stride + x] == 0xFF) continue;
-                for (int dy = -1; dy <= 1; ++dy)
-                    for (int dx = -1; dx <= 1; ++dx)
-                        pixels[(y + dy) * stride + x + dx] = 0;
-            }
-        for (size_t i = 0; i < foreground.size(); ++i)
-            if (foreground[i] != 0xFF) pixels[i] = foreground[i];
-    }
-    Frame(const Frame&) = delete;
-    Frame& operator=(const Frame&) = delete;
+
+    cSurface::OutlinedOverlay mOverlay;
+
+public:
+    explicit Frame(cFodder& game) : mOverlay(Prepare(game)) {}
 };
 
 inline void Animate(cFodder& game) {

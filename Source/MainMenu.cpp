@@ -85,17 +85,10 @@ void cFodder::MainMenu_OnAction(int16 pAction, int16 pArg) {
 
 void cFodder::MainMenu_Draw() {
     const int16 ExtraHeight = PLATFORM_BASED(0, 25);
-    mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
     GUI_Element_Reset();
 
-    // Draw the menu into a transparent mask, then outline the lettering over
-    // the live scene. No backing panel: the map fills the entire screen.
-    auto* Pixels = mSurface->GetSurfaceBuffer();
-    const size_t Size = mSurface->GetSurfaceBufferSize();
-    const size_t Stride = mSurface->GetWidth();
-    const std::vector<uint8> Background(Pixels, Pixels + Size);
-    constexpr uint8 Transparent = 0xFF; // not a display palette entry
-    std::fill(Pixels, Pixels + Size, Transparent);
+    cSurface::OutlinedOverlay overlay(*mSurface);
+
     const bool Picker = mMainMenuPage == eMainMenuPage::Campaigns;
 
     mString_GapCharID = 0;
@@ -168,21 +161,6 @@ void cFodder::MainMenu_Draw() {
         MainMenu_Button("ABOUT", 82, 97 + ExtraHeight / 2, 156, AboutScreen);
         MainMenu_Button("BACK", 126, 168 + ExtraHeight, 68, Back);
     }
-
-    const std::vector<uint8> Foreground(Pixels, Pixels + Size);
-    std::copy(Background.begin(), Background.end(), Pixels);
-    for (size_t Y = 1; Y + 1 < mSurface->GetHeight(); ++Y) {
-        for (size_t X = 1; X + 1 < Stride; ++X) {
-            const size_t Index = Y * Stride + X;
-            if (Foreground[Index] == Transparent) continue;
-            for (int DY = -1; DY <= 1; ++DY)
-                for (int DX = -1; DX <= 1; ++DX)
-                    Pixels[(Y + DY) * Stride + X + DX] = 0;
-        }
-    }
-    for (size_t Index = 0; Index < Size; ++Index)
-        if (Foreground[Index] != Transparent)
-            Pixels[Index] = Foreground[Index];
 }
 
 // Campaign Selection screen tile data
@@ -436,13 +414,8 @@ std::string cFodder::MainMenu_Run() {
     mMapTile_Ptr += kMenuMapStartOffset;
 
     mInterruptCallback = [this]() {
-        if (!mStartParams->mDisableVideo) {
-            mGraphics->MapTiles_Draw();
-        }
-        Sprites_Draw();
+        DrawWorld();
         MainMenu_Draw();
-        mGraphics->SetActiveSpriteSheet(eGFX_IN_GAME);
-
         Mouse_DrawCursor();
     };
 

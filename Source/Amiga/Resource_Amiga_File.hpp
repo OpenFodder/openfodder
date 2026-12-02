@@ -26,7 +26,7 @@ class cResource_Amiga_File : public cResources {
 
 	public:
 	
-									cResource_Amiga_File( );
+	using cResources::cResources;
 	virtual							~cResource_Amiga_File();
 
 	virtual tSharedBuffer 		fileGet( std::string pFilename );

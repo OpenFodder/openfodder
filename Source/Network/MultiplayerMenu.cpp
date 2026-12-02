@@ -533,7 +533,6 @@ void cMultiplayerMenu::DrawJoinMenu() {
 void cMultiplayerMenu::DrawFindLanMenu() {
     mDrawStrings.clear();
 
-    g_Fodder->mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
     g_Fodder->GUI_Element_Reset();
 
     g_Fodder->mString_GapCharID = 0;
@@ -597,7 +596,6 @@ void cMultiplayerMenu::DrawFindLanMenu() {
 void cMultiplayerMenu::DrawFindInternetMenu() {
     mDrawStrings.clear();
 
-    g_Fodder->mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
     g_Fodder->GUI_Element_Reset();
 
     g_Fodder->mString_GapCharID = 0;
@@ -643,7 +641,6 @@ void cMultiplayerMenu::DrawConnectionMenu(const char* pTitle, const char* pRemot
     mDrawStrings.clear();
     SyncPortValues();
 
-    g_Fodder->mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
     g_Fodder->GUI_Element_Reset();
 
     g_Fodder->mString_GapCharID = 0;
@@ -1272,7 +1269,6 @@ void cMultiplayerMenu::HandleAuthTextInput() {
 void cMultiplayerMenu::DrawAuthPromptMenu() {
     mDrawStrings.clear();
 
-    g_Fodder->mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
     g_Fodder->GUI_Element_Reset();
 
     g_Fodder->mString_GapCharID = 0;
@@ -1303,7 +1299,6 @@ void cMultiplayerMenu::DrawAuthPromptMenu() {
 void cMultiplayerMenu::DrawAuthPairingMenu() {
     mDrawStrings.clear();
 
-    g_Fodder->mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
     g_Fodder->GUI_Element_Reset();
 
     g_Fodder->mString_GapCharID = 0;
@@ -1381,7 +1376,6 @@ bool cFodderMultiplayer::Multiplayer_Menu_Run() {
 
     mInterruptCallback = [this]() {
         mMultiplayerMenu->Draw();
-        mGraphics->SetActiveSpriteSheet(eGFX_IN_GAME);
         Mouse_DrawCursor();
     };
 

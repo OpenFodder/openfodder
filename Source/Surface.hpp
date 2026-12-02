@@ -43,6 +43,9 @@ public:
 
 
 class cSurface {
+    static constexpr uint8 TransparentOverlayPixel = 0xFF;
+    void SetBackdropMask(const uint8* pForeground, size_t pSize);
+
 protected:
     bool            mIsLoadedImage;
 	cPalette		mPalette[ g_MaxColors ];
@@ -68,6 +71,22 @@ protected:
 	
 
 public:
+    class OutlinedOverlay {
+        cSurface& mSurface;
+        std::vector<uint8> mBackground;
+
+    public:
+        enum class Backdrop { Normal, Dimmed };
+
+        explicit OutlinedOverlay(cSurface& pSurface, Backdrop pBackdrop = Backdrop::Normal);
+        ~OutlinedOverlay();
+        OutlinedOverlay(const OutlinedOverlay&) = delete;
+        OutlinedOverlay& operator=(const OutlinedOverlay&) = delete;
+
+    private:
+        const Backdrop mBackdrop;
+    };
+
 	void			surfaceSetToPalette();
 	void			surfaceSetToPaletteNew();
 					cSurface( size_t pWidth, size_t pHeight );

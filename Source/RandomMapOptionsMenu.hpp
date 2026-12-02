@@ -122,6 +122,7 @@ private:
     eEditField mEditField = eEditField::None;
     eTab mTab = eTab::Main;
     eMapType mMapType = eMapType::Random;
+    size_t mCampaignTerrainIndex = 0;
     bool mDone = false;
     bool mAccepted = false;
     std::string mSeedText = std::to_string(NETWORK_MAP_SEED_DEFAULT);

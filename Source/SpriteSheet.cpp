@@ -22,12 +22,12 @@
 
 #include "stdafx.hpp"
 
-uint8* sSpriteSheet::GetGraphicsPtr() const {
-
-	return g_Fodder->mGraphics->GetSpriteData(mLoadSegment) + mLoadOffset;
+SpriteSource sSpriteSheet::GetDrawSource(cGraphics& pGraphics) const {
+	auto source = pGraphics.GetSpriteSource(mLoadSegment, mPalleteIndex & 0xFF);
+	source.mData += mLoadOffset;
+	return source;
 }
 
-uint8* sSpriteSheet_pstuff::GetGraphicsPtr(uint16 pOffset) const {
-
-	return g_Fodder->mGraphics->GetSpriteData( eGFX_PSTUFF ) + pOffset;
+SpriteDraw sSpriteSheet::MakeDraw(cGraphics& pGraphics, int pX, int pY) const {
+	return { GetDrawSource(pGraphics), pX, pY, mColCount, mRowCount };
 }

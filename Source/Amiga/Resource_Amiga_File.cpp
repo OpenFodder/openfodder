@@ -24,10 +24,6 @@
 #include "Amiga/dernc.hpp"
 #include "Amiga/Resource_Amiga_File.hpp"
 
-cResource_Amiga_File::cResource_Amiga_File(  ) : cResources() {
-
-}
-
 cResource_Amiga_File::~cResource_Amiga_File() {
 
 }

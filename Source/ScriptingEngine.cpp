@@ -458,6 +458,8 @@ void cScriptingEngine::init() {
 	dukglue_register_method(mContext, &cScriptingEngine::networkPickupDensity, "networkPickupDensity");
 	dukglue_register_method(mContext, &cScriptingEngine::networkCoverDensity, "networkCoverDensity");
 	dukglue_register_method(mContext, &cScriptingEngine::randomMapOptionsEnabled, "randomMapOptionsEnabled");
+	dukglue_register_method(mContext, &cScriptingEngine::mapTilesetGame, "mapTilesetGame");
+	dukglue_register_method(mContext, &cScriptingEngine::mapTilesetPack, "mapTilesetPack");
 	dukglue_register_method(mContext, &cScriptingEngine::randomMapSeed, "randomMapSeed");
 	dukglue_register_method(mContext, &cScriptingEngine::randomMapSize, "randomMapSize");
 	dukglue_register_method(mContext, &cScriptingEngine::randomMapSizeExplicit, "randomMapSizeExplicit");
@@ -614,6 +616,23 @@ bool cScriptingEngine::randomMapOptionsEnabled() const {
 	return g_Fodder && g_Fodder->mStartParams && g_Fodder->mStartParams->mRandomMapOptionsEnabled;
 }
 
+int cScriptingEngine::mapTilesetGame(eTileTypes pTerrain, eTileSub pSub) const {
+    const auto* Version = g_Fodder->mVersionCurrent;
+    if (g_Fodder->mStartParams && !g_Fodder->mStartParams->mAtlasPack.empty() &&
+        (!Version || !Version->hasTileset(pTerrain, pSub)))
+        return 0;
+    if (!Version || Version->isDemo() || !Version->hasTileset(pTerrain, pSub))
+        Version = g_Fodder->mVersionDefault;
+    if (!Version || Version->isDemo() || !Version->hasTileset(pTerrain, pSub))
+        Version = g_Fodder->mVersions->GetForTileset(pTerrain, pSub, false);
+    return Version ? (Version->isCannonFodder2() ? 2 : 1) : 0;
+}
+
+std::string cScriptingEngine::mapTilesetPack() const {
+    const auto* version = g_Fodder->mVersionCurrent;
+    return version ? version->mDataPath : std::string();
+}
+
 uint32_t cScriptingEngine::randomMapSeed() const {
 	if (!randomMapOptionsEnabled())
 		return 0;
@@ -683,7 +702,6 @@ std::string cScriptingEngine::randomMapProfileName() const {
 
 void cScriptingEngine::guiPrintString(const std::string& pText, const size_t pX, const size_t pY, const bool pLarge, const bool pUnderline) {
 	g_Fodder->mWindow->SetScreenSize(g_Fodder->mVersionCurrent->GetScreenSize());
-	g_Fodder->mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
 	if (!pLarge) {
 		if (!pX)
 			g_Fodder->String_Print_Small(pText, pY);
@@ -699,7 +717,6 @@ void cScriptingEngine::guiPrintString(const std::string& pText, const size_t pX,
 
 	g_Fodder->mSurface->Save();
 	g_Fodder->Video_Sleep();
-	g_Fodder->mGraphics->SetActiveSpriteSheet(eGFX_IN_GAME);
 }
 
 

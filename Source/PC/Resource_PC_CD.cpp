@@ -214,8 +214,8 @@ private:
 
 } // namespace
 
-cResource_PC_CD::cResource_PC_CD(const std::string& pDataFile)
-    : mData(g_ResourceMan->FileRead(g_Fodder->mVersionCurrent->getDataFilePath(pDataFile))) {
+cResource_PC_CD::cResource_PC_CD(const sGameVersion& pVersion, const std::string& pDataFile)
+    : cResources(pVersion), mData(g_ResourceMan->FileRead(pVersion.getDataFilePath(pDataFile))) {
     if (!LoadDirectory()) {
         mFiles.clear();
         g_Debugger->Error("Could not read DAT archive " + pDataFile);
@@ -253,7 +253,7 @@ bool cResource_PC_CD::LoadDirectory() {
 }
 
 tSharedBuffer cResource_PC_CD::fileGet(std::string pFilename) {
-    auto local = cResources::fileGet(pFilename);
+    auto local = ReadLooseFile(pFilename);
     if (!local->empty())
         return local;
 
@@ -287,9 +287,4 @@ tSharedBuffer cResource_PC_CD::FindPackFile(const std::string& pFilename) const 
         return DatDecoder(compressed, data + Cf2JungleLegacySpan).Decode(size);
 
     return nullptr;
-}
-
-void cResource_PC_CD::ExtractFiles() {
-    for (const auto& file : mFiles)
-        fileGet(file.mName);
 }

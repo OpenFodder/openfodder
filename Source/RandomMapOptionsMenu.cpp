@@ -21,7 +21,38 @@
  */
 
 #include "stdafx.hpp"
-#include "Network/NetworkMenuText.hpp"
+#include "MenuPresentation.hpp"
+
+namespace {
+    struct sCampaignTerrainChoice {
+        eTileTypes mTileset;
+        eNetworkMapTerrain mTerrain;
+        const char* mLabel;
+        const char* mProfile;
+        const char* mCF2Profile;
+    };
+
+    constexpr sCampaignTerrainChoice CampaignTerrains[] = {
+        { eTileTypes_Jungle, eNetworkMapTerrain_Jungle, "JUNGLE", nullptr, "cf2_jungle" },
+        { eTileTypes_Ice, eNetworkMapTerrain_Ice, "ICE", nullptr, "cf2_ice" },
+        { eTileTypes_Desert, eNetworkMapTerrain_Desert, "DESERT", "desert_patrol", "cf2_desert" },
+        { eTileTypes_Moors, eNetworkMapTerrain_Moors, "MOORS", "moors_wetlands", "cf2_moors" },
+        { eTileTypes_Int, eNetworkMapTerrain_Jungle, "INTERIOR", "interior_compound", "cf2_interior" },
+    };
+
+    bool CampaignTerrainAvailable(const sCampaignTerrainChoice& pChoice)
+    {
+        return !pChoice.mProfile || g_Fodder->mVersions->GetForTileset(pChoice.mTileset, eTileSub_0, false);
+    }
+
+    const char* CampaignTerrainProfile(const sCampaignTerrainChoice& pChoice)
+    {
+        const auto* Version = g_Fodder->mVersionDefault;
+        if (!Version || Version->isDemo() || !Version->hasTileset(pChoice.mTileset))
+            Version = g_Fodder->mVersions->GetForTileset(pChoice.mTileset, eTileSub_0, false);
+        return Version && Version->isCannonFodder2() ? pChoice.mCF2Profile : pChoice.mProfile;
+    }
+}
 
 void cRandomMapOptionsMenu::Open(const sRandomMapOptions& pOptions, eContext pContext)
 {
@@ -139,20 +170,7 @@ void cRandomMapOptionsMenu::OnRowClick(int16 pAction, int16 pArg)
 
 void cRandomMapOptionsMenu::Draw()
 {
-    // This view is also embedded in multiplayer setup, whose other pages
-    // clear the surface. Repaint the scenery instead of inheriting that page.
-    if (g_Fodder->mMapLoaded && g_Fodder->mMap && !g_Fodder->mMap->empty()) {
-        if (!g_Fodder->mStartParams->mDisableVideo) g_Fodder->mGraphics->MapTiles_Draw();
-        g_Fodder->Sprites_Draw();
-    } else g_Fodder->mSurface->clearBuffer();
-    g_Fodder->mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
-    g_Fodder->GUI_Element_Reset();
-    auto* pixels = g_Fodder->mSurface->GetSurfaceBuffer();
-    const size_t size = g_Fodder->mSurface->GetSurfaceBufferSize();
-    const size_t stride = g_Fodder->mSurface->GetWidth();
-    const std::vector<uint8> background(pixels, pixels + size);
-    constexpr uint8 transparent = 0xFF;
-    std::fill(pixels, pixels + size, transparent);
+    MenuPresentation::Frame frame(*g_Fodder);
 
     const int extra = PLATFORM_BASED(0, 25);
     g_Fodder->mString_GapCharID = 0;
@@ -190,18 +208,6 @@ void cRandomMapOptionsMenu::Draw()
         else g_Fodder->String_Print_Small_CentreInBox("ENTER A SEED", 165, 306, footer + 5);
         DrawTab("BACK", ACT_BACK, false, 14, 145, footer);
     } else DrawTab("DONE", ACT_BACK, false, 90, 230, footer);
-
-    const std::vector<uint8> foreground(pixels, pixels + size);
-    std::copy(background.begin(), background.end(), pixels);
-    for (size_t row = 1; row + 1 < g_Fodder->mSurface->GetHeight(); ++row)
-        for (size_t col = 1; col + 1 < stride; ++col) {
-            if (foreground[row * stride + col] == transparent) continue;
-            for (int dy = -1; dy <= 1; ++dy)
-                for (int dx = -1; dx <= 1; ++dx)
-                    pixels[(row + dy) * stride + col + dx] = 0;
-        }
-    for (size_t index = 0; index < size; ++index)
-        if (foreground[index] != transparent) pixels[index] = foreground[index];
 }
 
 void cRandomMapOptionsMenu::DrawTabs(int16 pY)
@@ -354,6 +360,22 @@ void cRandomMapOptionsMenu::InferMapType()
     mMapType = eMapType::Random;
 
     const std::string& ProfileName = mOptions.mProfileName;
+    if (mContext == eContext::Campaign) {
+        mCampaignTerrainIndex = 0;
+        for (size_t Index = 0; Index < std::size(CampaignTerrains); ++Index) {
+            const auto& Choice = CampaignTerrains[Index];
+            const bool ExplicitProfile = (Choice.mProfile && ProfileName == Choice.mProfile) ||
+                (Choice.mCF2Profile && ProfileName == Choice.mCF2Profile);
+            const bool MatchesTerrain = Choice.mTileset != eTileTypes_Int &&
+                mOptions.mMapTerrain == Choice.mTerrain;
+            if ((ExplicitProfile || MatchesTerrain) && CampaignTerrainAvailable(Choice)) {
+                mCampaignTerrainIndex = Index;
+                if (ExplicitProfile)
+                    break;
+            }
+        }
+    }
+
     if (ProfileName == "grammar_jungle_maze" || ProfileName == "grammar_ice_maze") {
         mMapType = eMapType::Maze;
     }
@@ -391,7 +413,9 @@ void cRandomMapOptionsMenu::InferMapType()
 
     // Terrain and type are the complete UI model. A missing/invalid terrain
     // opens at the default rather than exposing the old cross-terrain preset.
-    if (mOptions.mMapTerrain != eNetworkMapTerrain_Jungle && mOptions.mMapTerrain != eNetworkMapTerrain_Ice)
+    if (mContext == eContext::Campaign)
+        mOptions.mMapTerrain = CampaignTerrains[mCampaignTerrainIndex].mTerrain;
+    else if (mOptions.mMapTerrain != eNetworkMapTerrain_Jungle && mOptions.mMapTerrain != eNetworkMapTerrain_Ice)
         mOptions.mMapTerrain = eNetworkMapTerrain_Jungle;
     if (!MapTypeSupported(mMapType, mOptions.mMapTerrain))
         mMapType = eMapType::Random;
@@ -401,6 +425,8 @@ void cRandomMapOptionsMenu::InferMapType()
 
 const char* cRandomMapOptionsMenu::GetTerrainName() const
 {
+    if (mContext == eContext::Campaign)
+        return CampaignTerrains[mCampaignTerrainIndex].mLabel;
     return Network_MapTerrainName(mOptions.mMapTerrain);
 }
 
@@ -419,6 +445,8 @@ bool cRandomMapOptionsMenu::MapTypeSupported(eMapType pType, eNetworkMapTerrain 
 {
     if (pType == eMapType::Random)
         return true;
+    if (mContext == eContext::Campaign && CampaignTerrainProfile(CampaignTerrains[mCampaignTerrainIndex]))
+        return false;
     if (mContext == eContext::Multiplayer)
         return pTerrain == eNetworkMapTerrain_Jungle && pType == eMapType::Beach;
     if (pTerrain == eNetworkMapTerrain_Jungle)
@@ -430,6 +458,17 @@ bool cRandomMapOptionsMenu::MapTypeSupported(eMapType pType, eNetworkMapTerrain 
 
 void cRandomMapOptionsMenu::CycleTerrain()
 {
+    if (mContext == eContext::Campaign) {
+        do {
+            mCampaignTerrainIndex = (mCampaignTerrainIndex + 1) % std::size(CampaignTerrains);
+        } while (!CampaignTerrainAvailable(CampaignTerrains[mCampaignTerrainIndex]));
+        mOptions.mMapTerrain = CampaignTerrains[mCampaignTerrainIndex].mTerrain;
+        if (!MapTypeSupported(mMapType, mOptions.mMapTerrain))
+            mMapType = eMapType::Random;
+        ApplyTerrainAndType(true);
+        return;
+    }
+
     const eNetworkMapTerrain Terrains[] = {
         eNetworkMapTerrain_Jungle,
         eNetworkMapTerrain_Ice,
@@ -485,6 +524,14 @@ void cRandomMapOptionsMenu::ApplyTerrainAndType(bool pApplyDefaults)
         mOptions.mCoverDensity = eNetworkCoverDensity_Normal;
         mOptions.mVehicleSet = eNetworkVehicleSet_None;
         mOptions.mPickupDensity = eNetworkPickupDensity_Normal;
+    }
+
+    if (mContext == eContext::Campaign) {
+        const char* Profile = CampaignTerrainProfile(CampaignTerrains[mCampaignTerrainIndex]);
+        if (Profile) {
+            mOptions.mProfileName = Profile;
+            return;
+        }
     }
 
     if (mOptions.mMapTerrain == eNetworkMapTerrain_Jungle) {

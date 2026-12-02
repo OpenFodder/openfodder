@@ -20,6 +20,10 @@
  *
  */
 
+#include <atomic>
+
+enum class FrameView { Viewport, FullSurface };
+
 class cWindow {
 	
 	protected:
@@ -27,6 +31,9 @@ class cWindow {
 		SDL_Renderer*		mRenderer;
 
         std::vector<cEvent> mEvents;
+        float mMouseRemainderX = 0.0f;
+        float mMouseRemainderY = 0.0f;
+        std::atomic<bool> mResetMouseRemainder{false};
 
 		cDimension			mOriginalResolution;
 
@@ -62,8 +69,8 @@ class cWindow {
 			
 		virtual void		PositionWindow();
 
-		virtual void		RenderAt( cSurface* pImage );
-		virtual void		RenderShrunk( cSurface* pImage );
+		static constexpr int ViewportBorder = 16;
+		virtual void RenderSurface(const cSurface& pImage, FrameView pView = FrameView::Viewport);
 
 		void				WindowIncrease();
 		void				WindowDecrease();

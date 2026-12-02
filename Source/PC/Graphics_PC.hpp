@@ -30,71 +30,61 @@ const extern sSpriteSheet* mSpriteSheetTypes_Service_PC[];
 const extern uint8 mUnkStringModifier_Recruit[];
 
 class cGraphics_PC : public cGraphics {
-	int32			mRecruitDestX;
-	int32			dword_44A3E;
-	int32			mRecruitDestY;
+	SpriteTable GameplaySpriteTable() const override;
+	void DrawMapTiles(const MapTileDrawing::Region& pRegion, cSurface& pTarget, MapTileDrawing::Pass pPass) override;
 
-	uint8*				mTile_Gfx_Ptrs[480];
+	void LoadRgbPalette(const uint8* pBuffer, uint32 pColors, uint32 pColorID = 0);
+	sImage LoadImageResource(const std::string& pFilename, size_t pCount, size_t pPaletteOffset, size_t pStartIndex);
+	void PrepareMapTiles(const MapGraphicsAssets& pAssets);
+	tSharedBuffer mBaseTiles;
+	tSharedBuffer mSubTiles;
+	const uint8* mTile_Gfx_Ptrs[480]{};
 
 	sImage				mImageRecruit;
-	tSharedBuffer		mBriefing_ParaHeli;
-	tSharedBuffer		mMission_Intro_Gfx_Clouds1;
-	tSharedBuffer		mMission_Intro_Gfx_Clouds2;
-	tSharedBuffer		mMission_Intro_Gfx_Clouds3;
-	tSharedBuffer		mMission_Intro_Gfx_TreesMain;
+	struct BriefingArt {
+		tSharedBuffer mFarClouds;
+		tSharedBuffer mBackClouds;
+		tSharedBuffer mMiddleClouds;
+		tSharedBuffer mTrees;
+		tSharedBuffer mHelicopter;
+	};
+	BriefingArt mBriefingArt;
 
-	uint16          mMission_Intro_DrawX;
-	uint16          mMission_Intro_DrawY;
+public:
+	explicit cGraphics_PC(cFodder& pGame);
 
-	public:
-						 cGraphics_PC();
-	virtual				~cGraphics_PC();
+	SpriteSource GetSpriteSource(uint16 pSegment, uint8 pPalette = 0) override;
+	void		DrawMouseCursor(int pX, int pY) override;
 
-	virtual uint8*		GetSpriteData( uint16 pSegment );
-	virtual void		Mouse_DrawCursor();
+	void		LoadUiSprites() override;
+	void		LoadSpriteFont() override;
+	void		LoadRecruitmentGraphics() override;
+	void		LoadServiceGraphics() override;
+	void DrawServiceHeader(ServiceScreen pScreen) override;
+	void DrawServiceEntry(SpriteDraw pDraw) override;
 
-	virtual void		Tile_Prepare_Gfx();
-	virtual void		Load_pStuff();
-	virtual void		Load_Sprite_Font();
-	virtual void		Load_Hill_Data();
-	virtual void		Load_Service_Data();
+	void		LoadAndDrawImage( const std::string &pFilename, unsigned int pColors, size_t pBackColor) override;
 
-	virtual void		Load_And_Draw_Image( const std::string &pFilename, unsigned int pColors, size_t pBackColor);
-	virtual sImage		Decode_Image(const std::string& pFilename, const size_t pCount, const size_t pPaletteOffset, const size_t pStartIndex);
-
-	virtual void		Map_Load_Resources();
-	virtual void		Map_Tile_Draw(cSurface *pTarget, uint16 pTile, uint16 pX, uint16 pY, uint16 pOffset);
-	virtual void		MapTiles_Draw();
-	virtual void		MapOverview_Render_Tiles( uint16 pTile, uint16 pDestX, uint16 pDestY );
+	void		LoadMapGraphics(cResources& pResources, const MapGraphicsAssets& pAssets) override;
+	void DrawMapOverviewMarker(cSurface& pTarget, int pX, int pY) override;
 	
-	virtual void		PaletteSetOverview();
-	virtual void		PaletteSet(cSurface *pTarget);
-	virtual void		PaletteLoad( const uint8  *pBuffer, uint32 pColors, uint32 pColorID = 0 );
-	virtual void		SetActiveSpriteSheet(eGFX_Types pSpriteType );
+	void		PaletteSetOverview(cSurface& pTarget) override;
+	void		PaletteSet(cSurface *pTarget) override;
 
-	uint8				Video_Get_Pixel(uint8* pSi, int16 pX, int16 pY);
-	void				Video_Put_Pixel(uint8* pDi, uint8 pAl);
+	void DrawImageRegion(const SpriteDraw& pDraw) override;
+	void		DrawSprite(const SpriteDraw& pDraw, cSurface* pTarget = nullptr, const uint8* pRowPalette = nullptr) override;
 
-	virtual void		Video_Draw_16(const uint8* RowPallete = 0);
-	virtual void		Video_Draw_8(cSurface *pTarget = 0, const uint8* RowPallete = 0);
+	void DrawSidebarSpriteToBuffer(int16 pSpriteType, uint8* pDestination, size_t pCapacity) override;
 
-	virtual void		Sidebar_Copy_To_Surface( int16 pStartY, cSurface* pSurface = 0);
-	virtual void		Sidebar_Copy_Sprite_To_ScreenBufPtr( int16 pSpriteType, size_t pX, size_t pY );
-	virtual void		Sidebar_Copy_ScreenBuffer( uint16 pRow, int16 pRows, int16 pCopyToScreen, uint32*& Data20 );
-
-	virtual void		Recruit_Sprite_Draw( int16 pColumns, int16 pRows, int16 pData8, int16 pData10, int16 pData14, int16 pDataC, uint8* pGraphics );
+	void DrawRecruitSprite(int16 pSourceWidth, int16 pSourceHeight, int16 pWidth,
+		int16 pCenterX, int16 pCenterY, int16 pHeight, uint8* pSource) override;
 	
-	virtual bool		Sprite_OnScreen_Check();
+	bool ClipSpriteToViewport(SpriteDraw& pDraw) override;
 
-	virtual void		Mission_Intro_Load_Resources(const eTileTypes pTileset);
-	virtual void		Mission_Intro_DrawHelicopter( uint16 );
+	void		LoadBriefingGraphics(const eTileTypes pTileset) override;
 
-	void				Briefing_Intro_Helicopter_Play( const bool pShowHelicopter, const eTileTypes pTileset, const std::string pTop, const std::string pBottom);
+	void				PlayBriefingAnimation( const bool pShowHelicopter, const eTileTypes pTileset, const std::string pTop, const std::string pBottom) override;
 
-	void				HeliIntro_BlitMaskedAlignedX(tSharedBuffer pDs, int16 pCx);
-
-	void				HeliIntroBlit_OpaqueAlignedX(tSharedBuffer pDs, int16 pCx);
-
-	virtual void		Recruit_Draw_Hill();
-	virtual void		Recruit_Draw_HomeAway();
+	void		Recruit_Draw_Hill() override;
+	void		Recruit_Draw_HomeAway() override;
 };

@@ -84,7 +84,6 @@ cKeyboardShortcuts::cKeyboardShortcuts()
     g_Fodder->mPhase_Aborted = false;
     g_Fodder->mGraphics->PaletteSet();
     g_Fodder->mMouseSpriteNew = eSprite_pStuff_Mouse_Target;
-    g_Fodder->mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
     g_Fodder->mGraphics->PaletteSet();
 }
 
@@ -119,8 +118,6 @@ bool cKeyboardShortcuts::Cycle()
 
     g_Fodder->mSurface->palette_FadeTowardNew();
     g_Fodder->mSurface->clearBuffer();
-
-    g_Fodder->mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
 
     g_Fodder->mString_GapCharID = 0x25;
     g_Fodder->String_Print_Large("Keyboard Shortcuts", true, 0x01);
@@ -157,8 +154,8 @@ bool cKeyboardShortcuts::Cycle()
     g_Fodder->Mouse_DrawCursor();
 
     g_Fodder->mSurface->draw();
-    g_Fodder->Video_Sleep(mSurface, true);
-    g_Fodder->mWindow->RenderAt(g_Fodder->mSurface);
+    g_Fodder->Video_Sleep(*mSurface, FrameView::FullSurface);
+    g_Fodder->mWindow->RenderSurface(*g_Fodder->mSurface);
 
     if (g_Fodder->mGUI_SaveLoadAction == 1 && !g_Fodder->mSurface->isPaletteAdjusting())
         return false;

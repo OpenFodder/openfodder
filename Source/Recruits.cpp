@@ -1364,7 +1364,7 @@ int16 cFodder::Recruit_Show()
         Briefing_Intro_Helicopter_Play(false, mMapLoaded->getTileType());
     }
 
-    mGraphics->Load_pStuff();
+    mGraphics->LoadUiSprites();
 
     return 0;
 }
@@ -1377,16 +1377,10 @@ void cFodder::Recruit_Prepare()
     Recruit_Truck_Anim_Prepare();
     Recruit_Render_Sidebar();
 
-    mGraphics->Load_Hill_Data();
-    mGraphics->SetActiveSpriteSheet(eGFX_RECRUIT);
+    mGraphics->LoadRecruitmentGraphics();
     mGraphics->Recruit_Draw_Hill();
 
     Recruit_Copy_Sprites();
-
-    if (mVersionCurrent->mPlatform == ePlatform::Amiga)
-        GetGraphics<cGraphics_Amiga>()->Hill_Prepare_Overlays();
-
-    mGraphics->SetActiveSpriteSheet(eGFX_HILL);
 
     Recruit_Draw_Graves();
 
@@ -1425,7 +1419,7 @@ bool cFodder::Recruit_Loop()
 
     Mouse_Setup();
 
-    Sidebar_Clear_ScreenBufferPtr();
+    mSidebar.ClearDrawTarget();
     Recruit_Prepare();
 
     mGUI_Mouse_Modifier_X = 0;
@@ -1444,10 +1438,10 @@ bool cFodder::Recruit_Loop()
     mInterruptCallback = [this]()
     {
         int16 DataC = PLATFORM_BASED(0xB6, 0xBE);
-        GUI_Draw_Frame_8(0x22, mRecruit_Truck_Frame, 0x31, DataC);
+        DrawGuiSprite(eGFX_HILL, 0x22, mRecruit_Truck_Frame, 0x31, DataC);
 
         Recruit_Draw_Soldiers();
-        mGraphics->Sidebar_Copy_To_Surface(0x18);
+        mGraphics->CopySidebarToSurface(0x18);
 
         if (mVersionCurrent->isPC())
             mGraphics->Recruit_Draw_HomeAway();
@@ -1479,8 +1473,8 @@ bool cFodder::Recruit_Loop()
         if (mPhase_Aborted)
             break;
 
-        Video_Sleep(mSurfaceRecruit, false, false);
-        Video_Sleep(mSurfaceRecruit, false, false);
+        Video_Sleep(*mSurfaceRecruit);
+        Video_Sleep(*mSurfaceRecruit);
     }
 
     mRecruit_Screen_Active = false;
@@ -1497,8 +1491,8 @@ bool cFodder::Recruit_Loop()
             Recruit_Update_Actors();
         }
 
-        Video_Sleep(mSurfaceRecruit, false, false);
-        Video_Sleep(mSurfaceRecruit, false, false);
+        Video_Sleep(*mSurfaceRecruit);
+        Video_Sleep(*mSurfaceRecruit);
     }
 
     mInterruptCallback = nullptr;
@@ -1524,7 +1518,7 @@ void cFodder::Recruit_Draw_String(int32 pParam0, size_t pParam8, size_t pParamC,
         else
             NextChar -= 0x41;
 
-        GUI_Draw_Frame_8(pParam0, NextChar, pParam8, pParamC);
+        DrawGuiSprite(eGFX_RECRUIT, pParam0, NextChar, pParam8, pParamC);
     }
 }
 
@@ -1590,7 +1584,7 @@ void cFodder::Recruit_Draw_Grave(int16 pSpriteType, const size_t pPosX, const si
     if (Frame >= 5)
         Frame = 4;
 
-    GUI_Draw_Frame_8(pSpriteType, Frame, pPosX, pPosY - 8);
+    DrawGuiSprite(eGFX_HILL, pSpriteType, Frame, pPosX, pPosY - 8);
 }
 
 void cFodder::Recruit_Draw_Graves()
@@ -1619,7 +1613,7 @@ void cFodder::Recruit_Render_Sidebar()
     int16 PosY = 0x18;
 
     // Draw Heroes Heading
-    mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(SpriteType, PosX, PosY);
+    mGraphics->DrawSidebarSprite(SpriteType, PosX, PosY);
 
     int16 Data14 = 0x0E;
     SpriteType = 4;
@@ -1641,7 +1635,7 @@ void cFodder::Recruit_Render_Sidebar()
             SpriteType = 0xAB;
 
         PosX = 0;
-        mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(SpriteType, PosX, PosY + 0x18);
+        mGraphics->DrawSidebarSprite(SpriteType, PosX, PosY + 0x18);
         PosY += 0x0C;
 
     } while (PosY < 0x4A);
@@ -1652,7 +1646,7 @@ void cFodder::Recruit_Render_Sidebar()
     SpriteType = 0xAE;
     PosX = 0;
     PosY = 0x4A + 0x18;
-    mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(SpriteType, PosX, PosY);
+    mGraphics->DrawSidebarSprite(SpriteType, PosX, PosY);
 
     PosY = 0x58;
     Data14 = mGame_Data.mGamePhase_Data.mSoldiers_Required + mGame_Data.mGamePhase_Data.mSoldiers_Allocated_Count;
@@ -1669,7 +1663,7 @@ void cFodder::Recruit_Render_Sidebar()
             SpriteType = 0xAB;
 
         PosX = 0;
-        mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(SpriteType, PosX, PosY + 0x18);
+        mGraphics->DrawSidebarSprite(SpriteType, PosX, PosY + 0x18);
         PosY += 0x0C;
 
     } while (PosY < Final);
@@ -1739,7 +1733,7 @@ void cFodder::Recruit_Render_Squad_Names()
                 Y += mSidebar_Draw_Y;
                 Y += mRecruit_Sidebar_Draw_Y_Start;
 
-                mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(Data0, X, Y + 0x18);
+                mGraphics->DrawSidebarSprite(Data0, X, Y + 0x18);
             }
         }
 
@@ -1779,7 +1773,7 @@ void cFodder::Recruit_Render_Squad_RankKills()
             DataC += 0x4A;
             DataC += mRecruit_Sidebar_Draw_Y_Start;
 
-            mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(Data0, Data8, DataC + 0x18);
+            mGraphics->DrawSidebarSprite(Data0, Data8, DataC + 0x18);
         }
         else
         {
@@ -1792,7 +1786,7 @@ void cFodder::Recruit_Render_Squad_RankKills()
 
         DataC += 0x4A;
         DataC += mRecruit_Sidebar_Draw_Y_Start;
-        mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(Data0, 0, DataC + 0x18);
+        mGraphics->DrawSidebarSprite(Data0, 0, DataC + 0x18);
         mSidebar_Draw_Y += 0x0C;
     }
 }
@@ -1810,7 +1804,7 @@ void cFodder::Recruit_Render_Number(int16 pNumber, int16 pData10)
     for (auto &Char : Number)
     {
         Data0 = (Char & 0xFF) + pData10;
-        mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(Data0, Data8, DataC + 0x18);
+        mGraphics->DrawSidebarSprite(Data0, Data8, DataC + 0x18);
         Data8 += 4;
     }
 }
@@ -1831,7 +1825,7 @@ void cFodder::Recruit_Render_HeroList()
         int16 DataC = mSidebar_Draw_Y - 1;
         DataC += 0x4A + mRecruit_Sidebar_Draw_Y_Start + 0x18;
 
-        mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(Hero.mRank + 9, Data8, DataC);
+        mGraphics->DrawSidebarSprite(Hero.mRank + 9, Data8, DataC);
 
         const sRecruit *Troop = Recruit_Get(Hero.mRecruitID);
         int16 Position;
@@ -1857,7 +1851,7 @@ void cFodder::Recruit_Render_HeroList()
             Data8 = (Position << 2) + mSidebar_Name_CenterX;
             DataC = 0x4B + mSidebar_Draw_Y + mRecruit_Sidebar_Draw_Y_Start;
 
-            mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(Character, Data8, DataC + 0x18);
+            mGraphics->DrawSidebarSprite(Character, Data8, DataC + 0x18);
         }
 
         Recruit_Render_Number(Hero.mKills, 0x67);
@@ -1870,17 +1864,9 @@ void cFodder::Recruit_Render_HeroList()
 
 void cFodder::Recruit_Render_Names_UnusedSlots()
 {
-    uint32 *Data20 = (uint32 *)mGraphics->mImageTemporary.mData->data();
-
-    int16 Row = PLATFORM_BASED(0x58, 0x44);
-
-    // Squad Troop Names
-    for (; Row < 0xA0; Row += 0x0C)
-    {
-        mRecruit_Rendereds.emplace_back(Data20, Row);
-
-        mGraphics->Sidebar_Copy_ScreenBuffer(Row, 0x0C, 0, Data20);
-    }
+    int16 firstRow = PLATFORM_BASED(0x58, 0x44);
+    for (int16 row = firstRow; row < 0xA0; row += 0x0C)
+        mRecruit_Rendereds.push_back({row, mGraphics->CaptureSidebarRows(row, 0x0C)});
 
     // seg003:2532
     int16 DataC = 0x58;
@@ -1888,7 +1874,7 @@ void cFodder::Recruit_Render_Names_UnusedSlots()
 
     for (; Slots >= 0; --Slots)
     {
-        mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(0xAC, 0, DataC + 0x18);
+        mGraphics->DrawSidebarSprite(0xAC, 0, DataC + 0x18);
 
         DataC += 0x0C;
     }
@@ -1902,7 +1888,7 @@ void cFodder::Recruit_Sidebar_Render_SquadName()
     if (mRecruit_RenderedNext->mPosition < 0)
         return;
 
-    mGraphics->Sidebar_Copy_ScreenBuffer((uint16)mRecruit_RenderedNext->mPosition, 0x0C, -1, mRecruit_RenderedNext->mDataPtr);
+    mGraphics->RestoreSidebarRows(mRecruit_RenderedNext->mPosition, mRecruit_RenderedNext->mPixels);
     ++mRecruit_RenderedNext;
 }
 
@@ -2064,17 +2050,17 @@ void cFodder::Recruit_Draw_Soldiers()
 
             // Hill pieces are 16bit graphics
             if (Data0 != 9)
-                GUI_Draw_Frame_8(Data0, Data4, Data8, DataC);
+                DrawGuiSprite(eGFX_HILL, Data0, Data4, Data8, DataC);
             else
             {
                 ++Data8;
                 --DataC;
-                GUI_Draw_Frame_16(Data0, Data4, Data8, DataC);
+                DrawGuiImageRegion(eGFX_HILL, Data0, Data4, Data8, DataC);
             }
         }
         else
         {
-            GUI_Draw_Frame_8(Data0, Data4, Data8, DataC);
+            DrawGuiSprite(eGFX_HILL, Data0, Data4, Data8, DataC);
         }
     }
 }
@@ -2255,7 +2241,7 @@ void cFodder::Recruit_Update_Truck()
 {
     int16 DataC = PLATFORM_BASED(0xB6, 0xBE);
 
-    // GUI_Draw_Frame_8(0x22, mRecruit_Truck_Frame, 0x31, DataC);
+    // DrawGuiSprite(eGFX_HILL, 0x22, mRecruit_Truck_Frame, 0x31, DataC);
 
     // If no troop has reached the truck, don't do animation
     if (!mRecruit_Truck_Animation_Play)
@@ -2282,37 +2268,36 @@ void cFodder::Recruit_Copy_Sprites()
 
         for (;;)
         {
-            auto SpriteSheet = Sprite_Get_Sheet(stru->mSpriteType, stru->mFrame);
+            const auto* sprite = mGraphics->GetSpriteFrame(eGFX_RECRUIT, stru->mSpriteType, stru->mFrame);
 
-            int16 Columns = SpriteSheet->mColCount;
-            int16 Rows = SpriteSheet->mRowCount;
-            int16 Data8 = *Data34++;
-            int16 DataC = 0;
+            int16 sourceWidth = sprite->mColCount;
+            int16 sourceHeight = sprite->mRowCount;
+            int16 scaledWidth = *Data34++;
+            int16 scaledHeight = 0;
 
-            if (Data8 < 0)
+            if (scaledWidth < 0)
             {
                 ++stru;
                 break;
             }
 
-            // Originally Inside sub_A094C
+            // Amiga sheet metadata stores one plus the number of 16-pixel groups.
             if (mVersionCurrent->isAmiga())
             {
-                Columns -= 1;
-                Columns <<= 4;
+                sourceWidth -= 1;
+                sourceWidth <<= 4;
             }
 
-            // Multiply
-            Scale_Dimensions_Percent(Columns, Rows, &Data8, &DataC);
+            Scale_Dimensions_Percent(sourceWidth, sourceHeight, &scaledWidth, &scaledHeight);
 
-            int16 Data10 = word_3B1A3 + 0x08;
-            int16 Data14 = word_3B1A5;
-            mGraphics->Recruit_Sprite_Draw(Columns, Rows,
-                                           Data8, Data10,
-                                           Data14, DataC, SpriteSheet->GetGraphicsPtr());
+            int16 centerX = word_3B1A3 + 0x08;
+            int16 centerY = word_3B1A5;
+            mGraphics->DrawRecruitSprite(sourceWidth, sourceHeight, scaledWidth, centerX, centerY,
+                scaledHeight, sprite->GetDrawSource(*mGraphics).mData);
             word_3B1A3 += 0x10;
         }
     }
+    mGraphics->FinishRecruitmentSprites();
 }
 
 bool cFodder::Recruit_Check_Buttons_SaveLoad()
@@ -2354,7 +2339,7 @@ void cFodder::Recruit_CheckLoadSaveButtons()
     }
     else if (mRecruit_Button_Save_Pressed)
     {
-        Game_Save_Wrapper();
+        Game_Save();
     }
     mVersionPlatformSwitchDisabled = false;
 }

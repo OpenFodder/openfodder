@@ -514,17 +514,9 @@ std::string cOptionsMenu::FormatValue(const sOptItem& it) const {
 }
 
 void cOptionsMenu::Draw() {
-    g_Fodder->mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
     g_Fodder->GUI_Element_Reset();
 
-    // Match the main menu: outlined lettering over the running map, with
-    // outlines appearing around controls only when they are under the pointer.
-    auto* pixels = g_Fodder->mSurface->GetSurfaceBuffer();
-    const size_t size = g_Fodder->mSurface->GetSurfaceBufferSize();
-    const size_t stride = g_Fodder->mSurface->GetWidth();
-    const std::vector<uint8> background(pixels, pixels + size);
-    constexpr uint8 transparent = 0xFF;
-    std::fill(pixels, pixels + size, transparent);
+    cSurface::OutlinedOverlay overlay(*g_Fodder->mSurface);
 
     const int extraHeight = PLATFORM_BASED(0, 25);
     const int rowBaseY = 71 + extraHeight / 2;
@@ -592,21 +584,6 @@ void cOptionsMenu::Draw() {
     button("DEFAULTS", 14, 100, footerY, GUIACT_OPT_ACTION, OPT_DEFAULTS);
     button("SAVE", 114, 206, footerY, GUIACT_OPT_SAVE, 0);
     button("CANCEL", 220, 306, footerY, GUIACT_OPT_CANCEL, 0);
-
-    const std::vector<uint8> foreground(pixels, pixels + size);
-    std::copy(background.begin(), background.end(), pixels);
-    for (size_t y = 1; y + 1 < g_Fodder->mSurface->GetHeight(); ++y) {
-        for (size_t x = 1; x + 1 < stride; ++x) {
-            const size_t index = y * stride + x;
-            if (foreground[index] == transparent) continue;
-            for (int dy = -1; dy <= 1; ++dy)
-                for (int dx = -1; dx <= 1; ++dx)
-                    pixels[(y + dy) * stride + x + dx] = 0;
-        }
-    }
-    for (size_t index = 0; index < size; ++index)
-        if (foreground[index] != transparent)
-            pixels[index] = foreground[index];
 }
 
 void cOptionsMenu::Tick() {}
@@ -725,11 +702,8 @@ bool cFodder::Options_Menu_Run() {
     mSurface->palette_FadeTowardNew();
 
     const auto optionsInterruptCallback = [this]() {
-        if (!mStartParams->mDisableVideo)
-            mGraphics->MapTiles_Draw();
-        Sprites_Draw();
+        DrawWorld();
         mOptionsMenu->Draw();
-        mGraphics->SetActiveSpriteSheet(eGFX_IN_GAME);
         Mouse_DrawCursor();
         };
     mInterruptCallback = optionsInterruptCallback;

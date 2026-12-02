@@ -21,6 +21,7 @@
  */
 
 #include "stdafx.hpp"
+#include "MapTileDrawing.hpp"
 #include "Map/Random.hpp"
 
 void cFodder::Map_Add_Structure(const sStructure &pStructure, int16 pTileX, int16 pTileY)
@@ -36,7 +37,7 @@ void cFodder::Map_Add_Structure(const sStructure &pStructure, int16 pTileX, int1
     for (const auto &Sprite : pStructure.mSprites)
     {
 
-        auto Sheet = Sprite_Get_Sheet(Sprite.mSpriteID, 0);
+        auto Sheet = mGraphics->GetSpriteFrame(eGFX_IN_GAME, Sprite.mSpriteID, 0);
 
         // - 0x40 because no sidebar
         Sprite_Add(Sprite.mSpriteID, ((pTileX) * 16) + (Sprite.mX - Sheet->mModX) - 0x40,
@@ -181,30 +182,32 @@ void cFodder::Map_Collect_TileTracks()
 
 void cFodder::Map_Load_Resources()
 {
-    std::string BaseBase, BaseSub, BaseBaseSet, BaseSubSet;
+    const std::string baseFilename(mMap->begin(), mMap->begin() + 11);
+    const std::string subFilename(mMap->begin() + 0x10, mMap->begin() + 0x10 + 11);
+    const std::string baseStem = baseFilename.substr(0, 7);
+    const std::string subStem = subFilename.substr(0, 7);
 
-    // Is the tileset available?
-    if (!Tiles_Load_Data())
-    {
+    MapGraphicsAssets assets;
+    assets.mTerrainPalette = baseStem + ".pal";
+    assets.mHelicopterSheet = baseStem.substr(0, 3) + "copt";
+    assets.mArmySheet = subStem.substr(0, 3) + "army";
 
-        // Load the default version
-        VersionSwitch(mVersionDefault);
+    const auto loadTileBanks = [&]() {
+        assets.mBaseTiles = mResources->fileGet(baseFilename);
+        assets.mSubTiles = mResources->fileGet(subFilename);
+        return !assets.mBaseTiles->empty() && !assets.mSubTiles->empty();
+    };
 
-        // Check the default version for the tileset
-        if (!Tiles_Load_Data())
-        {
+    if (!loadTileBanks()) {
+        const bool allowDemo = !mGame_Data.mCampaign.isRandom();
+        if (allowDemo || (mVersionDefault && !mVersionDefault->isDemo()))
+            VersionSwitch(mVersionDefault);
 
-            // Not found, so lets go find it
-            auto Version = mVersions->GetForTileset(mMapLoaded->getTileType(), mMapLoaded->getTileSub());
-
-            // Load it
-            if (Version)
-            {
-                VersionSwitch(Version);
-                Tiles_Load_Data();
-            }
-            else
-            {
+        if (!loadTileBanks()) {
+            const auto* version = mVersions->GetForTileset(mMapLoaded->getTileType(), mMapLoaded->getTileSub(), allowDemo);
+            if (version)
+                VersionSwitch(version);
+            if (!version || !loadTileBanks()) {
                 DataNotFound();
                 return;
             }
@@ -213,52 +216,25 @@ void cFodder::Map_Load_Resources()
         mVersionReturnAfterPhase = true;
     }
 
-    // jun
-    BaseBaseSet.append(mMap->data(), mMap->data() + 3);
+    constexpr size_t subBankFirstTile = 240;
+    std::memset(mTile_Hit, 0, sizeof mTile_Hit);
+    std::memset(mTile_BHit, 0, sizeof mTile_BHit);
 
-    // jun
-    BaseSubSet.append(mMap->data() + 0x10, mMap->data() + 0x10 + 3);
+    const auto loadTileRules = [&](const std::string& stem, size_t firstTile) {
+        auto* swaps = reinterpret_cast<uint8*>(&mTile_Destroy_Swap[firstTile]);
+        const size_t swapSize = mResources->fileLoadTo(stem + ".swp", swaps);
+        tool_EndianSwap(swaps, swapSize);
 
-    // junbase
-    BaseBase.append(mMap->data(), mMap->data() + 7);
+        auto* hits = reinterpret_cast<uint8*>(&mTile_Hit[firstTile]);
+        const size_t hitSize = mResources->fileLoadTo(stem + ".hit", hits);
+        tool_EndianSwap(hits, hitSize);
 
-    // junsub0
-    BaseSub.append(mMap->data() + 0x10, mMap->data() + 0x10 + 7);
+        mResources->fileLoadTo(stem + ".bht", reinterpret_cast<uint8*>(&mTile_BHit[firstTile][0]));
+    };
+    loadTileRules(baseStem, 0);
+    loadTileRules(subStem, subBankFirstTile);
 
-    mFilenameCopt = BaseBaseSet + "copt";
-    mFilenameArmy = BaseSubSet + "army";
-
-    mFilenameBaseSwp = BaseBase + ".swp";
-    mFilenameBaseHit = BaseBase + ".hit";
-    mFilenameBaseBht = BaseBase + ".bht";
-    mFilenameSubSwp = BaseSub + ".swp";
-    mFilenameSubHit = BaseSub + ".hit";
-    mFilenameSubBht = BaseSub + ".bht";
-    mFilenameBasePal = BaseBase + ".pal";
-
-    size_t Size = mResources->fileLoadTo(mFilenameBaseSwp, (uint8 *)&mTile_Destroy_Swap[0]);
-    tool_EndianSwap((uint8 *)&mTile_Destroy_Swap[0], Size);
-
-    Size = mResources->fileLoadTo(mFilenameSubSwp, (uint8 *)&mTile_Destroy_Swap[240]);
-    tool_EndianSwap((uint8 *)&mTile_Destroy_Swap[240], Size);
-
-    memset(mTile_Hit, 0, 512);
-
-    for (int x = 0; x < 512; ++x)
-        for (int y = 0; y < 8; ++y)
-            mTile_BHit[x][y] = 0;
-
-    Size = mResources->fileLoadTo(mFilenameBaseHit, (uint8 *)&mTile_Hit[0]);
-    tool_EndianSwap((uint8 *)&mTile_Hit[0], Size);
-
-    Size = mResources->fileLoadTo(mFilenameSubHit, (uint8 *)&mTile_Hit[240]);
-    tool_EndianSwap((uint8 *)&mTile_Hit[240], Size);
-
-    Size = mResources->fileLoadTo(mFilenameBaseBht, (uint8 *)&mTile_BHit[0][0]);
-    Size = mResources->fileLoadTo(mFilenameSubBht, (uint8 *)&mTile_BHit[240][0]);
-
-    mGraphics->Tile_Prepare_Gfx();
-    mGraphics->Map_Load_Resources();
+    mGraphics->LoadMapGraphics(*mResources, assets);
     mGraphics->PaletteSet();
 }
 
@@ -274,50 +250,25 @@ void cFodder::MapTile_UpdateFromCamera()
 
 void cFodder::Map_Overview_Prepare()
 {
-
     if (mParams->mUnitTesting)
         return;
 
-    delete mSurfaceMapOverview;
-    size_t Size = mMapLoaded->getWidth() < mMapLoaded->getHeight() ? mMapLoaded->getHeight() : mMapLoaded->getWidth();
-    if ((Size * 16) * (Size * 16) >= 0x7FFFFFFF)
+    mSurfaceMapOverview.reset();
+    const int columns = mMapLoaded->getWidth();
+    const int rows = mMapLoaded->getHeight();
+    if (columns <= 0 || rows <= 0)
         return;
 
-    mSurfaceMapOverview = new cSurface(Size * 16, Size * 16);
-    mSurfaceMapOverview->clearBuffer();
+    const int sideTiles = std::max(columns, rows);
+    const auto sidePixels = static_cast<uint64>(sideTiles) * MapTileDrawing::TileSize;
+    constexpr uint64 maxPixels = 0x7FFFFFFE;
+    if (sidePixels > maxPixels / sidePixels)
+        return;
 
-    int16 *MapPtr = (int16 *)(mMap->data() + 0x60);
-
-    mSurfaceMapTop = mSurfaceMapLeft = 0;
-
-    if (mMapLoaded->getHeight() < mMapLoaded->getWidth())
-    {
-        mSurfaceMapTop = (mMapLoaded->getWidth() / 2) - (mMapLoaded->getHeight() / 2);
-        if (mSurfaceMapTop < 0)
-            mSurfaceMapTop = 0;
-    }
-
-    if (mMapLoaded->getWidth() < mMapLoaded->getHeight())
-    {
-        mSurfaceMapLeft = (mMapLoaded->getHeight() / 2) - (mMapLoaded->getWidth() / 2);
-        if (mSurfaceMapLeft < 0)
-            mSurfaceMapLeft = 0;
-    }
-
-    for (uint16 dx = 0; dx < mMapLoaded->getHeight(); ++dx)
-    {
-
-        for (uint16 cx = 0; cx < mMapLoaded->getWidth(); ++cx, ++MapPtr)
-        {
-
-            if (MapPtr < (int16 *)mMap->data() || MapPtr >= (int16 *)(mMap->data() + mMap->size()))
-                continue;
-
-            mGraphics->MapOverview_Render_Tiles(*MapPtr & 0x1FF, cx + mSurfaceMapLeft, dx + mSurfaceMapTop);
-        }
-    }
-
-    mSurfaceMapOverview->Save();
+    mSurfaceMapLeft = sideTiles / 2 - columns / 2;
+    mSurfaceMapTop = sideTiles / 2 - rows / 2;
+    mSurfaceMapOverview = std::make_unique<cSurface>(sidePixels, sidePixels);
+    mGraphics->DrawMapOverview(*mSurfaceMapOverview, mSurfaceMapLeft, mSurfaceMapTop);
 }
 
 int16 cFodder::Map_Sprite_Check_Around_Position(sSprite *pSprite)
@@ -905,7 +856,7 @@ bool cFodder::MapTile_Update_Position()
     if (TileColumns || TileRows)
     {
         // if (!mStartParams->mDisableVideo)
-        //     mGraphics->MapTiles_Draw();
+        //     mGraphics->DrawVisibleMap();
         return true;
     }
 
@@ -1070,7 +1021,7 @@ void cFodder::Map_Destroy_Tiles()
     if (mMap_Destroy_Tiles_Countdown)
     {
         --mMap_Destroy_Tiles_Countdown;
-        goto loc_2DFC7;
+        return;
     }
 
     for (auto &Tile : mMap_Destroy_Tiles)
@@ -1149,27 +1100,6 @@ loc_2DF7B:;
 
     Map_Destroy_Tiles_Next();
 
-loc_2DFC7:;
-    int16 ax = (mMap_Destroy_Tile_X >> 4);
-    ax -= mMapTile_MovedHorizontal;
-    ax <<= 4;
-    ax -= mMapTile_ColumnOffset;
-    ax += 0x40;
-
-    mVideo_Draw_PosX = ax;
-
-    ax = (mMap_Destroy_Tile_Y >> 4);
-    ax -= mMapTile_MovedVertical;
-    ax <<= 4;
-    ax -= mMapTile_RowOffset;
-    ax += 0x10;
-
-    mVideo_Draw_PosY = ax;
-
-    mVideo_Draw_Columns = 0x10;
-    mVideo_Draw_Rows = 0x10;
-    // if (!mStartParams->mDisableVideo)
-    //     mGraphics->MapTiles_Draw();
 }
 
 void cFodder::Map_Destroy_Tiles_Next()

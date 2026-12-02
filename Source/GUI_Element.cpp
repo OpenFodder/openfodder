@@ -137,7 +137,7 @@ static void GUI_SaveDialog_PrintCentre(cFodder* pFodder, const std::string& pTex
     if (X < (int32)pX1)
         X = (int32)pX1;
 
-    pFodder->String_Print(mFont_Briefing_Width, 0, (size_t)X, pY, Text);
+    pFodder->String_Print(eGFX_BRIEFING, mFont_Briefing_Width, 0, (size_t)X, pY, Text);
 }
 
 static void GUI_SaveDialog_DrawBoxText(cFodder* pFodder,
@@ -168,7 +168,7 @@ static void GUI_SaveDialog_DrawBoxText(cFodder* pFodder,
     if (TextX < (int32)pX1)
         TextX = (int32)pX1;
 
-    pFodder->String_Print(mFont_Briefing_Width, 0, (size_t)TextX, pY, Text);
+    pFodder->String_Print(eGFX_BRIEFING, mFont_Briefing_Width, 0, (size_t)TextX, pY, Text);
 
     if (!pFodder->mGUI_Draw_LastHeight)
         pFodder->mGUI_Draw_LastHeight = 6;
@@ -412,7 +412,7 @@ void cFodder::GUI_Sidebar_Grenades_Draw()
     DataC = mGUI_Loop_Draw_Y;
     DataC += 0x0E;
 
-    mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(Data0, Data8, DataC);
+    mGraphics->DrawSidebarSprite(Data0, Data8, DataC);
 
     Data0 = mSquad_Grenades[mGUI_Loop_Squad_Current];
     if (!Data0)
@@ -495,7 +495,7 @@ void cFodder::GUI_Sidebar_TroopList_Draw()
         else
             Data0 = 0xA9;
 
-        mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(Data0, 0, DataC);
+        mGraphics->DrawSidebarSprite(Data0, 0, DataC);
         DataC += 0x0C;
     }
 loc_2F1BC:;
@@ -529,8 +529,8 @@ loc_2F1BC:;
 
     loc_2F25C:;
 
-        mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(Troop.mRank + 9, 0x00, mSidebar_Draw_Y);
-        mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(Troop.mRank + 9, 0x23, mSidebar_Draw_Y);
+        mGraphics->DrawSidebarSprite(Troop.mRank + 9, 0x00, mSidebar_Draw_Y);
+        mGraphics->DrawSidebarSprite(Troop.mRank + 9, 0x23, mSidebar_Draw_Y);
 
         const sRecruit *Data28 = Recruit_Get(Troop.mRecruitID);
         if (!mGUI_Loop_Is_CurrentSquad)
@@ -580,7 +580,7 @@ void cFodder::GUI_Sidebar_TroopList_Name_Draw(int16 pColorVariant, int16 /*pData
         const int16 spriteSlot = (int16)((ch - 0x41) + mSidebar_Font_ColorBase);
         const int16 letterX    = (int16)((i << 2) + mSidebar_Name_CenterX);
 
-        mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(spriteSlot, letterX, pY);
+        mGraphics->DrawSidebarSprite(spriteSlot, letterX, pY);
     }
 }
 
@@ -606,7 +606,7 @@ void cFodder::GUI_Sidebar_SquadIcon_Current_Draw()
     int16 DataC = mGUI_Loop_Draw_Y;
     DataC += 0x0E;
 
-    mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(Data0, Data8, DataC);
+    mGraphics->DrawSidebarSprite(Data0, Data8, DataC);
 }
 
 int16 cFodder::GUI_Sidebar_SquadIcon_Set()
@@ -779,11 +779,7 @@ void cFodder::Mission_Final_TimeToDie()
     if (mParams->mDisableVideo)
         return;
 
-    for (unsigned int Y = 0x1000; Y < 0x1500; ++Y)
-    {
-
-        mSidebar_Screen_Buffer[Y] = 0;
-    }
+    mSidebar.ClearFrontBytes(0x2000, 0xA00);
 
     mSidebar_Name_TruncateAt = 11;
 
@@ -822,7 +818,7 @@ void cFodder::GUI_Sidebar_Grenades_Draw(int16 pData0)
     int16 DataC = mGUI_Loop_Draw_Y;
     DataC += 0x0E;
 
-    mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(Data0, Data8, DataC);
+    mGraphics->DrawSidebarSprite(Data0, Data8, DataC);
 }
 
 void cFodder::GUI_Sidebar_Rockets_CurrentSquad_Draw()
@@ -857,7 +853,7 @@ void cFodder::GUI_Sidebar_Rockets_Draw(int16 pData0)
     int16 DataC = mGUI_Loop_Draw_Y;
     DataC += 0x0E;
 
-    mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(pData0, Data8, DataC);
+    mGraphics->DrawSidebarSprite(pData0, Data8, DataC);
 }
 
 int16 cFodder::GUI_Sidebar_SelectedTroops_Count()
@@ -938,7 +934,7 @@ void cFodder::GUI_Sidebar_Render_BackBufferOnce()
     if (word_3AC51)
         return;
 
-    Sidebar_Render_To_BackBuffer();
+    mSidebar.BeginRebuild();
     word_3AC51 = -1;
 }
 
@@ -946,7 +942,7 @@ void cFodder::GUI_Sidebar_MapButton_Prepare()
 {
     mGUI_NextFreeElement = mGUI_Elements;
 
-    Sidebar_Clear_ScreenBufferPtr();
+    mSidebar.ClearDrawTarget();
 
     GUI_Sidebar_MapButton_RenderWrapper();
 }
@@ -999,7 +995,7 @@ void cFodder::GUI_Sidebar_Squad2_Prepare()
 void cFodder::GUI_Sidebar_Ready()
 {
     GUI_Sidebar_Add_Sidebar_Overlay();
-    Sidebar_Render_To_ScreenBuffer();
+    mSidebar.PublishRebuild();
 
     word_3AC51 = 0;
     mMouseDisabled = 0;
@@ -1030,7 +1026,7 @@ void cFodder::GUI_Sidebar_Rockets_Draw()
     Data8 = 0x20;
     DataC = mGUI_Loop_Draw_Y;
     DataC += 0x0E;
-    mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(Data0, Data8, DataC);
+    mGraphics->DrawSidebarSprite(Data0, Data8, DataC);
 
     Data0 = mSquad_Rockets[mGUI_Loop_Squad_Current];
     if (!Data0)
@@ -1248,18 +1244,11 @@ void cFodder::GUI_Sidebar_MapButton_RenderWrapper()
     GUI_Sidebar_MapButton_Render();
 }
 
-void cFodder::GUI_Sidebar_Number_Draw(int16 pNumber, int16 pX, int16 pData8, int16 pY, int16 pData10)
+void cFodder::GUI_Sidebar_Number_Draw(int16 pNumber, int16 pX, int16 pWidth, int16 pY, int16 pFontBase)
 {
-    pData10 -= 0x1A;
-
-    std::stringstream Tmp;
-    Tmp << tool_StripLeadingZero(std::to_string(pNumber));
-
-    String_CalculateWidth(pData8, mFont_Sidebar_Width, Tmp.str());
-    mGUI_Print_String_To_Sidebar = -1;
-    String_Print(mFont_Sidebar_Width, pData10, mGUI_Temp_X + pX, pY, Tmp.str());
-
-    mGUI_Print_String_To_Sidebar = 0;
+    const auto text = tool_StripLeadingZero(std::to_string(pNumber));
+    String_CalculateWidth(pWidth, mFont_Sidebar_Width, text);
+    String_PrintSidebar(mFont_Sidebar_Width, pFontBase - 0x1A, mGUI_Temp_X + pX, pY, text);
 }
 
 int16 cFodder::Mouse_Button_Left_Toggled()
@@ -1294,53 +1283,36 @@ void cFodder::GUI_Sidebar_Squad_Split_Icon_Draw()
 
             int16 SplitIconID = mGUI_Squad_Split_Icons[SquadIcon];
 
-            mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(SplitIconID, 0, mGUI_Loop_Draw_Y);
+            mGraphics->DrawSidebarSprite(SplitIconID, 0, mGUI_Loop_Draw_Y);
             return;
         }
     }
 }
 
-void cFodder::GUI_Draw_Frame_8(int32 pSpriteType, int32 pFrame, const size_t pPositionX, const size_t pPositionY)
+void cFodder::DrawGuiSprite(eGFX_Types pSheet, int32 pSpriteType, int32 pFrame, size_t pPositionX, size_t pPositionY, cSurface* pTarget)
 {
-    auto SheetData = Sprite_Get_Sheet(pSpriteType, pFrame);
+    const auto* sprite = mGraphics->GetSpriteFrame(pSheet, pSpriteType, pFrame);
+    auto draw = sprite->MakeDraw(*mGraphics, static_cast<int16>(pPositionX + 16), static_cast<int16>(pPositionY + 16));
+    if (sprite->mRowCount > mGUI_Draw_LastHeight)
+        mGUI_Draw_LastHeight = sprite->mRowCount;
 
-    mVideo_Draw_PaletteIndex = SheetData->mPalleteIndex & 0xFF;
-    mVideo_Draw_FrameDataPtr = SheetData->GetGraphicsPtr();
-
-    mVideo_Draw_PosX = (int16)(pPositionX + 0x10);
-    mVideo_Draw_PosY = (int16)(pPositionY + 0x10);
-    mVideo_Draw_Columns = SheetData->mColCount;
-    mVideo_Draw_Rows = SheetData->mRowCount;
-
-    if (SheetData->mRowCount > mGUI_Draw_LastHeight)
-        mGUI_Draw_LastHeight = SheetData->mRowCount;
-
-    if (Sprite_OnScreen_Check())
-        mGraphics->Video_Draw_8();
+    if (mGraphics->ClipSpriteToViewport(draw))
+        mGraphics->DrawSprite(draw, pTarget);
 }
 
-void cFodder::GUI_Draw_Frame_16(int16 pSpriteType, int16 pFrame, const size_t pPosX, const size_t pPosY)
+void cFodder::DrawGuiImageRegion(eGFX_Types pSheet, int16 pSpriteType, int16 pFrame, const size_t pPosX, const size_t pPosY)
 {
-    auto SheetData = Sprite_Get_Sheet(pSpriteType, pFrame);
-
-    mVideo_Draw_PaletteIndex = SheetData->mPalleteIndex & 0xFF;
-    mVideo_Draw_FrameDataPtr = SheetData->GetGraphicsPtr();
-
-    mVideo_Draw_PosX = (int16)(pPosX + 0x10);
-    mVideo_Draw_PosY = (int16)(pPosY + 0x10);
-    mVideo_Draw_Columns = SheetData->mColCount;
-    mVideo_Draw_Rows = SheetData->mRowCount;
-    mVideo_Draw_ColumnsMax = 0x140;
-
-    if (Sprite_OnScreen_Check())
-        mGraphics->Video_Draw_16();
+    const auto* sprite = mGraphics->GetSpriteFrame(pSheet, pSpriteType, pFrame);
+    auto draw = sprite->MakeDraw(*mGraphics, static_cast<int16>(pPosX + 16), static_cast<int16>(pPosY + 16));
+    if (mGraphics->ClipSpriteToViewport(draw))
+        mGraphics->DrawImageRegion(draw);
 }
 
 void cFodder::GUI_Render_Text_Centred(const char *pText, const size_t pPosY)
 {
 
     String_CalculateWidth(320, mFont_Recruit_Width, pText);
-    String_Print(mFont_Recruit_Width, 0x0D, mGUI_Temp_X, pPosY, pText);
+    String_Print(eGFX_RECRUIT, mFont_Recruit_Width, 0x0D, mGUI_Temp_X, pPosY, pText);
 }
 
 void cFodder::GUI_Handle_Button_ShowOverview()
@@ -1422,7 +1394,7 @@ void cFodder::GUI_Sidebar_MapButton_Render()
     Element->mHeight = 0x0B;
     Element->mMouseInsideFuncPtr = &cFodder::GUI_Handle_Button_ShowOverview;
 
-    mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(0xD0, Element->mX, Element->mY);
+    mGraphics->DrawSidebarSprite(0xD0, Element->mX, Element->mY);
 
     ++Element;
 
@@ -1612,7 +1584,6 @@ std::string SelectSingleMap(cFodder& game, const std::vector<std::string>& maps)
             }
         }
 #endif
-        game.mGraphics->SetActiveSpriteSheet(eGFX_IN_GAME);
         game.Mouse_DrawCursor();
     };
     game.mGraphics->PaletteSet();
@@ -1648,8 +1619,6 @@ std::string cFodder::GUI_Select_File(const char *pTitle, const std::vector<sSave
     mPhase_Aborted = false;
     mGUI_SaveLoadAction = 0;
 
-    mGraphics->SetActiveSpriteSheet(eGFX_RECRUIT);
-
     mGUI_Select_File_CurrentIndex = 0;
     mGUI_Select_File_SelectedFileIndex = 0;
     mGUI_Select_File_Count = (pSaveDialog || pSave.size() != 0) ? (int16)pSave.size() : (int16)pMaps.size();
@@ -1670,8 +1639,6 @@ std::string cFodder::GUI_Select_File(const char *pTitle, const std::vector<sSave
 
         if (pSaveDialog)
         {
-            mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
-
             if (mGUI_Select_File_Count > 0)
             {
                 GUI_SaveDialog_DrawBoxText(this, "LOAD", 0x26, 0x66, 0xB3 + YOffset, 0xBF, 0xBC, eTextAlign::Centre, 2);
@@ -1714,7 +1681,6 @@ std::string cFodder::GUI_Select_File(const char *pTitle, const std::vector<sSave
                 GUI_SaveDialog_PrintCentre(this, "NO SAVES FOUND", ListX1, ListX2, 0x66);
             }
 
-            mGraphics->SetActiveSpriteSheet(eGFX_RECRUIT);
         }
         // Draw the raw files list?
         else if (!pSave.size())
@@ -1784,10 +1750,7 @@ std::string cFodder::GUI_Save_File(const char* pTitle, const std::vector<sSavedG
         mSurface->clearBuffer();
         GUI_Element_Reset();
 
-        mGraphics->SetActiveSpriteSheet(eGFX_RECRUIT);
         GUI_Render_Text_Centred(pTitle, 0x0C);
-
-        mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
 
         const size_t ListX1 = 0x12;
         const size_t ListX2 = 0x94;
@@ -1836,7 +1799,6 @@ std::string cFodder::GUI_Save_File(const char* pTitle, const std::vector<sSavedG
             GUI_SaveDialog_DrawDetails(this, 0, DetailX1, DetailX2, 0x54);
         }
 
-        mGraphics->SetActiveSpriteSheet(eGFX_RECRUIT);
         mSurface->Save();
 
         mGUI_Select_File_String_Input_Callback = &cFodder::GUI_Save_Name_Input_Print;
@@ -1875,7 +1837,6 @@ bool cFodder::GUI_Confirm_Dialog(const std::string& pTitle, const std::string& p
     mSurface->clearBuffer();
     GUI_Element_Reset();
 
-    mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
     GUI_SaveDialog_PrintCentre(this, pTitle, 0x20, 0x120, 0x34);
     GUI_SaveDialog_PrintCentre(this, pSubject, 0x20, 0x120, 0x50);
 
@@ -1885,7 +1846,6 @@ bool cFodder::GUI_Confirm_Dialog(const std::string& pTitle, const std::string& p
     GUI_SaveDialog_DrawBoxText(this, "CANCEL", 0xA8, 0x110, 0x82, 0xBF, 0xBC, eTextAlign::Centre, 2);
     GUI_Button_Setup(&cFodder::GUI_Button_Confirm_No);
 
-    mGraphics->SetActiveSpriteSheet(eGFX_RECRUIT);
     GUI_Select_File_Loop(false);
 
     return mGUI_SaveLoadAction == 2;
@@ -1923,7 +1883,7 @@ void cFodder::GUI_Select_File_Loop(bool pShowCursor)
 
         // Show the cursor?
         if (mShow)
-            GUI_Draw_Frame_8(PLATFORM_BASED(0x0F, 0x18), 0x00, mGUI_Temp_X + mGUI_Temp_Width, 0x50);
+            DrawGuiSprite(eGFX_RECRUIT, PLATFORM_BASED(0x0F, 0x18), 0x00, mGUI_Temp_X + mGUI_Temp_Width, 0x50);
 
         if (mPhase_Aborted)
             GUI_Button_Load_Exit();
@@ -2204,11 +2164,11 @@ void cFodder::GUI_Sidebar_Prepare_Squads()
 {
 
     mMouseDisabled = -1;
-    Sidebar_Render_To_BackBuffer();
+    mSidebar.BeginRebuild();
 
     mGUI_NextFreeElement = mGUI_Elements;
 
-    Sidebar_Clear_ScreenBufferPtr();
+    mSidebar.ClearDrawTarget();
     int16 SquadCount = 3;
 #ifdef OPENFODDER_ENABLE_NETWORK
     if (mStartParams && mStartParams->mNetworkEnabled)
@@ -2229,7 +2189,7 @@ void cFodder::GUI_Sidebar_Prepare_Squads()
 
     mMouseDisabled = 0;
 
-    Sidebar_Render_To_ScreenBuffer();
+    mSidebar.PublishRebuild();
     mMouse_Button_LeftRight_Toggle = false;
 }
 
@@ -2448,7 +2408,7 @@ void cFodder::GUI_Sidebar_SplitButton_Draw()
     int16 Data8 = 0;
     int16 DataC = mGUI_Loop_Draw_Y;
 
-    mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(Data0, Data8, DataC);
+    mGraphics->DrawSidebarSprite(Data0, Data8, DataC);
 }
 
 void cFodder::GUI_Prepare_Button_Squad()
@@ -2537,32 +2497,7 @@ void cFodder::Sidebar_Render_SquadIcon()
     if (mSquad_Selected < 0)
         return;
 
-    mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(mSquad_Selected, 0, mGUI_Loop_Draw_Y);
-}
-
-void cFodder::Sidebar_Clear_ScreenBufferPtr()
-{
-
-    memset(mSidebar_Screen_BufferPtr, 0, mSidebar_Buffer_Size);
-}
-
-void cFodder::Sidebar_Render_To_BackBuffer()
-{
-
-    memcpy(mSidebar_Back_Buffer, mSidebar_Screen_Buffer, mSidebar_Buffer_Size);
-
-    mSidebar_Screen_BufferPtr = mSidebar_Back_Buffer;
-}
-
-/**
- * Copy 'mSidebar_Back_Buffer' to the Screen Buffer, and set the Ptr to the Screen Buffer
- */
-void cFodder::Sidebar_Render_To_ScreenBuffer()
-{
-
-    memcpy(mSidebar_Screen_Buffer, mSidebar_Back_Buffer, mSidebar_Buffer_Size);
-
-    mSidebar_Screen_BufferPtr = mSidebar_Screen_Buffer;
+    mGraphics->DrawSidebarSprite(mSquad_Selected, 0, mGUI_Loop_Draw_Y);
 }
 
 void cFodder::GUI_Box_Draw_Range(const size_t x1, const size_t x2, const size_t y, const size_t pColorShadow, const size_t pColorPrimary)

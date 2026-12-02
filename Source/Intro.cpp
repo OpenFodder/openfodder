@@ -126,7 +126,7 @@ void cFodder::Intro_Main() {
 			}
 		}
 
-		mGraphics->Load_pStuff();
+		mGraphics->LoadUiSprites();
 		mVersionPlatformSwitchDisabled = false;
 		mIntroDone = true;
 	}
@@ -136,7 +136,7 @@ void cFodder::Intro_Retail() {
 
     // Disabled: GOG CD Version doesn't require the game manual check
     CopyProtection();
-    mGraphics->Load_Sprite_Font();
+    mGraphics->LoadSpriteFont();
 
 	Music_Play(CANNON_BASED(16, 20));
     Music_SetFullVolume();
@@ -191,9 +191,7 @@ void cFodder::Intro_AmigaTheOne() {
 
 int16 cFodder::Intro_Play() {
 
-    mGraphics->Load_Sprite_Font();
-    mGraphics->SetActiveSpriteSheet(eGFX_Types::eGFX_FONT);
-
+    mGraphics->LoadSpriteFont();
     for (word_3B2CF = 1; mVersionCurrent->getIntroData()->at(word_3B2CF).mImageNumber != 0; ++word_3B2CF) {
 
         mIntro_PlayTextDuration = 0x12C;
@@ -208,7 +206,7 @@ int16 cFodder::Intro_Play() {
             std::stringstream ImageName;
             ImageName << (char)mVersionCurrent->getIntroData()->at(word_3B2CF).mImageNumber;
 
-            mGraphics->Load_And_Draw_Image(ImageName.str(), 0xD0);
+            mGraphics->LoadAndDrawImage(ImageName.str(), 0xD0);
         }
         else {
             mIntro_PlayTextDuration = 0x96;
@@ -308,7 +306,7 @@ void cFodder::Intro_PlayVideo() {
 		}
 
 		SDL_Delay(1);
-        mVideo_Done = true;
+        RequestRedraw();
 	}
 
 	introVideo.Stop();
@@ -323,5 +321,5 @@ void cFodder::Intro_Print_String(const sIntroString* pString) {
     auto PosY = pString->mPosition + PLATFORM_BASED(-0x19, 9);
 
     String_CalculateWidth(320, mFont_Intro_Width, pString->mText);
-    String_Print(mFont_Intro_Width, 0, mGUI_Temp_X, PosY, pString->mText);
+    String_Print(eGFX_FONT, mFont_Intro_Width, 0, mGUI_Temp_X, PosY, pString->mText);
 }

@@ -131,6 +131,9 @@ void cWindow::SetRelativeMouseMode(bool pEnable) {
         if (SDL_IsMainThread() && GameOwnsCursor(mWindow))
             SDL_HideCursor();
         SDL_SetWindowRelativeMouseMode(mWindow, pEnable);
+        mResetMouseRemainder = true;
+        if (g_Fodder)
+            g_Fodder->mMouseMotion.ClearRelative();
     }
 }
 
@@ -161,8 +164,6 @@ bool cWindow::Cycle() {
 
 void cWindow::EventCheck() {
 	SDL_Event SysEvent;
-    static float sMouseMotionRemainderX = 0.0f;
-    static float sMouseMotionRemainderY = 0.0f;
 
 	while (SDL_PollEvent(&SysEvent)) {
 
@@ -170,20 +171,24 @@ void cWindow::EventCheck() {
 
 		switch (SysEvent.type) {
 		case SDL_EVENT_WINDOW_FOCUS_LOST:
+            mResetMouseRemainder = true;
 			Event.mType = eEvent_Focus;
 			Event.mHasFocus = false;
 			mHasFocus = false;
 			break;
 
 		case SDL_EVENT_WINDOW_FOCUS_GAINED:
+            mResetMouseRemainder = true;
 			Event.mType = eEvent_Focus;
 			Event.mHasFocus = true;
 			mHasFocus = true;
 			break;
 		case SDL_EVENT_WINDOW_MOUSE_ENTER:
+            mResetMouseRemainder = true;
 			Event.mType = eEvent_MouseEnter;
 			break;
 		case SDL_EVENT_WINDOW_MOUSE_LEAVE:
+            mResetMouseRemainder = true;
 			Event.mType = eEvent_MouseLeave;
 			break;
 
@@ -231,12 +236,16 @@ void cWindow::EventCheck() {
 
 		case SDL_EVENT_MOUSE_MOTION:
 		{
-            sMouseMotionRemainderX += SysEvent.motion.xrel;
-            sMouseMotionRemainderY += SysEvent.motion.yrel;
-            const int Xrel = (int)sMouseMotionRemainderX;
-            const int Yrel = (int)sMouseMotionRemainderY;
-            sMouseMotionRemainderX -= (float)Xrel;
-			sMouseMotionRemainderY -= (float)Yrel;
+            if (mResetMouseRemainder.exchange(false)) {
+                mMouseRemainderX = 0.0f;
+                mMouseRemainderY = 0.0f;
+            }
+            mMouseRemainderX += SysEvent.motion.xrel;
+            mMouseRemainderY += SysEvent.motion.yrel;
+            const int Xrel = (int)mMouseRemainderX;
+            const int Yrel = (int)mMouseRemainderY;
+            mMouseRemainderX -= (float)Xrel;
+			mMouseRemainderY -= (float)Yrel;
 
 			Event.mType = eEvent_MouseMove;
 			Event.mPosition = cPosition((int)SysEvent.motion.x, (int)SysEvent.motion.y);
@@ -403,86 +412,33 @@ void cWindow::WindowDecrease() {
 	SetWindowSize( mScaler - 1 );
 }
 
-void cWindow::RenderAt( cSurface* pImage ) {
-	SDL_FRect Src, Dest;
+void cWindow::RenderSurface(const cSurface& pImage, FrameView pView) {
+	const bool viewport = pView == FrameView::Viewport;
+	const float crop = viewport ? ViewportBorder : 0;
+	const SDL_FRect source{ crop, crop,
+		static_cast<float>(viewport ? mScreenSize.mWidth : pImage.GetWidth()),
+		static_cast<float>(viewport ? mScreenSize.mHeight : pImage.GetHeight()) };
 
-	Src.w = (float)mScreenSize.mWidth;
-	Src.h = (float)mScreenSize.mHeight;
-	Src.x = 16.0f;
-	Src.y = 16.0f;
-
-	if (g_Fodder->mParams->mIntegerScaling || mWindowMode) {
-		Dest.w = (float)GetWindowSize().mWidth;
-		Dest.h = (float)GetWindowSize().mHeight;
-	}
-	else {
-		int windowW = 0;
-		int windowH = 0;
-		SDL_GetWindowSize(mWindow, &windowW, &windowH);
-		Dest.h = (float)windowH;
-		Dest.w = (float)(Dest.h * (float)(4.0/3.0));
+	const auto windowSize = GetWindowSize();
+	SDL_FRect destination{ 0.0f, 0.0f, static_cast<float>(windowSize.mWidth), static_cast<float>(windowSize.mHeight) };
+	if (viewport && !mWindowMode && !g_Fodder->mParams->mIntegerScaling) {
+		int windowHeight = 0;
+		SDL_GetWindowSize(mWindow, nullptr, &windowHeight);
+		destination.h = static_cast<float>(windowHeight);
+		destination.w = destination.h * static_cast<float>(4.0 / 3.0);
 	}
 
-	if (mWindowMode) {
-		Dest.x = 0.0f;
-		Dest.y = 0.0f;
-	}
-	else {
-		SDL_DisplayID display = mWindow ? SDL_GetDisplayForWindow(mWindow) : SDL_GetPrimaryDisplay();
-		const SDL_DisplayMode* current = SDL_GetCurrentDisplayMode(display);
-		if (current) {
-			Dest.x = (float)((current->w - Dest.w) / 2.0f);
-			Dest.y = (float)((current->h - Dest.h) / 2.0f);
-		} else {
-			Dest.x = 0.0f;
-			Dest.y = 0.0f;
+	if (!mWindowMode) {
+		const SDL_DisplayID display = mWindow ? SDL_GetDisplayForWindow(mWindow) : SDL_GetPrimaryDisplay();
+		if (const auto* mode = SDL_GetCurrentDisplayMode(display)) {
+			destination.x = (mode->w - destination.w) / 2.0f;
+			destination.y = (mode->h - destination.h) / 2.0f;
 		}
 	}
 
-	if (g_Fodder->mParams->mBilinearFilter) {
-		SDL_SetTextureScaleMode(pImage->GetTexture(), SDL_SCALEMODE_LINEAR);
-	}
-	else {
-		SDL_SetTextureScaleMode(pImage->GetTexture(), SDL_SCALEMODE_NEAREST);
-	}
-
-	SDL_RenderTexture( mRenderer, pImage->GetTexture(), &Src, &Dest );
-}
-
-void cWindow::RenderShrunk( cSurface* pImage ) {
-	SDL_FRect Src, Dest;
-	Src.w = (float)pImage->GetWidth();
-	Src.h = (float)pImage->GetHeight();
-	Src.x = 0.0f;
-	Src.y = 0.0f;
-
-	Dest.w = (float)GetWindowSize().mWidth;
-	Dest.h = (float)GetWindowSize().mHeight;
-
-	if (mWindowMode) {
-		Dest.x = 0.0f;
-		Dest.y = 0.0f;
-	}
-	else {
-		SDL_DisplayID display = mWindow ? SDL_GetDisplayForWindow(mWindow) : SDL_GetPrimaryDisplay();
-		const SDL_DisplayMode* current = SDL_GetCurrentDisplayMode(display);
-		if (current) {
-			Dest.x = (float)((current->w - Dest.w) / 2.0f);
-			Dest.y = (float)((current->h - Dest.h) / 2.0f);
-		} else {
-			Dest.x = 0.0f;
-			Dest.y = 0.0f;
-		}
-	}
-
-	if (g_Fodder->mParams->mBilinearFilter) {
-		SDL_SetTextureScaleMode(pImage->GetTexture(), SDL_SCALEMODE_LINEAR);
-	}
-	else {
-		SDL_SetTextureScaleMode(pImage->GetTexture(), SDL_SCALEMODE_NEAREST);
-	}
-
-	SDL_RenderTexture( mRenderer, pImage->GetTexture(), &Src, &Dest);
+	auto* texture = pImage.GetTexture();
+	SDL_SetTextureScaleMode(texture, g_Fodder->mParams->mBilinearFilter ? SDL_SCALEMODE_LINEAR : SDL_SCALEMODE_NEAREST);
+	SDL_RenderTexture(mRenderer, texture, &source, &destination);
 }
 
 bool cWindow::isFullscreen() const {

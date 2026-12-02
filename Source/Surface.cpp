@@ -264,10 +264,43 @@ inline void cSurface::paletteSDLColorSet( size_t id, cPalette *pPalette ) {
 	mPaletteSDL[id] = SDL_MapRGB(format, nullptr, pPalette->mRed << 2, pPalette->mGreen << 2, pPalette->mBlue << 2);
 }
 
+cSurface::OutlinedOverlay::OutlinedOverlay(cSurface& pSurface, Backdrop pBackdrop)
+    : mSurface(pSurface),
+      mBackground(pSurface.mSurfaceBuffer, pSurface.mSurfaceBuffer + pSurface.mSurfaceBufferSize),
+      mBackdrop(pBackdrop) {
+    std::fill_n(mSurface.mSurfaceBuffer, mBackground.size(), TransparentOverlayPixel);
+}
+
+cSurface::OutlinedOverlay::~OutlinedOverlay() {
+    auto* foreground = mSurface.mSurfaceBuffer;
+    const size_t stride = mSurface.mWidth;
+    if (mBackdrop == Backdrop::Dimmed)
+        mSurface.SetBackdropMask(foreground, mBackground.size());
+
+    // Edge pixels still composite, but only interior pixels cast an outline.
+    for (size_t y = 1; y + 1 < mSurface.mHeight; ++y) {
+        for (size_t x = 1; x + 1 < stride; ++x) {
+            if (foreground[y * stride + x] == TransparentOverlayPixel)
+                continue;
+            for (size_t row = y - 1; row <= y + 1; ++row)
+                std::fill_n(mBackground.data() + row * stride + x - 1, 3, uint8{0});
+        }
+    }
+    for (size_t i = 0; i < mBackground.size(); ++i) {
+        if (foreground[i] != TransparentOverlayPixel)
+            mBackground[i] = foreground[i];
+    }
+    std::copy(mBackground.begin(), mBackground.end(), foreground);
+}
+
 void cSurface::dimBackdrop(const std::vector<uint8>& pForeground) {
-    mBackdropMask.resize(std::min(pForeground.size(), mSurfaceBufferSize));
+    SetBackdropMask(pForeground.data(), pForeground.size());
+}
+
+void cSurface::SetBackdropMask(const uint8* pForeground, size_t pSize) {
+    mBackdropMask.resize(std::min(pSize, mSurfaceBufferSize));
     for (size_t i = 0; i < mBackdropMask.size(); ++i)
-        mBackdropMask[i] = pForeground[i] == 0xFF;
+        mBackdropMask[i] = pForeground[i] == TransparentOverlayPixel;
 }
 
 /**

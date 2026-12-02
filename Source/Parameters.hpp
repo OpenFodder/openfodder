@@ -93,6 +93,7 @@ public:
 	eNetworkCoverDensity mRandomMapCoverDensity;
 	eNetworkMapProfile mRandomMapProfile;
 	std::string mRandomMapProfileName;
+	std::string mAtlasPack;
 
 	std::string mScriptRun;		// Name of a script to run
 

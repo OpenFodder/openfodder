@@ -409,17 +409,15 @@ void cFodderMultiplayer::Network_Stop() {
 
 // ============================================================
 // Network_Sidebar_ForceSquadIcons
-// Force-draw sidebar squad icons directly into mSidebar_Screen_Buffer
+// Force-draw sidebar squad icons directly into the displayed sidebar
 // using the local player's squad as "selected".  Called at render
 // time (50 Hz) so the correct highlight is always in the buffer
-// that Sidebar_Copy_To_Surface reads from.
+// that CopySidebarToSurface reads from.
 // ============================================================
 
 void cFodderMultiplayer::Network_Sidebar_ForceSquadIcons() {
-    // Ensure we draw directly into the screen buffer (the one
-    // Sidebar_Copy_To_Surface_Common reads from).
-    uint16* savedBufPtr = mSidebar_Screen_BufferPtr;
-    mSidebar_Screen_BufferPtr = mSidebar_Screen_Buffer;
+    // Draw into the same screen buffer that CopySidebarToSurface reads.
+    const auto frontDraw = mSidebar.DrawToFront();
 
     // Save state that the GUI functions modify as side effects.
     // These are also read during deterministic simulation (e.g.
@@ -436,8 +434,8 @@ void cFodderMultiplayer::Network_Sidebar_ForceSquadIcons() {
     const int16 localSelectedSq = Network_GetPlayerSelectedSquad(localPlayer);
     int16 drawY = 0;
 
-    memset(mSidebar_Screen_Buffer, 0, mSidebar_Buffer_Size);
-    mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(0xD0, 0, getCameraHeight() - 0x0B);
+    mSidebar.ClearDrawTarget();
+    mGraphics->DrawSidebarSprite(0xD0, 0, getCameraHeight() - 0x0B);
     for (int Slot = 0; Slot < 3; ++Slot)
         word_3AC2D[Slot] = 0;
 
@@ -470,13 +468,13 @@ void cFodderMultiplayer::Network_Sidebar_ForceSquadIcons() {
                 if (EmptySlot >= 0 && EmptySlot < NETWORK_MAX_LOCAL_SQUADS)
                     HeaderIcon = Network_SquadSplitIcons[(slot * NETWORK_MAX_LOCAL_SQUADS) + EmptySlot];
             }
-            mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(HeaderIcon, 0, drawY);
+            mGraphics->DrawSidebarSprite(HeaderIcon, 0, drawY);
         }
         else if (sq < 3) {
             GUI_Sidebar_SplitButton_Draw();
         }
         else {
-            mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(slot, 0, drawY);
+            mGraphics->DrawSidebarSprite(slot, 0, drawY);
         }
         GUI_Sidebar_Grenades_Draw();
         GUI_Sidebar_Rockets_Draw();
@@ -504,7 +502,6 @@ void cFodderMultiplayer::Network_Sidebar_ForceSquadIcons() {
     mGUI_Loop_Squad_Current = savedLoopSquad;
     mGUI_Loop_Draw_Y = savedLoopDrawY;
     mGUI_Loop_Is_CurrentSquad = savedLoopIsCurrentSquad;
-    mSidebar_Screen_BufferPtr = savedBufPtr;
 }
 
 // ============================================================
@@ -585,16 +582,12 @@ void cFodderMultiplayer::Network_DrawMatchOverlay() {
     ScoreLine += "  " + TimeLabel + Network_FormatMatchTime(TimeSeconds);
 
     const int16 SavedGapChar = mString_GapCharID;
-    const int16 SavedPrintToSidebar = mGUI_Print_String_To_Sidebar;
 
-    mGraphics->SetImage(mSurface);
-    mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
     mString_GapCharID = 0;
-    mGUI_Print_String_To_Sidebar = 0;
 
     auto DrawCentred = [&](const uint8* pFont, int32 pFontSprite, const std::string& pText, size_t pY) {
         String_CalculateWidth(320 + SIDEBAR_WIDTH, pFont, pText);
-        String_Print(pFont, pFontSprite, mGUI_Temp_X, pY, pText);
+        String_Print(eGFX_BRIEFING, pFont, pFontSprite, mGUI_Temp_X, pY, pText, mSurface);
     };
 
     DrawCentred(mFont_Briefing_Width, 0, ScoreLine, 0x06);
@@ -642,10 +635,7 @@ void cFodderMultiplayer::Network_DrawMatchOverlay() {
         }
     }
 
-    mGUI_Print_String_To_Sidebar = SavedPrintToSidebar;
     mString_GapCharID = SavedGapChar;
-    mGraphics->SetActiveSpriteSheet(eGFX_IN_GAME);
-    mGraphics->SetImageOriginal();
 }
 
 bool cFodderMultiplayer::Network_ShouldShowLiveMapMarker(const sSprite* pSprite) const {
@@ -689,19 +679,19 @@ void cFodderMultiplayer::Network_DrawLiveMapMarker(const sSprite* pSprite, bool 
         : (BrightFrame ? 0xE3 : 0xE2);
 
     for (int Offset = -4; Offset <= 4; ++Offset) {
-        Network_PutOverviewPixel(mSurfaceMapOverview, MarkerX + Offset + 1, MarkerY + 1, Shadow);
-        Network_PutOverviewPixel(mSurfaceMapOverview, MarkerX + 1, MarkerY + Offset + 1, Shadow);
+        Network_PutOverviewPixel(mSurfaceMapOverview.get(), MarkerX + Offset + 1, MarkerY + 1, Shadow);
+        Network_PutOverviewPixel(mSurfaceMapOverview.get(), MarkerX + 1, MarkerY + Offset + 1, Shadow);
     }
 
     for (int Offset = -4; Offset <= 4; ++Offset) {
-        Network_PutOverviewPixel(mSurfaceMapOverview, MarkerX + Offset, MarkerY, Primary);
-        Network_PutOverviewPixel(mSurfaceMapOverview, MarkerX, MarkerY + Offset, Primary);
+        Network_PutOverviewPixel(mSurfaceMapOverview.get(), MarkerX + Offset, MarkerY, Primary);
+        Network_PutOverviewPixel(mSurfaceMapOverview.get(), MarkerX, MarkerY + Offset, Primary);
     }
 
     for (int Y = -2; Y <= 2; ++Y) {
         for (int X = -2; X <= 2; ++X) {
             if (X == 0 || Y == 0 || std::abs(X) + std::abs(Y) <= 2)
-                Network_PutOverviewPixel(mSurfaceMapOverview, MarkerX + X, MarkerY + Y, Primary);
+                Network_PutOverviewPixel(mSurfaceMapOverview.get(), MarkerX + X, MarkerY + Y, Primary);
         }
     }
 }
@@ -710,7 +700,7 @@ void cFodderMultiplayer::Network_DrawLiveMapOverlay() {
     if (!mSurfaceMapOverview)
         return;
 
-    mGraphics->PaletteSetOverview();
+    mGraphics->PaletteSetOverview(*mSurfaceMapOverview);
     mSurfaceMapOverview->Restore();
 
     // [P1: N-player generalisation — walks active peer count instead of literal 2.]
@@ -731,7 +721,7 @@ void cFodderMultiplayer::Network_DrawLiveMapOverlay() {
         Network_DrawLiveMapMarker(MarkerSprite, Player == mNetLocalPlayerIndex);
     }
 
-    Video_SurfaceRender(false, true, mSurfaceMapOverview, false);
+    PresentFrame(*mSurfaceMapOverview, FrameView::FullSurface);
 }
 
 void cFodderMultiplayer::Phase_Show_Complete() {
@@ -785,7 +775,7 @@ int16 cFodderMultiplayer::Network_Recruit_Show() {
         if (!mVersionCurrent->isDemo()) {
             mWindow->SetScreenSize(mVersionCurrent->GetScreenSize());
             Mouse_Setup();
-            Sidebar_Clear_ScreenBufferPtr();
+            mSidebar.ClearDrawTarget();
             Recruit_Prepare();
 
             mGUI_Mouse_Modifier_X = 0;
@@ -801,10 +791,10 @@ int16 cFodderMultiplayer::Network_Recruit_Show() {
             // Display the hill for a few seconds (non-interactive)
             mInterruptCallback = [this]() {
                 int16 DataC = PLATFORM_BASED(0xB6, 0xBE);
-                GUI_Draw_Frame_8(0x22, mRecruit_Truck_Frame, 0x31, DataC);
+                DrawGuiSprite(eGFX_HILL, 0x22, mRecruit_Truck_Frame, 0x31, DataC);
 
                 Recruit_Draw_Soldiers();
-                mGraphics->Sidebar_Copy_To_Surface(0x18);
+                mGraphics->CopySidebarToSurface(0x18);
 
                 if (mVersionCurrent->isPC())
                     mGraphics->Recruit_Draw_HomeAway();
@@ -827,8 +817,8 @@ int16 cFodderMultiplayer::Network_Recruit_Show() {
                     break;
                 }
 
-                Video_Sleep(mSurfaceRecruit, false, false);
-                Video_Sleep(mSurfaceRecruit, false, false);
+                Video_Sleep(*mSurfaceRecruit);
+                Video_Sleep(*mSurfaceRecruit);
             }
 
             mInterruptCallback = nullptr;
@@ -857,7 +847,7 @@ int16 cFodderMultiplayer::Network_Recruit_Show() {
         Briefing_Intro_Helicopter_Play(false, mMapLoaded->getTileType());
     }
 
-    mGraphics->Load_pStuff();
+    mGraphics->LoadUiSprites();
     return 0;
 }
 
@@ -897,7 +887,6 @@ int16 cFodderMultiplayer::Network_Briefing_Show() {
         mPhase_Aborted = false;
 
         // --- Show briefing info (same draws as Briefing_Show_Ready) ---
-        mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
         Briefing_Draw_Mission_Title(0x2C);
         Briefing_Draw_Phase();
         Briefing_Draw_With();
@@ -1045,28 +1034,10 @@ void cFodderMultiplayer::Network_Briefing_ReadySync() {
     //  "WAITING FOR PLAYER 1/2" wording for production-identical behaviour.]
     const int remotePlayerNum = (mStartParams->mNetworkPlayerIndex == 0) ? 2 : 1;
 
-    // Draw "WAITING FOR PLAYER X" on surface2 once
-    {
-        mSurface2->clearBuffer();
-        mGraphics->PaletteSet(mSurface2);
-        mSurface2->surfaceSetToPaletteNew();
-        mSurface->paletteNew_SetDimmed(64);
-
-        mGraphics->SetImage(mSurface2);
-        mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
-        mString_GapCharID = 0x25;
-
-        const std::string waitMsg = (numPlayers > 2u)
-            ? std::string("WAITING FOR PEERS")
-            : ("WAITING FOR PLAYER " + std::to_string(remotePlayerNum));
-        String_CalculateWidth(320, mFont_Underlined_Width, waitMsg);
-        String_Print(mFont_Underlined_Width, 1, mGUI_Temp_X, 0x54, waitMsg);
-
-        mSurface2->draw();
-        mString_GapCharID = 0;
-        mGraphics->SetActiveSpriteSheet(eGFX_IN_GAME);
-        mGraphics->SetImageOriginal();
-    }
+    const std::string waitMessage = numPlayers > 2u
+        ? "WAITING FOR PEERS"
+        : "WAITING FOR PLAYER " + std::to_string(remotePlayerNum);
+    DrawDimmedMessageOverlay(waitMessage, 320);
 
     // Release the mouse grab so the cursor isn't trapped during the wait.
     mWindow->SetRelativeMouseMode(false);
@@ -1154,7 +1125,7 @@ void cFodderMultiplayer::Network_Briefing_ReadySync() {
                 mSurface->draw();
                 mSurface2->draw();
                 mSurface->mergeSurfaceBuffer(mSurface2);
-                mWindow->RenderAt(mSurface);
+                mWindow->RenderSurface(*mSurface);
                 mWindow->FrameEnd();
             }
         }
@@ -3176,29 +3147,7 @@ int16 cFodderMultiplayer::Network_Tick() {
 // ============================================================
 
 void cFodderMultiplayer::Network_Draw_WaitingForPlayer() {
-    mSurface2->clearBuffer();
-
-    mGraphics->PaletteSet(mSurface2);
-    mSurface2->surfaceSetToPaletteNew();
-
-    // Dim the current surface
-    mSurface->paletteNew_SetDimmed(64);
-
-    // Draw to the secondary surface
-    {
-        mGraphics->SetImage(mSurface2);
-
-        mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
-        mString_GapCharID = 0x25;
-
-        String_CalculateWidth(320 + SIDEBAR_WIDTH, mFont_Underlined_Width, "WAITING FOR PLAYER");
-        String_Print(mFont_Underlined_Width, 1, mGUI_Temp_X, 0x54, "WAITING FOR PLAYER");
-
-        mSurface2->draw();
-        mString_GapCharID = 0;
-        mGraphics->SetActiveSpriteSheet(eGFX_IN_GAME);
-        mGraphics->SetImageOriginal();
-    }
+    DrawDimmedMessageOverlay("WAITING FOR PLAYER", 320 + SIDEBAR_WIDTH);
 }
 
 // ============================================================
@@ -3252,7 +3201,7 @@ void cFodderMultiplayer::Network_DrawP2Cursor() {
         const int16 screenX = static_cast<int16>(remoteWorldX - camX);
         const int16 screenY = static_cast<int16>(remoteWorldY - camY);
 
-        // Skip if off-screen or near edges.  Video_Draw_8 has no bounds checking
+        // Skip if off-screen or near edges.  DrawSprite has no bounds checking
         // and Mouse_DrawCursor adds SIDEBAR_WIDTH (48) to X and 12 to Y, so we
         // need generous margins to prevent buffer overruns.
         if (screenX < 0 || screenX > static_cast<int16>(getCameraWidth()) - 16 ||
@@ -3264,9 +3213,7 @@ void cFodderMultiplayer::Network_DrawP2Cursor() {
         mMouseX_Offset = 0;
         mMouseY_Offset = 0;
         mMouseSpriteCurrent = mNet_RemoteCursorSpriteArr[peer];
-        //GetGraphics<cGraphics_Amiga>()->SetCursorPalette(0x40);
         //Mouse_DrawCursor();
-        //GetGraphics<cGraphics_Amiga>()->SetCursorPalette(0xE0);
     }
 
     mMouseX          = savedX;

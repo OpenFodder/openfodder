@@ -54,6 +54,7 @@ int start(int argc, char *argv[]) {
 
 	int result = 0;
 	if (Params->mMapGeneratePng.size()) {
+		g_Fodder->mParams = Params;
 		result = g_Fodder->Map_RenderPng(
 			Params->mMapGeneratePng,
 			Params->mMapPngOutput,
@@ -94,7 +95,7 @@ int start(int argc, char *argv[]) {
 		}
 
 		{
-			g_Fodder->mExit = true;
+			g_Fodder->StopInterrupts();
 #ifndef EMSCRIPTEN
 			myThread.join();
 #else

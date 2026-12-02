@@ -58,8 +58,6 @@ void cFodder::Campaign_Selection() {
     mMouseX_Offset = -8;
     mMouseY_Offset = -8;
 
-    mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
-
     mCustom_Mode = eCustomMode_None;
 
     std::string CampaignFile;

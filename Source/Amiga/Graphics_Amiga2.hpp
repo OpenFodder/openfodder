@@ -23,25 +23,20 @@
 const extern sSpriteSheet* mSpriteSheetTypes_InGame_Amiga_CF2[];
 
 class cGraphics_Amiga2 : public cGraphics_Amiga {
+    SpriteTable GameplaySpriteTable() const override;
+    void LoadGameplaySpriteSheets(cResources& pResources, const MapGraphicsAssets& pAssets) override;
+    sImage LoadSceneImage(cResources& pResources, const std::string& pBasename) override;
+    sImage LoadRawSpriteSheet(cResources& pResources, const std::string& pFilename, uint16 pHeight);
 
 public:
+    using cGraphics_Amiga::cGraphics_Amiga;
 
-    virtual void		Load_pStuff();
-    virtual void        Load_And_Draw_Image(const std::string &pFilename, unsigned int pColors, size_t pBackColor);
-    virtual void		Load_Service_Data();
+    void		LoadUiSprites() override;
+    void        LoadAndDrawImage(const std::string &pFilename, unsigned int pColors, size_t pBackColor) override;
+    void		LoadServiceGraphics() override;
 
-    sImage              Decode_Image(const std::string& pFilename, const size_t pCount, const size_t pPaletteOffset, const size_t pStartIndex);
+    void        LoadBriefingGraphics(const eTileTypes pTileset) override;
 
-    tSharedBuffer       GetPalette(const std::string pFilename);
-    virtual sImage		GetImage(const std::string& pFilename, const size_t pPaletteIndex);
+    void                Recruit_Draw_Hill() override;
 
-    virtual void        Map_Load_Resources();
-    virtual void        Mission_Intro_Load_Resources(const eTileTypes pTileset);
-
-    virtual void		SetActiveSpriteSheet(eGFX_Types pSpriteType);
-
-    void                Recruit_Draw_Hill();
-
-    cGraphics_Amiga2();
-    ~cGraphics_Amiga2();
 };

@@ -341,38 +341,23 @@ void cFodder::Sprite_Sort_DrawList() {
 }
 
 void cFodder::Sprite_Draw_Frame(sSprite* pDi, int16 pSpriteType, int16 pFrame, cSurface *pDestination) {
-    auto SheetData = Sprite_Get_Sheet(pSpriteType, pFrame);
-
-    mVideo_Draw_PaletteIndex = SheetData->mPalleteIndex & 0xFF;
-    mVideo_Draw_FrameDataPtr = SheetData->GetGraphicsPtr();
-
-    mVideo_Draw_Columns = SheetData->mColCount;
-    mVideo_Draw_Rows = SheetData->mRowCount - pDi->mRowsToSkip;
+    const auto* sprite = mGraphics->GetSpriteFrame(eGFX_IN_GAME, pSpriteType, pFrame);
+    const int rows = sprite->mRowCount - pDi->mRowsToSkip;
 
 #if defined(_OFED) || defined(_OFBOT)
     mMapTile_DrawY = (mMapTile_MovedVertical * 16) + mMapTile_RowOffset;
     mMapTile_DrawX = (mMapTile_MovedHorizontal * 16) + mMapTile_ColumnOffset;
-    
-    mVideo_Draw_PosX = (int16)((SheetData->mModX + pDi->mPosX) - mMapTile_DrawX);
+    const auto x = static_cast<int16>(sprite->mModX + pDi->mPosX - mMapTile_DrawX);
 #else
-    mVideo_Draw_PosX = (int16)((SheetData->mModX + pDi->mPosX) - mMapTile_DrawX + 0x40);
+    const auto x = static_cast<int16>(sprite->mModX + pDi->mPosX - mMapTile_DrawX + 0x40);
 #endif
+    const auto y = static_cast<int16>(sprite->mModY + pDi->mPosY - rows - pDi->mHeight - mMapTile_DrawY + 16);
+    auto draw = sprite->MakeDraw(*mGraphics, x, y);
+    draw.mRows = rows;
 
-    mVideo_Draw_PosY = (int16)((SheetData->mModY + pDi->mPosY) - mVideo_Draw_Rows - pDi->mHeight - mMapTile_DrawY);
-    mVideo_Draw_PosY += 0x10;
-
-    if (Sprite_OnScreen_Check()) {
-        pDi->mWasDrawn = 1;
-        if(!mStartParams->mDisableVideo)
-            mGraphics->Video_Draw_8(pDestination);
-    }
-    else
-        pDi->mWasDrawn = 0;
-}
-
-bool cFodder::Sprite_OnScreen_Check() {
-
-    return mGraphics->Sprite_OnScreen_Check();
+    pDi->mWasDrawn = mGraphics->ClipSpriteToViewport(draw);
+    if (pDi->mWasDrawn && !mStartParams->mDisableVideo)
+        mGraphics->DrawSprite(draw, pDestination);
 }
 
 void cFodder::Sprite_Map_Sound_Play(int16 &pData0) {
@@ -851,12 +836,6 @@ loc_2A2F5:;
     pSprite->mDirection = pData4;
     word_3B25B = 0;
     return 0;
-}
-
-const sSpriteSheet* cFodder::Sprite_Get_Sheet(int16 pSpriteType, int16 pFrame) {
-    const sSpriteSheet* Sheet = &mSprite_SheetPtr[pSpriteType][pFrame];
-
-    return Sheet;
 }
 
 void cFodder::Sprite_SetDirectionMod(sSprite* pSprite) {

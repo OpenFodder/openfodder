@@ -1237,17 +1237,11 @@ void cSetupWizard::Draw() {
     // The setup runner prepares the same demo-safe scene as the home menu.
     // Drawing it here also keeps diagnostics and the browser on fresh pixels.
     if (g_Fodder->mMapLoaded && !g_Fodder->mStartParams->mDisableVideo) {
-        g_Fodder->mGraphics->MapTiles_Draw();
-        g_Fodder->Sprites_Draw();
+        g_Fodder->DrawWorld();
     } else g_Fodder->mSurface->clearBuffer();
-    g_Fodder->mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
     g_Fodder->GUI_Element_Reset();
-    auto* pixels = g_Fodder->mSurface->GetSurfaceBuffer();
-    const size_t size = g_Fodder->mSurface->GetSurfaceBufferSize();
-    const size_t stride = g_Fodder->mSurface->GetWidth();
-    const std::vector<uint8> background(pixels, pixels + size);
-    constexpr uint8 transparent = 0xFF;
-    std::fill(pixels, pixels + size, transparent);
+    cSurface::OutlinedOverlay overlay(*g_Fodder->mSurface, cSurface::OutlinedOverlay::Backdrop::Dimmed);
+
     g_Fodder->mString_GapCharID = 0;
     switch (mScreen) {
     case eScreen::Welcome: DrawWelcome(); break;
@@ -1261,18 +1255,6 @@ void cSetupWizard::Draw() {
         mCheckingDrawn = true;
         break;
     }
-    const std::vector<uint8> foreground(pixels, pixels + size);
-    std::copy(background.begin(), background.end(), pixels);
-    for (size_t y = 1; y + 1 < g_Fodder->mSurface->GetHeight(); ++y)
-        for (size_t x = 1; x + 1 < stride; ++x) {
-            if (foreground[y * stride + x] == transparent) continue;
-            for (int dy = -1; dy <= 1; ++dy)
-                for (int dx = -1; dx <= 1; ++dx)
-                    pixels[(y + dy) * stride + x + dx] = 0;
-        }
-    for (size_t i = 0; i < size; ++i)
-        if (foreground[i] != transparent) pixels[i] = foreground[i];
-    g_Fodder->mSurface->dimBackdrop(foreground);
 }
 
 } // namespace Setup
@@ -1382,7 +1364,6 @@ bool cFodder::Setup_Wizard_Run(bool pHaveAnyVersion) {
 
         wizard.Draw();
         mMouseSpriteNew = eSprite_pStuff_Mouse_Target;
-        mGraphics->SetActiveSpriteSheet(eGFX_IN_GAME);
         Mouse_DrawCursor();
 
         Video_Sleep();

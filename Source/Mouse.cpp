@@ -27,6 +27,7 @@ const int16 MOUSE_POSITION_Y_ADJUST = 4;
 
 void cFodder::Mouse_Setup() {
 
+    mMouseMotion.ClearRelative();
     mMouse_EventLastButtonsPressed = 0;
     mButtonPressLeft = 0;
     mButtonPressRight = 0;
@@ -63,7 +64,6 @@ void cFodder::Mouse_Cursor_Handle() {
         mMouse_LeftWindow = static_cast<uint64>(SDL_GetTicks());
         mWindow->SetRelativeMouseMode(false);
         SDL_GetRelativeMouseState(nullptr, nullptr);
-        mMouse_EventLastPositionRelative = { 0, 0 };
         mWindow_MouseInside = false;
 
         if (MouseCapturedGlobal) {
@@ -89,8 +89,9 @@ void cFodder::Mouse_Cursor_Handle() {
     };
 
     if (mStartParams->mMouseAlternative) {
-        mInputMouseX = (mMouse_EventLastPosition.mX / scale.getWidth()) + MOUSE_POSITION_X_ADJUST;
-        mInputMouseY = (mMouse_EventLastPosition.mY / scale.getHeight()) + MOUSE_POSITION_Y_ADJUST;
+        const auto position = mMouseMotion.GetPosition();
+        mInputMouseX = (position.mX / scale.getWidth()) + MOUSE_POSITION_X_ADJUST;
+        mInputMouseY = (position.mY / scale.getHeight()) + MOUSE_POSITION_Y_ADJUST;
         return;
     }
 
@@ -99,7 +100,6 @@ void cFodder::Mouse_Cursor_Handle() {
             CursorCaptured = false;
             mWindow->SetRelativeMouseMode(false);
             SDL_GetRelativeMouseState(nullptr, nullptr);
-            mMouse_EventLastPositionRelative = { 0, 0 };
         }
         mWindow_MouseInside = false;
         if (MouseCapturedGlobal) {
@@ -139,7 +139,6 @@ void cFodder::Mouse_Cursor_Handle() {
             CursorCaptured = true;
             mWindow->SetRelativeMouseMode(true);
             SDL_GetRelativeMouseState(nullptr, nullptr);
-            mMouse_EventLastPositionRelative = { 0, 0 };
         }
         return;
     }
@@ -151,19 +150,16 @@ void cFodder::Mouse_Cursor_Handle() {
         }
     }
 
-    // hack to avoid moving cursor on window resizing
     if (mWindow->isResized()) {
         mWindow->ClearResized();
-
+        mMouseMotion.ClearRelative();
+    } else if (CaptureBlockFrames > 0) {
+        --CaptureBlockFrames;
+        mMouseMotion.ClearRelative();
     } else {
-        if (CaptureBlockFrames > 0) {
-            --CaptureBlockFrames;
-        } else {
-            // Calc the distance from the cursor to the centre of the window
-            mInputMouseX = mMouseX + static_cast<int16>(mMouse_EventLastPositionRelative.mX);
-            mInputMouseY = mMouseY + static_cast<int16>(mMouse_EventLastPositionRelative.mY);
-            mMouse_EventLastPositionRelative = { 0,0 };
-        }
+        const auto position = mMouseMotion.ConsumeRelative(mMouseX, mMouseY);
+        mInputMouseX = position.mX;
+        mInputMouseY = position.mY;
     }
 }
 
@@ -289,16 +285,14 @@ void cFodder::Mouse_DrawCursor() {
     if (mParams->mDisableVideo)
         return;
 
-    mVideo_Draw_PosX = (mMouseX + mMouseX_Offset) + SIDEBAR_WIDTH;
-    mVideo_Draw_PosY = (mMouseY + mMouseY_Offset) + 12;
-
     if (mMouseSpriteNew >= 0) {
         mMouseSpriteCurrent = mMouseSpriteNew;
         mMouseSpriteNew = -1;
     }
 
     if (mGraphics)
-        mGraphics->Mouse_DrawCursor();
+        mGraphics->DrawMouseCursor(static_cast<int16>(mMouseX + mMouseX_Offset + SIDEBAR_WIDTH),
+            static_cast<int16>(mMouseY + mMouseY_Offset + 12));
 }
 
 void cFodder::Mouse_UpdateCursor() {

@@ -20,7 +20,7 @@
  *
  */
 
-class cSurface;
+struct sGameVersion;
 
 struct cResource_File {
 	std::string		mName;
@@ -33,15 +33,19 @@ struct cResource_File {
 };
 
 class cResources {
-protected:
-
-	tSharedBuffer					fileDeRNC(tSharedBuffer pBuffer);
-
 public:
-	 								cResources( );
-	virtual							~cResources() { };
-						
-	virtual tSharedBuffer 			fileGet( std::string pFilename );
+	explicit cResources(const sGameVersion& pVersion);
+	virtual ~cResources() = default;
 
-	size_t							fileLoadTo( const std::string& pFilename, uint8* pTarget );
+	virtual tSharedBuffer fileGet(std::string pFilename);
+	virtual tSharedBuffer FindPackFile(const std::string& pFilename) const;
+	size_t fileLoadTo(const std::string& pFilename, uint8* pTarget);
+
+	static tSharedBuffer ReadFile(const std::string& pPath);
+
+protected:
+	tSharedBuffer ReadLooseFile(const std::string& pFilename) const;
+
+private:
+	const sGameVersion& mVersion;
 };

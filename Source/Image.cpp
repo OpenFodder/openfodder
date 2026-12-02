@@ -65,7 +65,7 @@ void cFodder::Image_FadeOut() {
 int16 cFodder::ShowImage_ForDuration(const std::string& pFilename, uint16 pDuration, size_t pBackColor, bool pCanAbort) {
     bool DoBreak = false;
 
-    mGraphics->Load_And_Draw_Image(pFilename, 0x100, pBackColor);
+    mGraphics->LoadAndDrawImage(pFilename, 0x100, pBackColor);
     mGraphics->PaletteSet();
     mSurface->Save();
 

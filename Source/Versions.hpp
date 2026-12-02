@@ -97,7 +97,7 @@ struct sGameVersion : public sVersion {
 	std::vector<sIntroText>* getIntroData() const;
 
     std::shared_ptr<cResources> GetResources() const;
-    std::shared_ptr<cGraphics> GetGraphics() const;
+    std::unique_ptr<cGraphics> CreateGraphics(cFodder& pGame) const;
     std::shared_ptr<cSound> GetSound() const;
 	bool CanUseAmigaSound() const;
 
@@ -118,7 +118,8 @@ public:
 
     const sGameVersion* GetForCampaign(const std::string& pCampaign) const;
     const sGameVersion* GetForCampaign(const std::string& pCampaign, const ePlatform pPlatform) const;
-    const sGameVersion* GetForTileset(eTileTypes pTileType, eTileSub pSub) const;
+    const sGameVersion* GetForTileset(eTileTypes pTileType, eTileSub pSub, bool pIncludeDemos = true) const;
+    const sGameVersion* GetForAtlasPack(const std::string& pPack) const;
     const sGameVersion* GetRetail(const ePlatform pPlatform, const eGame pGame) const;
     const sGameVersion* GetDemo() const;
 

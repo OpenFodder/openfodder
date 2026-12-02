@@ -21,6 +21,10 @@
  */
 
 #include "Sprites.hpp"
+#include "SidebarBuffer.hpp"
+#include "FrameHandoff.hpp"
+#include "MouseMotion.hpp"
+#include <atomic>
 #include "GameData.hpp"
 #include "Network/NetworkTypes.hpp"
 #include "RandomMapOptionsMenu.hpp"
@@ -30,7 +34,7 @@
 
 #define INVALID_SPRITE_PTR (sSprite*) -1
 
-extern const int16 SIDEBAR_WIDTH;
+inline constexpr int16 SIDEBAR_WIDTH = SidebarBuffer::Width;
 
 enum eWeaponSelected {
     eWeapon_None = 0,
@@ -115,7 +119,7 @@ public:
 	std::shared_ptr<sFodderParameters> mStartParams;
 	std::shared_ptr<sFodderParameters> mParams;
 
-    std::shared_ptr<cGraphics>  mGraphics;
+    std::unique_ptr<cGraphics>  mGraphics;
     std::shared_ptr<cSound>     mSound;
     std::shared_ptr<cResources> mResources;
     std::shared_ptr<cWindow>    mWindow;
@@ -237,24 +241,14 @@ public:
     sSprite                 mSprite_Spare;
     std::vector<sSprite>    mSprites;
 
-    const sSpriteSheet**    mSprite_SheetPtr;
 
     void                    (cFodder::*mSprite_Function[118])(sSprite* pSprite);
 	std::string				mSprite_Names[118];
 
     std::stringstream       mWindowTitle;
 
-    std::string     mFilenameCopt;
-    std::string     mFilenameBaseSwp;
-    std::string     mFilenameBaseHit;
-    std::string     mFilenameBaseBht;
-    std::string     mFilenameArmy;
-    std::string     mFilenameSubSwp;
-    std::string     mFilenameSubHit;
-    std::string     mFilenameSubBht;
-    std::string     mFilenameBasePal;
 
-    cSurface*       mSurfaceMapOverview;
+    std::unique_ptr<cSurface> mSurfaceMapOverview;
     cSurface*       mSurface;
     cSurface*       mSurface2;
     cSurface*       mSurfaceRecruit;
@@ -269,20 +263,16 @@ public:
     tSharedBuffer   mMap;
 	std::shared_ptr<cMapData> mMapLoaded;
 
-    tSharedBuffer   mTile_BaseBlk;
-    tSharedBuffer   mTile_SubBlk;
 
     bool            mInput_Enabled;
 
     uint16          mPhase_InterruptTicks;
-    volatile bool   mVideo_Ticked;
-    volatile bool   mVideo_Done;
 
     int16           mInterruptTick;
 
     std::function<void()> mInterruptCallback;
 
-    volatile bool   mExit;
+    std::atomic<bool> mExit{false};
 
     int16           mButtonPressLeft, mButtonPressRight;
 
@@ -295,8 +285,7 @@ public:
     bool            mMouse_Button_LeftRight_Toggle2;
 
     int16           mMouse_Exit_Loop;
-    cPosition       mMouse_EventLastPosition;
-    cPosition       mMouse_EventLastPositionRelative;
+    MouseMotion     mMouseMotion;
     uint32          mMouse_EventLastButtonsPressed;
     cPosition       mMouse_EventLastWheel;
     bool            mMouse_Locked;
@@ -463,7 +452,6 @@ public:
     int16           mGUI_Loop_Squad_Current;
     int16           mGUI_Loop_Draw_Y;
     int16           word_3AC2D[3];
-    int16           mGUI_Print_String_To_Sidebar;
     int16           mGUI_Squad_NextDraw_Y;
     int16           mGUI_Sidebar_Setup;
     int8            mGUI_RefreshSquadGrenades[NETWORK_MAX_SQUADS];
@@ -580,9 +568,7 @@ public:
     int16           mMapTile_MovedHorizontal;
     int16           mMapTile_MovedVertical;
 
-	size_t			mSidebar_Buffer_Size;
-    uint16*         mSidebar_Screen_Buffer;
-    uint16*         mSidebar_Back_Buffer;
+    SidebarBuffer   mSidebar;
 
     int16               mRecruit_Button_Load_Pressed;
     int16               mRecruit_Button_Save_Pressed;
@@ -649,7 +635,6 @@ public:
 
     int16           mMapTile_Column_CurrentScreen;
     int16           mMapTile_Row_CurrentScreen;
-    uint16*         mSidebar_Screen_BufferPtr;
 
     sGUI_Element    mSidebar_OverlayButtons[2];
 
@@ -659,15 +644,6 @@ public:
     int16           mMouseSpriteCurrent;
     int16           mService_ExitLoop;
 
-    uint8*          mVideo_Draw_FrameDataPtr;
-    int16           mVideo_Draw_PosX;
-    int16           mVideo_Draw_PosY;
-    int16           mVideo_Draw_Columns;
-    int16           mVideo_Draw_Rows;
-    uint8           mVideo_Draw_PaletteIndex;
-    size_t          mDraw_Source_SkipPixelsPerRow;
-    size_t          mDraw_Dest_SkipPixelsPerRow;
-    uint16          mVideo_Draw_ColumnsMax;
 
     bool            mBriefing_Screen_Active;
     int32           mBriefingHelicopter_ScreenX;
@@ -749,7 +725,19 @@ public:
 #ifdef EMSCRIPTEN
     void            Interrupt_Sim_Tick();
 #endif
-    void            Interrupt_Redraw();
+    void            StopInterrupts();
+    FrameHandoff::Status GetRedrawStatus() const { return mFrameHandoff.GetStatus(); }
+
+protected:
+    FrameHandoff::RequestId RequestRedraw();
+    bool WaitForRedraw(FrameHandoff::RequestId pRequest);
+
+private:
+    FrameHandoff mFrameHandoff;
+    void Interrupt_Redraw();
+    void RedrawFrame();
+
+public:
 
     void            Phase_Loop_Interrupt();
     void            Camera_Handle();
@@ -782,7 +770,6 @@ public:
 
     void			Map_Add_Structure(const sStructure& pStructure, int16 pTileX, int16 pTileY);
 
-    bool			Tiles_Load_Data();
     int16			Tile_FindType(const eTerrainFeature pType);
     std::vector<int16> Tile_FindType(const eTerrainFeature pType, const eTerrainFeature pType2);
 
@@ -834,6 +821,7 @@ public:
 
     void            Phase_GameOver();
     void            Draw_Phase_Paused();
+    void            DrawDimmedMessageOverlay(const std::string& pText, int pTextAreaWidth);
 
     virtual void    Phase_Show_Complete();
     void            Phase_Show_TryAgain();
@@ -858,11 +846,11 @@ public:
 
     int16           Sprite_Create_RandomExplosion();
 
-    void            GUI_Draw_Frame_8(int32 pSpriteType, int32 pFrame, const size_t pPositionX, const size_t pPositionY);
-    void            GUI_Draw_Frame_16(int16 pSpriteType, int16 pFrame, const size_t pPosX, const size_t pPosY);
+    void            DrawGuiSprite(eGFX_Types pSheet, int32 pSpriteType, int32 pFrame, size_t pPositionX, size_t pPositionY, cSurface* pTarget = nullptr);
+    void            DrawGuiImageRegion(eGFX_Types pSheet, int16 pSpriteType, int16 pFrame, const size_t pPosX, const size_t pPosY);
     void            Sprite_Draw_Frame(sSprite* pDi, int16 pSpriteType, int16 pFrame, cSurface *pDestination = 0);
 
-    bool            Sprite_OnScreen_Check();
+    void            DrawWorld();
     void            Sprites_Draw(cSurface* pSurface = 0);
     void            Sprite_Map_Sound_Play(int16& pData0);
 
@@ -874,7 +862,7 @@ public:
     void            Briefing_Intro_Helicopter_Start();
 	void            Briefing_Intro_Helicopter_Draw_Mission_Name();
 
-    void            Briefing_Helicopter_Check();
+    bool            Briefing_Helicopter_Check();
 
     void            CopyProtection();
     void            CopyProtection_EncodeInput();
@@ -915,14 +903,12 @@ public:
     void            Service_Promotion_Loop();
     int16           Service_KIA_Troop_Prepare();
     int16           Service_Promotion_Prepare_Draw();
-    void            Service_Draw_Troop_And_Rank(int16 pRecruitID, int16 pRank);
+    void            Service_Draw_Troop_And_Rank(int16 pRecruitID, int16 pRank, int pY);
     void            Service_Draw_String(const std::string& pText, const bool pLarge, const size_t pY);
-    void            Service_Draw_List();
+    void            Service_Draw_List(eGFX_Types pSheet);
     void            Service_ScrollUp_DrawList();
     void            Service_Draw_String(const std::string& pText, const uint8* pData28, int16 pData0, int16 pData8, int16 pDataC);
-    int16           Service_Sprite_Draw(int16& pSpriteType, int16& pFrame, int16& pX, int16& pY);
-    int16           Service_Sprite_OnScreen_Check();
-    void            Service_Mission_Text_Prepare();
+    void            Service_Mission_Text_Prepare(int pY);
     void            Service_Promotion_Check();
 
     /* End Promotion / Heroes */
@@ -1249,7 +1235,6 @@ public:
     void            Squad_Walk_Target_Set(int16 pTargetX, int16 pTargetY, int16 pSquadNumber, int16 pData10);
     int16           Squad_Members_Find_In_Region(sSprite* pSprite, int16 pData8, int16 pDataC, int16 pData10, int16 pData14);
 
-    const sSpriteSheet* Sprite_Get_Sheet(int16 pSpriteType, int16 pFrame);
 
     void            Scale_Dimensions_Percent(int16 pColumns, int16 pRows, int16 *pData8, int16* pDataC);
 
@@ -1303,7 +1288,6 @@ public:
 
     void            GUI_Handle_Element_Mouse_Check(sGUI_Element* pData20);
 
-    void            Game_Save_Wrapper();
 
     void            GUI_Element_Reset();
 
@@ -1444,8 +1428,6 @@ public:
     void            GUI_Sidebar_Grenades_Split_Draw();
     void            Sidebar_Render_SquadIcon();
     void            GUI_Sidebar_Squad_Split_Icon_Draw();
-    void            Sidebar_Render_To_BackBuffer();
-    void            Sidebar_Render_To_ScreenBuffer();
     void            Squad_Switch_Weapon();
     void            Mission_Final_TimeToDie();
     int16           Squad_UpdateLeader(sSprite*& pData20);
@@ -1476,30 +1458,21 @@ public:
 
     void            GUI_Button_Draw_SmallBoxAt( const std::string& pText, const size_t x1, const size_t x2, const size_t y,const size_t pColorShadow = 0xB2, const size_t pColorPrimary = 0xB3,const eTextAlign align = eTextAlign::Centre,const size_t padPx = 2
     );
-    void            String_Print(const uint8* pWidths, int32 pFontSpriteID, size_t pParam08, size_t pParamC, const char* pText);
-    void            String_Print(const uint8* pWidths, int32 pFontSpriteID, size_t pParam08, size_t pParamC, const std::string& pText);
+    void            String_Print(eGFX_Types pSheet, const uint8* pWidths, int32 pFontSpriteID, size_t pX, size_t pY, const char* pText, cSurface* pTarget = nullptr);
+    void            String_Print(eGFX_Types pSheet, const uint8* pWidths, int32 pFontSpriteID, size_t pX, size_t pY, const std::string& pText, cSurface* pTarget = nullptr);
+    void            String_PrintSidebar(const uint8* pWidths, int32 pFontSpriteID, size_t pX, size_t pY, const std::string& pText);
+    void            DrawText(eGFX_Types pSheet, const uint8* pWidths, int32 pFontSpriteID, size_t pX, size_t pY,
+                        const char* pText, cSurface* pTarget);
 
     // Paint a hand-drawn 1-bit briefing-font glyph directly to mSurface.
     // Used by String_Print for ASCII codepoints that don't ship as sprite
     // frames in pstuff (':' '/' '\\' '(' ')' etc.). pPosX/pPosY are in the
-    // same coordinate system the existing GUI_Draw_Frame_8 uses (both add
+    // same coordinate system as DrawGuiSprite (both add
     // 0x10 to compensate for the mSurface 16-pixel border).
     void            String_Print_DrawTinyGlyph(const struct sBriefingSpecialGlyph* pGlyph,
-                                                 size_t pPosX, size_t pPosY);
+                                                 size_t pPosX, size_t pPosY, cSurface* pTarget = nullptr);
 
-    // ===== Sidebar (small) font on the main surface — for menu/lobby use =====
-    //
-    // The pstuff sidebar A-Z font (used in-game for troop names) reused on
-    // out-of-mission menu surfaces. Internally rents a strip of the
-    // mSidebar_Screen_Buffer scratch buffer, paints into it via the proven
-    // Sidebar_Copy_Sprite_To_ScreenBufPtr in-game path, then blits that
-    // strip onto mSurface. This is safe because the in-game sidebar buffer
-    // sits idle when no mission is running.
-    //
-    // Limited to A-Z + space — pstuff carries no digits / punctuation in
-    // this font. Unsupported chars are skipped at draw time. pColor selects
-    // the colour variant (Normal=white, Selected=gold, Inactive=grey).
-
+    // The menu uses the sidebar's A–Z font with its three colour variants.
     enum class eSidebarMenuColor { Normal = 0, Selected = 1, Inactive = 2 };
 
     void            Sidebar_Menu_Print(const std::string& pText,
@@ -1516,12 +1489,14 @@ public:
 	void			Intro_OpenFodder();
     void            Intro_PlayVideo();
 
-    void            Sidebar_Clear_ScreenBufferPtr();
 
     void            WonGame();
 
-    void            Video_Sleep(cSurface* pSurface = 0, const bool pShrink = false, const bool pVsync = false);
-    void            Video_SurfaceRender( const bool pRestoreSurface = true, const bool pShrink = false, cSurface* pSurface = 0, const bool pSkip = true);
+    enum class FramePacing { Interrupt, Display };
+    void            Video_Sleep(FramePacing pPacing = FramePacing::Interrupt);
+    void            Video_Sleep(cSurface& pSurface, FrameView pView = FrameView::Viewport,
+                                FramePacing pPacing = FramePacing::Interrupt);
+    void            PresentFrame(cSurface& pSurface, FrameView pView = FrameView::Viewport);
 
     void            sleepLoop(int64 pMilliseconds);
     int16           ShowImage_ForDuration(const std::string& pFilename, uint16 pDuration, size_t pBackColor = 0, bool pCanAbort = true);
@@ -1543,10 +1518,6 @@ public:
 
     void            Game_Setup();
 
-    template <typename tType> std::shared_ptr<tType> GetGraphics() {
-        return std::dynamic_pointer_cast<tType>(mGraphics);
-    }
-
     template <typename tType> std::shared_ptr<tType> GetSound() {
         return std::dynamic_pointer_cast<tType>(mSound);
     }
@@ -1556,7 +1527,6 @@ public:
     cFodder(std::shared_ptr<cWindow> pWindow);
     virtual         ~cFodder();
 
-    void            SetActiveSpriteSheetPtr(const sSpriteSheet** pSpriteSheet);
 
     void            String_Input_Print(int16 pPosY);
     void            String_Input_Check();

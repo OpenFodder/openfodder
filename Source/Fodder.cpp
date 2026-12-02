@@ -34,7 +34,6 @@
 
 #include <SDL3/SDL.h>
 
-const int16 SIDEBAR_WIDTH = 48;
 
 static const sSavedGame* Game_FindSaveByFile(const std::vector<sSavedGame>& pSaves, const std::string& pFileName)
 {
@@ -192,8 +191,6 @@ void cFodder::Game_Save_Autosave()
 
 cFodder::cFodder(std::shared_ptr<cWindow> pWindow)
 {
-
-    mExit = false;
     mVersions = std::make_shared<cVersions>();
     mVersionCurrent = 0;
     mVersionDefault = 0;
@@ -203,7 +200,6 @@ cFodder::cFodder(std::shared_ptr<cWindow> pWindow)
 
     mOpenFodder_Intro_Done = false;
     mCustom_Mode = eCustomMode_None;
-    mGraphics = 0;
     mSound = 0;
     mWindow = pWindow;
 
@@ -286,14 +282,6 @@ cFodder::cFodder(std::shared_ptr<cWindow> pWindow)
 
     mMouseSpriteCurrent = 0;
     mService_ExitLoop = 0;
-    mVideo_Draw_FrameDataPtr = 0;
-    mVideo_Draw_PosX = 0;
-    mVideo_Draw_PosY = 0;
-    mVideo_Draw_Columns = 0;
-    mVideo_Draw_Rows = 0;
-    mVideo_Draw_PaletteIndex = 0;
-    mDraw_Source_SkipPixelsPerRow = 0;
-    mDraw_Dest_SkipPixelsPerRow = 0;
     mKeyCode = 0;
 
     mCameraX = 0;
@@ -304,7 +292,6 @@ cFodder::cFodder(std::shared_ptr<cWindow> pWindow)
     mMapTile_SpeedX = 0;
     mMapTile_SpeedY = 0;
 
-    mSurfaceMapOverview = 0;
 
     mMap = 0;
 
@@ -317,7 +304,6 @@ cFodder::cFodder(std::shared_ptr<cWindow> pWindow)
 
     mDebug_PhaseSkip = 0;
 
-    mVideo_Ticked = false;
     mPhase_InterruptTicks = 0;
     mInterruptTick = 0;
     mInput_Enabled = false;
@@ -334,7 +320,6 @@ cFodder::cFodder(std::shared_ptr<cWindow> pWindow)
     mSoundDisabled = false;
     Squad_Walk_Target_SetAll(0);
     mPhase_Completed_Timer = 0;
-    mVideo_Draw_ColumnsMax = 0;
 
     mBriefing_Screen_Active = false;
     mBriefingHelicopter_DirectionIndexF = 0;
@@ -381,7 +366,6 @@ cFodder::cFodder(std::shared_ptr<cWindow> pWindow)
     mSurfaceMapTop = 0;
     mSurfaceMapLeft = 0;
 
-    mSprite_SheetPtr = 0;
 
     mWindow_Focus = false;
     mWindow_MouseInside = false;
@@ -393,10 +377,7 @@ cFodder::cFodder(std::shared_ptr<cWindow> pWindow)
     Sprite_Table_Setup();
 }
 
-cFodder::~cFodder()
-{
-    delete mSurfaceMapOverview;
-}
+cFodder::~cFodder() = default;
 
 /**
  * Execute one cycle of the current phase
@@ -407,7 +388,6 @@ cFodder::~cFodder()
  */
 int16 cFodder::Phase_Cycle()
 {
-
     // If demo playback is enabled, and a record resume cycle is set
     if (mStartParams->mDemoPlayback && mStartParams->mDemoRecordResumeCycle)
     {
@@ -429,7 +409,6 @@ int16 cFodder::Phase_Cycle()
 
     if (mStartParams->mDemoPlayback)
     {
-
         if (!mGame_Data.mDemoRecorded.GetVideoTick(mGame_Data.mDemoRecorded.mTick))
         {
             return 1;
@@ -437,7 +416,6 @@ int16 cFodder::Phase_Cycle()
     }
     else
     {
-
         do
         {
             Video_Sleep();
@@ -508,7 +486,6 @@ int16 cFodder::Phase_Cycle()
         mSurface->palette_FadeTowardNew();
     if (mPhase_ShowMapOverview && mSurfaceMapOverview)
     {
-
         // Dont show the map while recording
         if (!mParams->mDemoRecord)
             Phase_Map_Overview_Show();
@@ -518,7 +495,6 @@ int16 cFodder::Phase_Cycle()
 
     if (mGame_Data.mGamePhase_Data.mIsComplete)
     {
-
         if (mPhase_Aborted)
             Sprite_Handle_Player_Destroy_Unk();
         else
@@ -562,7 +538,7 @@ void cFodder::Phase_Paused()
         mSurface2->draw();
         mSurface->mergeSurfaceBuffer(mSurface2);
 
-        mWindow->RenderAt(mSurface);
+        mWindow->RenderSurface(*mSurface);
         mWindow->FrameEnd();
 
         mWindow->Cycle();
@@ -577,9 +553,9 @@ void cFodder::Phase_Paused()
     mPhase_Aborted = false;
 
     // Redraw the screen
-    mGraphics->MapTiles_Draw();
+    mGraphics->DrawVisibleMap();
     Sprites_Draw();
-    mGraphics->Sidebar_Copy_To_Surface();
+    mGraphics->CopySidebarToSurface();
 }
 
 void cFodder::Phase_Prepare()
@@ -604,8 +580,6 @@ void cFodder::Phase_Prepare()
     mPhase_Aborted = false;
 
     Map_Load();
-    mGraphics->SetActiveSpriteSheet(eGFX_IN_GAME);
-
     MapTiles_ResetScrollState();
     Camera_Reset();
 
@@ -684,180 +658,152 @@ int16 cFodder::Phase_Loop()
     //  1 = Phase Running
     for (result = 1; result == 1; result = Phase_Cycle())
     {
-
         // Demo playback mode
         if (mStartParams->mDemoPlayback)
         {
             if (mPhase_Aborted)
                 return -1;
 
+            FrameHandoff::RequestId redraw;
             {
                 std::lock_guard<std::mutex> lock(mSurfaceMtx);
-                mVideo_Ticked = false;
-                mVideo_Done = true;
-
-                // mStartParams->mDisableVideo = false;
-                Video_SurfaceRender(false, false);
+                PresentFrame(*mSurface);
                 mSurface->Restore();
+                redraw = RequestRedraw();
 
                 mWindow->Cycle();
                 eventsProcess();
             }
 
-            while (!mVideo_Ticked && !mExit)
-            {
-                SDL_Delay(0);
-            }
+            if (!WaitForRedraw(redraw))
+                return -1;
         }
     }
 
     return result;
 }
 
-void cFodder::Video_Sleep(cSurface *pSurface, const bool pShrink, const bool pVsync)
+void cFodder::Video_Sleep(FramePacing pPacing)
 {
-    mVideo_Ticked = false;
-    mVideo_Done = true;
-    if (!pSurface)
-    {
-        pSurface = mSurface;
-    }
+    Video_Sleep(*mSurface, FrameView::Viewport, pPacing);
+}
 
+void cFodder::Video_Sleep(cSurface& pSurface, FrameView pView, FramePacing pPacing)
+{
+    FrameHandoff::RequestId redraw;
     {
         std::lock_guard<std::mutex> lock(mSurfaceMtx);
-
         if (!mStartParams->mDisableVideo)
         {
-            if (!pShrink)
-            {
-                Video_SurfaceRender(false, false, pSurface);
-            }
-            else
-            {
-                Video_SurfaceRender(false, true, pSurface, false);
-            }
+            PresentFrame(pSurface, pView);
             mSurface->Restore();
         }
+#ifndef __EMSCRIPTEN__
+        // Let live mouse motion reach this redraw. Keep button and keyboard
+        // events in order for the normal event pump after the frame.
+        if (&pSurface == mSurface && pView == FrameView::Viewport && pPacing == FramePacing::Interrupt &&
+            mPhase_In_Progress && !mPhase_Paused && mInput_Enabled && !mStartParams->mDisableVideo &&
+            !mStartParams->mNetworkEnabled && !mParams->mDemoPlayback && !mParams->mDemoRecord &&
+            !mStartParams->mDemoPlayback && !mStartParams->mDemoRecord) {
+            mWindow->Cycle();
+            auto& events = *mWindow->EventGet();
+            const auto endOfMotion = std::find_if(events.begin(), events.end(), [](const cEvent& event) {
+                return event.mType != eEvent_MouseMove;
+            });
+            for (auto event = events.begin(); event != endOfMotion; ++event)
+                eventProcess(*event);
+            events.erase(events.begin(), endOfMotion);
+        }
+#endif
+        redraw = RequestRedraw();
     }
 
-    // If not in vsync mode, then wait for the Amiga 50Hz Interrupt
-#if defined(_OFED)
-    mVideo_Ticked = true;
-#else
+#if !defined(_OFED)
 #ifdef EMSCRIPTEN
-    if (pVsync)
+    if (pPacing == FramePacing::Display)
     {
-        // SDL's browser swap interval controls the interrupt callback, not
-        // this synchronous flow. Pace briefing animation frames explicitly.
+        // The browser's swap interval applies to the redraw timer.
         const float refreshRate = mWindow->GetRefreshRate();
         emscripten_sleep(static_cast<unsigned int>(1000.0f / (refreshRate > 0 ? refreshRate : 60.0f)));
     }
 #endif
-    if (!pVsync)
-    {
-        while (!mVideo_Ticked)
-        {
-            SDL_Delay(1);
-        }
-    }
+    if (pPacing == FramePacing::Interrupt && !WaitForRedraw(redraw))
+        return;
 #endif
 
     mWindow->Cycle();
     eventsProcess();
 }
 
-/**
- * Interrupt screen redraw
- */
+FrameHandoff::RequestId cFodder::RequestRedraw()
+{
+    return mFrameHandoff.Request(std::chrono::milliseconds(mParams->mSleepDelta));
+}
+
+bool cFodder::WaitForRedraw(FrameHandoff::RequestId pRequest)
+{
+#if defined(_OFED)
+    return !mExit;
+#elif defined(EMSCRIPTEN)
+    // Yield to the browser timer so it can do the redraw on this thread.
+    while (!mExit && !mFrameHandoff.IsComplete(pRequest))
+        SDL_Delay(1);
+    return !mExit;
+#else
+    return mFrameHandoff.WaitForRedraw(pRequest);
+#endif
+}
+
+void cFodder::StopInterrupts()
+{
+    mExit = true;
+    mFrameHandoff.Stop();
+}
+
 void cFodder::Interrupt_Redraw()
 {
-    {
-        std::lock_guard<std::mutex> lock(mSurfaceMtx);
+    std::lock_guard<std::mutex> lock(mSurfaceMtx);
+    const auto request = mFrameHandoff.BeginRedraw();
+    if (request == 0)
+        return;
 
+    RedrawFrame();
+    mFrameHandoff.CompleteRedraw(request);
+}
+
+void cFodder::RedrawFrame()
+{
 #ifdef OPENFODDER_ENABLE_NETWORK
-        // During active GGPO gameplay the main thread owns all rendering;
-        // the interrupt thread just signals Video_Sleep callers.
-        // Between phases the session is stopped (see Mission_Loop), so the
-        // normal interrupt path runs for scroll animations and palette fades.
-        if (mStartParams->mNetworkEnabled && mNetSession && mNetSession->IsRunning()) {
-            mVideo_Done    = false;
-            mVideo_Ticked  = true;
-            return;
-        }
+    // Active rollback sessions draw on the main thread. The interrupt still
+    // completes the request so the network loop can use it for pacing.
+    if (mStartParams->mNetworkEnabled && mNetSession && mNetSession->IsRunning())
+        return;
 #endif
 
-        if (mParams->mDemoPlayback || mParams->mDemoRecord)
-            mGame_Data.mDemoRecorded.Tick();
+    if (mParams->mDemoPlayback || mParams->mDemoRecord)
+        mGame_Data.mDemoRecorded.Tick();
+    Phase_Loop_Interrupt();
 
-        Phase_Loop_Interrupt();
-
-        if (mInterruptCallback)
-        {
-            mInterruptCallback();
-        }
-        else
-        {
-            if (mPhase_In_Progress && !mPhase_ShowMapOverview)
-            {
-                if (!mStartParams->mDisableVideo)
-                {
-                    mGraphics->MapTiles_Draw();
-                }
-                Sprites_Draw();
-                mGraphics->Sidebar_Copy_To_Surface(0, mSurface);
-                Mouse_DrawCursor();
-            }
-        }
-        mVideo_Done = false;
-        mVideo_Ticked = true;
+    if (mInterruptCallback) {
+        mInterruptCallback();
+    } else if (mPhase_In_Progress && !mPhase_ShowMapOverview) {
+        DrawWorld();
+        mGraphics->CopySidebarToSurface(0, mSurface);
+        Mouse_DrawCursor();
     }
 }
 
-/**
- * Interrupt Simulation
- */
 void cFodder::Interrupt_Sim()
 {
-    Uint32 startTick = SDL_GetTicks();
-
-    while (!mExit)
-    {
-        Uint32 currentTick = SDL_GetTicks();
-
-        if (currentTick - startTick >= g_Fodder->mParams->mSleepDelta)
-        {
-            startTick = currentTick;
-
-            Interrupt_Redraw();
-
-            // wait for video_sleep call to finish
-            while (!mVideo_Done && !mExit)
-            {
-                SDL_Delay(g_Fodder->mParams->mSleepDelta == 0 ? 0 : 1);
-            }
-        }
-        else
-        {
-            SDL_Delay(1);
-        }
-    }
+    while (mFrameHandoff.WaitForReadyRequest())
+        Interrupt_Redraw();
 }
 
 #ifdef EMSCRIPTEN
 void cFodder::Interrupt_Sim_Tick()
 {
-    static Uint32 startTick = SDL_GetTicks();
-    Uint32 currentTick = SDL_GetTicks();
-
-    // Match Interrupt_Sim: redraw once per consumed frame, at the configured
-    // engine rate. Asyncify can also yield from audio or modal-screen delays.
-    if (!mVideo_Done || mExit || currentTick - startTick < mParams->mSleepDelta)
-    {
-        return;
-    }
-
-    startTick = currentTick;
-    Interrupt_Redraw();
+    if (mFrameHandoff.GetStatus().mPending)
+        Interrupt_Redraw();
 }
 #endif
 
@@ -875,7 +821,6 @@ void cFodder::Phase_Loop_Interrupt()
     // Input disabled or Mission not paused?
     if (!mInput_Enabled || !mPhase_Paused)
     {
-
         ++mPhase_InterruptTicks;
         ++mInterruptTick;
 
@@ -1129,7 +1074,6 @@ void cFodder::Phase_EngineReset()
     word_3AC2D[1] = 0;
     word_3AC2D[2] = 0;
 
-    mGUI_Print_String_To_Sidebar = 0;
     mGUI_Squad_NextDraw_Y = 0;
     mGUI_Sidebar_Setup = 0;
     for (uint16 x = 0; x < NETWORK_MAX_SQUADS; ++x) {
@@ -1265,8 +1209,6 @@ void cFodder::Phase_EngineReset()
     mSprite_Missile_LaunchDistance_Y = 0;
     mKeyControlPressed = 0;
 
-    mVideo_Draw_PosX = 0;
-    mVideo_Draw_PosY = 0;
 
     mMapTile_Column_CurrentScreen = 0;
     mMapTile_Row_CurrentScreen = 0;
@@ -1346,26 +1288,21 @@ void cFodder::Phase_SquadPrepare()
 
 int16 cFodder::Tile_FindType(eTerrainFeature pType)
 {
-
     for (int16 TileID = 0; TileID < sizeof(mTile_Hit) / sizeof(int16); ++TileID)
     {
-
         int16 TerrainType = mTile_Hit[TileID];
 
         // Single Type Tile
         if (TerrainType >= 0)
         {
-
             // Match?
             if ((TerrainType & 0x0F) == pType)
             {
-
                 return TileID;
             }
         }
         else
         {
-
             if (TerrainType < 0)
             {
                 // loc_2A8D9
@@ -1398,7 +1335,6 @@ std::vector<int16> cFodder::Tile_FindType(const eTerrainFeature pType, const eTe
 
     for (int16 TileID = 0; TileID < sizeof(mTile_Hit) / sizeof(int16); ++TileID)
     {
-
         int16 TerrainType = mTile_Hit[TileID];
 
         // Second Type?
@@ -1409,7 +1345,6 @@ std::vector<int16> cFodder::Tile_FindType(const eTerrainFeature pType, const eTe
 
             if ((Type1 == pType && Type2 == pType2) || (Type1 == pType2 || Type2 == pType))
             {
-
                 Results.push_back(TileID);
             }
         }
@@ -1429,7 +1364,6 @@ void cFodder::Phase_Soldiers_Count()
     {
         if (Sprite->mPosX != -32768)
         {
-
             if (Sprite->mSpriteType == eSprite_Player)
                 ++mGame_Data.mGamePhase_Data.mSoldiers_Required;
         }
@@ -1440,7 +1374,6 @@ void cFodder::Phase_Soldiers_Count()
 
     for (auto &Troop : mGame_Data.mSoldiers_Allocated)
     {
-
         if (Troop.mRecruitID != -1)
         {
             --mGame_Data.mGamePhase_Data.mSoldiers_Required;
@@ -1452,7 +1385,6 @@ void cFodder::Phase_Soldiers_Count()
     int16 ax = mGame_Data.mGamePhase_Data.mSoldiers_Required;
     if (mGame_Data.mGamePhase_Data.mSoldiers_Required >= 0)
     {
-
         // Do we need more than available?
         if (ax > mGame_Data.mRecruits_Available_Count)
             ax = mGame_Data.mRecruits_Available_Count;
@@ -1473,7 +1405,6 @@ void cFodder::Phase_Soldiers_Prepare(const bool pPrebriefing)
 
     if (!pPrebriefing)
     {
-
         // Set the sMission_Troop Sprites from mMission_Troops_SpritePtrs
         if (mGame_Data.mGamePhase_Data.mSoldiers_Prepare_SetFromSpritePtrs)
         {
@@ -1509,7 +1440,6 @@ void cFodder::Phase_Soldiers_Prepare(const bool pPrebriefing)
     Data1C = mGame_Data.mGamePhase_Data.mSoldiers_Available;
     for (auto &Troop : mGame_Data.mSoldiers_Allocated)
     {
-
         if (Troop.mSprite == INVALID_SPRITE_PTR)
             continue;
 
@@ -1522,15 +1452,12 @@ void cFodder::Phase_Soldiers_Prepare(const bool pPrebriefing)
 
 void cFodder::Mission_Troop_Prepare_Next_Recruits()
 {
-
     // Loop each troop
     for (auto &Troop : mGame_Data.mSoldiers_Allocated)
     {
-
         // Does troop member have a recruit id?
         if (Troop.mRecruitID == -1)
         {
-
             if (mGame_Data.mRecruit_NextID >= 360)
                 return;
 
@@ -1546,7 +1473,6 @@ void cFodder::Mission_Troop_Prepare_Next_Recruits()
                 // Demo sets static ranks
                 if (mVersionCurrent->isDemo() && mCustom_Mode != eCustomMode_Set)
                 {
-
                     Troop.mRank = (mGame_Data.mMission_Number - 1) >> 1;
 
                     // Jops
@@ -1573,7 +1499,6 @@ void cFodder::Mission_Troop_Prepare_Next_Recruits()
 
 void cFodder::Phase_Soldiers_AttachToSprites()
 {
-
     int16 TroopsRemaining = mGame_Data.mGamePhase_Data.mSoldiers_Available;
     sSprite *Sprite = mSprites.data();
     sMission_Troop *Troop = mGame_Data.mSoldiers_Allocated;
@@ -1582,7 +1507,6 @@ void cFodder::Phase_Soldiers_AttachToSprites()
     // Loop the game sprites looking for 'player' sprite
     for (int16 Data18 = 0x1D; Data18 >= 0; --Data18, ++Sprite)
     {
-
         if (Sprite->mPosX == -32768)
             continue;
 
@@ -1701,7 +1625,6 @@ void cFodder::Music_Fade_SwitchTrack()
     }
     else
     {
-
         if (d1 < mMusic_TargetVolume)
         {
             d1++;
@@ -1748,7 +1671,6 @@ void cFodder::Music_setup_track_unk(int16_t d0, int16_t d1)
 
 void cFodder::Music_Increase_Channel_Volume()
 {
-
     if (word_82176)
     {
         int16 d0 = mInterruptTick & 3;
@@ -1785,7 +1707,6 @@ bool cFodder::Music_Decrease_Channel_Volume()
     bool ret = false;
     if (mSound)
     {
-
         for (int i = 0; i < 4; ++i)
         {
             int16 v = mSound->Music_GetVolume(i);
@@ -1797,30 +1718,6 @@ bool cFodder::Music_Decrease_Channel_Volume()
         }
     }
     return ret;
-}
-
-/**
- * Load the Base and Sub Tile BLK Files
- *
- * @return true if both files are loaded
- */
-bool cFodder::Tiles_Load_Data()
-{
-    std::string BaseName, SubName;
-
-    // junbase.blk
-    BaseName.append(mMap->data(), mMap->data() + 11);
-
-    // junsub0.blk
-    SubName.append(mMap->data() + 0x10, mMap->data() + 0x10 + 11);
-
-    mTile_BaseBlk = mResources->fileGet(BaseName);
-    mTile_SubBlk = mResources->fileGet(SubName);
-
-    if (!mTile_BaseBlk->size() || !mTile_SubBlk->size())
-        return false;
-
-    return true;
 }
 
 void cFodder::Music_Play(int16 pTrack, int16 pSong)
@@ -1844,7 +1741,6 @@ void cFodder::Music_SetFullVolume()
 
 void cFodder::Music_Play_Tileset(int16_t pSong)
 {
-
     if (!mStartParams->mDisableSound)
     {
         if (pSong == -1)
@@ -1878,7 +1774,6 @@ void cFodder::Mission_Sprites_Handle()
 
 void cFodder::Phase_Goals_Check()
 {
-
     int16 Enemys = 0;
     int16 Buildings = 0;
 
@@ -1919,7 +1814,6 @@ void cFodder::Phase_Goals_Check()
     // The one demo just has two objectives for each map
     if (mVersionCurrent->isAmigaTheOne())
     {
-
         if (Buildings || Enemys)
             return;
 
@@ -1969,20 +1863,17 @@ loc_126A6:;
 
 void cFodder::Phase_Goals_Set()
 {
-
     for (auto &Goal : mGame_Data.mGamePhase_Data.mGoals_Remaining)
         Goal = false;
 
     for (auto Goal : mGame_Data.mPhase_Current->mGoals)
     {
-
         mGame_Data.mGamePhase_Data.mGoals_Remaining[Goal - 1] = true;
     }
 }
 
 void cFodder::Phase_Progress_Check()
 {
-
     if (!mPhase_Complete)
         if (!mPhase_Aborted)
             if (!mPhase_TryAgain)
@@ -2088,7 +1979,6 @@ void cFodder::Phase_TextSprite_Create_Complete(sSprite *pData2C)
 
 void cFodder::Phase_TextSprite_Prepare(sSprite *pData2C)
 {
-
     pData2C->mPosX = mMapTile_TargetX >> 16;
     pData2C->mPosX += (getCameraWidth() / 2) - 52;
 
@@ -2104,7 +1994,6 @@ void cFodder::Phase_TextSprite_Prepare(sSprite *pData2C)
 
 void cFodder::Phase_Show_TryAgain()
 {
-
     Sprite_Destroy(&mSprites[40]);
 
     Phase_TextSprite_Create_Try(&mSprites[41]);
@@ -2134,7 +2023,6 @@ void cFodder::Phase_TextSprite_Create_Again(sSprite *pData2C)
 
 void cFodder::Phase_Map_Overview_Show()
 {
-
     // We allow the overview map to be shown on all versions in debug mode
 #ifndef _DEBUG
     // Overview map is disabled for demos
@@ -2142,41 +2030,29 @@ void cFodder::Phase_Map_Overview_Show()
         return;
 #endif
 
-    int16 word_3A016 = 0;
-    mVideo_Draw_PosX = (mSquad_Leader->mPosX) + (mSurfaceMapLeft * 16);
-    mVideo_Draw_PosY = (mSquad_Leader->mPosY - 0x10) + (mSurfaceMapTop * 16);
+    int blinkTick = 0;
+    int markerX = 0;
+    int markerY = 0;
+    if (mSquad_Leader != INVALID_SPRITE_PTR)
+    {
+        markerX = std::max<int>(0, static_cast<int16>(mSquad_Leader->mPosX + mSurfaceMapLeft * 16));
+        markerY = std::max<int>(0, static_cast<int16>(mSquad_Leader->mPosY - 16 + mSurfaceMapTop * 16));
+    }
 
     mPhase_Paused = true;
     mInput_Enabled = false;
 
-    if (mVideo_Draw_PosX < 0)
-        mVideo_Draw_PosX = 0;
-
-    if (mVideo_Draw_PosY < 0)
-        mVideo_Draw_PosY = 0;
-
-    mVideo_Draw_PaletteIndex = 0xF0;
-
-    mGraphics->PaletteSetOverview();
+    mGraphics->PaletteSetOverview(*mSurfaceMapOverview);
     mSurfaceMapOverview->Save();
-    mGraphics->SetImage(mSurfaceMapOverview);
 
     do
     {
         if (mSquad_Leader != INVALID_SPRITE_PTR)
         {
-            ++word_3A016;
-            word_3A016 &= 0x1F; // Original Value: 0x3F;
-
-            if (word_3A016 < 0x10)
+            blinkTick = (blinkTick + 1) & 0x1F;
+            if (blinkTick < 0x10)
             {
-                mVideo_Draw_FrameDataPtr = mGraphics->GetSpriteData(eGFX_PSTUFF);
-                mVideo_Draw_Rows = 0x10;
-
-                mVideo_Draw_FrameDataPtr += PLATFORM_BASED(0x46B8, ((113 * 40) + 6));
-                mVideo_Draw_Columns = PLATFORM_BASED(0x10, 0x02);
-
-                mGraphics->Video_Draw_8();
+                mGraphics->DrawMapOverviewMarker(*mSurfaceMapOverview, markerX, markerY);
             }
             else
                 mSurfaceMapOverview->Restore();
@@ -2184,12 +2060,11 @@ void cFodder::Phase_Map_Overview_Show()
 
         if (mPhase_Aborted)
             break;
-        Video_Sleep(mSurfaceMapOverview, true);
+        Video_Sleep(*mSurfaceMapOverview, FrameView::FullSurface);
 
     } while (Mouse_Button_Left_Toggled() < 0);
 
     mSurfaceMapOverview->Restore();
-    mGraphics->SetImageOriginal();
 
     mPhase_Aborted = false;
     mPhase_Paused = false;
@@ -2200,16 +2075,18 @@ void cFodder::eventProcess(const cEvent &pEvent)
 {
     switch (pEvent.mType)
     {
-
     case eEvent_Focus:
+        mMouseMotion.ClearRelative();
         mWindow_Focus = pEvent.mHasFocus;
         break;
 
     case eEvent_MouseEnter:
+        mMouseMotion.ClearRelative();
         mWindow_MouseInside = true;
         break;
 
     case eEvent_MouseLeave:
+        mMouseMotion.ClearRelative();
         mWindow_MouseInside = false;
         break;
 
@@ -2222,32 +2099,30 @@ void cFodder::eventProcess(const cEvent &pEvent)
         break;
 
     case eEvent_MouseLeftDown:
-        mMouse_EventLastPosition = pEvent.mPosition;
-        mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
+        mMouseMotion.SetPosition(pEvent.mPosition);
         mMouse_EventLastButtonsPressed |= 1;
         break;
 
     case eEvent_MouseRightDown:
-        mMouse_EventLastPosition = pEvent.mPosition;
-        mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
+        mMouseMotion.SetPosition(pEvent.mPosition);
         mMouse_EventLastButtonsPressed |= 2;
         break;
 
     case eEvent_MouseLeftUp:
-        mMouse_EventLastPosition = pEvent.mPosition;
-        mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
+        mMouseMotion.SetPosition(pEvent.mPosition);
         mMouse_EventLastButtonsPressed &= ~1;
         break;
 
     case eEvent_MouseRightUp:
-        mMouse_EventLastPosition = pEvent.mPosition;
-        mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
+        mMouseMotion.SetPosition(pEvent.mPosition);
         mMouse_EventLastButtonsPressed &= ~2;
         break;
 
     case eEvent_MouseMove:
-        mMouse_EventLastPosition = pEvent.mPosition;
-        mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
+        if (mWindow_Focus && !mStartParams->mMouseAlternative)
+            mMouseMotion.SetMotion(pEvent.mPosition, pEvent.mPositionRelative);
+        else
+            mMouseMotion.SetPosition(pEvent.mPosition);
         break;
 
     case eEvent_MouseWheel:
@@ -2270,7 +2145,6 @@ void cFodder::eventProcess(const cEvent &pEvent)
 
 void cFodder::eventsProcess()
 {
-
     mMouse_EventLastWheel.Clear();
 
     if (mParams->mDemoPlayback)
@@ -2316,7 +2190,6 @@ void cFodder::keyProcess(uint8 pKeyCode, bool pPressed)
         mVersionPlatformSwitchDisabled = true;
         if ((mVersionDefault && mVersionDefault->isRetail()) || (mVersionCurrent && mVersionCurrent->isRetail()))
         {
-
             if (pKeyCode == SDL_SCANCODE_F1 && pPressed)
             {
                 mVersionDefault = mVersions->GetForCampaign(mVersionCurrent->mName, ePlatform::Amiga);
@@ -2400,7 +2273,6 @@ void cFodder::keyProcess(uint8 pKeyCode, bool pPressed)
     // In Mission and not on map overview
     if (mPhase_In_Progress && !mPhase_ShowMapOverview)
     {
-
         if (pKeyCode == SDL_SCANCODE_LCTRL || pKeyCode == SDL_SCANCODE_RCTRL)
         {
             if (pPressed)
@@ -2507,7 +2379,6 @@ void cFodder::keyProcess(uint8 pKeyCode, bool pPressed)
 
         if (mParams->mCheatsEnabled)
         {
-
             // Debug: Mission Complete
             if (pKeyCode == SDL_SCANCODE_F10 && pPressed)
             {
@@ -2522,7 +2393,6 @@ void cFodder::keyProcess(uint8 pKeyCode, bool pPressed)
                     sSprite **Data28 = mSquads[mSquad_Selected];
                     for (; *Data28 != INVALID_SPRITE_PTR;)
                     {
-
                         sSprite *Data2C = *Data28++;
                         Data2C->field_75 |= eSprite_Flag_Invincibility;
                     }
@@ -2568,13 +2438,11 @@ void cFodder::WindowTitleSet(bool pInMission)
 
 void cFodder::WindowTitleBaseSetup()
 {
-
     mWindowTitle.str("");
     mWindowTitle << "Open Fodder";
 
     if (mVersionCurrent)
     {
-
         // Ensure we have a campaign
         if (mGame_Data.mCampaign.getName().size())
         {
@@ -2619,7 +2487,7 @@ void cFodder::VersionSwitch(const sGameVersion *pVersion)
         mSound = 0;
 
     mResources = g_Resource = mVersionCurrent->GetResources();
-    mGraphics = mVersionCurrent->GetGraphics();
+    mGraphics = mVersionCurrent->CreateGraphics(*this);
 
     if (!mSound)
         mSound = (mStartParams && mStartParams->mDisableSound)
@@ -2638,18 +2506,16 @@ void cFodder::VersionSwitch(const sGameVersion *pVersion)
 
     Window_UpdateScreenSize();
 
-    mGraphics->Load_Sprite_Font();
-    mGraphics->Load_Hill_Data();
-    mGraphics->Load_pStuff();
+    mGraphics->LoadSpriteFont();
+    mGraphics->LoadRecruitmentGraphics();
+    mGraphics->LoadUiSprites();
 
     if (mPhase_In_Progress)
     {
-        mGraphics->SetActiveSpriteSheet(eGFX_IN_GAME);
-
         // Reload Map Data
         Map_Load_Resources();
         Map_Overview_Prepare();
-        mGraphics->MapTiles_Draw();
+        mGraphics->DrawVisibleMap();
 
         // Redraw sidebar
         mGUI_Sidebar_Setup = 0;
@@ -2845,19 +2711,9 @@ void cFodder::Prepare(std::shared_ptr<sFodderParameters> pParams)
     mWindow->InitWindow("Open Fodder");
     mWindow->SetWindowSize((int)mParams->mWindowScale);
 
-    mTile_BaseBlk = tSharedBuffer();
-    mTile_SubBlk = tSharedBuffer();
-
     mMap = tSharedBuffer();
 
-    mSidebar_Buffer_Size = 0x30 * getCameraHeight();
-
-    mSidebar_Back_Buffer = (uint16 *)new uint8[mSidebar_Buffer_Size];
-    mSidebar_Screen_Buffer = (uint16 *)new uint8[mSidebar_Buffer_Size];
-    mSidebar_Screen_BufferPtr = mSidebar_Screen_Buffer;
-
-    memset(mSidebar_Back_Buffer, 0, mSidebar_Buffer_Size);
-    memset(mSidebar_Screen_Buffer, 0, mSidebar_Buffer_Size);
+    mSidebar.Resize(getCameraHeight());
 
     mSurface = new cSurface(getSurfaceSize());
     mSurface2 = new cSurface(getSurfaceSize());
@@ -2877,10 +2733,8 @@ void cFodder::Mission_Set_Final_TimeRemaining()
 
 void cFodder::Mission_Final_Timer()
 {
-
     if (mVersionCurrent->isRetail() && mVersionCurrent->isCannonFodder1())
     {
-
         if (!(mGame_Data.mMission_Number == 24 && mGame_Data.mMission_Phase == 6))
             return;
 
@@ -2901,29 +2755,22 @@ void cFodder::Mission_Final_Timer()
 
 void cFodder::Draw_Phase_Paused()
 {
-    mSurface2->clearBuffer();
+    DrawDimmedMessageOverlay("GAME PAUSED", 320 + SIDEBAR_WIDTH);
+}
 
+void cFodder::DrawDimmedMessageOverlay(const std::string& pText, int pTextAreaWidth)
+{
+    mSurface2->clearBuffer();
     mGraphics->PaletteSet(mSurface2);
     mSurface2->surfaceSetToPaletteNew();
-
-    // Dim the current surface
     mSurface->paletteNew_SetDimmed(64);
 
-    // Draw to the secondary surface
-    {
-        mGraphics->SetImage(mSurface2);
+    mString_GapCharID = 0x25;
+    String_CalculateWidth(pTextAreaWidth, mFont_Underlined_Width, pText);
+    String_Print(eGFX_BRIEFING, mFont_Underlined_Width, 1, mGUI_Temp_X, 0x54, pText, mSurface2);
 
-        mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
-        mString_GapCharID = 0x25;
-
-        String_CalculateWidth(320 + SIDEBAR_WIDTH, mFont_Underlined_Width, "GAME PAUSED");
-        String_Print(mFont_Underlined_Width, 1, mGUI_Temp_X, 0x54, "GAME PAUSED");
-
-        mSurface2->draw();
-        mString_GapCharID = 0;
-        mGraphics->SetActiveSpriteSheet(eGFX_IN_GAME);
-        mGraphics->SetImageOriginal();
-    }
+    mSurface2->draw();
+    mString_GapCharID = 0;
 }
 
 void cFodder::Phase_GameOver()
@@ -2945,14 +2792,19 @@ void cFodder::Phase_TextSprite_Create_GameOver(sSprite *pData2C)
         Music_Play(8);
 }
 
+void cFodder::DrawWorld()
+{
+    if (!mStartParams->mDisableVideo)
+        mGraphics->DrawVisibleMap();
+    Sprites_Draw();
+}
+
 void cFodder::Sprites_Draw(cSurface *pSurface)
 {
-
     std::lock_guard<std::mutex> lock(mSpriteMtx);
 
     for (auto &Sprite : mSprite_DrawList_Final)
     {
-
         if (Sprite->mPendingDestroy)
         {
             Sprite->mPendingDestroy = 0;
@@ -3065,7 +2917,6 @@ void cFodder::Custom_ShowMapSelection()
         // Exit Pressed?
         if (mGUI_SaveLoadAction == 1 || !File.size())
         {
-
             // Return to custom menu
             mDemo_ExitMenu = 1;
             mCustom_Mode = eCustomMode_None;
@@ -3091,12 +2942,11 @@ bool cFodder::Demo_Amiga_ShowMenu()
     mSound->Music_Stop();
 
     if (mVersionCurrent->isAmigaNotVeryFestive() || mVersionCurrent->isAmigaAlienLevels())
-        mGraphics->Load_And_Draw_Image("VMENU", 32);
+        mGraphics->LoadAndDrawImage("VMENU", 32);
     else
-        mGraphics->Load_And_Draw_Image("apmenu.lbm", 32);
+        mGraphics->LoadAndDrawImage("apmenu.lbm", 32);
 
-    // Amiga Demos have a different cursor palette
-    GetGraphics<cGraphics_Amiga>()->SetCursorPalette(0x10);
+    mGraphics->UseDemoCursorPalette(true);
     mWindow->SetScreenSize(mVersionCurrent->GetSecondScreenSize());
 
     mGUI_Mouse_Modifier_Y = 4;
@@ -3117,7 +2967,7 @@ bool cFodder::Demo_Amiga_ShowMenu()
             }
         });
 
-    GetGraphics<cGraphics_Amiga>()->SetCursorPalette(0xE0);
+    mGraphics->UseDemoCursorPalette(false);
     mWindow->SetScreenSize(mVersionCurrent->GetScreenSize());
     return mPhase_Aborted;
 }
@@ -3211,13 +3061,11 @@ loc_29FC2:;
 
 int16 cFodder::map_GetRandomX()
 {
-
     return tool_RandomGet(1, mMapLoaded->getWidth() - 1);
 }
 
 int16 cFodder::map_GetRandomY()
 {
-
     return tool_RandomGet(1, mMapLoaded->getHeight() - 1);
 }
 
@@ -3259,13 +3107,6 @@ int16 cFodder::Mission_Troop_GetDeviatePotential(sMission_Troop *pData24)
         Data0 = 0x0F;
 
     return mSprite_Bullet_UnitData[Data0].mDeviatePotential;
-}
-
-void cFodder::Game_Save_Wrapper()
-{
-
-    mGraphics->SetActiveSpriteSheet(eGFX_RECRUIT);
-    Game_Save();
 }
 
 void cFodder::Game_Save()
@@ -3352,7 +3193,6 @@ std::vector<sSavedGame> cFodder::Game_Load_Filter(const std::vector<std::string>
 
     for (auto &CurrentFile : pFiles)
     {
-
         auto SaveData = g_ResourceMan->FileRead(g_ResourceMan->GetSave(CurrentFile));
 
         // Verify the savegame is for the current campaign
@@ -3417,7 +3257,6 @@ void cFodder::Menu_Button_Reset()
  */
 void cFodder::Menu_Loop(const std::function<void()> pButtonHandler)
 {
-
     Menu_Button_Reset();
 
     mSurface->Save();
@@ -3431,7 +3270,6 @@ void cFodder::Menu_Loop(const std::function<void()> pButtonHandler)
 
     for (;;)
     {
-
         Video_Sleep();
 
         if (Menu_Draw(pButtonHandler))
@@ -3445,7 +3283,6 @@ void cFodder::Menu_Loop(const std::function<void()> pButtonHandler)
 
 bool cFodder::Menu_Draw(const std::function<void()> pButtonHandler)
 {
-
     // Button Pressed?
     if (mButtonPressLeft)
         pButtonHandler();
@@ -3462,10 +3299,9 @@ bool cFodder::Menu_Draw(const std::function<void()> pButtonHandler)
 
 void cFodder::Demo_Quiz_ShowScreen(const char *pFilename)
 {
-
     Image_FadeOut();
 
-    mGraphics->Load_And_Draw_Image(pFilename, 32);
+    mGraphics->LoadAndDrawImage(pFilename, 32);
     mGraphics->PaletteSet();
 
     mSurface->Save();
@@ -3484,7 +3320,7 @@ void cFodder::Demo_Quiz_ShowScreen(const char *pFilename)
 
     Image_FadeOut();
 
-    mGraphics->Load_And_Draw_Image("1.lbm", 32);
+    mGraphics->LoadAndDrawImage("1.lbm", 32);
     mGraphics->PaletteSet();
 
     mSurface->Save();
@@ -3497,7 +3333,7 @@ void cFodder::Demo_Quiz()
 {
     Image_FadeOut();
 
-    mGraphics->Load_And_Draw_Image("1.lbm", 32);
+    mGraphics->LoadAndDrawImage("1.lbm", 32);
     Mouse_Setup();
 
     Menu_Loop(
@@ -3507,7 +3343,7 @@ void cFodder::Demo_Quiz()
                 GUI_Element_Mouse_Over(mPlusQuiz_Buttons);
         });
 
-    mGraphics->Load_And_Draw_Image("apmenu.lbm", 32);
+    mGraphics->LoadAndDrawImage("apmenu.lbm", 32);
     mGraphics->PaletteSet();
     mSurface->palette_FadeTowardNew();
     mSurface->Save();
@@ -3517,11 +3353,9 @@ void cFodder::Demo_Quiz()
 
 void cFodder::Mission_Set_Initial_Weapon()
 {
-
     // segra: I don't believe this condition can ever occur
     if (mSquad_CurrentWeapon[mGUI_Loop_Squad_Current] == eWeapon_Grenade)
     {
-
         if (mSquad_Grenades[mGUI_Loop_Squad_Current])
             return;
         if (!mSquad_Rockets[mGUI_Loop_Squad_Current])
@@ -3541,36 +3375,15 @@ void cFodder::Mission_Set_Initial_Weapon()
     mSquad_CurrentWeapon[mGUI_Loop_Squad_Current] = eWeapon_Grenade;
 }
 
-void cFodder::SetActiveSpriteSheetPtr(const sSpriteSheet **pSpriteSheet)
+void cFodder::PresentFrame(cSurface& pSurface, FrameView pView)
 {
-
-    mSprite_SheetPtr = pSpriteSheet;
-}
-
-void cFodder::Video_SurfaceRender(const bool pRestoreSurface, const bool pShrink, cSurface *pSurface, const bool pSkip)
-{
-
     if (mStartParams->mDisableVideo)
         return;
 
-    if (!pSurface)
-    {
-        pSurface = mSurface;
-    }
-
-    pSurface->draw(pSkip == true ? 16 : 0, pSkip == true ? 16 : 0);
-    if (pShrink)
-    {
-        mWindow->RenderShrunk(pSurface);
-    }
-    else
-    {
-        mWindow->RenderAt(pSurface);
-    }
+    const int16 crop = pView == FrameView::Viewport ? cWindow::ViewportBorder : 0;
+    pSurface.draw(crop, crop);
+    mWindow->RenderSurface(pSurface, pView);
     mWindow->FrameEnd();
-
-    // if(pRestoreSurface)
-    //     mSurfaceFinal->Restore();
 }
 
 void cFodder::sleepLoop(int64 pMilliseconds)
@@ -3596,7 +3409,6 @@ void cFodder::sleepLoop(int64 pMilliseconds)
 
 void cFodder::WonGame()
 {
-
     if (mParams->mSinglePhase)
         return;
 
@@ -3607,13 +3419,13 @@ void cFodder::WonGame()
 
     if (mVersionCurrent->isAmigaTheOne())
     {
-        // mGraphics->Load_And_Draw_Image("PRETENTIOUS2", 0x100);
-        mGraphics->Load_And_Draw_Image("PRETENTIOUS3", 0x100);
+        // mGraphics->LoadAndDrawImage("PRETENTIOUS2", 0x100);
+        mGraphics->LoadAndDrawImage("PRETENTIOUS3", 0x100);
     }
     else
     {
         Music_Play(17);
-        mGraphics->Load_And_Draw_Image("WON", 0x100);
+        mGraphics->LoadAndDrawImage("WON", 0x100);
     }
 
     Image_FadeIn();
@@ -3634,7 +3446,6 @@ void cFodder::WonGame()
 
 void cFodder::Game_Setup()
 {
-
     if (mParams->mMissionNumber < 1)
         mParams->mMissionNumber = 1;
 
@@ -3654,7 +3465,7 @@ void cFodder::Game_Setup()
     }
 
     mPhase_TryAgain = true;
-    mGraphics->Load_pStuff();
+    mGraphics->LoadUiSprites();
 }
 
 // This function is for viewing/iterating sprites
@@ -3672,27 +3483,17 @@ void cFodder::Playground()
     mGraphics->PaletteSet();
 
     Recruit_Truck_Anim_Prepare();
-    mGraphics->Load_Hill_Data();
-    mGraphics->SetActiveSpriteSheet(eGFX_RECRUIT);
+    mGraphics->LoadRecruitmentGraphics();
     // mGraphics->Recruit_Draw_Hill();
 
     // I think this functionality is useless anyway because theres no way to change between sprite sets at runtime
     if (!mVersionCurrent->isDemo())
-    {
         Recruit_Copy_Sprites();
-
-        if (mVersionCurrent->mPlatform == ePlatform::Amiga)
-        {
-
-            GetGraphics<cGraphics_Amiga>()->Hill_Prepare_Overlays();
-        }
-    }
     // Load Icon
     mSurface->clearBuffer();
     mSurface->palette_FadeTowardNew();
     mSurface->Save();
     mString_GapCharID = 0x25;
-    mGUI_Print_String_To_Sidebar = false;
 
     int32 SpriteID = 0x62;
     int32 Frame = 0;
@@ -3701,7 +3502,6 @@ void cFodder::Playground()
     {
         mKeyCode = 0;
         {
-            mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
             std::stringstream SPRITE_STRING;
             SPRITE_STRING << "SPRITE: 0x" << std::hex << SpriteID;
             SPRITE_STRING << " FRAME: 0x" << std::hex << Frame;
@@ -3710,8 +3510,7 @@ void cFodder::Playground()
         }
 
         {
-            mGraphics->SetActiveSpriteSheet(eGFX_IN_GAME);
-            GUI_Draw_Frame_8(SpriteID, Frame, 65, 65);
+            DrawGuiSprite(eGFX_IN_GAME, SpriteID, Frame, 65, 65);
         }
 
         if (mSurface->isPaletteAdjusting())
@@ -3759,11 +3558,9 @@ void cFodder::Playground()
 
 bool cFodder::Demo_Load()
 {
-
     std::ifstream DemoContent(FileSystem::Resolve(mStartParams->mDemoFile), std::ios::binary);
     if (DemoContent.is_open())
     {
-
         std::string SaveGameContent(
             (std::istreambuf_iterator<char>(DemoContent)),
             (std::istreambuf_iterator<char>()));
@@ -3776,7 +3573,6 @@ bool cFodder::Demo_Load()
 
 void cFodder::Window_UpdateScreenSize()
 {
-
     // We can override the window
     mWindow->SetScreenSize(getWindowSize());
     mWindow->SetOriginalRes(getWindowSize());
@@ -3807,7 +3603,6 @@ void cFodder::Window_UpdateScreenSize()
 
 void cFodder::About()
 {
-
     mService_Draw_List.clear();
     VersionSwitch(mVersions->GetRetail(mParams->mDefaultPlatform, mParams->mDefaultGame));
     if (!mVersionCurrent)
@@ -3867,7 +3662,6 @@ bool cFodder::RandomMapOptions_Run(sRandomMapOptions& pOptions, cRandomMapOption
 
     mInterruptCallback = [&Menu, this]() {
         Menu.Draw();
-        mGraphics->SetActiveSpriteSheet(eGFX_IN_GAME);
         Mouse_DrawCursor();
     };
 
@@ -3964,17 +3758,41 @@ bool cFodder::RandomMapOptions_RunCampaign()
 
 bool cFodder::CreateRandom(sMapParams pParams)
 {
+    if (pParams.mTileType == eTileTypes_AFX) {
+        g_Debugger->Error("Random maps do not support the Christmas demo tileset");
+        return false;
+    }
+    const sGameVersion* atlasVersion = nullptr;
+    if (!mParams->mAtlasPack.empty()) {
+        atlasVersion = mVersions->GetForAtlasPack(mParams->mAtlasPack);
+        if (!atlasVersion || atlasVersion->getTileTypes().empty()) {
+            g_Debugger->Error("Random map atlas pack unavailable: " + mParams->mAtlasPack);
+            return false;
+        }
+        if (atlasVersion->isDemo()) {
+            g_Debugger->Error("Random maps do not support demo campaigns: " + mParams->mAtlasPack);
+            return false;
+        }
+        const auto tilesets = atlasVersion->getTileTypes();
+        if (!atlasVersion->hasTileset(pParams.mTileType, pParams.mTileSub)) {
+            pParams.mTileType = tilesets.front().Type;
+            pParams.mTileSub = tilesets.front().Subs.front();
+        }
+    }
+    const auto* version = atlasVersion ? atlasVersion : mVersions->GetRetail(mParams->mDefaultPlatform, mParams->mDefaultGame);
+    if (!version)
+        version = mVersions->GetRetail(ePlatform::Any, mParams->mDefaultGame);
+    if (!version) {
+        g_Debugger->Error("Random maps require non-demo campaign data");
+        return false;
+    }
     mSurface->clearBuffer();
 
     mGame_Data.mCampaign.CreateCustomCampaign();
     mGame_Data.mCampaign.setRandom(true);
     mGame_Data.mCampaign.setName("Random");
 
-    VersionSwitch(mVersions->GetRetail(mParams->mDefaultPlatform, mParams->mDefaultGame));
-    if (!mVersionCurrent)
-        VersionSwitch(mVersions->GetRetail(ePlatform::Any, mParams->mDefaultGame));
-    if (!mVersionCurrent)
-        VersionSwitch(mVersions->GetDemo());
+    VersionSwitch(version);
 
     if (!mParams->mRandomFilename.size())
     {
@@ -4000,6 +3818,11 @@ bool cFodder::CreateRandom(sMapParams pParams)
         g_ScriptingEngine->debuggerEnable();
 
     bool generated = g_ScriptingEngine->Run(mParams->mScriptRun);
+    if (generated && atlasVersion &&
+        (mVersionCurrent != atlasVersion || !atlasVersion->hasTileset(mMapLoaded->getTileType(), mMapLoaded->getTileSub()))) {
+        g_Debugger->Error("Generated map uses terrain outside atlas pack " + mParams->mAtlasPack);
+        generated = false;
+    }
     if (generated)
     {
         // Ensure final phase is saved
@@ -4027,7 +3850,6 @@ bool cFodder::CreateRandom(sMapParams pParams)
 
 void cFodder::Start()
 {
-
     if (mParams->mShowAbout)
     {
         About();
@@ -4110,7 +3932,6 @@ Start:;
     // Start a random map?
     if (mParams->mRandom || mParams->mSingleMap.size())
     {
-
         mGame_Data.mCampaign.SetSingleMapCampaign();
         mCustom_Mode = eCustomMode_Map;
 
@@ -4135,7 +3956,6 @@ Start:;
     }
     else
     {
-
         // Select campaign menu
         if (!(mParams->mCampaignName.size() && Campaign_Load(mParams->mCampaignName)))
         {
@@ -4168,10 +3988,8 @@ Start:;
  */
 bool cFodder::Engine_Loop()
 {
-
     for (;;)
     {
-
         Game_Setup();
 
         if (Mission_Loop() == -1)
@@ -4186,13 +4004,11 @@ bool cFodder::Engine_Loop()
 
 bool cFodder::GameOverCheck()
 {
-
     if (!mParams->mUnitTesting)
     {
         // Mission completed?
         if (!mPhase_Aborted && !mPhase_TryAgain)
         {
-
             // Demo / Custom Mission restart
             if (mVersionCurrent->isDemo() && mCustom_Mode != eCustomMode_Set && !mVersionCurrent->isAmigaTheOne())
                 return false;
@@ -4200,7 +4016,6 @@ bool cFodder::GameOverCheck()
             // Reached last map in this mission set?
             if (!mGame_Data.Phase_Next() && !mVersionDefault->isRandom() && mCustom_Mode != eCustomMode_Map)
             {
-
                 mGame_Data.mGameWon = true;
                 WonGame();
                 return true;
@@ -4227,7 +4042,6 @@ bool cFodder::GameOverCheck()
 
 int16 cFodder::Mission_Loop()
 {
-
     for (;;)
     {
         mGame_Data.mDemoRecorded.save();
@@ -4300,7 +4114,6 @@ int16 cFodder::Mission_Loop()
         {
             switch (Briefing_Show())
             {
-
             case -1:
                 if (mCustom_Mode == eCustomMode_Map &&
                     mVersionDefault &&
@@ -4341,7 +4154,7 @@ int16 cFodder::Mission_Loop()
         if (mStartParams->mDemoPlayback || mStartParams->mDemoRecord)
         {
             std::lock_guard<std::mutex> lock(g_Fodder->mSurfaceMtx);
-            mVideo_Done = true;
+            RequestRedraw();
         }
 
         Phase_Prepare();
@@ -4362,11 +4175,9 @@ int16 cFodder::Mission_Loop()
             // Game over?
             if (!mGame_Data.mRecruits_Available_Count)
             {
-
                 // Retail/Custom Set can do the service screen
                 if (mVersionCurrent->isRetail() || mCustom_Mode == eCustomMode_Set)
                 {
-
                     if (!mPhase_Aborted)
                         Service_Show();
                 }
@@ -4397,7 +4208,6 @@ int16 cFodder::Mission_Loop()
         // Demo/Single mission, but not set mode (its handled at the end of the loop)
         if (mVersionCurrent->isDemo() && mCustom_Mode != eCustomMode_Set)
         {
-
             // Custom can do the service screen, as it requires a retail release
             if (!mPhase_Aborted && mVersionCurrent->isCustom())
                 Service_Show();
@@ -4420,13 +4230,12 @@ int16 cFodder::Mission_Loop()
 
 void cFodder::Exit(unsigned int pExitCode)
 {
-
+    StopInterrupts();
     exit(pExitCode);
 }
 
 void cFodder::Mission_Troops_Clear_Selected()
 {
-
     for (auto &Troop : mGame_Data.mSoldiers_Allocated)
         Troop.mSelected &= 0;
 }

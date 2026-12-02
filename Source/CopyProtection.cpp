@@ -121,8 +121,6 @@ void cFodder::CopyProtection() {
     if (!mParams->mCopyProtection)
         return;
 
-    mGraphics->SetActiveSpriteSheet(eGFX_Types::eGFX_RECRUIT);
-
     // 3 Attempts
     for (int16 Attempts = 0; Attempts < 3; ++Attempts) {
 
@@ -171,7 +169,7 @@ void cFodder::CopyProtection() {
                 mShow = !mShow;
 
             if (mShow)
-                GUI_Draw_Frame_8(0x0F, 0x00, (mGUI_Temp_X + mGUI_Temp_Width), 0xA0);
+                DrawGuiSprite(eGFX_RECRUIT, 0x0F, 0x00, (mGUI_Temp_X + mGUI_Temp_Width), 0xA0);
 
             Video_Sleep();
         }

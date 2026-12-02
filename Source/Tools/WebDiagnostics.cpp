@@ -7,6 +7,8 @@ extern "C" EMSCRIPTEN_KEEPALIVE const char* openfodder_web_state() {
     static char state[768];
     if (!g_Fodder || !g_Fodder->mParams) return "{}";
     const auto& game = *g_Fodder;
+    const auto redraw = game.GetRedrawStatus();
+    const auto mousePosition = game.mMouseMotion.GetPosition();
     std::snprintf(state, sizeof(state),
         "{\"interrupt\":%u,\"engine\":%u,\"videoDone\":%d,\"videoTicked\":%d,"
         "\"inProgress\":%d,\"paused\":%d,\"exit\":%d,\"campaigns\":%u,"
@@ -16,10 +18,10 @@ extern "C" EMSCRIPTEN_KEEPALIVE const char* openfodder_web_state() {
         "\"menuPage\":%d,\"menuIndex\":%d,\"menuAction\":%d,"
         "\"menuData\":\"%s\",\"tileset\":%d,\"tileSub\":%d}",
         unsigned(game.mInterruptTick), unsigned(game.mMission_EngineTicks),
-        int(game.mVideo_Done), int(game.mVideo_Ticked), int(game.mPhase_In_Progress),
+        int(redraw.mPending), int(redraw.mCompleted), int(game.mPhase_In_Progress),
         int(game.mPhase_Paused), int(game.mExit), unsigned(game.mCampaignList.size()),
         int(game.mMouseX), int(game.mMouseY), int(game.mInputMouseX), int(game.mInputMouseY),
-        int(game.mMouse_EventLastPosition.mX), int(game.mMouse_EventLastPosition.mY),
+        mousePosition.mX, mousePosition.mY,
         int(game.mMouseButtonStatus), unsigned(game.mParams->mSleepDelta),
         unsigned(game.mGame_Data.mMission_Number), unsigned(game.mGame_Data.mMission_Phase),
         int(game.mSurface && game.mSurface->isPaletteAdjusting()),

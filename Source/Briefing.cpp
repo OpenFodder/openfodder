@@ -97,7 +97,7 @@ void cFodder::Briefing_Update_Helicopter()
         mBriefingHelicopter_FrameCounter = 0;
 }
 
-void cFodder::Briefing_Helicopter_Check()
+bool cFodder::Briefing_Helicopter_Check()
 {
     Music_Increase_Channel_Volume();
     const int targetSteps = static_cast<int>(16.0f / mBriefingHelicopter_TimeScale);
@@ -112,23 +112,24 @@ void cFodder::Briefing_Helicopter_Check()
                 if (mBriefingHelicopter_Moving < targetSteps) {
                     mBriefingHelicopter_Moving++;
                     mPaletteLevel++;
-                    return;
+                    return false;
                 }
             }
 
             if (mBriefingHelicopter_Moving >= targetSteps) {
                 Briefing_Update_Helicopter();
             }
-            return;
+            return false;
         }
     }
 
+    bool finished = false;
     if (mBriefingHelicopter_TransitionCounterSeconds >= 2.0f) {
         mBriefingHelicopter_TransitionCounterSeconds = 0.0f;
 
         if (mBriefingHelicopter_Moving == 0 && mBriefingHelicopter_NotDone) {
             mBriefingHelicopter_NotDone = 0;
-            mGraphics->mImageMissionIntro.CopyPalette(mGraphics->mPalette, 0x100, 0);
+            finished = true;
         }
         else {
             if (mBriefingHelicopter_Moving > 0 || mPaletteLevel > 0) {
@@ -140,6 +141,7 @@ void cFodder::Briefing_Helicopter_Check()
     }
 
     Briefing_Update_Helicopter();
+    return finished;
 }
 
 std::string cFodder::Briefing_Get_Mission_Title() {
@@ -244,8 +246,6 @@ void cFodder::Briefing_Show_PreReady() {
     mSurface->clearBuffer();
     mGraphics->PaletteSet();
 
-    mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
-
     Briefing_Draw_Mission_Title(0x2C);
     Briefing_Draw_Phase();
 
@@ -256,8 +256,6 @@ void cFodder::Briefing_Show_Ready() {
 
     if (mVersionCurrent->isDemo() && !mGame_Data.mCampaign.isCustom() && !mGame_Data.mCampaign.isRandom())
         return;
-
-    mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
 
     Briefing_Draw_Mission_Title(0x2C);
     Briefing_Draw_Phase();
@@ -501,9 +499,7 @@ void cFodder::Briefing_Intro_Helicopter_Play(const bool pShowHelicopter, eTileTy
     if (pTileset >= eTileTypes_Hid)
         pTileset = eTileTypes_Jungle;
 
-    mGraphics->Mission_Intro_Load_Resources(pTileset);
-    mGraphics->SetActiveSpriteSheet(eGFX_BRIEFING);
-
+    mGraphics->LoadBriefingGraphics(pTileset);
     mMouse_Exit_Loop = false;
     Music_Play(0x07);
     Briefing_Intro_Helicopter_Start();
@@ -518,7 +514,7 @@ void cFodder::Briefing_Intro_Helicopter_Play(const bool pShowHelicopter, eTileTy
 
     mWindow->ToggleVSync(true);
     mVersionPlatformSwitchDisabled = true;
-    mGraphics->Briefing_Intro_Helicopter_Play(ShowHelicopter, pTileset, Briefing_Get_Mission_Title(), Briefing_Get_Phase_Name());
+    mGraphics->PlayBriefingAnimation(ShowHelicopter, pTileset, Briefing_Get_Mission_Title(), Briefing_Get_Phase_Name());
     mVersionPlatformSwitchDisabled = false;
     mWindow->ToggleVSync(false);
 

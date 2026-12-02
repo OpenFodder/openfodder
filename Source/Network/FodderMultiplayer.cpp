@@ -206,7 +206,7 @@ int16 cFodderMultiplayer::Mission_Loop() {
         if (UsesGeneratedMap) {
             mIntroDone = true;
             mGame_Data.mMission_Recruitment = 0;
-            mGraphics->Load_pStuff();
+            mGraphics->LoadUiSprites();
         }
         else {
             Intro_Main();
@@ -262,7 +262,7 @@ int16 cFodderMultiplayer::Mission_Loop() {
 
         if (mStartParams->mDemoPlayback || mStartParams->mDemoRecord) {
             std::lock_guard<std::mutex> lock(g_Fodder->mSurfaceMtx);
-            mVideo_Done = true;
+            RequestRedraw();
         }
 
         Phase_Prepare();
@@ -376,10 +376,8 @@ int16 cFodderMultiplayer::Phase_Loop() {
 
     while (!mExit) {
         // Wait for the next interrupt tick (~20 ms at default mSleepDelta).
-        mVideo_Ticked = false;
-        mVideo_Done   = true;
-        while (!mVideo_Ticked && !mExit)
-            SDL_Delay(1);
+        if (!WaitForRedraw(RequestRedraw()))
+            break;
 
         // Pump GGPO during the waiting phase so handshake packets flow.
         mNetSession->Idle(0);
@@ -398,7 +396,7 @@ int16 cFodderMultiplayer::Phase_Loop() {
                 mSurface->draw();
                 mSurface2->draw();
                 mSurface->mergeSurfaceBuffer(mSurface2);
-                mWindow->RenderAt(mSurface);
+                mWindow->RenderSurface(*mSurface);
                 mWindow->FrameEnd();
             }
             mWindow->Cycle();
@@ -452,13 +450,12 @@ int16 cFodderMultiplayer::Phase_Loop() {
                 if (mNetMapOverlayActive && mSurfaceMapOverview) {
                     Network_DrawLiveMapOverlay();
                 } else {
-                    mGraphics->MapTiles_Draw();
-                    Sprites_Draw();
+                    DrawWorld();
                     Network_Sidebar_ForceSquadIcons();
-                    mGraphics->Sidebar_Copy_To_Surface(0, mSurface);
+                    mGraphics->CopySidebarToSurface(0, mSurface);
                     Network_DrawMatchOverlay();
                     Mouse_DrawCursor();
-                    Video_SurfaceRender(false, false);
+                    PresentFrame(*mSurface);
                     mSurface->Restore();
                 }
             }
@@ -971,7 +968,6 @@ void cFodderMultiplayer::Lobby_CampaignSelection() {
         }
 #endif
 
-        mGraphics->SetActiveSpriteSheet(eGFX_IN_GAME);
         Mouse_DrawCursor();
 
         // Handle input

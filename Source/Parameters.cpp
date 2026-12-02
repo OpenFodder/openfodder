@@ -358,6 +358,7 @@ void sFodderParameters::PrepareOptions() {
 		("map-png-add-coords", "Overlay tile coordinates on --map-generate-png output", cxxopts::value<bool>()->default_value("false"))
 		("map-png-add-tileids", "Overlay tile IDs on --map-generate-png output", cxxopts::value<bool>()->default_value("false"))
 		("map-png-scale", "Nearest-neighbor output scale for --map-generate-png, 1-4", cxxopts::value<std::uint32_t>()->default_value("1"), "2")
+		("atlas-pack", "Installed data pack folder for random generation or PNG rendering", cxxopts::value<std::string>()->default_value(""), "AmigaAction")
 		("map-route-oracle", "Run engine walkable/terrain/route oracle queries against a .map and exit", cxxopts::value<std::string>()->default_value(""), "\"queries.json\"")
 		("map-route-oracle-output", "Output path for --map-route-oracle results JSON (defaults to <input>.result.json)", cxxopts::value<std::string>()->default_value(""), "\"queries.result.json\"")
 		("r,random", "Generate and play a random map", cxxopts::value<bool>()->default_value("false"))
@@ -468,6 +469,7 @@ bool sFodderParameters::ProcessCLI(int argc, char *argv[]) {
 		}
 
 		mMapGeneratePng = result["map-generate-png"].as<std::string>();
+		mAtlasPack = result["atlas-pack"].as<std::string>();
 		mMapPngOutput = result["map-png-output"].as<std::string>();
 		mMapPngAddCoords = result["map-png-add-coords"].as<bool>();
 		mMapPngAddTileIds = result["map-png-add-tileids"].as<bool>();
@@ -542,6 +544,8 @@ bool sFodderParameters::ProcessCLI(int argc, char *argv[]) {
 			if (!mRandomMapProfileName.empty()) {
 				mRandomMapOptionsEnabled = true;
 				mRandomMapProfile = eNetworkMapProfile_Custom;
+				if (!result.count("engine") && mRandomMapProfileName.rfind("cf2_", 0) == 0)
+					mDefaultGame = eGame::CF2;
 			}
 		}
 		if (mRandomMapTerrain != eNetworkMapTerrain_Jungle)

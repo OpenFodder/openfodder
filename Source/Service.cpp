@@ -33,8 +33,7 @@ void cFodder::Service_Show() {
 
     WindowTitleSet(false);
 
-    mGraphics->Load_Service_Data();
-    mGraphics->SetActiveSpriteSheet(eGFX_SERVICE);
+    mGraphics->LoadServiceGraphics();
     mGraphics->PaletteSet();
 
     Music_Play(0);
@@ -45,7 +44,7 @@ void cFodder::Service_Show() {
 
     Mouse_Setup();
 
-    mGraphics->Load_pStuff();
+    mGraphics->LoadUiSprites();
     mVersionPlatformSwitchDisabled = false;
     mPhase_Aborted = false;
 }
@@ -59,16 +58,7 @@ void cFodder::Service_KIA_Loop() {
 
     mSurface->clearBuffer();
 
-    if (mVersionCurrent->isPC()) {
-        GUI_Draw_Frame_8(5, 0, 0x34, 0);
-        GUI_Draw_Frame_16(7, 0, 0, 0x31);
-        GUI_Draw_Frame_16(7, 0, 0xF0, 0x31);
-    }
-    else {
-        GetGraphics<cGraphics_Amiga>()->Service_Draw(8, 0x30, 0);
-        GetGraphics<cGraphics_Amiga>()->Service_Draw(0, 0, 0x40);
-        GetGraphics<cGraphics_Amiga>()->Service_Draw(4, 0xF0, 0x40);
-    }
+    mGraphics->DrawServiceHeader(cGraphics::ServiceScreen::Casualties);
 
     mMouse_Exit_Loop = false;
     mService_ExitLoop = 0;
@@ -76,7 +66,7 @@ void cFodder::Service_KIA_Loop() {
     mSurface->Save();
 
     mInterruptCallback = [this]() {
-        Service_Draw_List();
+        Service_Draw_List(eGFX_SERVICE);
         if (mInterruptTick % 2 == 0)
             Service_ScrollUp_DrawList();
     };
@@ -110,16 +100,7 @@ void cFodder::Service_Promotion_Loop() {
         goto loc_18001;
 
     mSurface->clearBuffer();
-    if (mVersionCurrent->isPC()) {
-        GUI_Draw_Frame_8(6, 0, 0x34, 0);
-        GUI_Draw_Frame_16(8, 0, 0, 0x31);
-        GUI_Draw_Frame_16(8, 0, 0xF0, 0x31);
-    }
-    else {
-        GetGraphics<cGraphics_Amiga>()->Service_Draw(9, 0x30, 0);        // Heroes in Victory
-		GetGraphics<cGraphics_Amiga>()->Service_Draw(3, 0, 0x40);        //  Left Symbol
-		GetGraphics<cGraphics_Amiga>()->Service_Draw(7, 0xF0, 0x40);     //  Right Symbol
-    }
+    mGraphics->DrawServiceHeader(cGraphics::ServiceScreen::Promotions);
 
     mService_ExitLoop = 0;
     mMouse_Exit_Loop = false;
@@ -127,7 +108,7 @@ void cFodder::Service_Promotion_Loop() {
     mSurface->Save();
 
     mInterruptCallback = [this]() {
-        Service_Draw_List();
+        Service_Draw_List(eGFX_SERVICE);
         if (mInterruptTick % 2 == 0)
             Service_ScrollUp_DrawList();
         Service_Promotion_Check();
@@ -160,9 +141,9 @@ loc_18001:;
 int16 cFodder::Service_KIA_Troop_Prepare() {
     mService_Draw_List.clear();
 
-    mVideo_Draw_PosY = 0xE8;
-    Service_Mission_Text_Prepare();
-    mVideo_Draw_PosY += 0x40;
+    int y = 0xE8;
+    Service_Mission_Text_Prepare(y);
+    y += 0x40;
 
     if (mGame_Data.mHeroes.empty() || mGame_Data.mGamePhase_Data.mHeroesCount == mGame_Data.mHeroes.size())
         return -1;
@@ -172,8 +153,8 @@ int16 cFodder::Service_KIA_Troop_Prepare() {
 
         auto& Hero = mGame_Data.mHeroes[i];
 
-        Service_Draw_Troop_And_Rank(Hero.mRecruitID, Hero.mRank);
-        mVideo_Draw_PosY += 0x40;
+        Service_Draw_Troop_And_Rank(Hero.mRecruitID, Hero.mRank, y);
+        y += 0x40;
     }
 
     return 0;
@@ -182,9 +163,9 @@ int16 cFodder::Service_KIA_Troop_Prepare() {
 int16 cFodder::Service_Promotion_Prepare_Draw() {
     mService_Draw_List.clear();
 
-    mVideo_Draw_PosY = 0xE8;
-    Service_Mission_Text_Prepare();
-    mVideo_Draw_PosY += 0x40;
+    int y = 0xE8;
+    Service_Mission_Text_Prepare(y);
+    y += 0x40;
     size_t Drawn = mService_Draw_List.size();
 
     for (auto& Troop : mGame_Data.mSoldiers_Allocated) {
@@ -195,9 +176,9 @@ int16 cFodder::Service_Promotion_Prepare_Draw() {
 
             bl &= 0xFF;
 
-            Service_Draw_Troop_And_Rank(ax, bl);
+            Service_Draw_Troop_And_Rank(ax, bl, y);
 
-            mVideo_Draw_PosY += 0x40;
+            y += 0x40;
         }
     }
 
@@ -219,11 +200,11 @@ void cFodder::Service_Draw_String(const std::string& pText, const bool pLarge, c
 
 }
 
-void cFodder::Service_Draw_Troop_And_Rank(int16 pRecruitID, int16 pRank) {
+void cFodder::Service_Draw_Troop_And_Rank(int16 pRecruitID, int16 pRank, int pY) {
 
-    mService_Draw_List.emplace_back(PLATFORM_BASED(9, 0), PLATFORM_BASED(0, 1), 0x60, mVideo_Draw_PosY);
-    mService_Draw_List.emplace_back(2, pRank, 0x64, mVideo_Draw_PosY + 4);
-    mService_Draw_List.emplace_back(2, pRank, 0xCC, mVideo_Draw_PosY + 4);
+    mService_Draw_List.emplace_back(PLATFORM_BASED(9, 0), PLATFORM_BASED(0, 1), 0x60, pY);
+    mService_Draw_List.emplace_back(2, pRank, 0x64, pY + 4);
+    mService_Draw_List.emplace_back(2, pRank, 0xCC, pY + 4);
 
     //seg003:3237
     const char* si = Recruit_Get(pRecruitID)->mName;
@@ -237,7 +218,7 @@ void cFodder::Service_Draw_Troop_And_Rank(int16 pRecruitID, int16 pRank) {
         tmpString << *si++;
     }
 
-    Service_Draw_String(tmpString.str(), true, (size_t) mVideo_Draw_PosY + 6);
+    Service_Draw_String(tmpString.str(), true, (size_t) pY + 6);
 }
 
 void cFodder::Service_Promotion_Check() {
@@ -269,14 +250,16 @@ void cFodder::Service_Promotion_Check() {
     }
 }
 
-void cFodder::Service_Draw_List() {
+void cFodder::Service_Draw_List(eGFX_Types pSheet) {
 
     for(auto& Draw : mService_Draw_List) {
 
         if (Draw.mY < 8)
             continue;
 
-        Service_Sprite_Draw(Draw.mSpriteType, Draw.mFrame, Draw.mX, Draw.mY);
+        const auto* sprite = mGraphics->GetSpriteFrame(pSheet, Draw.mSpriteType, Draw.mFrame);
+        mGraphics->DrawServiceEntry(sprite->MakeDraw(*mGraphics,
+            static_cast<int16>(Draw.mX + 16), static_cast<int16>(Draw.mY + 16)));
     }
 }
 
@@ -342,69 +325,7 @@ void cFodder::Service_Draw_String(const std::string& pText, const uint8* pData28
     }
 }
 
-int16 cFodder::Service_Sprite_Draw(int16& pSpriteType, int16& pFrame, int16& pX, int16& pY) {
-    auto SheetData = Sprite_Get_Sheet(pSpriteType, pFrame);
-
-    mVideo_Draw_PaletteIndex = SheetData->mPalleteIndex & 0xFF;
-    mVideo_Draw_FrameDataPtr = SheetData->GetGraphicsPtr();
-
-    mVideo_Draw_PosX = pX + 0x10;
-    mVideo_Draw_PosY = pY + 0x10;
-
-
-    mVideo_Draw_Columns = SheetData->mColCount;
-    mVideo_Draw_Rows = SheetData->mRowCount;
-
-    if (!Service_Sprite_OnScreen_Check()) {
-        if (mVersionCurrent->mPlatform == ePlatform::Amiga)
-            mGraphics->Video_Draw_16(mFont_Service_PalleteIndex_Amiga);
-        else
-            mGraphics->Video_Draw_8(0, mFont_Service_PalleteIndex);
-
-        return 1;
-    }
-    return 0;
-}
-
-int16 cFodder::Service_Sprite_OnScreen_Check() {
-    int16 ax;
-
-    if (mVideo_Draw_PosY < 0x2C) {
-        ax = mVideo_Draw_PosY;
-        ax += mVideo_Draw_Rows;
-        --ax;
-        if (ax < 0x2C)
-            return -1;
-
-        ax -= 0x2C;
-        ax -= mVideo_Draw_Rows;
-        ++ax;
-        ax = -ax;
-        mVideo_Draw_PosY += ax;
-        mVideo_Draw_Rows -= ax;
-
-        ax *= PLATFORM_BASED(160, 40);
-
-        mVideo_Draw_FrameDataPtr += ax;
-    }
-    //loc_184FC
-
-    ax = mVideo_Draw_PosY;
-    ax += mVideo_Draw_Rows;
-    --ax;
-
-    if (ax <= 0xE7)
-        return 0;
-
-    if (mVideo_Draw_PosY > 0xE7)
-        return -1;
-
-    ax -= 0xE7;
-    mVideo_Draw_Rows -= ax;
-    return 0;
-}
-
-void cFodder::Service_Mission_Text_Prepare() {
+void cFodder::Service_Mission_Text_Prepare(int pY) {
     std::stringstream Mission;
     Mission << "MISSION ";
 
@@ -412,5 +333,5 @@ void cFodder::Service_Mission_Text_Prepare() {
 
     String_CalculateWidth(320, mFont_Service_Width, Mission.str().c_str());
 
-    Service_Draw_String(Mission.str(), mFont_Service_Width, 4, mGUI_Temp_X, mVideo_Draw_PosY);
+    Service_Draw_String(Mission.str(), mFont_Service_Width, 4, mGUI_Temp_X, pY);
 }

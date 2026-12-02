@@ -23,46 +23,41 @@
 #include "stdafx.hpp"
 #include "Amiga/dernc.hpp"
 
-cResources::cResources( ) {
-
+cResources::cResources(const sGameVersion& pVersion) : mVersion(pVersion) {
 }
 
-tSharedBuffer cResources::fileGet( std::string pFilename ) {
-	auto File = g_ResourceMan->FileRead(g_Fodder->mVersionCurrent->getDataFilePath(pFilename));
-
-	if (File->size()) {
-
-		return fileDeRNC(File);
-	}
-	return File;
+tSharedBuffer cResources::fileGet(std::string pFilename) {
+	return ReadLooseFile(pFilename);
 }
 
-tSharedBuffer cResources::fileDeRNC(tSharedBuffer pBuffer) {
+tSharedBuffer cResources::FindPackFile(const std::string& pFilename) const {
+	auto file = ReadLooseFile(pFilename);
+	return file->empty() ? nullptr : file;
+}
+
+tSharedBuffer cResources::ReadLooseFile(const std::string& pFilename) const {
+	return ReadFile(mVersion.getDataFilePath(pFilename));
+}
+
+tSharedBuffer cResources::ReadFile(const std::string& pPath) {
 	constexpr uint32 RNCHeaderSize = 18;
 	constexpr uint32 MaxUnpackedSize = 64 * 1024 * 1024;
-	const auto InvalidRNC = []() { return std::make_shared<std::vector<uint8>>(); };
+	auto file = g_ResourceMan->FileRead(pPath);
+	if (file->size() < 4 || std::memcmp(file->data(), "RNC\x01", 4) != 0)
+		return file;
 
-	if (pBuffer->size() < RNCHeaderSize)
-		return pBuffer;
+	if (file->size() < RNCHeaderSize)
+		return std::make_shared<std::vector<uint8>>();
 
-	uint32 Header = readBEDWord(pBuffer->data());
-	if (Header != 'RNC\01')
-		return pBuffer;
+	const auto size = readBEDWord(file->data() + 4);
+	const auto packedSize = readBEDWord(file->data() + 8);
+	if (!size || size > MaxUnpackedSize || packedSize > file->size() - RNCHeaderSize)
+		return std::make_shared<std::vector<uint8>>();
 
-	uint32 Size = readBEDWord(pBuffer->data() + 4);
-	uint32 PackedSize = readBEDWord(pBuffer->data() + 8);
-
-	if ((PackedSize > (pBuffer->size() - RNCHeaderSize)) || !Size || (Size > MaxUnpackedSize))
-		return InvalidRNC();
-
-	auto Unpacked = std::make_shared<std::vector<uint8>>();
-	Unpacked->resize(Size);
-
-	long Result = rnc_unpack(pBuffer->data(), Unpacked->data());
-	if (Result != static_cast<long>(Size))
-		return InvalidRNC();
-
-	return Unpacked;
+	auto unpacked = std::make_shared<std::vector<uint8>>(size);
+	if (rnc_unpack_checked(file->data(), file->size(), unpacked->data(), unpacked->size()) != static_cast<long>(size))
+		unpacked->clear();
+	return unpacked;
 }
 
 size_t cResources::fileLoadTo( const std::string& pFilename, uint8* pTarget ) {

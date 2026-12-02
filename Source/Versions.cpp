@@ -213,11 +213,19 @@ const sGameVersion* cVersions::GetDemo() const {
     return *Release;
 }
 
-const sGameVersion* cVersions::GetForTileset(eTileTypes pTileType, eTileSub pSub) const {
+const sGameVersion* cVersions::GetForAtlasPack(const std::string& pPack) const {
+    for (auto* version : g_ResourceMan->GetAvailable()) {
+        if (!version->isCustom() && version->mDataPath == pPack)
+            return version;
+    }
+    return nullptr;
+}
+
+const sGameVersion* cVersions::GetForTileset(eTileTypes pTileType, eTileSub pSub, bool pIncludeDemos) const {
     // Look through all available versions for a campaign name match
     for (auto& Version : g_ResourceMan->GetAvailable()) {
 
-        if (Version->hasTileset(pTileType, pSub))
+        if ((pIncludeDemos || !Version->isDemo()) && Version->hasTileset(pTileType, pSub))
             return Version;
     }
 
@@ -265,6 +273,8 @@ bool cVersions::isCampaignKnown(const std::string& pName) const {
  * Is a campaign available
  */
 bool cVersions::isCampaignAvailable(const std::string& pName) const {
+    if (pName == "Random Map" && !AnyRetailAvailable())
+        return false;
     if (!isCampaignKnown(pName))
         return false;
 
@@ -300,30 +310,22 @@ std::vector<std::string> cVersions::GetCampaignNames() const {
 }
 
 std::shared_ptr<cResources> sGameVersion::GetResources() const {
-    if (isPC()) {
-        if(isPCFormat())
-            return std::make_shared<cResource_PC_CD>("CFCOVER.DAT");
-		else
-			return std::make_shared<cResource_PC_CD>("CF_ENG.DAT");
-
-    } else if (isAmiga()) {
-        return std::make_shared<cResources>();
-    }
-    return 0;
+    if (isPC())
+        return std::make_shared<cResource_PC_CD>(*this, isPCFormat() ? "CFCOVER.DAT" : "CF_ENG.DAT");
+    if (isAmiga())
+        return std::make_shared<cResources>(*this);
+    return nullptr;
 }
 
-std::shared_ptr<cGraphics> sGameVersion::GetGraphics() const {
-    if (isPC()) {
-        return std::make_shared<cGraphics_PC>();
-    }
-    else if (isAmiga()) {
-
+std::unique_ptr<cGraphics> sGameVersion::CreateGraphics(cFodder& pGame) const {
+    if (isPC())
+        return std::make_unique<cGraphics_PC>(pGame);
+    if (isAmiga()) {
         if (isCannonFodder2())
-            return std::make_shared<cGraphics_Amiga2>();
-
-        return std::make_shared<cGraphics_Amiga>();
+            return std::make_unique<cGraphics_Amiga2>(pGame);
+        return std::make_unique<cGraphics_Amiga>(pGame);
     }
-    return 0;
+    return nullptr;
 }
 
 bool sGameVersion::CanUseAmigaSound() const {

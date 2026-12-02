@@ -25,6 +25,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <array>
 #include <cstring>
 
 void cFodder::String_Input_Print(int16 pPosY) {
@@ -79,28 +80,28 @@ void cFodder::String_Print_Small(std::string pText, const size_t pY) {
     std::transform(pText.begin(), pText.end(), pText.begin(), ::toupper);
 
     String_CalculateWidth(320, mFont_Briefing_Width, pText);
-    String_Print(mFont_Briefing_Width, 0, mGUI_Temp_X, pY, pText);
+    String_Print(eGFX_BRIEFING, mFont_Briefing_Width, 0, mGUI_Temp_X, pY, pText);
 }
 
 void cFodder::String_Print_Small(std::string pText, const size_t pX, const size_t pY) {
     std::transform(pText.begin(), pText.end(), pText.begin(), ::toupper);
 
     String_CalculateWidth(320, mFont_Briefing_Width, pText);
-    String_Print(mFont_Briefing_Width, 0, pX, pY, pText);
+    String_Print(eGFX_BRIEFING, mFont_Briefing_Width, 0, pX, pY, pText);
 }
 
 void cFodder::String_Print_Large(std::string pText, const bool pOverAndUnderLine, const size_t pY) {
     std::transform(pText.begin(), pText.end(), pText.begin(), ::toupper);
 
     String_CalculateWidth(320, mFont_Underlined_Width, pText);
-    String_Print(mFont_Underlined_Width, pOverAndUnderLine == true ? 1 : 3, mGUI_Temp_X, pY, pText);
+    String_Print(eGFX_BRIEFING, mFont_Underlined_Width, pOverAndUnderLine == true ? 1 : 3, mGUI_Temp_X, pY, pText);
 }
 
 void cFodder::String_Print_Large(std::string pText, const bool pOverAndUnderLine, const size_t pX, const size_t pY) {
 	std::transform(pText.begin(), pText.end(), pText.begin(), ::toupper);
 
 	String_CalculateWidth(320, mFont_Underlined_Width, pText);
-	String_Print(mFont_Underlined_Width, pOverAndUnderLine == true ? 1 : 3, pX, pY, pText);
+	String_Print(eGFX_BRIEFING, mFont_Underlined_Width, pOverAndUnderLine == true ? 1 : 3, pX, pY, pText);
 }
 
 int32 cFodder::String_MeasureWidth(const uint8* pWidths, const char* pString) {
@@ -119,20 +120,19 @@ int32 cFodder::String_MeasureWidth(const uint8* pWidths, const std::string& pStr
 }
 
 void cFodder::String_Print_DrawTinyGlyph(const sBriefingSpecialGlyph* pGlyph,
-                                           size_t pPosX, size_t pPosY) {
-    if (!pGlyph || !mSurface)
+    size_t pPosX, size_t pPosY, cSurface* pTarget) {
+    if (!pTarget)
+        pTarget = mSurface;
+    if (!pGlyph || !pTarget)
         return;
 
-    // Match GUI_Draw_Frame_8's coordinate system: the engine prepends a
-    // 16-pixel border to mSurface (Sprite_OnScreen_Check / GUI_Draw_Frame_8
-    // both add 0x10 to incoming coordinates). Stay consistent so glyphs sit
-    // on the same baseline as A-Z neighbours.
-    const int32 baseX = (int32)pPosX + 0x10;
-    const int32 baseY = (int32)pPosY + 0x10;
+    // GUI sprite coordinates exclude the 16-pixel surface border.
+    const int32 baseX = static_cast<int32>(pPosX) + 16;
+    const int32 baseY = static_cast<int32>(pPosY) + 16;
 
-    const size_t surfW = mSurface->GetWidth();
-    const size_t surfH = mSurface->GetHeight();
-    uint8* buf = mSurface->GetSurfaceBuffer();
+    const size_t surfW = pTarget->GetWidth();
+    const size_t surfH = pTarget->GetHeight();
+    uint8* buf = pTarget->GetSurfaceBuffer();
     if (!buf)
         return;
 
@@ -153,16 +153,15 @@ void cFodder::String_Print_DrawTinyGlyph(const sBriefingSpecialGlyph* pGlyph,
     // transparent colour. Stride is `mPalleteIndex` bytes per row
     // (240 / 0xF0 for pstuff). Once we have the two nibbles, the final
     // surface colours are nibble | mPalleteIndex (0xF0) — exactly what
-    // Video_Draw_8 produces.
+    // DrawSprite produces.
     struct ColourPair { uint8 stroke; uint8 shadow; };
     static ColourPair sCachedCol{ 0, 0 };
     auto resolveBriefingColours = [&]() -> ColourPair {
         if (sCachedCol.stroke) return sCachedCol;
-        if (!mSprite_SheetPtr) return ColourPair{ 0, 0 };
-        const sSpriteSheet* a = Sprite_Get_Sheet(0, 0);
+        const sSpriteSheet* a = mGraphics->GetSpriteFrame(eGFX_BRIEFING, 0, 0);
         if (!a || a->mColCount <= 0 || a->mRowCount <= 0)
             return ColourPair{ 0, 0 };
-        const uint8* gp = a->GetGraphicsPtr();
+        const uint8* gp = a->GetDrawSource(*mGraphics).mData;
         if (!gp) return ColourPair{ 0, 0 };
         // Histogram nibbles 1..15 across the full sprite cell.
         uint16 hist[16] = { 0 };
@@ -195,9 +194,7 @@ void cFodder::String_Print_DrawTinyGlyph(const sBriefingSpecialGlyph* pGlyph,
 
     ColourPair col = resolveBriefingColours();
     if (!col.stroke) {
-        // Briefing sprite sheet not bound yet (shouldn't happen on the
-        // wizard, but defensively) — fall back to a hard-coded pair
-        // that lands in the briefing palette range.
+        // Fall back to two colours from the briefing palette.
         col.stroke = 0xFD;
         col.shadow = 0xF8;
     }
@@ -242,138 +239,71 @@ void cFodder::String_Print_DrawTinyGlyph(const sBriefingSpecialGlyph* pGlyph,
     }
 }
 
-// ============================================================================
-// Sidebar (small) font on the main surface.
-//
-// Strategy: rent a strip of the in-game sidebar back-buffer
-// (mSidebar_Screen_Buffer — 0x30 px wide × cameraHeight tall), call the
-// existing Sidebar_Copy_Sprite_To_ScreenBufPtr to paint pstuff letter
-// sprites into the strip exactly the way the in-game sidebar does, then
-// memcpy the strip's pixel rows onto mSurface at the requested (X, Y).
-//
-// Uses no new pixel-format code — the sidebar buffer is a flat 8-bit
-// per-pixel byte array on both PC and Amiga (Sidebar_Copy_To_Surface_Common
-// at Source/Graphics.cpp:97 already byte-copies it onto mSurface for
-// in-game rendering), and the pstuff sprite blit into that buffer is the
-// engine's existing in-game path.
-//
-// Safe to call only on out-of-mission menu screens (campaign-select / lobby
-// / multiplayer menu): the sidebar buffer is mid-render-state during a
-// mission and we'd corrupt the right-edge HUD if we scribbled here.
-//
-// pstuff sidebar font slot bases (matches mSidebar_Font_ColorBases in
-// GUI_Element.cpp): 0x29 Normal, 0x4D Selected/Gold, 0x71 Inactive/Grey.
-// Each letter sprite is 16 cols × 7 rows, advancing 4 px between letters
-// (the in-game centring math at GUI_Sidebar_TroopList_Name_Draw uses
-// `Data14 << 2` — same here).
-
 namespace {
 
-constexpr int16 kSidebarMenuLetterAdvance = 4;
-constexpr int16 kSidebarMenuLetterRows    = 7;
-constexpr int16 kSidebarMenuLetterCols    = 16;
+constexpr int SidebarLetterAdvance = 4;
+constexpr int SidebarLetterHeight = 7;
+constexpr int SidebarLetterWidth = 16;
 
-// Vertical band inside the sidebar buffer we use as scratch. Y=0 is fine
-// because nothing else writes here outside the in-game render path, but
-// keep it small (one letter cell tall) so each Print rents the same strip.
-constexpr int16 kSidebarMenuScratchY = 0;
-
-uint8 SidebarMenuColorBase(cFodder::eSidebarMenuColor c) {
-    switch (c) {
-    case cFodder::eSidebarMenuColor::Normal:   return 0x29;
-    case cFodder::eSidebarMenuColor::Selected: return 0x4D;
-    case cFodder::eSidebarMenuColor::Inactive: return 0x71;
-    }
-    return 0x29;
+uint8 SidebarMenuCharacter(char pCharacter) {
+    const auto character = static_cast<uint8>(std::toupper(static_cast<unsigned char>(pCharacter)));
+    return character == ' ' || (character >= 'A' && character <= 'Z') ? character : 0;
 }
 
-} // namespace
+uint8 SidebarMenuColorBase(cFodder::eSidebarMenuColor pColor) {
+    const auto index = static_cast<unsigned int>(pColor);
+    return mSidebar_Font_ColorBases[index <= static_cast<unsigned int>(cFodder::eSidebarMenuColor::Inactive) ? index : 0];
+}
+
+}
 
 int32 cFodder::Sidebar_Menu_MeasureWidth(const std::string& pText) {
-    int32 w = 0;
-    for (char raw : pText) {
-        const uint8 ch = (uint8)std::toupper((unsigned char)raw);
-        if (ch == 0x20)
-            w += kSidebarMenuLetterAdvance;
-        else if (ch >= 'A' && ch <= 'Z')
-            w += kSidebarMenuLetterAdvance;
-        // unsupported chars contribute 0
-    }
-    return w;
+    return static_cast<int32>(std::count_if(pText.begin(), pText.end(), SidebarMenuCharacter)) * SidebarLetterAdvance;
 }
 
-void cFodder::Sidebar_Menu_Print(const std::string& pText,
-                                  size_t pX, size_t pY,
-                                  eSidebarMenuColor pColor) {
-    if (!mGraphics || !mSurface || !mSidebar_Screen_BufferPtr)
+void cFodder::Sidebar_Menu_Print(const std::string& pText, size_t pX, size_t pY, eSidebarMenuColor pColor) {
+    if (!mGraphics || !mSurface)
         return;
 
-    const uint8 base = SidebarMenuColorBase(pColor);
-
-    // The sidebar buffer is only 0x30 (48) px wide — too narrow to stage a
-    // long label in one go ("WAITING FOR PEER" is 64 px). Instead render
-    // ONE letter at a time into the scratch strip, then immediately blit
-    // that single letter onto the main surface and advance pX. Strip width
-    // never matters; the loop is O(letters) regardless of label length.
-    //
-    // (pX, pY) are surface coordinates in the same convention briefing-font
-    // helpers use — i.e. before the engine's 16-pixel surface border. Add
-    // 0x10 so callers can pass the same Y values they'd pass to
-    // String_Print_Small.
-    uint8* sidebarBuf = (uint8*)mSidebar_Screen_BufferPtr;
-    const size_t surfW = mSurface->GetWidth();
-    const size_t surfH = mSurface->GetHeight();
-    uint8* dstBase = mSurface->GetSurfaceBuffer();
-    if (!dstBase)
+    uint8* surface = mSurface->GetSurfaceBuffer();
+    if (!surface)
         return;
 
-    int32 cursorX = (int32)pX + 0x10;
-    const int32 baseDstY = (int32)pY + 0x10;
+    const int width = static_cast<int>(mSurface->GetWidth());
+    const int height = static_cast<int>(mSurface->GetHeight());
+    const int startY = static_cast<int32>(pY) + 16;
+    const uint8 colorBase = SidebarMenuColorBase(pColor);
+    std::array<uint8, SIDEBAR_WIDTH * SidebarLetterHeight> glyph;
+    int cursorX = static_cast<int32>(pX) + 16;
 
     for (char raw : pText) {
-        const uint8 ch = (uint8)std::toupper((unsigned char)raw);
-        if (ch == 0x20) {
-            cursorX += kSidebarMenuLetterAdvance;
-            continue;
-        }
-        if (ch < 'A' || ch > 'Z')
+        const uint8 character = SidebarMenuCharacter(raw);
+        if (!character)
             continue;
 
-        // Clear the single-letter scratch band (16 px × 7 rows).
-        const size_t stripBytes = (size_t)0x30 * (size_t)kSidebarMenuLetterRows;
-        std::memset(sidebarBuf + (kSidebarMenuScratchY * 0x30), 0, stripBytes);
-
-        const int16 slot = (int16)(base + (ch - 'A'));
-        mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(
-            slot, /*sidebarX=*/0, kSidebarMenuScratchY);
-
-        // Copy the single 16-col × 7-row letter cell onto mSurface at the
-        // current cursor. Letters advance only 4 px per glyph because each
-        // pstuff sidebar sprite is bottom-packed into the left edge of its
-        // 16-col cell with transparency on the right — the next letter
-        // overdraws the empty area cleanly.
-        for (int16 row = 0; row < kSidebarMenuLetterRows; ++row) {
-            const int32 dstY = baseDstY + row;
-            if (dstY < 0 || (size_t)dstY >= surfH)
-                continue;
-            const uint8* src = sidebarBuf + ((kSidebarMenuScratchY + row) * 0x30);
-            for (int16 col = 0; col < kSidebarMenuLetterCols; ++col) {
-                const int32 dstX = cursorX + col;
-                if (dstX < 0 || (size_t)dstX >= surfW)
+        if (character != ' ') {
+            glyph.fill(0);
+            mGraphics->DrawSidebarSpriteToBuffer(colorBase + character - 'A', glyph.data(), glyph.size());
+            for (int row = 0; row < SidebarLetterHeight; ++row) {
+                const int y = startY + row;
+                if (y < 0 || y >= height)
                     continue;
-                const uint8 px = src[col];
-                if (px) // 0 = transparent
-                    dstBase[(size_t)dstY * surfW + (size_t)dstX] = px;
+                for (int column = 0; column < SidebarLetterWidth; ++column) {
+                    const int x = cursorX + column;
+                    const uint8 pixel = glyph[row * SIDEBAR_WIDTH + column];
+                    if (pixel && x >= 0 && x < width)
+                        surface[y * width + x] = pixel;
+                }
             }
         }
 
-        cursorX += kSidebarMenuLetterAdvance;
+        cursorX += SidebarLetterAdvance;
     }
 }
 
 void cFodder::String_Print_Small_Left(std::string pText, const size_t pX, const size_t pY) {
     std::transform(pText.begin(), pText.end(), pText.begin(), ::toupper);
-    String_Print(mFont_Briefing_Width, 0, (int32)pX, (int32)pY, pText);
+    String_Print(eGFX_BRIEFING, mFont_Briefing_Width, 0, (int32)pX, (int32)pY, pText);
 }
 
 void cFodder::String_Print_Small_Right(std::string pText, const size_t pRightX, const size_t pY) {
@@ -383,7 +313,7 @@ void cFodder::String_Print_Small_Right(std::string pText, const size_t pRightX, 
     int32 x = (int32)pRightX - w;
     if (x < 0) x = 0;
 
-    String_Print(mFont_Briefing_Width, 0, x, (int32)pY, pText);
+    String_Print(eGFX_BRIEFING, mFont_Briefing_Width, 0, x, (int32)pY, pText);
 }
 
 void cFodder::String_Print_Small_CentreInBox(std::string pText, const size_t x1, const size_t x2, const size_t y) {
@@ -396,7 +326,7 @@ void cFodder::String_Print_Small_CentreInBox(std::string pText, const size_t x1,
     int32 x = (int32)x1 + (boxW - textW) / 2;
     if (x < (int32)x1) x = (int32)x1;
 
-    String_Print(mFont_Briefing_Width, 0, x, (int32)y, pText);
+    String_Print(eGFX_BRIEFING, mFont_Briefing_Width, 0, x, (int32)y, pText);
 }
 
 void cFodder::String_Print_Small_LeftInBox(std::string pText, const size_t x1, const size_t x2, const size_t y, const size_t padPx) {
@@ -405,7 +335,7 @@ void cFodder::String_Print_Small_LeftInBox(std::string pText, const size_t x1, c
     int32 x = (int32)x1 + (int32)padPx;
     if (x < 0) x = 0;
 
-    String_Print(mFont_Briefing_Width, 0, x, (int32)y, pText);
+    String_Print(eGFX_BRIEFING, mFont_Briefing_Width, 0, x, (int32)y, pText);
 }
 
 void cFodder::String_Print_Small_RightInBox(std::string pText, const size_t x1, const size_t x2, const size_t y, const size_t padPx) {
@@ -415,12 +345,12 @@ void cFodder::String_Print_Small_RightInBox(std::string pText, const size_t x1, 
     int32 x = (int32)x2 - (int32)padPx - textW;
     if (x < (int32)x1) x = (int32)x1;
 
-    String_Print(mFont_Briefing_Width, 0, x, (int32)y, pText);
+    String_Print(eGFX_BRIEFING, mFont_Briefing_Width, 0, x, (int32)y, pText);
 }
 
-void cFodder::String_Print(const uint8* pWidths, int32 pFontSpriteID, size_t pParam08, size_t pParamC, const std::string& pText) {
-
-    String_Print(pWidths, pFontSpriteID, pParam08, pParamC, pText.c_str());
+void cFodder::String_Print(eGFX_Types pSheet, const uint8* pWidths, int32 pFontSpriteID, size_t pX, size_t pY,
+    const std::string& pText, cSurface* pTarget) {
+    String_Print(pSheet, pWidths, pFontSpriteID, pX, pY, pText.c_str(), pTarget);
 }
 
 void cFodder::String_Print_Small_InBox(std::string pText, const size_t x1, const size_t x2, const size_t y) {
@@ -433,142 +363,68 @@ void cFodder::String_Print_Small_InBox(std::string pText, const size_t x1, const
     int32 px = (int32)x1 + (boxW - textW) / 2;
     if (px < (int32)x1) px = (int32)x1;
 
-    String_Print(mFont_Briefing_Width, 0, px, (int32)y, pText);
+    String_Print(eGFX_BRIEFING, mFont_Briefing_Width, 0, px, (int32)y, pText);
 }
 
-void cFodder::String_Print(const uint8* pWidths, int32 pFontSpriteID, size_t pParam08, size_t pParamC, const char* pText) {
-    const uint8* ptr = 0;
-    uint8 al = 0;
-    int32 unk14 = 0;
+void cFodder::String_Print(eGFX_Types pSheet, const uint8* pWidths, int32 pFontSpriteID, size_t pX, size_t pY,
+    const char* pText, cSurface* pTarget) {
+    DrawText(pSheet, pWidths, pFontSpriteID, pX, pY, pText, pTarget);
+}
 
-    mGUI_Temp_Y = (int16)pParamC;
+void cFodder::String_PrintSidebar(const uint8* pWidths, int32 pFontSpriteID, size_t pX, size_t pY,
+    const std::string& pText) {
+    DrawText(eGFX_PSTUFF, pWidths, pFontSpriteID, pX, pY, pText.c_str(), nullptr);
+}
+
+void cFodder::DrawText(eGFX_Types pSheet, const uint8* pWidths, int32 pFontSpriteID, size_t pX, size_t pY,
+    const char* pText, cSurface* pTarget) {
+    const bool drawToSidebar = pSheet == eGFX_PSTUFF;
+    const bool smallBriefingFont = pWidths == mFont_Briefing_Width;
+    mGUI_Temp_Y = static_cast<int16>(pY);
     mGUI_Draw_LastHeight = 0;
 
-    for (;;) {
-    String_Print_Next:;
-        uint8 NextChar = *pText++;
-        uint8 NextChar10 = 0;
-
-        //seg007:0170
-        if (NextChar == 0xFD) {
-            //sub_29DE2(0x10);
-
+    for (; *pText; ++pText) {
+        const auto character = static_cast<uint8>(*pText);
+        if (character == 0xFD || character == 0xFE) {
+            pX += pWidths[0];
+            continue;
         }
-        else if (NextChar == 0xFE) {
-            //sub_29DE2(0x0F);
 
+        int frame = -1;
+        if (character == ' ') {
+            if (mString_GapCharID)
+                frame = static_cast<uint8>(mString_GapCharID);
+        } else if (character >= '0' && character <= '9') {
+            frame = character - '0' + 0x1A;
+        } else if (character >= 'A' && character <= 'Z') {
+            frame = character - 'A';
+        } else if (character > 'Z' && character < 0x80 &&
+                   (!smallBriefingFont || (character >= 'a' && character <= 'z'))) {
+            frame = static_cast<uint8>(character - 'a' + PLATFORM_BASED(0x39, 0x28));
+        } else if (smallBriefingFont) {
+            // The small briefing font ships a period. Other punctuation uses tiny glyphs.
+            if (character == '.') {
+                frame = 0x24;
+            } else if (!drawToSidebar) {
+                if (const auto* glyph = GetBriefingSpecialGlyph(character))
+                    String_Print_DrawTinyGlyph(glyph, pX, pY, pTarget);
+            }
+        } else {
+            const auto* entry = mGUI_Font_SpecialCharacters;
+            while (*entry != 0xFF && *entry != character)
+                ++entry;
+            if (*entry == 0xFF)
+                continue;
+            frame = 0x24 + (entry - mGUI_Font_SpecialCharacters);
         }
-        else if (NextChar == 0x00)
-            break;
 
-        else {
-            //seg007:01A1
-            NextChar10 = NextChar;
-
-            if (!(NextChar & 0x80)) {
-
-                //01AB
-                if (mString_GapCharID) {
-                    if (NextChar == 0x20) {
-                        NextChar = (uint8)mString_GapCharID;
-                        goto loc_29D71;
-                    }
-                }
-                else {
-                    //1C4
-                    if (NextChar == 0x20)
-                        goto loc_29DC7;
-                }
-                //1CD
-                if (NextChar <= 0x39) {
-                    if (NextChar >= 0x30) {
-                        NextChar -= 0x30;
-                        NextChar += 0x1A;
-                        goto loc_29D71;
-                    }
-                }
-                else {
-                    //loc_29D07
-                    // Only lowercase letters may use the briefing font's
-                    // lowercase sprite mapping. Punctuation on either side
-                    // of a-z (including ~ in Windows folder names) otherwise
-                    // indexes unrelated sprites beyond the font frames.
-                    const bool isLowercase = NextChar >= 'a' && NextChar <= 'z';
-                    if (NextChar > 0x5A && (pWidths != mFont_Briefing_Width || isLowercase)) {
-                        NextChar -= 0x61;
-                        NextChar += PLATFORM_BASED(0x39, 0x28);
-
-                        goto loc_29D71;
-                    }
-                    if (NextChar >= 0x41 && NextChar <= 0x5A) {
-                        NextChar -= 0x41;
-                        goto loc_29D71;
-                    }
-                    // Fall through to the special-character handler.
-                }
-            }
-
-            // Must be a special character
-            // 20D
-            //loc_29D2D
-
-            // pstuff's small briefing font only ships one special glyph
-            // ('.' at slot 36); the shared mGUI_Font_SpecialCharacters
-            // table is authored for the larger fonts and would route
-            // small-font specials past the end of stru_42928 (37 entries),
-            // reading into the next sprite-sheet struct.
-            //
-            // For everything else (':', '/', '\\', '(', ')', etc.) we paint
-            // a hand-drawn 1-bit briefing-style glyph directly to the
-            // surface — see String_Print_DrawTinyGlyph + FontData_Special.
-            if (pWidths == mFont_Briefing_Width) {
-                if (NextChar == '.') {
-                    NextChar = 0x24;        // slot 36 = '.'
-                    goto loc_29D71;
-                }
-                if (NextChar == 0x20) {
-                    // Real space (no gap-char override) — width advances
-                    // via mFont_Briefing_Width[0x20]; nothing to draw.
-                    goto loc_29DC7;
-                }
-                if (auto* g = GetBriefingSpecialGlyph(NextChar)) {
-                    if (!mGUI_Print_String_To_Sidebar)
-                        String_Print_DrawTinyGlyph(g, pParam08, pParamC);
-                    goto loc_29DC7;
-                }
-                goto loc_29DC7;             // unknown char: still advance width
-            }
-
-            unk14 = -1;
-            ptr = mGUI_Font_SpecialCharacters;
-            do {
-
-                // Reached end of table? then skip this character
-                if (*ptr == 0xFF)
-                    goto String_Print_Next;
-
-                ++unk14;
-                al = *ptr++;
-
-                // Loop until we find this character in the table
-            } while (al != NextChar);
-
-            // Found the special character, lets use its index
-            NextChar = 0x24 + unk14;
-
-        loc_29D71:;
-
-            if (mGUI_Print_String_To_Sidebar)
-                mGraphics->Sidebar_Copy_Sprite_To_ScreenBufPtr(pFontSpriteID + NextChar, pParam08, pParamC);
+        if (frame >= 0) {
+            if (drawToSidebar)
+                mGraphics->DrawSidebarSprite(pFontSpriteID + frame, pX, pY);
             else
-                GUI_Draw_Frame_8(pFontSpriteID, NextChar, pParam08, pParamC);
-
+                DrawGuiSprite(pSheet, pFontSpriteID, frame, pX, pY, pTarget);
         }
-    loc_29DC7:;
-
-        NextChar10 = pWidths[NextChar10];
-
-        pParam08 += NextChar10;
+        pX += pWidths[character];
     }
 }
 
@@ -578,17 +434,7 @@ void cFodder::String_CalculateWidth(int32 pPosX, const uint8* pWidths, const std
 }
 
 void cFodder::String_CalculateWidth(int32 pPosX, const uint8* pWidths, const char* pString) {
-    int32 PositionX = 0;
-
-    for (const char* Text = pString; *Text; ++Text) {
-        uint8 Char = *Text;
-
-        if (Char == 0xFE || Char == 0xFD || Char == 0xFF)
-            break;
-
-        PositionX += pWidths[Char];
-    }
-
+    int32 PositionX = String_MeasureWidth(pWidths, pString);
     pPosX -= PositionX;
     if (pPosX < 0) {
         pPosX = 0;

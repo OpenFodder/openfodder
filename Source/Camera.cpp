@@ -431,7 +431,7 @@ loc_11D8A:;
         g_Debugger->Notice("Camera didnt reach target");
     }
     Mission_Sprites_Handle();
-    mGraphics->Sidebar_Copy_To_Surface();
+    mGraphics->CopySidebarToSurface();
     Camera_Prepare();
     Video_Sleep();
 
