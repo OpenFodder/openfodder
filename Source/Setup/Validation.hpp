@@ -45,8 +45,8 @@ struct sVersionMatch {
     size_t              mFilesExpected = 0;     // = mFiles.size()
     size_t              mFilesMd5Match = 0;     // Of those found, how many had a matching MD5
     size_t              mFilesMd5Checked = 0;   // Of those found, how many we MD5-checked at all
-                                                // (i.e. their manifest entry carried a non-empty
-                                                // mChecksum). Used as the denominator when
+                                                // (i.e. their manifest entry listed a checksum).
+                                                // Used as the denominator when
                                                 // judging authenticity — filenames alone overlap
                                                 // heavily between CF1/CF2/demos and even
                                                 // floppy-vs-CD32, so we use MD5 ratio to reject
@@ -59,8 +59,7 @@ struct sVersionMatch {
     bool                IsRetail() const;       // True iff mVersion->mRelease == eRelease::Retail
 
     // True iff every checked file MD5-matched. Different from IsComplete()
-    // — that's filename-only. IsAuthentic implies the bytes on disk are
-    // the canonical release, not a re-named lookalike.
+    // — that's filename-only. IsAuthentic requires checksums from known releases.
     bool                IsAuthentic() const {
         return mFilesMd5Checked > 0 && mFilesMd5Match == mFilesMd5Checked;
     }

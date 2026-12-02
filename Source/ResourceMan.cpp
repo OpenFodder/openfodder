@@ -433,15 +433,9 @@ void cResourceMan::findVersions() {
 
 						ReleaseFiles.insert(std::make_pair(FileLower, base + baseFile));
 
-						if (MD5 != File.mChecksum) {
-							if (MD5.length() == 0) {
-								//std::cout << KnownVersion.mName << ": " << KnownVersion.mFiles[FileNo].mName;
-								//std::cout << " File not found\n";
-							} else {
-								//std::cout << "{ \"" << File.mName << "\", \"" << MD5 << "\" }, \n";
-								std::cout << KnownVersion.mName << ": " << File.mName;
-								std::cout << " Unknown MD5: " << MD5 << "\n";
-							}
+						if (File.HasChecksum() && !MD5.empty() && !File.MatchesChecksum(MD5)) {
+							std::cout << KnownVersion.mName << ": " << File.mName;
+							std::cout << " Unknown MD5: " << MD5 << "\n";
 						}
 
 						break;

@@ -187,12 +187,10 @@ static sVersionMatch ScanFolderForVersion(const std::string& pFolder,
     for (auto& kf : pVersion.mFiles) {
         if (cancelled && cancelled()) return {};
         std::string wantLower = ToLower(kf.mName);
-        const bool hasExpectedMd5 = (kf.mChecksum != nullptr) && (kf.mChecksum[0] != '\0');
-
         for (auto& d : diskLower) {
             if (d.first == wantLower) {
                 ++m.mFilesFound;
-                if (hasExpectedMd5) {
+                if (kf.HasChecksum()) {
                     ++m.mFilesMd5Checked;
                     std::string fullPath = base + d.second;
                     auto hash = hashes.find(fullPath);
@@ -200,7 +198,7 @@ static sVersionMatch ScanFolderForVersion(const std::string& pFolder,
                         const auto raw = FileHash(fullPath, cancelled);
                         hash = hashes.emplace(fullPath, std::make_pair(raw, UnpackedFileHash(fullPath, cancelled))).first;
                     }
-                    if (hash->second.first == kf.mChecksum || hash->second.second == kf.mChecksum)
+                    if (kf.MatchesChecksum(hash->second.first) || kf.MatchesChecksum(hash->second.second))
                         ++m.mFilesMd5Match;
                 }
                 break;
@@ -390,7 +388,7 @@ sValidationResult ValidateImage(const cMountedImage& image, const CancelCheck& c
             const auto name = ToLower(file.mName);
             if (!image.FileExists(name)) continue;
             ++match.mFilesFound;
-            if (!file.mChecksum || !*file.mChecksum) continue;
+            if (!file.HasChecksum()) continue;
             ++match.mFilesMd5Checked;
             auto hash = hashes.find(name);
             if (hash == hashes.end()) {
@@ -409,7 +407,8 @@ sValidationResult ValidateImage(const cMountedImage& image, const CancelCheck& c
                 }
                 hash = hashes.emplace(name, std::make_pair(std::move(value), std::move(unpacked))).first;
             }
-            if (hash->second.first == file.mChecksum || hash->second.second == file.mChecksum) ++match.mFilesMd5Match;
+            if (file.MatchesChecksum(hash->second.first) || file.MatchesChecksum(hash->second.second))
+                ++match.mFilesMd5Match;
         }
         if (LooksAuthentic(match)) result.mMatches.push_back(match);
     }

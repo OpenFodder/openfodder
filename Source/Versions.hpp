@@ -20,13 +20,22 @@
  *
  */
 
+#include <string_view>
+
 struct sFile {
 	const char* mName;
-	const char* mChecksum;
+	std::string_view mChecksum;
+	std::string_view mAlternateChecksum{};
+
+	bool HasChecksum() const { return !mChecksum.empty() || !mAlternateChecksum.empty(); }
+	bool MatchesChecksum(std::string_view pChecksum) const {
+		return !pChecksum.empty() && (pChecksum == mChecksum || pChecksum == mAlternateChecksum);
+	}
 };
 
 class cResources;
 class cGraphics;
+class cFodder;
 class cSound;
 
 struct sGameVersion : public sVersion {
