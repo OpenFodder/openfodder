@@ -23,228 +23,72 @@
 #include "stdafx.hpp"
 #include "PC/VocTable.hpp"
 
-static float ClampGain(float gain) {
-    if (gain < 0.0f) {
-        return 0.0f;
-    }
-    if (gain > 1.0f) {
-        return 1.0f;
-    }
-    return gain;
-}
+tSharedBuffer RenderDosMidiTrack(const cResources* cd, const cResources* demo, eMusicCue cue);
 
 cSound_PC::cSound_PC() {
+    if (!mMixer)
+        return;
 
-	mSound = false;
-    mMixer = nullptr;
-    mMusicTrack = nullptr;
-    mMusicAudio = nullptr;
-
-	devicePrepare();
-
-	for (unsigned int x = 0; x < 0x3C; ++x) {
-		dword_42320[x] = nullptr;
-		dword_42410[x] = nullptr;
-		dword_42500[x] = nullptr;
-		dword_425F0[x] = nullptr;
-		dword_426E0[x] = nullptr;
-	}
-
-	word_42316[0] = dword_42320;	// Jun
-	word_42316[1] = dword_42410;	// Des
-	word_42316[2] = dword_42500;	// Ice
-	word_42316[3] = dword_425F0;
-	word_42316[4] = dword_426E0;
-	word_42316[5] = 0;
-	word_42316[6] = dword_42500;	// Amiga Format Xmas
-
-	Sound_Voc_Load();
-}
-
-cSound_PC::~cSound_PC() {
-	Music_Stop();
-
-    if (mMixer) {
-        MIX_StopAllTracks(mMixer, 0);
-    }
-
-    for (auto &track : mMixerTracks) {
-        if (track.mTrack) {
-            MIX_DestroyTrack(track.mTrack);
-        }
-        if (track.mAudio) {
-            MIX_DestroyAudio(track.mAudio);
-        }
-    }
-    mMixerTracks.clear();
-
-    if (mMusicTrack) {
-        MIX_DestroyTrack(mMusicTrack);
-        mMusicTrack = nullptr;
-    }
-    if (mMusicAudio) {
-        MIX_DestroyAudio(mMusicAudio);
-        mMusicAudio = nullptr;
-    }
-
-    if (mMixer) {
-        MIX_DestroyMixer(mMixer);
-        mMixer = nullptr;
-    }
-
-    MIX_Quit();
-}
-
-void cSound_PC::Sound_Voc_Load() {
-
-	const struct_Voc* Voc = mVocTable;
-
-	for (; Voc->field_0 != 0xFF; ++Voc) {
-
-		auto VocFile = g_Resource->fileGet( Voc->mFilename );
-
-		if (Voc->field_0 != 9) {
-			word_42316[Voc->field_0][Voc->field_1] = VocFile;
-		} else {
-
-			dword_42320[Voc->field_1] = VocFile;
-			dword_42410[Voc->field_1] = VocFile;
-			dword_42500[Voc->field_1] = VocFile;
-			dword_425F0[Voc->field_1] = VocFile;
-			dword_426E0[Voc->field_1] = VocFile;
-		}
-	}
-}
-
-// Prepare the local audio device
-bool cSound_PC::devicePrepare() {
-
-	SDL_AudioSpec spec;
-    spec.freq = 22050;
-    spec.format = SDL_AUDIO_U8;
-    spec.channels = 2;
-
-    if (!MIX_Init()) {
-        mSound = false;
-        return false;
-    }
-
-    mMixer = MIX_CreateMixerDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec);
-    if (!mMixer) {
-        mSound = false;
-        MIX_Quit();
-        return false;
-    }
-    mSound = true;
-
-	return true;
-}
-
-void cSound_PC::CleanupFinishedTracks() {
-    for (auto it = mMixerTracks.begin(); it != mMixerTracks.end();) {
-        if (!it->mTrack || !MIX_TrackPlaying(it->mTrack)) {
-            if (it->mTrack) {
-                MIX_DestroyTrack(it->mTrack);
-            }
-            if (it->mAudio) {
-                MIX_DestroyAudio(it->mAudio);
-            }
-            it = mMixerTracks.erase(it);
+    for (const auto& effect : mVocTable) {
+        if (effect.field_0 == 0xFF)
+            break;
+        auto data = g_Resource->fileGet(effect.mFilename);
+        if (effect.field_0 == 9) {
+            for (auto& terrain : mSoundEffects)
+                terrain[effect.field_1] = data;
         } else {
-            ++it;
+            mSoundEffects[effect.field_0][effect.field_1] = std::move(data);
         }
     }
 }
 
-void cSound_PC::Sound_Play( int16 pTileset, int16 pSoundEffect, int16 pVolume, int16 pIndex) {
-	auto eax = word_42316[pTileset][pSoundEffect];
-	if (!eax || !eax->size() || mSound == false )
-		return;
-
-    CleanupFinishedTracks();
-
-	SDL_IOStream *io = SDL_IOFromMem( const_cast<uint8*>(eax->data()), (size_t) eax->size() );
-    if (!io) {
+void cSound_PC::Sound_Play(int16 pTileset, int16 pSoundEffect, int16 pVolume, int16) {
+    if (pTileset == eTileTypes_AFX)
+        pTileset = eTileTypes_Ice;
+    if (!mMixer || pTileset < 0 || static_cast<size_t>(pTileset) >= TerrainCount ||
+        pSoundEffect < 0 || static_cast<size_t>(pSoundEffect) >= EffectCount)
         return;
-    }
 
-    MIX_Audio *audio = MIX_LoadAudio_IO(mMixer, io, true, true);
-    if (!audio) {
+    const auto& data = mSoundEffects[pTileset][pSoundEffect];
+    if (!data || data->empty())
         return;
-    }
 
-    MIX_Track *track = MIX_CreateTrack(mMixer);
-    if (!track) {
-        MIX_DestroyAudio(audio);
+    auto* io = SDL_IOFromConstMem(data->data(), data->size());
+    if (!io)
         return;
-    }
 
-    MIX_SetTrackAudio(track, audio);
-    MIX_SetTrackGain(track, ClampGain(pVolume / 128.0f));
-
-    if (!MIX_PlayTrack(track, 0)) {
-        MIX_DestroyTrack(track);
-        MIX_DestroyAudio(audio);
-        return;
-    }
-
-    mMixerTracks.push_back({ track, audio });
+    const std::unique_ptr<MIX_Audio, decltype(&MIX_DestroyAudio)> audio(
+        MIX_LoadAudio_IO(mMixer, io, true, true), MIX_DestroyAudio);
+    Sound_PlayAudio(audio.get(), pVolume);
 }
 
-bool cSound_PC::Music_PlayAudio(MIX_Audio* pAudio) {
-    if (mMusicTrack) {
-        MIX_StopTrack(mMusicTrack, 0);
-        MIX_SetTrackAudio(mMusicTrack, nullptr);
-    }
-    MIX_DestroyAudio(mMusicAudio);
-    mMusicAudio = pAudio;
-    if (!mMusicAudio)
-        return false;
-
-    if (!mMusicTrack)
-        mMusicTrack = MIX_CreateTrack(mMixer);
-    if (!mMusicTrack || !MIX_SetTrackAudio(mMusicTrack, mMusicAudio))
-        return false;
-
-    SDL_PropertiesID options = SDL_CreateProperties();
-    if (options)
-        SDL_SetNumberProperty(options, MIX_PROP_PLAY_LOOPS_NUMBER, -1);
-    MIX_SetTrackGain(mMusicTrack, 0x70 / 128.0f);
-    const bool playing = MIX_PlayTrack(mMusicTrack, options);
-    if (options)
-        SDL_DestroyProperties(options);
-    return playing;
-}
-
-void cSound_PC::Music_Stop() {
-	mPlayingTrack = -1;
-
-	if (mSound == false)
-		return;
-
-    if (mMusicTrack) {
-        MIX_StopTrack(mMusicTrack, MIX_TrackMSToFrames(mMusicTrack, 500));
-    }
-}
-
-void cSound_PC::Music_Play(int16 pTrack, int16) {
-    if (!mSound || mPlayingTrack == pTrack)
+void cSound_PC::Music_Play(eMusicCue pCue, int16, int16) {
+    if (!mMixer || Music_IsPlaying(pCue))
         return;
 
-    mPlayingTrack = pTrack;
+    if (Music_PlayBuffer(pCue, LoadDosCdTitle(pCue)))
+        return;
 
-    if (const auto title = LoadDosCdTitle(pTrack)) {
-        auto* io = SDL_IOFromConstMem(title->data(), title->size());
-        if (io && Music_PlayAudio(MIX_LoadAudio_IO(mMixer, io, true, true)))
-            return;
-    }
-    if (pTrack == 16 && g_Fodder->mVersionCurrent->isPCFormat()) {
-        const auto path = g_ResourceMan->GetFilePath(g_Fodder->mVersionCurrent, "CANNON2.DAT");
+    const auto* version = g_Fodder->mVersionCurrent;
+    if (IsTitleMusic(pCue) && version->isPCFormat()) {
+        const auto path = g_ResourceMan->GetFilePath(version, "CANNON2.DAT");
         if (!path.empty()) {
-            if (!Music_PlayAudio(MIX_LoadAudio(mMixer, path.c_str(), false)))
-                g_Debugger->Error(SDL_GetError());
-            return;
+            if (Music_PlayAudio(pCue, MIX_LoadAudio(mMixer, path.c_str(), false)))
+                return;
+            g_Debugger->Error(SDL_GetError());
         }
     }
-    Music_PlayAudio(nullptr);
+    if (!IsTitleMusic(pCue) && version->isCannonFodder1() && (version->isRetail() || version->isPCFormat())) {
+        if (version->isRetail() && !mPcFormatMusicArchive) {
+            if (const auto* demo = g_Fodder->mVersions->GetForCampaign("PC Format"))
+                mPcFormatMusicArchive = demo->GetResources();
+        }
+        const auto* cd = version->isRetail() ? g_Resource.get() : nullptr;
+        const auto* demo = version->isPCFormat() ? g_Resource.get() : mPcFormatMusicArchive.get();
+        const bool loop = pCue == eMusicCue::Recruitment || pCue == eMusicCue::CampaignComplete ||
+                          pCue == eMusicCue::Menu;
+        if (Music_PlayBuffer(pCue, RenderDosMidiTrack(cd, demo, pCue), loop))
+            return;
+    }
+    Music_Clear();
 }

@@ -69,9 +69,6 @@ cSound_Amiga::cSound_Amiga() {
 	mAudioStream = nullptr;
 	mLock = SDL_CreateMutex();
 
-	mPlayingTrack = -1;
-	mPlayingSong = -1;
-
 	mCurrentMusic = 0;
 	mCurrentSfx.resize(5);
 	devicePrepare();
@@ -79,15 +76,12 @@ cSound_Amiga::cSound_Amiga() {
 
 cSound_Amiga::~cSound_Amiga() {
 
-	Stop();
-
-	SDL_Delay(100);
     if (mAudioStream) {
         SDL_DestroyAudioStream(mAudioStream);
         mAudioStream = nullptr;
     }
+    Stop();
 	SDL_DestroyMutex(mLock);
-	SDL_Delay(100);
 }
 
 void cSound_Amiga::audioBufferFill( short *pBuffer, int pBufferSize ) {
@@ -150,49 +144,41 @@ bool cSound_Amiga::devicePrepare() {
 	return true;
 }
 
-int16 cSound_Amiga::Track_Load( sSound* pSound, int16 pTrack, int16 pSong = -1) {
-	int16 Number = 0;
-    const sSoundData *Tracks = CANNON_BASED(Tracks1, Tracks2);
-    const sSoundData *Track = 0;
-	
-	// Intro
-	if (pTrack >= 16 && pTrack <= 20) {
-		Track = &Tracks[1];
-		Number = (pTrack - 16);
+int16 cSound_Amiga::Track_Load(sSound* pSound, eMusicCue pCue, int16 pSong, int16 pTileset) {
+    const auto* version = g_Fodder->mVersionCurrent;
+    const auto& tracks = version->isCannonFodder2() ? Tracks2 : Tracks1;
+    const sSoundData* track = nullptr;
+    int16 number = 0;
+    if (pCue == eMusicCue::Menu || pCue == eMusicCue::Mission) {
+        if (pTileset >= 0 && static_cast<size_t>(pTileset) + 2 < std::size(tracks) &&
+            tracks[pTileset + 2].mSongData[0])
+            track = &tracks[pTileset + 2];
+        number = 2;
+    } else if (IsTitleMusic(pCue) || pCue == eMusicCue::CampaignComplete) {
+        track = &tracks[1];
+        number = version->isCannonFodder2() &&
+                 (pCue == eMusicCue::Title || (pCue == eMusicCue::About && version->isPC())) ? 4 : 1;
+    } else if (pCue != eMusicCue::None) {
+        track = &tracks[0];
+        number = static_cast<int16>(pCue);
+    }
 
-        if (!Number)
-            Number = 1;
-	}
-
-	// Mission
-	if (pTrack >= 0x32) {
-		Track = &Tracks[2 + (pTrack - 0x32)];
-		Number = 2;
-	}
-
-	// Jon 
-	if (pTrack < 16) {
-		Track = &Tracks[0];
-		Number = pTrack;
-	}
-
-	if (pSound->mTrack != Track) {
-		if (Track) {
-			pSound->mCurrentMusicSongData = g_Resource->fileGet(Track->mSongData);
-			pSound->mCurrentMusicInstrumentData = g_Resource->fileGet(Track->mInstrumentData);
-		}
-		pSound->mTrack = Track;
-	}
-
-	if (pSong >= 0)
-		Number = pSong;
-
-	return Number;
+    if (pSound->mTrack != track) {
+        *pSound = {};
+        if (track) {
+            pSound->mCurrentMusicSongData = g_Resource->fileGet(track->mSongData);
+            pSound->mCurrentMusicInstrumentData = g_Resource->fileGet(track->mInstrumentData);
+        }
+        pSound->mTrack = track;
+    }
+    return pSong >= 0 ? pSong : number;
 }
 
 void cSound_Amiga::Sound_Play( int16 pTileset, int16 pSoundEffect, int16 pVolume, int16 pIndex) {
 
-	Track_Load( &mSound_Sfx, pTileset + 0x32 );
+    if (!mAudioStream || !mLock || pIndex < 0 || static_cast<size_t>(pIndex) >= mCurrentSfx.size())
+        return;
+	Track_Load(&mSound_Sfx, eMusicCue::Mission, -1, pTileset);
 
 	if (mLock) {
 		SDL_LockMutex(mLock);
@@ -216,8 +202,8 @@ void cSound_Amiga::Sound_Play( int16 pTileset, int16 pSoundEffect, int16 pVolume
     }
 }
 
-bool cSound_Amiga::PlayDosCdTitle(int16 pTrack) {
-    const auto title = LoadDosCdTitle(pTrack);
+bool cSound_Amiga::PlayDosCdTitle(eMusicCue pCue) {
+    const auto title = LoadDosCdTitle(pCue);
     if (!title || !mLock)
         return false;
 
@@ -253,36 +239,41 @@ bool cSound_Amiga::PlayDosCdTitle(int16 pTrack) {
     return true;
 }
 
-void cSound_Amiga::Music_Play( int16 pTrack, int16 pSong) {
-	
-	if (mPlayingTrack == pTrack && mPlayingSong == pSong)
-		return;
-
-	Music_Stop();
-	mPlayingTrack = pTrack;
-	mPlayingSong = pSong;
-
-    if (!PlayDosCdTitle(pTrack)) {
-        const int16 number = Track_Load(&mSound_Music, pTrack, pSong);
-        if (mSound_Music.mCurrentMusicSongData && mSound_Music.mCurrentMusicInstrumentData &&
-            !mSound_Music.mCurrentMusicSongData->empty() && !mSound_Music.mCurrentMusicInstrumentData->empty()) {
-            auto* music = Audio::makeRjp1Stream(mSound_Music.mCurrentMusicSongData, mSound_Music.mCurrentMusicInstrumentData, number);
-            if (mLock)
-                SDL_LockMutex(mLock);
-            mCurrentMusic = music;
-            if (mLock)
-                SDL_UnlockMutex(mLock);
-        }
+void cSound_Amiga::Music_Play(eMusicCue pCue, int16 pSong, int16 pTileset) {
+    if (!mAudioStream || !mLock)
+        return;
+    if (mPlayingCue == pCue && mPlayingSong == pSong && mPlayingTileset == pTileset) {
+        SDL_LockMutex(mLock);
+        const bool playing = !mDosCdTitle.empty() || (mCurrentMusic && !mCurrentMusic->endOfData());
+        SDL_UnlockMutex(mLock);
+        if (playing)
+            return;
     }
 
-    if (mAudioStream) {
-        SDL_ResumeAudioStreamDevice(mAudioStream);
+    Music_Stop();
+    if (!PlayDosCdTitle(pCue)) {
+        const int16 number = Track_Load(&mSound_Music, pCue, pSong, pTileset);
+        if (!mSound_Music.mCurrentMusicSongData || mSound_Music.mCurrentMusicSongData->empty() ||
+            !mSound_Music.mCurrentMusicInstrumentData || mSound_Music.mCurrentMusicInstrumentData->empty())
+            return;
+        auto* music = Audio::makeRjp1Stream(mSound_Music.mCurrentMusicSongData,
+                                            mSound_Music.mCurrentMusicInstrumentData, number);
+        if (!music)
+            return;
+        SDL_LockMutex(mLock);
+        mCurrentMusic = music;
+        SDL_UnlockMutex(mLock);
     }
+    mPlayingCue = pCue;
+    mPlayingSong = pSong;
+    mPlayingTileset = pTileset;
+    SDL_ResumeAudioStreamDevice(mAudioStream);
 }
 
 void cSound_Amiga::Music_Stop() {
-	mPlayingTrack = -1;
+	mPlayingCue = eMusicCue::None;
 	mPlayingSong = -1;
+    mPlayingTileset = -1;
 
 	if (mLock) {
 		SDL_LockMutex(mLock);
@@ -297,40 +288,38 @@ void cSound_Amiga::Music_Stop() {
 }
 
 void cSound_Amiga::Music_SetVolume(int16 pChannel, int16 pVolume) {
-	if (!mDosCdTitle.empty()) {
-		if (pChannel <= 0) {
-			SDL_LockMutex(mLock);
-			mDosCdTitleVolume = pVolume;
-			SDL_UnlockMutex(mLock);
-		}
-		return;
-	}
-
-	if (!mCurrentMusic)
-		return;
-
-	if (pChannel == -1) {
-		for (int Ch = 0; Ch < mCurrentMusic->NUM_VOICES; ++Ch) {
-			mCurrentMusic->volumeMax[Ch] = pVolume;
-		}
-		return;
-	}
-
-	mCurrentMusic->volumeMax[pChannel] = pVolume;
+    if (!mLock)
+        return;
+    SDL_LockMutex(mLock);
+    if (!mDosCdTitle.empty()) {
+        if (pChannel == -1 || pChannel == 0)
+            mDosCdTitleVolume = pVolume;
+    } else if (mCurrentMusic) {
+        if (pChannel == -1) {
+            for (auto& volume : mCurrentMusic->volumeMax)
+                volume = pVolume;
+        } else if (pChannel >= 0 && pChannel < mCurrentMusic->NUM_VOICES) {
+            mCurrentMusic->volumeMax[pChannel] = pVolume;
+        }
+    }
+    SDL_UnlockMutex(mLock);
 }
 
 int16 cSound_Amiga::Music_GetVolume(int16 pChannel) {
-	if (!mDosCdTitle.empty())
-		return pChannel <= 0 ? mDosCdTitleVolume : 0;
-
-	if (!mCurrentMusic)
-		return 0;
-
-	if (pChannel == -1) {
-		pChannel = 0;
-	}
-
-	return mCurrentMusic->volumeMax[pChannel];
+    if (!mLock)
+        return 0;
+    if (pChannel == -1)
+        pChannel = 0;
+    SDL_LockMutex(mLock);
+    int16 volume = 0;
+    if (!mDosCdTitle.empty()) {
+        if (pChannel == 0)
+            volume = mDosCdTitleVolume;
+    } else if (mCurrentMusic && pChannel >= 0 && pChannel < mCurrentMusic->NUM_VOICES) {
+        volume = mCurrentMusic->volumeMax[pChannel];
+    }
+    SDL_UnlockMutex(mLock);
+    return volume;
 }
 
 void cSound_Amiga::Sound_Stop() {

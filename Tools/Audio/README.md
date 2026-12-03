@@ -20,6 +20,8 @@ Native builds with FluidSynth 2.4 or later render the title together with its vo
 
 Builds without a MIDI renderer can play a rendered `FODTITLE.WAV` beside `CF_ENG.DAT` in `Data/Dos_CD`.
 
+When the Cannon Fodder DOS release runs without the Amiga music assets, the PC sound backend also plays the original MIDI entries in `FODMUS.ROL`. It uses the PC Format MIDI cues for mission completion and the helicopter briefing when that archive is installed. With the DOS CD archive alone, those scenes use MIDI from `FODMUS.ROL`. During a playable phase, the DOS audio backend plays sound effects. In-phase music is available with the Amiga soundtrack.
+
 The renderer takes `FODTITLE.ROL`, `WARVOX.SB` and `PLAYER.BIN` extracted from the CD archive, a General MIDI SoundFont and FluidSynth. It uses the Sound Blaster driver’s pitch table and rounds the playback periods as the DOS driver does. Cue positions follow the MIDI file’s tempo to keep the layers together.
 
 ```powershell
@@ -27,3 +29,7 @@ python Tools/Audio/RenderDosCdTitle.py <extracted-folder> FODTITLE.WAV --soundfo
 ```
 
 Add `--restore-verse-tails` to audition the recurring verse transition with the full vocal tails layered over the following cue. That option preserves cue positions and the later short retriggers.
+
+## Cannon Fodder 2 DOS
+
+CF2 plays its native AMF modules through the PC mixer. The menu and recruitment use `MENU.AMF`, the briefing uses `HELIANIM.AMF`, and the campaign ending uses `WINLEVEL.AMF`. During a playable phase, the DOS audio backend plays sound effects.

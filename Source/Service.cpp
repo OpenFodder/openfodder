@@ -36,7 +36,7 @@ void cFodder::Service_Show() {
     mGraphics->LoadServiceGraphics();
     mGraphics->PaletteSet();
 
-    Music_Play(0);
+    Music_Play(eMusicCue::Recruitment);
     Service_KIA_Loop();
 
     if(!mVersionCurrent->isAmigaTheOne())

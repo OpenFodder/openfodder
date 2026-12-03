@@ -329,9 +329,8 @@ std::unique_ptr<cGraphics> sGameVersion::CreateGraphics(cFodder& pGame) const {
 }
 
 bool sGameVersion::CanUseAmigaSound() const {
-	if (g_ResourceMan->FileExists(getDataPath() + "JON.INS"))
-		return true;
-	return false;
+	const auto path = getDataPath();
+	return g_ResourceMan->FileExists(path + "JON.INS") && g_ResourceMan->FileExists(path + "JON.SNG");
 }
 
 std::shared_ptr<cSound> sGameVersion::GetSound() const {

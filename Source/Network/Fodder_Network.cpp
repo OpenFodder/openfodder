@@ -735,7 +735,7 @@ void cFodderMultiplayer::Phase_Show_Complete() {
     Sprite_Destroy(&mSprites[42]);
 
     if (!mStartParams->mDisableSound)
-        Music_Play(6);
+        Music_Play(eMusicCue::MissionComplete);
     Music_SetFullVolume();
 }
 
@@ -759,7 +759,7 @@ int16 cFodderMultiplayer::Network_Recruit_Show() {
     WindowTitleSet(false);
 
     if (!mStartParams->mDisableSound)
-        mSound->Music_Play(0);
+        mSound->Music_Play(eMusicCue::Recruitment);
 
     // Show the recruitment hill non-interactively.
     // Both machines auto-select defaults — no interactive recruitment.

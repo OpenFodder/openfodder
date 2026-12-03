@@ -41,6 +41,8 @@ class cSound_Amiga : public cSound {
 	Audio::Rjp1*					    mCurrentMusic;
 	sSound								mSound_Music;
 	sSound								mSound_Sfx;
+    int16                               mPlayingSong = -1;
+    int16                               mPlayingTileset = -1;
 
 	SDL_AudioSpec						mAudioSpec;
 	SDL_AudioStream*					mAudioStream;
@@ -55,7 +57,8 @@ class cSound_Amiga : public cSound {
 private:
 
 	bool				devicePrepare();
-	bool                PlayDosCdTitle(int16 pTrack);
+	bool                PlayDosCdTitle(eMusicCue pCue);
+    int16               Track_Load(sSound* pSound, eMusicCue pCue, int16 pSong, int16 pTileset);
 
 public:
 
@@ -64,15 +67,14 @@ public:
 
 	void				audioBufferFill( short *pBuffer, int pBufferSize );
 
-	int16				Track_Load( sSound* pSound, int16 pTrack, int16 pSong );
-	void				Sound_Play( int16 pTileset, int16 pSoundEffect, int16 pVolume, int16 pIndex);
+	void				Sound_Play(int16 pTileset, int16 pSoundEffect, int16 pVolume, int16 pIndex) override;
 
-	void				Music_Play( int16 pTrack, int16 pSong);
-    void				Music_Stop();
-	void				Music_SetVolume(int16 pChannel, int16 pVolume);
-	int16				Music_GetVolume(int16 pChannel);
+	void				Music_Play(eMusicCue pCue, int16 pSong, int16 pTileset) override;
+    void				Music_Stop() override;
+	void				Music_SetVolume(int16 pChannel, int16 pVolume) override;
+	int16				Music_GetVolume(int16 pChannel) override;
 
-	void				Sound_Stop();
+	void				Sound_Stop() override;
         
     
 };

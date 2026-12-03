@@ -288,7 +288,7 @@ void cFodder::MainMenu_Setup() {
 
     MainMenu_CreateBackground();
     MainMenu_PrepareScenery();
-    Music_Play(mMapLoaded->getTileType() + 0x32, 4);
+    Music_Play(eMusicCue::Menu, 4, mMapLoaded->getTileType());
     mSound->Music_SetVolume(-1, 0x10);
 
     if (mGUI_SaveLoadAction != 3) {

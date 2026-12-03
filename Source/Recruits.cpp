@@ -1307,7 +1307,7 @@ int16 cFodder::Recruit_Show()
     WindowTitleSet(false);
 
     if (!mStartParams->mDisableSound)
-        mSound->Music_Play(0);
+        mSound->Music_Play(eMusicCue::Recruitment);
 
     // Retail / Custom set show the Recruitment Hill
     if (mVersionCurrent->isRetail() || mVersionCurrent->isPCFormat() || mVersionCurrent->isRandom() || mCustom_Mode == eCustomMode_Set)

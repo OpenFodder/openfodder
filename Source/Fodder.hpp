@@ -773,7 +773,7 @@ public:
     int16			Tile_FindType(const eTerrainFeature pType);
     std::vector<int16> Tile_FindType(const eTerrainFeature pType, const eTerrainFeature pType2);
 
-    void		    Music_Play(int16 pTrack, int16 pSong = -1);
+    void		    Music_Play(eMusicCue pCue, int16 pSong = -1, int16 pTileset = 0);
     void            Music_Play_Tileset(int16_t pSong = -1);
     void            Music_setup_track_unk(int16_t d0, int16_t d1);
     void            Music_Increase_Channel_Volume();

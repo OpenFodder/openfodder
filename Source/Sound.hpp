@@ -38,32 +38,42 @@ struct MIX_Track;
 struct MIX_Audio;
 #endif
 
-struct sTrackPlaying {
-    MIX_Track*  mTrack;
-    MIX_Audio*  mAudio;
+enum class eMusicCue : int16 {
+    None = -1,
+    // These cues use the original JON subsong numbers on Amiga.
+    Recruitment = 0,
+    MissionComplete = 6,
+    Briefing = 7,
+    GameOver = 8,
+    PhaseComplete = 12,
+    Retry = 15,
+    Title,
+    CampaignComplete,
+    About,
+    Menu,
+    Mission,
 };
 
+constexpr bool IsTitleMusic(eMusicCue cue) {
+    return cue == eMusicCue::Title || cue == eMusicCue::About;
+}
+
 class cSound {
-
-	virtual bool		devicePrepare() = 0;
-
 protected:
-	tSharedBuffer		LoadDosCdTitle(int16 pTrack);
-	int16				mPlayingTrack;
-	int16				mPlayingSong;
+	tSharedBuffer		LoadDosCdTitle(eMusicCue pCue);
+	eMusicCue			mPlayingCue = eMusicCue::None;
 
 private:
     tSharedBuffer mDosCdTitleAudio;
 
 	public:
 
-						cSound();
 	virtual				~cSound() { };
 
 	virtual void		Sound_Play( int16 pTileset, int16 pSoundEffect, int16 pVolume, int16 pIndex ) = 0;
 	virtual void		Sound_Stop() { }
 
-	virtual void		Music_Play( int16 pTrack, int16 pSong = -1) = 0;
+	virtual void		Music_Play(eMusicCue pCue, int16 pSong = -1, int16 pTileset = 0) = 0;
 	virtual void		Music_Stop() = 0;
 	virtual void		Music_SetVolume(int16 pChannel, int16 pVolume) {};
 	virtual int16		Music_GetVolume(int16 pChannel) { return 0; }

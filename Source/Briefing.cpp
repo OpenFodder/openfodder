@@ -374,6 +374,10 @@ int16 cFodder::Briefing_Show() {
         
         mBriefing_Screen_Active = true;
 
+        if (!mStartParams->mDisableSound && mVersionCurrent->isPC() && mVersionCurrent->isRetail() &&
+            !mVersionCurrent->CanUseAmigaSound())
+            mSound->Music_Play(eMusicCue::Briefing);
+
 		Window_UpdateScreenSize();
 
 		// Show the pre ready Briefing Screen
@@ -408,7 +412,7 @@ int16 cFodder::Briefing_Show() {
 			mPhase_Aborted = true;
 
 			if (!mStartParams->mDisableSound)
-				Music_Play(0);
+				Music_Play(eMusicCue::Recruitment);
 
 			return 0;
 		}
@@ -501,7 +505,7 @@ void cFodder::Briefing_Intro_Helicopter_Play(const bool pShowHelicopter, eTileTy
 
     mGraphics->LoadBriefingGraphics(pTileset);
     mMouse_Exit_Loop = false;
-    Music_Play(0x07);
+    Music_Play(eMusicCue::Briefing);
     Briefing_Intro_Helicopter_Start();
 
     //Briefing_Intro_Helicopter_Draw_Mission_Name();

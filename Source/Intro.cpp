@@ -138,7 +138,7 @@ void cFodder::Intro_Retail() {
     CopyProtection();
     mGraphics->LoadSpriteFont();
 
-	Music_Play(CANNON_BASED(16, 20));
+	Music_Play(eMusicCue::Title);
     Music_SetFullVolume();
 
     if (mVersionCurrent->isCannonFodder1())

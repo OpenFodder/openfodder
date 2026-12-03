@@ -1720,14 +1720,14 @@ bool cFodder::Music_Decrease_Channel_Volume()
     return ret;
 }
 
-void cFodder::Music_Play(int16 pTrack, int16 pSong)
+void cFodder::Music_Play(eMusicCue pCue, int16 pSong, int16 pTileset)
 {
     mMapTile_Music_Play = true;
 
     word_82176 = -1;
     word_82178 = 0;
 
-    mSound->Music_Play(pTrack, pSong);
+    mSound->Music_Play(pCue, pSong, pTileset);
     mSound->Music_SetVolume(-1, 0);
 }
 
@@ -1746,7 +1746,7 @@ void cFodder::Music_Play_Tileset(int16_t pSong)
         if (pSong == -1)
             pSong = 2;
 
-        mSound->Music_Play(mMapLoaded->getTileType() + 0x32, pSong);
+        mSound->Music_Play(eMusicCue::Mission, pSong, mMapLoaded->getTileType());
         mSound->Music_SetVolume(-1, 0);
     }
     mMapTile_Music_Play = false;
@@ -1950,7 +1950,7 @@ void cFodder::Phase_TextSprite_Create_Mission(sSprite *pData2C)
     pData2C->mSheetIndex = 0xA2;
     pData2C->mSpriteType = eSprite_Text_Mission;
     if (!mStartParams->mDisableSound)
-        Music_Play(6);
+        Music_Play(eMusicCue::MissionComplete);
     Music_SetFullVolume();
 }
 
@@ -1964,7 +1964,7 @@ void cFodder::Phase_TextSprite_Create_Phase(sSprite *pData2C)
     pData2C->mSpriteType = eSprite_Text_Phase;
 
     if (!mStartParams->mDisableSound)
-        Music_Play(0x0C);
+        Music_Play(eMusicCue::PhaseComplete);
 
     Music_SetFullVolume();
 }
@@ -2000,7 +2000,7 @@ void cFodder::Phase_Show_TryAgain()
     Phase_TextSprite_Create_Again(&mSprites[42]);
 
     if (!mStartParams->mDisableSound)
-        Music_Play(0x0F);
+        Music_Play(eMusicCue::Retry);
     Music_SetFullVolume();
 }
 
@@ -2467,8 +2467,6 @@ void cFodder::WindowTitleBaseSetup()
  */
 void cFodder::VersionSwitch(const sGameVersion *pVersion)
 {
-    const sGameVersion *VersionPrevious = mVersionCurrent;
-
     if (!pVersion)
         return;
 
@@ -2481,18 +2479,15 @@ void cFodder::VersionSwitch(const sGameVersion *pVersion)
 
     WindowTitleBaseSetup();
 
-    // Sound must be released first, to unlock the audio device
-    // But only if we actually have to change the sound object
-    if (mVersionCurrent && VersionPrevious && !(mVersionCurrent->CanUseAmigaSound() && VersionPrevious->CanUseAmigaSound()))
-        mSound = 0;
+    // Release the audio device and cached assets before replacing the resource pack.
+    mSound.reset();
 
     mResources = g_Resource = mVersionCurrent->GetResources();
     mGraphics = mVersionCurrent->CreateGraphics(*this);
 
-    if (!mSound)
-        mSound = (mStartParams && mStartParams->mDisableSound)
-            ? std::make_shared<cSound_Null>()
-            : mVersionCurrent->GetSound();
+    mSound = (mStartParams && mStartParams->mDisableSound)
+        ? std::make_shared<cSound_Null>()
+        : mVersionCurrent->GetSound();
 
     if (!mResources)
     {
@@ -2538,7 +2533,7 @@ void cFodder::VersionSwitch(const sGameVersion *pVersion)
         }
 
         if (!mStartParams->mDisableSound)
-            Music_Play(0);
+            Music_Play(eMusicCue::Recruitment);
     }
 
     if (mBriefing_Screen_Active && mVersionCurrent->hasBriefingScreen())
@@ -2789,7 +2784,7 @@ void cFodder::Phase_TextSprite_Create_GameOver(sSprite *pData2C)
     pData2C->mSpriteType = eSprite_Text_GameOver;
 
     if (!mStartParams->mDisableSound)
-        Music_Play(8);
+        Music_Play(eMusicCue::GameOver);
 }
 
 void cFodder::DrawWorld()
@@ -3424,7 +3419,7 @@ void cFodder::WonGame()
     }
     else
     {
-        Music_Play(17);
+        Music_Play(eMusicCue::CampaignComplete);
         mGraphics->LoadAndDrawImage("WON", 0x100);
     }
 

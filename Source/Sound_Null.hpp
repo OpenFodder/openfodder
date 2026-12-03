@@ -21,14 +21,8 @@
  */
 
 class cSound_Null : public cSound {
-protected:
-	bool devicePrepare() override;
-
 public:
-	cSound_Null();
-	~cSound_Null();
-
 	void Sound_Play(int16 pTileset, int16 pSoundEffect, int16 pVolume, int16 pIndex) override;
-	void Music_Play(int16 pTrack, int16 pSong = -1) override;
+	void Music_Play(eMusicCue pCue, int16 pSong, int16 pTileset) override;
 	void Music_Stop() override;
 };

@@ -20,35 +20,20 @@
  *
  */
 
-class cSound_PC : public cSound {
-	bool					mSound;
+#include "Sound_PC_Mixer.hpp"
 
-	MIX_Mixer*				mMixer;
-	MIX_Track*				mMusicTrack;
-	MIX_Audio*				mMusicAudio;
+#include <array>
 
-	std::vector<sTrackPlaying> mMixerTracks;
+class cSound_PC : public cSound_PC_Mixer {
+    static constexpr size_t TerrainCount = 5;
+    static constexpr size_t EffectCount = 0x3C;
 
-	tSharedBuffer *			word_42316[7];
-	tSharedBuffer 			dword_42320[0x3C];
-	tSharedBuffer 			dword_42410[0x3C];
-	tSharedBuffer 			dword_42500[0x3C];
-	tSharedBuffer 			dword_425F0[0x3C];
-	tSharedBuffer 			dword_426E0[0x3C];
+    std::array<std::array<tSharedBuffer, EffectCount>, TerrainCount> mSoundEffects;
+    std::shared_ptr<cResources> mPcFormatMusicArchive;
 
-	private:
-	bool					devicePrepare();
-	void					Sound_Voc_Load();
-    void                    CleanupFinishedTracks();
-    bool                    Music_PlayAudio(MIX_Audio* pAudio);
+public:
+    cSound_PC();
 
-	public:
-
-						cSound_PC();
-						~cSound_PC();
-
-	void				Sound_Play( int16 pTileset, int16 pSoundEffect, int16 pVolume, int16 pIndex);
-
-	void				Music_Play( int16 pTrack, int16 pSong);
-	void				Music_Stop();
+    void Sound_Play(int16 pTileset, int16 pSoundEffect, int16 pVolume, int16 pIndex) override;
+    void Music_Play(eMusicCue pCue, int16 pSong, int16 pTileset) override;
 };

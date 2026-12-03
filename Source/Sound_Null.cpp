@@ -21,20 +21,10 @@
  */
 #include "stdafx.hpp"
 
-cSound_Null::cSound_Null() {
-	devicePrepare();
-}
-
-cSound_Null::~cSound_Null() = default;
-
-bool cSound_Null::devicePrepare() {
-	return false;
-}
-
 void cSound_Null::Sound_Play(int16, int16, int16, int16) {
 }
 
-void cSound_Null::Music_Play(int16, int16) {
+void cSound_Null::Music_Play(eMusicCue, int16, int16) {
 }
 
 void cSound_Null::Music_Stop() {

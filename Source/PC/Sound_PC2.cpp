@@ -21,8 +21,14 @@
  */
 
 #include "stdafx.hpp"
+#include "Setup/MountedImage.hpp"
 
-const char* gSoundEffects[] = {
+namespace {
+
+// The DOS sound routine configures every effect channel at this rate.
+constexpr int EffectSampleRate = 8363;
+
+constexpr const char* SampleFiles[] = {
     "BIRD.SMP",
     "DIE1.SMP",
     "DIE2.SMP",
@@ -31,7 +37,7 @@ const char* gSoundEffects[] = {
     "ENGINE.SMP",
     "EXPLOSN.SMP",
     "GRENADE.SMP",
-    "GUN.SMP",      // 0x11
+    "GUN.SMP",
     "HELI.SMP",
     "MGUN.SMP",
     "MISSILE.SMP",
@@ -39,340 +45,84 @@ const char* gSoundEffects[] = {
     "ROOK.SMP",
 };
 
-sSoundMap stru_496DB[] = {
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { 6, 6302 },
-  { 6, 6302 },
-  { 6, 8363 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { 1, 8363 },
-  { 2, 8363 },
-  { 3, 8363 },
-  { -1, -1 },
-  { 7, 8363 },
-  { 8, 8363 },
-  { 8, 8363 },
-  { -1, -1 },
-  { -1, -1 },
-  { 1, 8363 },
-  { 2, 8363 },
-  { 3, 8363 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { 10, 8363 },
-  { 11, 16726 },
-  { 11, 16726 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
-  { -1, -1 },
+constexpr int16 SampleForEffect[] = {
+    -1, -1, -1, -1, -1,  6,  6,  6,
+    -1, -1, -1,  1,  2,  3, -1,  7,
+     8,  8, -1, -1,  1,  2,  3, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, 10, 11, 11, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1,
+    -1,
 };
 
-static float ClampGain(float gain) {
-    if (gain < 0.0f) {
-        return 0.0f;
+const char* MusicFile(eMusicCue cue) {
+    switch (cue) {
+    case eMusicCue::Recruitment:
+    case eMusicCue::Menu:
+        return "MENU.AMF";
+    case eMusicCue::MissionComplete:
+        return "WINZONE.AMF";
+    case eMusicCue::PhaseComplete:
+    case eMusicCue::CampaignComplete:
+        return "WINLEVEL.AMF";
+    case eMusicCue::Briefing:
+        return "HELIANIM.AMF";
+    case eMusicCue::Retry:
+    case eMusicCue::GameOver:
+        return "GAMEOVER.AMF";
+    case eMusicCue::Title:
+    case eMusicCue::About:
+        return "TITLE.AMF";
+    default:
+        return nullptr;
     }
-    if (gain > 1.0f) {
-        return 1.0f;
-    }
-    return gain;
 }
 
-cSound_PC2::cSound_PC2() {
+} // namespace
 
-	mSound = false;
-    mMixer = nullptr;
-    mMusicTrack = nullptr;
-    mMusicAudio = nullptr;
+cSound_PC2::cSound_PC2() : mSoundEffects(std::size(SampleFiles), nullptr) {
+    if (!mMixer)
+        return;
 
-    devicePrepare();
-    Sound_Voc_Load();
+    SDL_AudioSpec spec;
+    spec.format = SDL_AUDIO_U8;
+    spec.channels = 1;
+    spec.freq = EffectSampleRate;
+    const auto* version = g_Fodder->mVersionCurrent;
+    for (size_t i = 0; i < mSoundEffects.size(); ++i) {
+        auto sample = cResources::ReadFile(version->getDataFilePath(SampleFiles[i]));
+        if (!sample->empty())
+            mSoundEffects[i] = MIX_LoadRawAudio(mMixer, sample->data(), sample->size(), &spec);
+    }
 }
 
 cSound_PC2::~cSound_PC2() {
-	Music_Stop();
-
-    if (mMixer) {
-        MIX_StopAllTracks(mMixer, 0);
-    }
-
-    for (auto &track : mMixerTracks) {
-        if (track.mTrack) {
-            MIX_DestroyTrack(track.mTrack);
-        }
-        if (track.mAudio) {
-            MIX_DestroyAudio(track.mAudio);
-        }
-    }
-    mMixerTracks.clear();
-
-    if (mMusicTrack) {
-        MIX_DestroyTrack(mMusicTrack);
-        mMusicTrack = nullptr;
-    }
-    if (mMusicAudio) {
-        MIX_DestroyAudio(mMusicAudio);
-        mMusicAudio = nullptr;
-    }
-
-    for (auto soundEffect : mSoundEffects) {
-        MIX_DestroyAudio(soundEffect);
-    }
-    mSoundEffects.clear();
-
-    if (mMixer) {
-        MIX_DestroyMixer(mMixer);
-        mMixer = nullptr;
-    }
-
-    MIX_Quit();
+    for (auto* sample : mSoundEffects)
+        MIX_DestroyAudio(sample);
 }
 
-void cSound_PC2::Sound_Voc_Load() {
-
-    if (!mMixer) {
+void cSound_PC2::Sound_Play(int16, int16 pSoundEffect, int16 pVolume, int16) {
+    if (pSoundEffect < 0 || static_cast<size_t>(pSoundEffect) >= std::size(SampleForEffect))
         return;
-    }
 
-    for (auto File : gSoundEffects) {
-
-        auto file = g_Resource->fileGet(File);
-
-        SDL_AudioSpec srcSpec;
-        srcSpec.format = SDL_AUDIO_U8;
-        srcSpec.channels = 1;
-        srcSpec.freq = 8000;
-
-        SDL_AudioSpec dstSpec;
-        dstSpec.format = SDL_AUDIO_U8;
-        dstSpec.channels = 2;
-        dstSpec.freq = 22050;
-
-        Uint8 *converted = nullptr;
-        int convertedLen = 0;
-        if (!SDL_ConvertAudioSamples(&srcSpec, file->data(), (int) file->size(), &dstSpec, &converted, &convertedLen)) {
-            continue;
-        }
-
-        MIX_Audio *audio = MIX_LoadRawAudioNoCopy(mMixer, converted, (size_t) convertedLen, &dstSpec, true);
-        if (!audio) {
-            SDL_free(converted);
-            continue;
-        }
-
-        mSoundEffects.push_back(audio);
-    }
+    const int16 sample = SampleForEffect[pSoundEffect];
+    if (sample >= 0 && static_cast<size_t>(sample) < mSoundEffects.size())
+        Sound_PlayAudio(mSoundEffects[sample], pVolume);
 }
 
-// Prepare the local audio device
-bool cSound_PC2::devicePrepare() {
-
-	SDL_AudioSpec spec;
-    spec.freq = 22050;
-    spec.format = SDL_AUDIO_U8;
-    spec.channels = 2;
-
-    if (!MIX_Init()) {
-        mSound = false;
-        return false;
-    }
-
-    mMixer = MIX_CreateMixerDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec);
-    if (!mMixer) {
-        mSound = false;
-        MIX_Quit();
-        return false;
-    }
-    mSound = true;
-
-	return true;
-}
-
-void cSound_PC2::CleanupFinishedTracks() {
-    for (auto it = mMixerTracks.begin(); it != mMixerTracks.end();) {
-        if (!it->mTrack || !MIX_TrackPlaying(it->mTrack)) {
-            if (it->mTrack) {
-                MIX_DestroyTrack(it->mTrack);
-            }
-            if (it->mAudio) {
-                MIX_DestroyAudio(it->mAudio);
-            }
-            it = mMixerTracks.erase(it);
-        } else {
-            ++it;
-        }
-    }
-}
-
-void cSound_PC2::Sound_Play( int16 pTileset, int16 pSoundEffect, int16 pVolume, int16 pIndex) {
-    MIX_Audio* audio = 0;
-
-    if (!mSound || !mMixer) {
-        return;
-    }
-
-    if (pSoundEffect >= 65)
+void cSound_PC2::Music_Play(eMusicCue pCue, int16, int16) {
+    if (!mMixer || Music_IsPlaying(pCue))
         return;
 
-    auto map = stru_496DB[pSoundEffect];
-    if (map.mEffectID == -1)
-        return;
-
-    if (map.mEffectID < 0 || (size_t)map.mEffectID >= mSoundEffects.size()) {
-        return;
+    if (const char* filename = MusicFile(pCue)) {
+        const auto path = g_Fodder->mVersionCurrent->getDataFilePath(filename);
+        const bool playing = Setup::VirtualPathIs(path)
+            ? Music_PlayBuffer(pCue, cResources::ReadFile(path))
+            : Music_PlayAudio(pCue, MIX_LoadAudio(mMixer, path.c_str(), false));
+        if (playing)
+            return;
     }
-
-    audio = mSoundEffects[map.mEffectID];
-    if (!audio) {
-        return;
-    }
-
-    CleanupFinishedTracks();
-
-    MIX_Track *track = MIX_CreateTrack(mMixer);
-    if (!track) {
-        return;
-    }
-
-    MIX_SetTrackAudio(track, audio);
-    MIX_SetTrackGain(track, ClampGain((100 - pVolume) / 128.0f));
-
-    if (!MIX_PlayTrack(track, 0)) {
-        MIX_DestroyTrack(track);
-        return;
-    }
-
-    mMixerTracks.push_back({ track, nullptr });
-}
-
-void cSound_PC2::Music_PlayFile( const char* pFilename ) {
-
-	if (mSound == false)
-		return;
-
-    std::string Filename = g_Fodder->mVersionCurrent->getDataFilePath(std::string(pFilename) + ".AMF");
-    if (mMusicTrack) {
-        MIX_StopTrack(mMusicTrack, 0);
-    }
-    if (mMusicAudio) {
-        MIX_DestroyAudio(mMusicAudio);
-        mMusicAudio = nullptr;
-    }
-
-    mMusicAudio = MIX_LoadAudio(mMixer, Filename.c_str(), false);
-    if (mMusicAudio) {
-        if (!mMusicTrack) {
-            mMusicTrack = MIX_CreateTrack(mMixer);
-        }
-        if (mMusicTrack) {
-            SDL_PropertiesID options = SDL_CreateProperties();
-            MIX_SetTrackAudio(mMusicTrack, mMusicAudio);
-            MIX_SetTrackGain(mMusicTrack, 0x70 / 128.0f);
-            if (options) {
-                SDL_SetNumberProperty(options, MIX_PROP_PLAY_LOOPS_NUMBER, -1);
-                MIX_PlayTrack(mMusicTrack, options);
-                SDL_DestroyProperties(options);
-            } else {
-                MIX_PlayTrack(mMusicTrack, 0);
-            }
-        } else {
-            MIX_DestroyAudio(mMusicAudio);
-            mMusicAudio = nullptr;
-        }
-    }
-}
-
-void cSound_PC2::Music_Stop() {
-    mPlayingTrack = -1;
-
-	if (mSound == false)
-		return;
-
-    if (mMusicTrack) {
-        MIX_StopTrack(mMusicTrack, MIX_TrackMSToFrames(mMusicTrack, 500));
-    }
-}
-
-void cSound_PC2::Music_Play( int16 pTrack, int16 pSong) {
-    std::string filename;
-
-    if (mPlayingTrack == pTrack)
-        return;
-
-    mPlayingTrack = pTrack;
-
-    switch (pTrack) {
-        case 0:
-            filename = "MENU";
-            break;
-
-        case 6:
-            filename = "WINZONE";
-            break;
-
-        case 12:
-            filename = "WINLEVEL";
-            break;
-
-        case 7:
-            filename = "HELIANIM";
-            break;
-
-       // case xx:
-       //   filename = "LOADER.AMF";
-       //   break;
-
-        case 15:
-        case 8:
-            filename = "GAMEOVER";
-            break;
-
-        case 20:
-            filename = "TITLE";
-            break;
-
-    }
-
-    if(filename.size())
-        Music_PlayFile(filename.c_str());
-
+    Music_Clear();
 }

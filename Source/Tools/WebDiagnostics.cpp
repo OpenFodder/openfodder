@@ -37,7 +37,7 @@ extern "C" EMSCRIPTEN_KEEPALIVE int openfodder_web_play_audio(int kind) {
         || !dynamic_cast<cSound_PC*>(g_Fodder->mSound.get())) return 0;
     switch (kind) {
     case 0: g_Fodder->mSound->Stop(); break;
-    case 1: g_Fodder->mSound->Music_Play(16); break; // CANNON2.DAT (MOD)
+    case 1: g_Fodder->mSound->Music_Play(eMusicCue::Title); break; // CANNON2.DAT (MOD)
     case 2: g_Fodder->mSound->Sound_Play(0, 0x10, 128, 0); break; // ALL16.VOC
     default: return 0;
     }
