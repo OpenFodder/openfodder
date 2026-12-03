@@ -22,7 +22,7 @@
 
 #include "stdafx.hpp"
 
-const uint8 byte_449BD[] = {
+const uint8 mCopyProtection_Word_Set[] = {
 	0xFD, 0xBA, 0x0D, 0xFF
 };
 
@@ -59,7 +59,7 @@ const uint8 mCopyProtection_Word_Types[] = {
 	0xF7, 0xA0, 0x07, 0x48, 0x56, 0xFF
 };
 
-const uint8 byte_449F3[] = {
+const uint8 mCopyProtection_Word_Troopers[] = {
 	0xF7, 0xA9, 0x16, 0x42, 0x53, 0x14, 0xE1, 0xB6, 0xFF
 };
 
@@ -75,7 +75,7 @@ const uint8 mCopyProtection_Word_Saving[] = {
 	0xFD, 0xBE, 0x0B, 0x3F, 0x48, 0x12, 0xFF
 };
 
-const uint8 byte_44A0D[] = {
+const uint8 mCopyProtection_Word_Format[] = {
 	0xFB, 0xB2, 0x25, 0x7E, 0x6E, 0x3B, 0xFF
 };
 
@@ -89,7 +89,7 @@ const uint8 mCopyProtection_Word_Pay[] = {
  * Page / Paragraph / Line / Word / Answer
  */
 const sCopyProtection mCopyProtection_Values[] = {
-	{ 4, 2, 1, 1, byte_449BD },
+	{ 4, 2, 1, 1, mCopyProtection_Word_Set },
 	{ 4, 3, 2, 1, mCopyProtection_Word_Your2 },
 	{ 5, 1, 2, 1, mCopyProtection_Word_Extraneous },
 	{ 5, 2, 1, 2, mCopyProtection_Word_Cannon },
@@ -98,11 +98,11 @@ const sCopyProtection mCopyProtection_Values[] = {
 	{ 6, 2, 3, 2, mCopyProtection_Word_Your },
 	{ 6, 3, 3, 2, mCopyProtection_Word_Follow },
 	{ 9, 1, 1, 2, mCopyProtection_Word_Types },
-	{ 9, 1, 2, 1, byte_449F3 },
+	{ 9, 1, 2, 1, mCopyProtection_Word_Troopers },
 	{ 10, 1, 1, 3, mCopyProtection_Word_Times },
 	{ 11, 1, 1, 4, mCopyProtection_Word_You },
 	{ 11, 2, 1, 1, mCopyProtection_Word_Saving },
-	{ 11, 4, 1, 4, byte_44A0D },
+	{ 11, 4, 1, 4, mCopyProtection_Word_Format },
 	{ 15, 1, 1, 1, mCopyProtection_Word_Pay }
 };
 
