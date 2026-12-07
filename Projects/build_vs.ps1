@@ -28,10 +28,12 @@ $ffmpeg = if ($Video -eq 'ffmpeg') { 'ON' } else { 'OFF' }
 $configureArgs = @('-S', $projectRoot, '-B', $buildDir, '-G', $generator, '-A', $Platform,
     "-DCMAKE_TOOLCHAIN_FILE=$VcpkgRoot/scripts/buildsystems/vcpkg.cmake",
     "-DVCPKG_TARGET_TRIPLET=$triplet", "-DOPENFODDER_ENABLE_FFMPEG=$ffmpeg",
-    "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=$buildDir/bin")
+    # Drop any output-directory override cached by older versions of
+    # this script so the CMake default (stage into Run/) applies.
+    '-UCMAKE_RUNTIME_OUTPUT_DIRECTORY')
 if ($Platform -eq 'Win32') { $configureArgs += '-DWITH_ASM=OFF' }
 & $cmakeExe @configureArgs
 if ($LASTEXITCODE -ne 0) { throw 'CMake configure failed.' }
 & $cmakeExe --build $buildDir --config $Configuration --parallel
 if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
-Write-Output "Built $buildDir/bin/$Configuration/openfodder.exe. Deploy it with every DLL in that directory."
+Write-Output "Built $projectRoot/Run/openfodder.exe with its DLLs beside it. Launch it from the Run folder so it finds the game data."

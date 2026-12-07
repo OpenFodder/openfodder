@@ -107,8 +107,16 @@ endif()
 
 if(MSVC)
     if(NOT CMAKE_RUNTIME_OUTPUT_DIRECTORY)
-        set_target_properties(openfodder PROPERTIES
-            RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/Run/$<CONFIG>")
+        # Stage the executable directly in Run/, beside Data/ and
+        # Scripts/. Resource discovery keys off the working directory,
+        # so an exe launched from Run/<Config>/ or a build-tree bin/
+        # finds no game data and falls into the cold-start download
+        # prompt on first launch. Per-config properties stop
+        # multi-config generators appending the configuration folder.
+        foreach(_config IN ITEMS DEBUG RELEASE RELWITHDEBINFO MINSIZEREL)
+            set_target_properties(openfodder PROPERTIES
+                RUNTIME_OUTPUT_DIRECTORY_${_config} "${CMAKE_SOURCE_DIR}/Run")
+        endforeach()
     endif()
     set_target_properties(openfodder PROPERTIES
         # CMake supplies the link dependencies. Disable MSBuild's automatic
