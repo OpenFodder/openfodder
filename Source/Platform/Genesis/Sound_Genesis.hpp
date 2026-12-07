@@ -20,16 +20,18 @@ public:
     int16 Music_GetVolume(int16 pChannel) override;
 
 private:
-    void Music_PlayTheme(eMusicCue pCue);
+    void Music_Reset();
     void Music_ApplyVolume();
 
     std::shared_ptr<const cResources_Genesis> mResources;
     std::array<MIX_Audio*, 13> mSamples{};
     std::array<MIX_Audio*, 25> mEffects{};
-    std::array<MIX_Audio*, 6> mMusic{};
+    std::array<std::vector<int16>, 6> mMusic;
     std::array<int16, 4> mVolumes{};
-    eMusicCue mPendingTheme = eMusicCue::None;
-    std::atomic_bool mCancelTheme{false};
-    std::future<std::shared_ptr<MIX_Audio>> mThemeRender;
-    std::shared_ptr<MIX_Audio> mTheme;
+    eMusicCue mPendingCue = eMusicCue::None;
+    SDL_AudioStream* mMusicStream = nullptr;
+    size_t mMusicIndex = 0;
+    bool mMusicLoop = false;
+    std::atomic_bool mCancelMusic{false};
+    std::future<std::vector<int16>> mMusicRender;
 };

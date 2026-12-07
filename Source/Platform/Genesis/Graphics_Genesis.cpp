@@ -11,6 +11,33 @@ constexpr size_t PaletteDirectory = 0x3d94;
 constexpr uint8 PaletteStart = 0x20;
 constexpr uint8 SidebarColor = 0xe0;
 
+enum class IntroCardType { Logo, Text, Picture };
+
+struct IntroCard {
+    IntroCardType mType;
+    size_t mOffset;
+    size_t mPaletteOrTextSize;
+    int mColumns = 0;
+    int mRows = 0;
+    int mX = 0;
+    int mY = 0;
+    uint16 mTileAttributes = 0;
+};
+
+constexpr IntroCard IntroCards[] = {
+    {IntroCardType::Logo,    0x608,    0x5c0,   12, 4, 112, 80},
+    {IntroCardType::Text,    0x19cdc,  0x24},
+    {IntroCardType::Picture, 0x122316, 0x12f3b0, 40, 25, 0, 16},
+    {IntroCardType::Text,    0x19d0c,  0x52},
+    {IntroCardType::Text,    0x19d6a,  0x6c},
+    {IntroCardType::Text,    0x19de2,  0x34},
+    {IntroCardType::Picture, 0x1242c8, 0x12f436, 40, 25, 0, 16},
+    {IntroCardType::Picture, 0x126a9a, 0x12f49c, 40, 25, 0, 16},
+    {IntroCardType::Picture, 0x128d2c, 0x12f4c2, 32, 22, 32, 24, 1},
+    {IntroCardType::Picture, 0x12c02e, 0x12f4e8, 32, 25, 32, 16, 1},
+    {IntroCardType::Picture, 0x122316, 0x12f3b0, 40, 25, 0, 16},
+};
+
 uint8 Pixel(const uint8* pRow, int pX) {
     return (pRow[pX / 2] >> (pX % 2 ? 0 : 4)) & 15;
 }
@@ -231,34 +258,35 @@ void cGraphics_Genesis::PlayIntro() {
 
     mGame.Music_Play(eMusicCue::Title);
     mGame.Music_SetFullVolume();
-    for (size_t card = 0; card < 5 && !mGame.mExit; ++card) {
+    for (size_t card = 0; card < std::size(IntroCards) && !mGame.mExit; ++card) {
+        const bool logo = IntroCards[card].mType == IntroCardType::Logo;
         const auto texture = window.CreateTexture(LoadIntroCard(card).get(), false);
-        if (texture && PlayIntroCard(texture.get(), 320, 224, 4000))
+        if (texture && PlayIntroCard(texture.get(), 320, 224, logo ? 3000 : 5800, logo ? 0 : 400))
             break;
     }
 }
 
 cGraphics_Genesis::Surface cGraphics_Genesis::LoadIntroCard(size_t pCard) const {
-    struct Card {
-        size_t mPicture;
-        size_t mPalette;
-        int mColumns;
-        int mRows;
-        int mX;
-        int mY;
-    };
-    constexpr Card cards[] = {
-        {0x122316, 0x12f3b0, 40, 25, 0, 16},
-        {0x128d2c, 0x12f4c2, 32, 22, 32, 24},
-        {0x12c02e, 0x12f4e8, 32, 25, 32, 16},
-        {0x1242c8, 0x12f436, 40, 25, 0, 16},
-        {0x126a9a, 0x12f49c, 40, 25, 0, 16},
-    };
     Surface surface(nullptr, SDL_DestroySurface);
-    if (pCard >= std::size(cards))
+    if (pCard >= std::size(IntroCards))
         return surface;
-    const auto& card = cards[pCard];
-    const auto picture = ReadPicture(mResources, card.mPicture, card.mColumns, card.mRows);
+    const auto& card = IntroCards[pCard];
+    if (card.mType == IntroCardType::Text)
+        return LoadTextCard(card.mOffset, card.mPaletteOrTextSize);
+
+    BriefingBitmap picture;
+    if (card.mType == IntroCardType::Logo) {
+        const auto* tiles = mResources.Read(card.mOffset, card.mColumns * card.mRows * TileBytes);
+        if (!tiles)
+            return surface;
+        picture = {card.mColumns * 8, card.mRows * 8, std::vector<uint8>(card.mColumns * card.mRows * 64)};
+        for (int x = 0; x < card.mColumns; ++x)
+            for (int y = 0; y < card.mRows; ++y)
+                DrawTile(tiles + (x * card.mRows + y) * TileBytes, 0,
+                         picture.mPixels.data() + y * 8 * picture.mWidth + x * 8, picture.mWidth, 0);
+    } else {
+        picture = ReadPicture(mResources, card.mOffset, card.mColumns, card.mRows, card.mTileAttributes);
+    }
     if (picture.mPixels.empty())
         return surface;
     surface.reset(SDL_CreateSurface(320, 224, SDL_PIXELFORMAT_RGBA32));
@@ -266,7 +294,7 @@ cGraphics_Genesis::Surface cGraphics_Genesis::LoadIntroCard(size_t pCard) const 
         return surface;
 
     std::array<cPalette, 64> palette{};
-    ReadPalette(mResources, card.mPalette, palette.data());
+    ReadPalette(mResources, card.mPaletteOrTextSize, palette.data());
     const auto black = SDL_MapSurfaceRGB(surface.get(), 0, 0, 0);
     SDL_FillSurfaceRect(surface.get(), nullptr, black);
     for (int y = 0; y < picture.mHeight; ++y) {
@@ -282,18 +310,23 @@ cGraphics_Genesis::Surface cGraphics_Genesis::LoadIntroCard(size_t pCard) const 
 ConsoleResultArt cGraphics_Genesis::LoadConsoleResultArt(bool pWon) const {
     constexpr size_t winPage = 0x19f3e;
     constexpr size_t lossPage = 0x1a00a;
-    constexpr size_t pageSize = 27;
-    const auto* line = mResources.Read(pWon ? winPage : lossPage, pageSize);
+    ConsoleResultArt art;
+    art.mPicture = LoadTextCard(pWon ? winPage : lossPage, 27);
+    return art;
+}
+
+cGraphics_Genesis::Surface cGraphics_Genesis::LoadTextCard(size_t pOffset, size_t pSize) const {
+    const auto empty = [] { return Surface(nullptr, SDL_DestroySurface); };
+    const auto* line = mResources.Read(pOffset, pSize);
     const auto* widths = mResources.Read(0x1652c, 128);
     if (!line || !widths)
-        return {};
-    const auto* end = line + pageSize;
+        return empty();
+    const auto* end = line + pSize;
 
-    ConsoleResultArt art;
-    art.mPicture.reset(SDL_CreateSurface(320, 224, SDL_PIXELFORMAT_RGBA32));
-    if (!art.mPicture)
-        return {};
-    auto* surface = art.mPicture.get();
+    Surface image(SDL_CreateSurface(320, 224, SDL_PIXELFORMAT_RGBA32), SDL_DestroySurface);
+    if (!image)
+        return image;
+    auto* surface = image.get();
     std::array<cPalette, 64> palette{};
     ReadPalette(mResources, 0xf17e8, palette.data());
     std::array<Uint32, 64> colors{};
@@ -301,25 +334,25 @@ ConsoleResultArt cGraphics_Genesis::LoadConsoleResultArt(bool pWon) const {
         colors[i] = SDL_MapSurfaceRGB(surface, palette[i].mRed << 2, palette[i].mGreen << 2, palette[i].mBlue << 2);
     SDL_FillSurfaceRect(surface, nullptr, SDL_MapSurfaceRGB(surface, 0, 0, 0));
 
-    // The result text uses the same ROM font as the large briefing captions.
+    // The intro and result pages use the same ROM font as the large briefing captions.
     while (line != end && *line != 0xff) {
         const int y = *line++;
         const auto* last = std::find(line, end, 0xff);
         if (last == end)
-            return {};
+            return empty();
         int width = 0;
         for (auto* letter = line; letter != last; ++letter) {
             if (*letter != ' ' && (*letter < 'A' || *letter > 'Z'))
-                return {};
+                return empty();
             width += widths[*letter];
         }
         if (width > surface->w)
-            return {};
+            return empty();
         int x = (surface->w - width) / 2;
         for (auto* letter = line; letter != last; ++letter) {
             if (*letter != ' ') {
                 const auto glyph = ReadUiFrame(mResources, 0xf4 + *letter - 'A', 48);
-                // The ending uses the letter shapes without the briefing rules.
+                // These pages use the letter shapes without the briefing rules.
                 for (int row = 2; row < glyph.mHeight - 2 && y + row - 2 < surface->h; ++row) {
                     auto* target = reinterpret_cast<Uint32*>(static_cast<uint8*>(surface->pixels) +
                                                             (y + row - 2) * surface->pitch);
@@ -332,7 +365,7 @@ ConsoleResultArt cGraphics_Genesis::LoadConsoleResultArt(bool pWon) const {
         }
         line = last + 1;
     }
-    return art;
+    return image;
 }
 
 ConsoleRecruitmentArt cGraphics_Genesis::LoadRecruitmentArt() const {

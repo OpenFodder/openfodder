@@ -26,6 +26,7 @@ public:
     Surface LoadIntroCard(size_t pCard) const;
 
 private:
+    Surface LoadTextCard(size_t pOffset, size_t pSize) const;
     IndexedMapArt LoadMapArt(size_t pTerrain, eTileSub pSub) const;
     static constexpr size_t GameplayTypes = 0xe8;
     void LoadGameplaySprites(size_t pTerrain);

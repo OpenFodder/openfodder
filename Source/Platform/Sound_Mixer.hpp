@@ -11,6 +11,7 @@ protected:
     bool Music_IsPlaying(eMusicCue pCue) const;
     bool Music_PlayAudio(eMusicCue pCue, MIX_Audio* pAudio, bool pLoop = true);
     bool Music_PlayCachedAudio(eMusicCue pCue, MIX_Audio* pAudio, bool pLoop);
+    bool Music_PlayStream(eMusicCue pCue, SDL_AudioStream* pStream);
     bool Music_PlayBuffer(eMusicCue pCue, const tSharedBuffer& pBuffer, bool pLoop = true);
     void Music_SetGain(float pGain);
     void Music_Clear();

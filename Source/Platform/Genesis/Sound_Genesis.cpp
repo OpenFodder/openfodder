@@ -14,35 +14,44 @@
 namespace {
 
 #ifdef OPENFODDER_HAVE_GME
-MIX_Audio* RenderSequence(MIX_Mixer* pMixer, const cResources_Genesis& pResources, uint8 pSequence,
-                          unsigned pSeconds, const std::atomic_bool* pCancel = nullptr) {
-    constexpr int sampleRate = 32000;
+constexpr SDL_AudioSpec GenesisMusicSpec{SDL_AUDIO_S16, 2, 32000};
+constexpr size_t SamplesPerSecond = GenesisMusicSpec.freq * GenesisMusicSpec.channels;
+
+std::vector<int16> RenderSequence(const cResources_Genesis& pResources, uint8 pSequence,
+                                  unsigned pSeconds, bool pTrim, const std::atomic_bool* pCancel = nullptr) {
     const auto log = RecordGenesisSequence(pResources, pSequence, pSeconds, pCancel);
     Music_Emu* emu = nullptr;
-    if (!log || gme_open_data(log->data(), static_cast<long>(log->size()), &emu, sampleRate))
-        return nullptr;
+    if (!log || gme_open_data(log->data(), static_cast<long>(log->size()), &emu, GenesisMusicSpec.freq))
+        return {};
     const std::unique_ptr<Music_Emu, decltype(&gme_delete)> player(emu, gme_delete);
     if (gme_start_track(emu, 0))
-        return nullptr;
+        return {};
     // Keep the measured timing of the hardware writes, including DAC samples.
     gme_ignore_silence(emu, 1);
-    std::vector<int16> pcm(size_t(pSeconds) * sampleRate * 2);
+    std::vector<int16> pcm(pSeconds * SamplesPerSecond);
     constexpr size_t blockSamples = 4096;
     for (size_t offset = 0; offset < pcm.size(); offset += blockSamples) {
         if (pCancel && pCancel->load(std::memory_order_relaxed))
-            return nullptr;
+            return {};
         const auto count = static_cast<int>(std::min(blockSamples, pcm.size() - offset));
         if (gme_play(emu, count, pcm.data() + offset))
-            return nullptr;
+            return {};
     }
+    if (!pTrim)
+        return pcm;
     const auto audible = std::find_if(pcm.rbegin(), pcm.rend(), [](int16 pValue) { return std::abs(int(pValue)) > 32; });
     if (audible == pcm.rend())
-        return nullptr;
+        return {};
     const size_t used = pcm.size() - (audible - pcm.rbegin());
-    const size_t samples = std::min(pcm.size(), (used + sampleRate / 8 + 1) & ~size_t{1});
-    constexpr SDL_AudioSpec spec{SDL_AUDIO_S16, 2, sampleRate};
-    return MIX_LoadRawAudio(pMixer, pcm.data(), samples * sizeof(int16), &spec);
+    pcm.resize(std::min(pcm.size(), (used + GenesisMusicSpec.freq / 8 + 1) & ~size_t{1}));
+    return pcm;
 }
+
+bool QueueSamples(SDL_AudioStream* pStream, const std::vector<int16>& pSamples, size_t pFirst, size_t pEnd) {
+    return pFirst >= pEnd || SDL_PutAudioStreamData(pStream, pSamples.data() + pFirst,
+        static_cast<int>((pEnd - pFirst) * sizeof(int16)));
+}
+
 #endif
 
 } // namespace
@@ -68,14 +77,8 @@ cSound_Genesis::cSound_Genesis(std::shared_ptr<const cResources_Genesis> pResour
 }
 
 cSound_Genesis::~cSound_Genesis() {
-    mCancelTheme.store(true, std::memory_order_relaxed);
-    // Finish the worker before the mixer and ROM resources are released.
-    mThemeRender = {};
+    Music_Reset();
     Sound_Stop();
-    Music_Clear();
-    for (auto* track : mMusic)
-        if (track)
-            MIX_DestroyAudio(track);
     for (auto* sample : mSamples)
         if (sample)
             MIX_DestroyAudio(sample);
@@ -124,8 +127,11 @@ void cSound_Genesis::Sound_Play(int16 pTileset, int16 pEffect, int16 pVolume, in
 #ifdef OPENFODDER_HAVE_GME
     if (sequence >= 0) {
         auto*& effect = mEffects[sequence];
-        if (!effect)
-            effect = RenderSequence(mMixer, *mResources, static_cast<uint8>(sequence), 1);
+        if (!effect) {
+            const auto pcm = RenderSequence(*mResources, static_cast<uint8>(sequence), 1, true);
+            if (!pcm.empty())
+                effect = MIX_LoadRawAudio(mMixer, pcm.data(), pcm.size() * sizeof(int16), &GenesisMusicSpec);
+        }
         if (effect) {
             Sound_PlayAudio(effect, volume);
             return;
@@ -137,17 +143,16 @@ void cSound_Genesis::Sound_Play(int16 pTileset, int16 pEffect, int16 pVolume, in
 }
 
 void cSound_Genesis::Music_Play(eMusicCue pCue, int16, int16) {
-    if (!mMixer || Music_IsPlaying(pCue) || (mPendingTheme != eMusicCue::None && mPendingTheme == pCue))
+    if (!mMixer || Music_IsPlaying(pCue) || (mPendingCue != eMusicCue::None && mPendingCue == pCue))
         return;
-    mPendingTheme = eMusicCue::None;
+    Music_Reset();
 #ifdef OPENFODDER_HAVE_GME
     uint8 sequence;
     unsigned seconds;
     bool loop = false;
     switch (pCue) {
     case eMusicCue::Title: case eMusicCue::About: case eMusicCue::Menu: case eMusicCue::Recruitment:
-        Music_PlayTheme(pCue);
-        return;
+        sequence = 0x1f; seconds = 52; loop = true; break;
     case eMusicCue::Briefing:
         sequence = 0x1e; seconds = 28; loop = true; break;
     case eMusicCue::MissionComplete: case eMusicCue::PhaseComplete:
@@ -155,71 +160,95 @@ void cSound_Genesis::Music_Play(eMusicCue pCue, int16, int16) {
     case eMusicCue::Retry: sequence = 0x20; seconds = 7; break;
     case eMusicCue::GameOver: sequence = 0x22; seconds = 35; break;
     case eMusicCue::CampaignComplete: sequence = 0x23; seconds = 38; break;
-    default:
-        Music_Clear();
-        return;
+    default: return;
     }
-    auto*& music = mMusic[sequence - 0x1e];
-    if (!music)
-        music = RenderSequence(mMixer, *mResources, sequence, seconds);
-    if (Music_PlayCachedAudio(pCue, music, loop)) {
-        mVolumes.fill(0x40);
+    mMusicStream = SDL_CreateAudioStream(&GenesisMusicSpec, &GenesisMusicSpec);
+    if (!mMusicStream)
         return;
-    }
-#endif
-    Music_Clear();
-}
-
-void cSound_Genesis::Music_PlayTheme(eMusicCue pCue) {
-#ifdef OPENFODDER_HAVE_GME
-    Music_Clear();
+    mMusicIndex = sequence - 0x1e;
+    mMusicLoop = loop;
+    mPendingCue = pCue;
     mVolumes.fill(0x40);
-    if (mTheme) {
-        Music_PlayCachedAudio(pCue, mTheme.get(), true);
-        return;
-    }
-    if (!mThemeRender.valid()) {
-        const auto render = [this] {
-            return std::shared_ptr<MIX_Audio>(RenderSequence(mMixer, *mResources, 0x1f, 52, &mCancelTheme),
-                                              MIX_DestroyAudio);
+
+    auto& cached = mMusic[mMusicIndex];
+    if (!cached.empty()) {
+        QueueSamples(mMusicStream, cached, 0, cached.size());
+    } else {
+        const auto render = [this, sequence, seconds]() -> std::vector<int16> {
+            size_t queued = 0;
+            // Decode past each handoff so the partial VGM's end cannot affect queued samples.
+            for (unsigned prefix : {1u, 7u}) {
+                if (prefix + 1 >= seconds)
+                    break;
+                const auto pcm = RenderSequence(*mResources, sequence, prefix + 1, false, &mCancelMusic);
+                if (pcm.empty() || !QueueSamples(mMusicStream, pcm, queued, prefix * SamplesPerSecond))
+                    return {};
+                queued = prefix * SamplesPerSecond;
+            }
+            auto pcm = RenderSequence(*mResources, sequence, seconds, true, &mCancelMusic);
+            if (!QueueSamples(mMusicStream, pcm, queued, pcm.size()))
+                return {};
+            return pcm;
         };
         try {
 #ifdef __EMSCRIPTEN__
-            mTheme = render();
-            Music_PlayCachedAudio(pCue, mTheme.get(), true);
+            cached = render();
 #else
-            mThemeRender = std::async(std::launch::async, render);
+            mMusicRender = std::async(std::launch::async, render);
 #endif
         } catch (const std::exception& error) {
             g_Debugger->Error(error.what());
         }
     }
-    if (mThemeRender.valid())
-        mPendingTheme = pCue;
+    Music_Update();
 #endif
 }
 
 void cSound_Genesis::Music_Update() {
-    if (!mThemeRender.valid() || mThemeRender.wait_for(std::chrono::milliseconds(0)) != std::future_status::ready)
+#ifdef OPENFODDER_HAVE_GME
+    if (!mMusicStream)
         return;
-
-    const auto cue = std::exchange(mPendingTheme, eMusicCue::None);
-    try {
-        mTheme = mThemeRender.get();
-    } catch (const std::exception& error) {
-        g_Debugger->Error(error.what());
+    auto& cached = mMusic[mMusicIndex];
+    if (mMusicRender.valid() && mMusicRender.wait_for(std::chrono::milliseconds(0)) == std::future_status::ready) {
+        try {
+            cached = mMusicRender.get();
+        } catch (const std::exception& error) {
+            g_Debugger->Error(error.what());
+        }
     }
-    if (cue != eMusicCue::None && Music_PlayCachedAudio(cue, mTheme.get(), true))
-        Music_ApplyVolume();
+    const int queued = SDL_GetAudioStreamQueued(mMusicStream);
+    if (mMusicLoop && !cached.empty() && mPlayingCue != eMusicCue::None &&
+        queued >= 0 && queued < static_cast<int>(SamplesPerSecond * sizeof(int16) / 4))
+        QueueSamples(mMusicStream, cached, 0, cached.size());
+
+    if (mPendingCue != eMusicCue::None && (queued > 0 || !mMusicRender.valid())) {
+        const auto cue = std::exchange(mPendingCue, eMusicCue::None);
+        if (queued > 0 && Music_PlayStream(cue, mMusicStream))
+            Music_ApplyVolume();
+    } else if (mPlayingCue != eMusicCue::None && !Music_IsPlaying(mPlayingCue) &&
+               SDL_GetAudioStreamQueued(mMusicStream) > 0) {
+        if (Music_PlayStream(mPlayingCue, mMusicStream))
+            Music_ApplyVolume();
+    }
+#endif
+}
+
+void cSound_Genesis::Music_Reset() {
+    mCancelMusic.store(true, std::memory_order_relaxed);
+    mMusicRender = {};
+    mCancelMusic.store(false, std::memory_order_relaxed);
+    mPendingCue = eMusicCue::None;
+    Music_Clear();
+    SDL_DestroyAudioStream(std::exchange(mMusicStream, nullptr));
 }
 
 void cSound_Genesis::Music_Stop() {
-    mPendingTheme = eMusicCue::None;
+    mPendingCue = eMusicCue::None;
     cSound_Mixer::Music_Stop();
 }
 
 void cSound_Genesis::Music_SetVolume(int16 pChannel, int16 pVolume) {
-    if (mPlayingCue == eMusicCue::None && mPendingTheme == eMusicCue::None)
+    if (mPlayingCue == eMusicCue::None && mPendingCue == eMusicCue::None)
         return;
     const auto volume = std::clamp<int16>(pVolume, 0, 0x40);
     if (pChannel == -1)
@@ -235,7 +264,7 @@ void cSound_Genesis::Music_ApplyVolume() {
 }
 
 int16 cSound_Genesis::Music_GetVolume(int16 pChannel) {
-    if ((mPlayingCue != eMusicCue::None || mPendingTheme != eMusicCue::None) &&
+    if ((mPlayingCue != eMusicCue::None || mPendingCue != eMusicCue::None) &&
         pChannel >= 0 && static_cast<size_t>(pChannel) < mVolumes.size())
         return mVolumes[pChannel];
     return 0;

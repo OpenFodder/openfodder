@@ -101,6 +101,21 @@ bool cSound_Mixer::Music_PlayBuffer(eMusicCue pCue, const tSharedBuffer& pBuffer
     return io && Music_PlayAudio(pCue, MIX_LoadAudio_IO(mMixer, io, true, true), pLoop);
 }
 
+bool cSound_Mixer::Music_PlayStream(eMusicCue pCue, SDL_AudioStream* pStream) {
+    Music_Clear();
+    if (!mMusicTrack)
+        mMusicTrack = MIX_CreateTrack(mMixer);
+    if (!mMusicTrack || !MIX_SetTrackAudioStream(mMusicTrack, pStream))
+        return false;
+    MIX_SetTrackGain(mMusicTrack, MusicGain);
+    if (!MIX_PlayTrack(mMusicTrack, 0)) {
+        Music_Clear();
+        return false;
+    }
+    mPlayingCue = pCue;
+    return true;
+}
+
 void cSound_Mixer::Music_SetGain(float pGain) {
     if (mMusicTrack)
         MIX_SetTrackGain(mMusicTrack, MusicGain * pGain);
