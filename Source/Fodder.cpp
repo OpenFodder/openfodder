@@ -4014,11 +4014,19 @@ Start:;
     }
     else
     {
-        if (!mParams->mCampaignName.empty() && !Campaign_Load(mParams->mCampaignName)) {
-            g_Debugger->Error("The requested campaign is unavailable for the selected release.");
-            Exit(1);
+        const auto& campaign = mParams->mCampaignName;
+        if (!campaign.empty()) {
+            if (requestedPlatform == ePlatform::Any && campaign != mVersionCurrent->mName &&
+                !mVersions->GetForCampaign(campaign, mVersionCurrent->mPlatform)) {
+                if (const auto* version = mVersions->GetForCampaign(campaign))
+                    VersionSwitch(version);
+            }
+            if (!Campaign_Load(campaign)) {
+                g_Debugger->Error("The requested campaign is unavailable for the selected release.");
+                Exit(1);
+            }
         }
-        if (mParams->mCampaignName.empty())
+        else
         {
             Campaign_Selection();
             // Exit pushed?

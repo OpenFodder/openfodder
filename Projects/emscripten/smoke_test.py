@@ -43,7 +43,8 @@ async def check_menu(browser, url, artifacts):
     context, page, errors = await open_game(browser, url)
     try:
         await page.wait_for_function(f"({STATE}).campaigns === 7", timeout=15000)
-        assert not await page.locator("#output").text_content(), "Unexpected startup warning"
+        output = await page.locator("#output").text_content()
+        assert not output, f"Unexpected startup output: {output}"
         await page.screenshot(path=str(artifacts / "menu.png"))
         for viewport in ({"width": 1280, "height": 1000}, {"width": 800, "height": 850}):
             await page.set_viewport_size(viewport)
@@ -79,7 +80,8 @@ async def check_campaign(browser, url, name, index, artifacts):
     context, page, errors = await open_game(browser, url, args)
     try:
         await page.wait_for_function(f"({STATE}).engine >= 3", timeout=20000)
-        assert not await page.locator("#output").text_content(), f"Unexpected startup warning in {name}"
+        output = await page.locator("#output").text_content()
+        assert not output, f"Unexpected startup output in {name}: {output}"
         before = await page.evaluate(STATE)
         await page.wait_for_timeout(1500)
         after = await page.evaluate(STATE)
@@ -161,7 +163,8 @@ async def run(args, url):
                 await page.goto(url)
                 await page.wait_for_function("document.getElementById('status').textContent.startsWith('Ready')")
                 await page.wait_for_timeout(2000)
-                assert not await page.locator("#output").text_content(), "Packaged build reported an error"
+                output = await page.locator("#output").text_content()
+                assert not output, f"Packaged build reported an error: {output}"
                 assert await page.evaluate("typeof Module._openfodder_web_state") == "undefined"
                 assert await page.evaluate("typeof Module._openfodder_web_play_audio") == "undefined"
                 screenshot = await page.locator("canvas").screenshot(path=str(args.artifacts / "production.png"))
