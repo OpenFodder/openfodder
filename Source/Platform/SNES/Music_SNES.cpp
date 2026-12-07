@@ -1,5 +1,4 @@
 #include "stdafx.hpp"
-#ifdef OPENFODDER_HAVE_GME
 #include "Music_SNES.hpp"
 #include "Resource_SNES.hpp"
 
@@ -204,4 +203,3 @@ tSharedBuffer LoadSNESMusic(const cResources_SNES& pResources, eMusicCue pCue, b
 tSharedBuffer LoadSNESEffect(const cResources_SNES& pResources, uint8 pInstrument, uint8 pNote, uint8 pVoice) {
     return SpcImage(pResources).BuildEffect(pInstrument, pNote, pVoice);
 }
-#endif

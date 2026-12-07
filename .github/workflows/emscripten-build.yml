@@ -51,7 +51,7 @@ jobs:
         run: |
           echo "OPENFODDER_WEB_BUILD_DIR=$RUNNER_TEMP/openfodder-web-build" >> "$GITHUB_ENV"
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build python3-venv
+          sudo apt-get install -y cmake ninja-build python3-venv curl zip unzip
           python3 -m venv "$RUNNER_TEMP/web-check-venv"
           "$RUNNER_TEMP/web-check-venv/bin/pip" install playwright==1.64.0
           "$RUNNER_TEMP/web-check-venv/bin/python" -m playwright install --with-deps chromium
@@ -117,6 +117,7 @@ jobs:
           path: |
             ${{ runner.temp }}/openfodder-web-build/CMakeFiles/CMakeConfigureLog.yaml
             ${{ runner.temp }}/openfodder-web-build/CMakeFiles/CMakeError.log
+            ${{ runner.temp }}/openfodder-web-build/vcpkg-manifest-install.log
             ${{ runner.temp }}/web-smoke
           if-no-files-found: ignore
           retention-days: 7

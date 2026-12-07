@@ -42,7 +42,8 @@ def main():
 
     files = {name: args.runtime / name for name in WEB_FILES}
     files["COPYING"] = root / "COPYING"
-    for name in ("SDL3", "SDL3_mixer", "libxmp"):
+    files["COPYING.MIT.txt"] = root / "COPYING.MIT.txt"
+    for name in ("SDL3", "SDL3_mixer", "libxmp", "libgme"):
         files[f"licenses/{name}.txt"] = args.build_dir / "web-licenses" / f"{name}.txt"
     for name, path in files.items():
         if not path.is_file() or not path.stat().st_size:

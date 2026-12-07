@@ -2,11 +2,14 @@
 
 This document describes how to build Open Fodder from source.
 
+All builds use the pinned vcpkg manifest to install libgme with the SPC and
+VGM decoders used by SNES and Genesis audio. Use a fresh CMake build directory
+when switching an existing checkout to the vcpkg toolchain.
+
 ## Windows (Visual Studio 2022 or 2026 + CMake)
 
-During CMake configuration, vcpkg installs SDL3, SDL3_mixer, and libgme (for
-SNES and Genesis audio). The registry and
-vcpkg tool are pinned to the revision in `vcpkg-configuration.json`.
+During CMake configuration, vcpkg also installs SDL3 and SDL3_mixer on Windows.
+The registry and vcpkg tool are pinned to the revision in `vcpkg-configuration.json`.
 The mixer retains MOD, FLAC and MP3 support through libxmp, libFLAC and mpg123;
 WAV and Ogg Vorbis support are built in. Git and network access are
 required on the first build; subsequent builds reuse the vcpkg binary cache.
@@ -31,7 +34,6 @@ output directory.
 
 ### Option B: Run CMake manually
 
-Use a new build directory when migrating from the old FetchContent build.
 From PowerShell in the repository root (choose the generator matching your
 installed Visual Studio version):
 
@@ -76,7 +78,8 @@ intro movie in `Run/Data/Intro.mpg`.
 On Linux the build links against system-installed SDL3 and SDL3_mixer, so you
 must install them in a way that provides CMake package config files.
 From the repository root, run the same helper used by the Linux CI and release jobs.
-It installs the Ubuntu build packages and builds the pinned SDL3 and SDL3_mixer releases.
+It installs the Ubuntu build packages, bootstraps vcpkg in `build/vcpkg-tool`,
+and builds the pinned SDL3 and SDL3_mixer releases.
 
 ```bash
 bash Projects/install_linux_deps.sh
@@ -85,11 +88,14 @@ bash Projects/install_linux_deps.sh
 ## Build and run on Linux or macOS
 
 On macOS, install SDL3 and SDL3_mixer with their CMake package config files.
-Once the dependencies are available, run these commands from the repository root:
+Run `bash cmake/BootstrapVcpkg.sh "$PWD/build/vcpkg-tool"` from the repository
+root to bootstrap the pinned vcpkg checkout. Once the dependencies are available,
+run these commands from the repository root:
 
 ```bash
 git submodule update --init --recursive
-cmake -S . -B build -G Ninja
+cmake -S . -B build -G Ninja \
+    -DCMAKE_TOOLCHAIN_FILE="$PWD/build/vcpkg-tool/scripts/buildsystems/vcpkg.cmake"
 cmake --build build
 (cd Run && ./openfodder)
 ```
@@ -106,7 +112,7 @@ with `Run/` as the working directory to use the checkout's runtime data.
 Commit `cmake/` together with `CMakeLists.txt`, the vcpkg manifests, build helpers
 and workflow changes. These files are build inputs:
 
-- `BootstrapVcpkg.ps1` installs the pinned vcpkg tool used locally and in CI.
+- `BootstrapVcpkg.ps1` and `BootstrapVcpkg.sh` install the pinned vcpkg tool used locally and in CI.
 - `triplets/` selects Release-only Windows dependency builds.
 - The remaining CMake modules, version-header template and GGPO patches support
   dependency discovery, version information and networking.

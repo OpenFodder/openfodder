@@ -3,13 +3,16 @@ set -euo pipefail
 
 sudo apt-get update --allow-releaseinfo-change
 sudo apt-get install -y \
-    cmake ninja-build build-essential git pkg-config \
+    cmake ninja-build build-essential git pkg-config curl zip unzip \
     libasound2-dev libpulse-dev libudev-dev libx11-dev libxext-dev \
     libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxtst-dev \
     libwayland-dev libxkbcommon-dev libdrm-dev libgbm-dev \
     libegl1-mesa-dev libgl1-mesa-dev \
     libflac-dev libogg-dev libvorbis-dev libmpg123-dev libopusfile-dev \
     libxmp-dev libcurl4-openssl-dev
+
+project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+bash "$project_root/cmake/BootstrapVcpkg.sh" "$project_root/build/vcpkg-tool"
 
 build_dir="$(mktemp -d)"
 trap 'rm -rf -- "$build_dir"' EXIT

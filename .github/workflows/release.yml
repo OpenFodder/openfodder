@@ -263,7 +263,10 @@ jobs:
         run: bash Projects/install_linux_deps.sh
 
       - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_RUNTIME_OUTPUT_DIRECTORY="$PWD/build"
+        run: >-
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_TOOLCHAIN_FILE="$PWD/build/vcpkg-tool/scripts/buildsystems/vcpkg.cmake"
+          -DCMAKE_RUNTIME_OUTPUT_DIRECTORY="$PWD/build"
 
       - name: Build
         run: cmake --build build --parallel
@@ -275,6 +278,7 @@ jobs:
           name: linux-release-failure-logs
           path: |
             build/CMakeFiles/CMakeConfigureLog.yaml
+            build/vcpkg-manifest-install.log
           if-no-files-found: ignore
 
       - name: Stage portable tree

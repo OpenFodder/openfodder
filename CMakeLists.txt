@@ -9,6 +9,10 @@ endif()
 
 project(openfodder VERSION 1.5.4 LANGUAGES C CXX)
 
+if(NOT VCPKG_TOOLCHAIN OR NOT VCPKG_MANIFEST_MODE)
+    message(FATAL_ERROR "OpenFodder requires the vcpkg toolchain in manifest mode. See COMPILING.md.")
+endif()
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -139,9 +143,7 @@ if(OPENFODDER_ENABLE_NETWORK AND NOT EMSCRIPTEN)
     include(cmake/Network.cmake)
 endif()
 
-if(NOT EMSCRIPTEN)
-    include(cmake/ConsoleAudio.cmake)
-endif()
+include(cmake/ConsoleAudio.cmake)
 
 if(OPENFODDER_SETUP_DIAGNOSTICS AND NOT EMSCRIPTEN)
     set_source_files_properties(Source/Setup/SetupWizard.cpp Source/Setup/SetupWizardPreview.cpp Source/GUI_Element.cpp
@@ -198,7 +200,7 @@ if(WIN32)
     # automatically. libxmp uses SDL_LoadObject, so it is not
     # discoverable from the executable's import table and must be copied here.
     set(_runtime_dlls "")
-    foreach(_runtime_target IN ITEMS SDL3::SDL3 SDL3_mixer::SDL3_mixer libxmp::xmp_shared FluidSynth::libfluidsynth gme::gme)
+    foreach(_runtime_target IN ITEMS SDL3::SDL3 SDL3_mixer::SDL3_mixer libxmp::xmp_shared FluidSynth::libfluidsynth)
         if(TARGET ${_runtime_target})
             get_target_property(_runtime_type ${_runtime_target} TYPE)
             if(_runtime_type STREQUAL "SHARED_LIBRARY")

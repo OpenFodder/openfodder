@@ -5,10 +5,8 @@
 #include "Music_SNES.hpp"
 #include "Resource_SNES.hpp"
 #include "Sound_SNES.hpp"
-#ifdef OPENFODDER_HAVE_GME
 #include <gme/gme.h>
 #include <numeric>
-#endif
 
 namespace {
 
@@ -22,7 +20,6 @@ constexpr SampleInfo Samples[] = {
     { 0x1243c4, 0x0703 }, { 0x129a04, 0x042b }, { 0x12a316, 0x0257 },
 };
 
-#ifdef OPENFODDER_HAVE_GME
 constexpr int SpcSampleRate = 32000;
 
 MIX_Audio* RenderEffect(MIX_Mixer* pMixer, const tSharedBuffer& pData, int pMilliseconds) {
@@ -64,7 +61,6 @@ MIX_Audio* RenderCartridgeEffect(MIX_Mixer* pMixer, const cResources_SNES& pReso
     const uint8 note = (entry[2] + entry[4]) / 2;
     return RenderEffect(pMixer, LoadSNESEffect(pResources, entry[0], note, entry[6]), pMilliseconds);
 }
-#endif
 
 std::vector<int16> DecodeBRR(const cResources_SNES& pResources, size_t pRecord) {
     const auto* header = pResources.Read(pRecord, 8);
@@ -125,7 +121,6 @@ cSound_SNES::cSound_SNES(const cResources_SNES& pResources)
             mSamples[i] = MIX_LoadRawAudio(mMixer, pcm.data(), pcm.size() * sizeof(int16), &spec);
         }
     }
-#ifdef OPENFODDER_HAVE_GME
     mSamples[Helicopter] = RenderCartridgeEffect(mMixer, pResources, 2, 500);
     mSamples[Explosion] = RenderCartridgeEffect(mMixer, pResources, 3, 2000);
     mSamples[HeavyExplosion] = RenderCartridgeEffect(mMixer, pResources, 9, 2000);
@@ -135,13 +130,10 @@ cSound_SNES::cSound_SNES(const cResources_SNES& pResources)
     mSamples[MoorsAmbience] = RenderCartridgeEffect(mMixer, pResources, 17, 1200);
     // Vehicle engines use the dedicated voice selected outside the effect table.
     mSamples[Jeep] = RenderEffect(mMixer, LoadSNESEffect(pResources, 0x5b, 0x32, 8), 350);
-#endif
 }
 
 cSound_SNES::~cSound_SNES() {
-#ifdef OPENFODDER_HAVE_GME
     StopNativeMusic();
-#endif
     if (mMixer)
         MIX_SetPostMixCallback(mMixer, nullptr, nullptr);
     for (auto* sample : mSamples)
@@ -149,7 +141,6 @@ cSound_SNES::~cSound_SNES() {
             MIX_DestroyAudio(sample);
 }
 
-#ifdef OPENFODDER_HAVE_GME
 void SDLCALL cSound_SNES::FeedMusic(void* pContext, SDL_AudioStream* pStream, int pBytes, int) {
     auto* music = static_cast<Music_Emu*>(pContext);
     std::array<int16, 1024> pcm{};
@@ -205,12 +196,10 @@ void cSound_SNES::StopNativeMusic() {
         gme_delete(std::exchange(mNativeMusic, nullptr));
     mPlayingCue = eMusicCue::None;
 }
-#endif
 
 void cSound_SNES::SetStereo(bool pStereo) {
     if (mStereo.exchange(pStereo, std::memory_order_relaxed) == pStereo)
         return;
-#ifdef OPENFODDER_HAVE_GME
     if (mNativeTrack && MIX_TrackPlaying(mNativeTrack) && SDL_LockAudioStream(mNativeStream)) {
         const auto cue = mPlayingCue;
         const auto sample = gme_tell_samples(mNativeMusic);
@@ -218,7 +207,6 @@ void cSound_SNES::SetStereo(bool pStereo) {
         StopNativeMusic();
         PlayNativeMusic(cue, sample);
     }
-#endif
 }
 
 void SDLCALL cSound_SNES::MixOutput(void* pContext, MIX_Mixer*, const SDL_AudioSpec* pSpec,
@@ -237,19 +225,14 @@ void cSound_SNES::Sound_Play(int16 pTileset, int16 pEffect, int16 pVolume, int16
 }
 
 void cSound_SNES::Music_Play(eMusicCue pCue, int16, int16) {
-#ifdef OPENFODDER_HAVE_GME
     PlayNativeMusic(pCue);
-#endif
 }
 
 void cSound_SNES::Music_Stop() {
-#ifdef OPENFODDER_HAVE_GME
     StopNativeMusic();
-#endif
 }
 
 void cSound_SNES::Music_SetVolume(int16 pChannel, int16 pVolume) {
-#ifdef OPENFODDER_HAVE_GME
     if (mNativeTrack) {
         const auto volume = std::clamp<int16>(pVolume, 0, 0x40);
         if (pChannel == -1)
@@ -260,14 +243,11 @@ void cSound_SNES::Music_SetVolume(int16 pChannel, int16 pVolume) {
         MIX_SetTrackGain(mNativeTrack, (0x70 / 128.0f) * sum / (0x40 * mMusicVolume.size()));
         return;
     }
-#endif
 }
 
 int16 cSound_SNES::Music_GetVolume(int16 pChannel) {
-#ifdef OPENFODDER_HAVE_GME
     if (mNativeTrack && pChannel >= 0 && static_cast<size_t>(pChannel) < mMusicVolume.size())
         return mMusicVolume[pChannel];
-#endif
     return 0;
 }
 

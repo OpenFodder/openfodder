@@ -5,15 +5,12 @@
 #include "Resource_Genesis.hpp"
 #include "Sound_Genesis.hpp"
 
-#ifdef OPENFODDER_HAVE_GME
 #include "Music_Genesis.hpp"
 #include <gme/gme.h>
-#endif
 #include <numeric>
 
 namespace {
 
-#ifdef OPENFODDER_HAVE_GME
 constexpr SDL_AudioSpec GenesisMusicSpec{SDL_AUDIO_S16, 2, 32000};
 constexpr size_t SamplesPerSecond = GenesisMusicSpec.freq * GenesisMusicSpec.channels;
 
@@ -51,8 +48,6 @@ bool QueueSamples(SDL_AudioStream* pStream, const std::vector<int16>& pSamples, 
     return pFirst >= pEnd || SDL_PutAudioStreamData(pStream, pSamples.data() + pFirst,
         static_cast<int>((pEnd - pFirst) * sizeof(int16)));
 }
-
-#endif
 
 } // namespace
 
@@ -124,7 +119,6 @@ void cSound_Genesis::Sound_Play(int16 pTileset, int16 pEffect, int16 pVolume, in
     default: return;
     }
 
-#ifdef OPENFODDER_HAVE_GME
     if (sequence >= 0) {
         auto*& effect = mEffects[sequence];
         if (!effect) {
@@ -137,7 +131,6 @@ void cSound_Genesis::Sound_Play(int16 pTileset, int16 pEffect, int16 pVolume, in
             return;
         }
     }
-#endif
     if (sample >= 0)
         Sound_PlayAudio(mSamples[sample], volume);
 }
@@ -146,7 +139,6 @@ void cSound_Genesis::Music_Play(eMusicCue pCue, int16, int16) {
     if (!mMixer || Music_IsPlaying(pCue) || (mPendingCue != eMusicCue::None && mPendingCue == pCue))
         return;
     Music_Reset();
-#ifdef OPENFODDER_HAVE_GME
     uint8 sequence;
     unsigned seconds;
     bool loop = false;
@@ -201,11 +193,9 @@ void cSound_Genesis::Music_Play(eMusicCue pCue, int16, int16) {
         }
     }
     Music_Update();
-#endif
 }
 
 void cSound_Genesis::Music_Update() {
-#ifdef OPENFODDER_HAVE_GME
     if (!mMusicStream)
         return;
     auto& cached = mMusic[mMusicIndex];
@@ -230,7 +220,6 @@ void cSound_Genesis::Music_Update() {
         if (Music_PlayStream(mPlayingCue, mMusicStream))
             Music_ApplyVolume();
     }
-#endif
 }
 
 void cSound_Genesis::Music_Reset() {

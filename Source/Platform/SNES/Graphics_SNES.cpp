@@ -615,13 +615,9 @@ void cGraphics_SNES::PlayIntro() {
     // The European cartridge advances the attract sequence at 50 Hz.
     constexpr uint64 cardDuration = 5720;
     constexpr uint64 fadeDuration = 320;
-    bool startedMusic = false;
+    mGame.Music_Play(eMusicCue::Title);
+    mGame.Music_SetFullVolume();
     for (const auto card : cards) {
-        if (card == Card::Title && !startedMusic) {
-            mGame.Music_Play(eMusicCue::Title);
-            mGame.Music_SetFullVolume();
-            startedMusic = true;
-        }
         const auto art = card == Card::Title ? cWindow::Texture(nullptr, SDL_DestroyTexture) :
             window.CreateTexture(LoadCard(card).get(), false);
         auto* texture = card == Card::Title ? title.get() : art.get();

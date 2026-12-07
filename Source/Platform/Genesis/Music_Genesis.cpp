@@ -1,6 +1,6 @@
 #include "stdafx.hpp"
 
-#if defined(OPENFODDER_HAVE_GME) && !defined(OPENFODDER_NO_MIXER)
+#ifndef OPENFODDER_NO_MIXER
 #include "Music_Genesis.hpp"
 #include "Resource_Genesis.hpp"
 

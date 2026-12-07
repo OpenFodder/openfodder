@@ -2,11 +2,12 @@
   "name": "openfodder",
   "version-string": "0.0.0",
   "dependencies": [
-    { "name": "sdl3", "version>=": "3.4.0" },
+    { "name": "sdl3", "version>=": "3.4.0", "platform": "windows" },
     {
       "name": "sdl3-mixer",
       "version>=": "3.2.4",
-      "features": [ "libxmp", "libflac", "mpg123" ]
+      "features": [ "libxmp", "libflac", "mpg123" ],
+      "platform": "windows"
     },
     {
       "name": "libgme",

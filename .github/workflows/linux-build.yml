@@ -31,7 +31,10 @@ jobs:
       - name: Install build dependencies and SDL
         run: bash Projects/install_linux_deps.sh
       - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_RUNTIME_OUTPUT_DIRECTORY="$PWD/build"
+        run: >-
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_TOOLCHAIN_FILE="$PWD/build/vcpkg-tool/scripts/buildsystems/vcpkg.cmake"
+          -DCMAKE_RUNTIME_OUTPUT_DIRECTORY="$PWD/build"
       - name: Build
         run: cmake --build build --parallel
       - name: Upload failure logs
@@ -41,6 +44,7 @@ jobs:
           name: linux-failure-logs
           path: |
             build/CMakeFiles/CMakeConfigureLog.yaml
+            build/vcpkg-manifest-install.log
           if-no-files-found: ignore
       - name: Package
         run: python -m zipfile -c OpenFodder-linux-latest.zip build/openfodder README.md COPYING COPYING.MIT.txt openfodder.ini.example

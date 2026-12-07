@@ -36,8 +36,10 @@ python -m http.server 8080 --bind 127.0.0.1 --directory RunE
 
 Open `http://localhost:8080/OpenFodder.html`. In WSL/Linux, the equivalent
 build command is `bash Projects/emscripten/build.sh`. The script finds the SDK
-above or uses an already activated SDK. `OPENFODDER_WEB_BUILD_DIR` overrides
-the intermediate build directory (default: `~/.cache/openfodder/web-build`).
+above or uses an already activated SDK. It bootstraps the pinned vcpkg tool
+to build libgme for WebAssembly. `OPENFODDER_WEB_BUILD_DIR` overrides the
+intermediate build directory (default: `~/.cache/openfodder/web-build`).
+Use a fresh build directory if the existing one was configured without vcpkg.
 
 Serve the four generated `RunE/OpenFodder.{html,js,wasm,data}` files together
 over HTTP; opening the HTML as a local file does not work. The bundle contains
