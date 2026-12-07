@@ -1,4 +1,5 @@
 #include "stdafx.hpp"
+#include <utility>
 
 #ifndef OPENFODDER_NO_MIXER
 #include "Music_SNES.hpp"

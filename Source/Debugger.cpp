@@ -78,7 +78,7 @@ void cDebugger::Output(const std::string pMessage) {
 #ifdef WIN32
 	OutputDebugStringA(pMessage.c_str());
 #endif
-	std::cout << pMessage;
+	std::cout << pMessage << std::flush;
 }
 
 void cDebugger::Notice(const std::string& pMessage) {

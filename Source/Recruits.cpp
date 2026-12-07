@@ -21,6 +21,7 @@
  */
 
 #include "stdafx.hpp"
+#include <utility>
 
 const struct sRecruit mRecruits[] = {
     {"JOOLS ", 2, -1, 4},

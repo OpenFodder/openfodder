@@ -31,6 +31,7 @@
 #endif
 #include <cerrno>
 #include <sys/stat.h>
+#include <utility>
 
 #include <SDL3/SDL.h>
 

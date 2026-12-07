@@ -21,6 +21,7 @@
  */
  
 #include "stdafx.hpp"
+#include <utility>
 #include "FontData_Special.hpp"
 #include <numeric>
 #include "MapTileDrawing.hpp"

@@ -215,8 +215,12 @@ bool cUnitTesting::Start() {
         g_Debugger->TestStart(CampaignName, "Campaign");
 
         g_Fodder->mGame_Data.mCampaign.Clear();
-        if (!g_Fodder->Campaign_Load(CampaignName)) {
-            g_Debugger->Error("Campaign " + CampaignName + " not found");
+        const auto* version = g_Fodder->mVersions->GetForCampaign(CampaignName, g_Fodder->mParams->mDefaultPlatform);
+        if (version) {
+            g_Fodder->VersionSwitch(version);
+            g_Fodder->mVersionDefault = version;
+        }
+        if (!version || !g_Fodder->Campaign_Load(CampaignName)) {
             g_Debugger->TestComplete(CampaignName, "Campaign", "not found", 0, eTest_Skipped);
             continue;
         }

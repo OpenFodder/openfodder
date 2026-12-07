@@ -1613,12 +1613,13 @@ std::string cFodder::GUI_Select_File(const char *pTitle, const std::vector<sSave
     do
     {
         mSurface->clearBuffer();
-        const auto [UseBriefingFont, YOffset] = mGraphics->PrepareSaveDialog(pSaveDialog);
+        const auto layout = mGraphics->PrepareSaveDialog(pSaveDialog);
+        const auto YOffset = layout.mButtonYOffset;
         GUI_Element_Reset();
-        GUI_SaveDialog_DrawTitle(*this, pTitle, UseBriefingFont);
+        GUI_SaveDialog_DrawTitle(*this, pTitle, layout.mUseBriefingFont);
 
         const auto scrollButton = [&](const char* text, size_t y) {
-            if (UseBriefingFont)
+            if (layout.mUseBriefingFont)
                 GUI_SaveDialog_DrawBoxText(this, text, 0x68, 0xD8, y, 0xBF, 0xBC, eTextAlign::Centre, 2);
             else
                 GUI_Button_Draw(text, y);

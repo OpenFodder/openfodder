@@ -178,7 +178,10 @@ jobs:
             -RedirectStandardOutput $stdoutLog -RedirectStandardError $stderrLog
           Get-Content $stdoutLog
           Get-Content $stderrLog
-          if ($testProcess.ExitCode -ne 0) { throw "Game tests failed: $($testProcess.ExitCode)" }
+          if ($testProcess.ExitCode -ne 0) {
+            $exitCode = $testProcess.ExitCode
+            throw ("Game tests failed with exit code {0} (0x{0:X8}). See the replay-tests logs in the failure artifact." -f $exitCode)
+          }
       - name: Upload failure logs
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

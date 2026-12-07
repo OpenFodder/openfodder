@@ -25,16 +25,17 @@
 bool cFodder::Campaign_Load(std::string pName) {
 
     // If no campaign name was provided, use the default for the current version
-    if (!pName.size()) {
-
-        if (!mVersionCurrent->isCustom()) {
+    if (pName.empty()) {
+        if (!mVersionCurrent)
+            return false;
+        if (!mVersionCurrent->isCustom())
             pName = mVersionCurrent->mName;
-        }
     }
 
-    if (pName != mVersionCurrent->mName) {
-        const auto* version = mVersions->GetForCampaign(pName, mVersionCurrent->mPlatform);
-        if (!version && (mVersions->isCampaignKnown(pName) || mVersionCurrent->isConsole()))
+    if (!mVersionCurrent || pName != mVersionCurrent->mName) {
+        const auto platform = mVersionCurrent ? mVersionCurrent->mPlatform : mParams->mDefaultPlatform;
+        const auto* version = mVersions->GetForCampaign(pName, platform);
+        if (!version && (!mVersionCurrent || mVersions->isCampaignKnown(pName) || mVersionCurrent->isConsole()))
             return false;
         VersionSwitch(version);
     }

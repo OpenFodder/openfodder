@@ -22,6 +22,7 @@
 
 #include "stdafx.hpp"
 #include "VideoMPEG.hpp"
+#include <utility>
 
 void cFodder::Intro_OpenFodder() {
 	// The startup carrier can still be CF2 here, before a campaign is selected.

@@ -21,6 +21,7 @@
  */
 
 #include "stdafx.hpp"
+#include <utility>
 
 namespace {
 constexpr int ServiceRowSpacing = 0x40;
