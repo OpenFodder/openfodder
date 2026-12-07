@@ -400,3 +400,40 @@ const sBriefingSpecialGlyph* GetBriefingSpecialGlyph(uint8 pAscii) {
     }
     return nullptr;
 }
+
+
+const sBriefingSpecialGlyph* GetCompactBriefingGlyph(uint8 ascii) {
+    static constexpr uint8 letters[][5] = {
+        {6,9,15,9,9}, {14,9,14,9,14}, {7,8,8,8,7}, {14,9,9,9,14},
+        {15,8,14,8,15}, {15,8,14,8,8}, {7,8,11,9,7}, {9,9,15,9,9},
+        {7,2,2,2,7}, {1,1,1,9,6}, {9,10,12,10,9}, {8,8,8,8,15},
+        {9,15,15,9,9}, {9,13,11,9,9}, {6,9,9,9,6}, {14,9,14,8,8},
+        {6,9,9,11,7}, {14,9,14,10,9}, {7,8,6,1,14}, {7,2,2,2,2},
+        {9,9,9,9,6}, {9,9,9,6,6}, {9,9,15,15,9}, {9,9,6,9,9},
+        {5,5,2,2,2}, {15,1,6,8,15},
+        {6,9,9,9,6}, {2,6,2,2,7}, {6,9,2,4,15}, {14,1,6,1,14},
+        {9,9,15,1,1}, {15,8,14,1,14}, {7,8,14,9,6}, {15,1,2,4,4},
+        {6,9,6,9,6}, {6,9,7,1,14}
+    };
+
+    static const auto glyphs = [] {
+        std::array<sBriefingSpecialGlyph, std::size(letters)> chars{};
+        for (size_t index = 0; index < chars.size(); ++index) {
+            auto& glyph = chars[index];
+            glyph.mAscii = static_cast<uint8>(index < 26 ? 'A' + index : '0' + index - 26);
+            glyph.mWidth = 4;
+            glyph.mHeight = 5;
+            for (size_t row = 0; row < 5; ++row)
+                glyph.mRows[row] = letters[index][row] << 4;
+        }
+        return chars;
+    }();
+
+    if (ascii >= 'a' && ascii <= 'z')
+        ascii -= 'a' - 'A';
+    if (ascii >= 'A' && ascii <= 'Z')
+        return &glyphs[ascii - 'A'];
+    if (ascii >= '0' && ascii <= '9')
+        return &glyphs[26 + ascii - '0'];
+    return nullptr;
+}

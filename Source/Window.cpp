@@ -21,7 +21,9 @@
  */
 
 #include "stdafx.hpp"
+#include <cmath>
 #include <sstream>
+#include <utility>
 
 // Native SDL dialogs (such as download progress) own their own cursor.
 // A missing SDL focus means the pointer is outside SDL, where the desktop
@@ -57,6 +59,8 @@ cWindow::cWindow() {
 
 cWindow::~cWindow() {
 
+    if (mGamepad)
+        SDL_CloseGamepad(mGamepad);
 	SDL_DestroyRenderer( mRenderer );
 	SDL_DestroyWindow( mWindow );
 
@@ -70,9 +74,9 @@ bool cWindow::InitWindow( const std::string& pWindowTitle ) {
 		exit( 1 );
 		return false;
 	}
+	if (!SDL_InitSubSystem(SDL_INIT_GAMEPAD))
+        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "Gamepad input unavailable: %s", SDL_GetError());
 	
-    ToggleFullscreen();
-
 	mWindow = SDL_CreateWindow(pWindowTitle.c_str(), GetWindowSize().mWidth, GetWindowSize().mHeight, 0);
 	if (!mWindow) {
         g_Debugger->Error("Failed to create window");
@@ -80,7 +84,6 @@ bool cWindow::InitWindow( const std::string& pWindowTitle ) {
 		return false;
 	}
 
-    PositionWindow();
 	mRenderer = SDL_CreateRenderer(mWindow, nullptr);
 	if (!mRenderer) {
         g_Debugger->Error("Failed to create rendered");
@@ -95,14 +98,16 @@ bool cWindow::InitWindow( const std::string& pWindowTitle ) {
 	SetMouseSpeed(g_Fodder ? (float)g_Fodder->mStartParams->mMouseSpeed : 1.5f);
 
 
-    if (g_Fodder->mParams->mWindowMode) {
-        ToggleFullscreen();
+    // Establish the window size before entering fullscreen so the first
+    // return to windowed mode uses the configured or automatic size.
+    if (const auto scale = g_Fodder->mParams->mWindowScale)
+        SetWindowSize(static_cast<int>(scale));
+    else
         CalculateWindowSize();
-    }
-    else {
+    PositionWindow();
+
+    if (!g_Fodder->mParams->mWindowMode)
         ToggleFullscreen();
-        ToggleFullscreen();
-    }
 
 	if (!g_Fodder->mParams->mMouseAlternative || (g_Fodder->mParams->mMouseAlternative && g_Fodder->mParams->mMouseLocked)) {
 		SetRelativeMouseMode(true);
@@ -162,6 +167,125 @@ bool cWindow::Cycle() {
     return true;
 }
 
+void cWindow::OpenGamepad(SDL_JoystickID pId) {
+    if (!mGamepad) {
+        mGamepad = SDL_OpenGamepad(pId);
+        if (mGamepad)
+            mGamepadId = pId;
+    }
+}
+
+void cWindow::QueueGamepadKey(SDL_Scancode pKey, bool pPressed) {
+    auto& event = mEvents.emplace_back(pPressed ? eEvent_KeyDown : eEvent_KeyUp);
+    event.mFromGamepad = true;
+    event.mButton = pKey;
+}
+
+void cWindow::QueueGamepadPointer(eEventType pType) {
+    const auto viewport = GetViewportRect();
+    if (!mGamepadPointer) {
+        SDL_FPoint position{viewport.x + viewport.w * 0.5f, viewport.y + viewport.h * 0.5f};
+        if (SDL_GetMouseFocus() == mWindow && !SDL_GetWindowRelativeMouseMode(mWindow))
+            SDL_GetMouseState(&position.x, &position.y);
+        mGamepadPointer = position;
+    }
+    auto& position = *mGamepadPointer;
+    position.x = std::clamp(position.x, viewport.x, viewport.x + std::max(0.0f, viewport.w - 1));
+    position.y = std::clamp(position.y, viewport.y, viewport.y + std::max(0.0f, viewport.h - 1));
+
+    auto& event = mEvents.emplace_back(pType);
+    event.mFromGamepad = true;
+    event.mPosition = cPosition(static_cast<int>(position.x), static_cast<int>(position.y));
+    if (pType != eEvent_MouseMove) {
+        event.mButton = pType == eEvent_MouseLeftDown || pType == eEvent_MouseLeftUp ? 1 : 3;
+        event.mButtonCount = 1;
+    }
+}
+
+void cWindow::GamepadClick(size_t pButton, unsigned pSource, bool pPressed) {
+    auto& sources = mGamepadClickSources[pButton];
+    const bool wasPressed = sources != 0;
+    if (pPressed)
+        sources |= pSource;
+    else
+        sources &= ~pSource;
+
+    const bool pressed = sources != 0;
+    if (pressed != wasPressed) {
+        if (pButton == 0)
+            QueueGamepadPointer(pressed ? eEvent_MouseLeftDown : eEvent_MouseLeftUp);
+        else
+            QueueGamepadPointer(pressed ? eEvent_MouseRightDown : eEvent_MouseRightUp);
+    }
+}
+
+void cWindow::ReleaseGamepadInputs() {
+    for (auto& key : mGamepadKeys) {
+        if (key != SDL_SCANCODE_UNKNOWN)
+            QueueGamepadKey(std::exchange(key, SDL_SCANCODE_UNKNOWN), false);
+    }
+    for (size_t button = 0; button < mGamepadClickSources.size(); ++button)
+        GamepadClick(button, mGamepadClickSources[button], false);
+    mGamepadPointer.reset();
+}
+
+void cWindow::GamepadButton(SDL_GamepadButton pButton, bool pPressed) {
+    switch (pButton) {
+    case SDL_GAMEPAD_BUTTON_SOUTH: GamepadClick(0, 1, pPressed); return;
+    case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER: GamepadClick(0, 2, pPressed); return;
+    case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: GamepadClick(1, 1, pPressed); return;
+    default: break;
+    }
+    if (pButton < 0 || pButton >= SDL_GAMEPAD_BUTTON_COUNT)
+        return;
+    auto& key = mGamepadKeys[pButton];
+    if (!pPressed) {
+        if (key != SDL_SCANCODE_UNKNOWN)
+            QueueGamepadKey(std::exchange(key, SDL_SCANCODE_UNKNOWN), false);
+        return;
+    }
+
+    switch (pButton) {
+    case SDL_GAMEPAD_BUTTON_EAST: key = SDL_SCANCODE_ESCAPE; break;
+    case SDL_GAMEPAD_BUTTON_WEST: key = SDL_SCANCODE_SPACE; break;
+    case SDL_GAMEPAD_BUTTON_NORTH: key = SDL_SCANCODE_M; break;
+    case SDL_GAMEPAD_BUTTON_BACK: key = SDL_SCANCODE_F3; break;
+    case SDL_GAMEPAD_BUTTON_START:
+        key = g_Fodder->mPhase_In_Progress && !g_Fodder->mPhase_ShowMapOverview &&
+            !g_Fodder->mSettingsOverlayActive ? SDL_SCANCODE_P : SDL_SCANCODE_RETURN;
+        break;
+    case SDL_GAMEPAD_BUTTON_DPAD_UP: key = SDL_SCANCODE_UP; break;
+    case SDL_GAMEPAD_BUTTON_DPAD_DOWN: key = SDL_SCANCODE_DOWN; break;
+    case SDL_GAMEPAD_BUTTON_DPAD_LEFT: key = SDL_SCANCODE_LEFT; break;
+    case SDL_GAMEPAD_BUTTON_DPAD_RIGHT: key = SDL_SCANCODE_RIGHT; break;
+    default: return;
+    }
+    QueueGamepadKey(key, true);
+}
+
+void cWindow::MoveGamepadPointer() {
+    const auto now = SDL_GetTicks();
+    const float elapsed = std::min<Uint64>(now - mGamepadLastTick, 50) / 1000.0f;
+    mGamepadLastTick = now;
+    if (!mGamepad || !mHasFocus || !elapsed)
+        return;
+
+    const float x = SDL_GetGamepadAxis(mGamepad, SDL_GAMEPAD_AXIS_LEFTX) / 32768.0f;
+    const float y = SDL_GetGamepadAxis(mGamepad, SDL_GAMEPAD_AXIS_LEFTY) / 32768.0f;
+    constexpr float deadZone = 0.20f;
+    const float length = std::hypot(x, y);
+    if (length <= deadZone)
+        return;
+    if (!mGamepadPointer)
+        QueueGamepadPointer(eEvent_MouseMove);
+
+    const float strength = (std::min(length, 1.0f) - deadZone) / (1.0f - deadZone);
+    const float distance = GetViewportRect().h * 1.25f * strength * strength * elapsed / length;
+    mGamepadPointer->x += x * distance;
+    mGamepadPointer->y += y * distance;
+    QueueGamepadPointer(eEvent_MouseMove);
+}
+
 void cWindow::EventCheck() {
 	SDL_Event SysEvent;
 
@@ -170,7 +294,40 @@ void cWindow::EventCheck() {
 		cEvent Event;
 
 		switch (SysEvent.type) {
+		case SDL_EVENT_GAMEPAD_ADDED:
+            OpenGamepad(SysEvent.gdevice.which);
+            break;
+		case SDL_EVENT_GAMEPAD_REMOVED:
+            if (mGamepad && SysEvent.gdevice.which == mGamepadId) {
+                ReleaseGamepadInputs();
+                SDL_CloseGamepad(std::exchange(mGamepad, nullptr));
+                mGamepadId = 0;
+                int count = 0;
+                auto* ids = SDL_GetGamepads(&count);
+                for (int i = 0; i < count && !mGamepad; ++i)
+                    OpenGamepad(ids[i]);
+                SDL_free(ids);
+            }
+            break;
+		case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
+		case SDL_EVENT_GAMEPAD_BUTTON_UP:
+            if (mHasFocus && mGamepad && SysEvent.gbutton.which == mGamepadId)
+                GamepadButton(static_cast<SDL_GamepadButton>(SysEvent.gbutton.button),
+                              SysEvent.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN);
+            break;
+		case SDL_EVENT_GAMEPAD_AXIS_MOTION:
+            if (mHasFocus && mGamepad && SysEvent.gaxis.which == mGamepadId) {
+                const auto axis = SysEvent.gaxis.axis;
+                if (axis == SDL_GAMEPAD_AXIS_LEFT_TRIGGER || axis == SDL_GAMEPAD_AXIS_RIGHT_TRIGGER) {
+                    const size_t button = axis == SDL_GAMEPAD_AXIS_RIGHT_TRIGGER ? 1 : 0;
+                    constexpr unsigned trigger = 4;
+                    const auto threshold = mGamepadClickSources[button] & trigger ? 12000 : 16000;
+                    GamepadClick(button, trigger, SysEvent.gaxis.value >= threshold);
+                }
+            }
+            break;
 		case SDL_EVENT_WINDOW_FOCUS_LOST:
+            ReleaseGamepadInputs();
             mResetMouseRemainder = true;
 			Event.mType = eEvent_Focus;
 			Event.mHasFocus = false;
@@ -193,6 +350,9 @@ void cWindow::EventCheck() {
 			break;
 
 		case SDL_EVENT_KEY_DOWN:
+            if (SysEvent.key.repeat && (SysEvent.key.scancode == SDL_SCANCODE_F1 ||
+                SysEvent.key.scancode == SDL_SCANCODE_F3))
+                continue;
 			Event.mType = eEvent_KeyDown;
 			Event.mButton = SysEvent.key.scancode;
 			break;
@@ -236,6 +396,8 @@ void cWindow::EventCheck() {
 
 		case SDL_EVENT_MOUSE_MOTION:
 		{
+            if (SysEvent.motion.xrel || SysEvent.motion.yrel)
+                mGamepadPointer.reset();
             if (mResetMouseRemainder.exchange(false)) {
                 mMouseRemainderX = 0.0f;
                 mMouseRemainderY = 0.0f;
@@ -258,6 +420,7 @@ void cWindow::EventCheck() {
 			break;
 
 		case SDL_EVENT_MOUSE_BUTTON_DOWN:
+            mGamepadPointer.reset();
 
 			switch (SysEvent.button.button) {
 
@@ -312,6 +475,7 @@ void cWindow::EventCheck() {
 		if ( Event.mType != eEvent_None )
 			mEvents.push_back( Event );
 	}
+    MoveGamepadPointer();
     if (GameOwnsCursor(mWindow)) {
         SDL_HideCursor();
         if (SDL_GetMouseFocus() == mWindow)
@@ -320,18 +484,20 @@ void cWindow::EventCheck() {
 }
 
 void cWindow::CalculateWindowSize() {
-	SDL_DisplayID display = mWindow ? SDL_GetDisplayForWindow(mWindow) : SDL_GetPrimaryDisplay();
-	const SDL_DisplayMode* current = SDL_GetCurrentDisplayMode(display);
-	if (!current) {
-		return;
-	}
+    const auto display = mWindow ? SDL_GetDisplayForWindow(mWindow) : SDL_GetPrimaryDisplay();
+    SDL_Rect bounds{};
+    if (!mOriginalResolution.mWidth || !mOriginalResolution.mHeight ||
+        !SDL_GetDisplayUsableBounds(display, &bounds))
+        return;
 
-	while ((mOriginalResolution.mWidth * mScaler) <= (unsigned int) (current->w / 2) && 
-			(mOriginalResolution.mHeight * mScaler) <= (unsigned int) (current->h / 2) ) {
-		++mScaler;
-	}
-
-	SetWindowSize( mScaler );
+    const double target = std::min(bounds.w / (2.0 * mOriginalResolution.mWidth),
+                                   bounds.h / (2.0 * mOriginalResolution.mHeight));
+    const int scale = std::clamp(static_cast<int>(std::lround(target)), 1,
+                                 static_cast<int>(std::numeric_limits<uint8>::max()));
+    if (mWindowMode)
+        SetWindowSize(scale);
+    else
+        mScalerPrevious = scale;
 }
 
 int16 cWindow::CalculateFullscreenSize() {
@@ -349,22 +515,46 @@ int16 cWindow::CalculateFullscreenSize() {
 	return --Multiplier;
 }
 
-bool cWindow::CanChangeToMultiplier( const int pNewMultiplier ) {
-	SDL_DisplayID display = mWindow ? SDL_GetDisplayForWindow(mWindow) : SDL_GetPrimaryDisplay();
-	const SDL_DisplayMode* current = SDL_GetCurrentDisplayMode(display);
-	if (!current) {
-		return false;
-	}
+int cWindow::LargestWindowScale() const {
+    const int width = mOriginalResolution.getWidth();
+    const int height = mOriginalResolution.getHeight();
+    if (width <= 0 || height <= 0)
+        return 1;
 
-	if (	(mOriginalResolution.getWidth()  * pNewMultiplier >= current->w ||
-			mOriginalResolution.getHeight() * pNewMultiplier >= current->h) ||
-			pNewMultiplier <= 0 )
-		return false;
+    const auto display = mWindow ? SDL_GetDisplayForWindow(mWindow) : SDL_GetPrimaryDisplay();
+    SDL_Rect bounds{};
+    if (!SDL_GetDisplayUsableBounds(display, &bounds)) {
+        if (const auto* mode = SDL_GetCurrentDisplayMode(display))
+            bounds = {0, 0, mode->w, mode->h};
+    }
 
-	return true;
+    int top = 0, left = 0, bottom = 0, right = 0;
+    if (GetWindowBordersSize(&top, &left, &bottom, &right)) {
+        bounds.w -= left + right;
+        bounds.h -= top + bottom;
+    }
+    return std::clamp(std::min(bounds.w / width, bounds.h / height), 1,
+        static_cast<int>(std::numeric_limits<uint8>::max()));
+}
+
+bool cWindow::CanChangeToMultiplier(const int pNewMultiplier) {
+    return pNewMultiplier > 0 && pNewMultiplier <= LargestWindowScale();
 }
 
 void cWindow::FrameEnd() {
+    if (g_Fodder) {
+        if (const auto pointer = g_Fodder->mMouseMotion.GetGamepadPosition()) {
+            SDL_RendererLogicalPresentation presentation = SDL_LOGICAL_PRESENTATION_DISABLED;
+            SDL_GetRenderLogicalPresentation(mRenderer, nullptr, nullptr, &presentation);
+            float x, y;
+            if ((g_Fodder->mConsoleFrontendActive || presentation != SDL_LOGICAL_PRESENTATION_DISABLED) &&
+                SDL_RenderCoordinatesFromWindow(mRenderer, pointer->mX, pointer->mY, &x, &y)) {
+                SDL_SetRenderDrawColor(mRenderer, 255, 255, 255, 255);
+                SDL_RenderLine(mRenderer, x - 4, y, x + 4, y);
+                SDL_RenderLine(mRenderer, x, y - 4, x, y + 4);
+            }
+        }
+    }
 	SDL_RenderPresent( mRenderer );
     
 	SDL_SetRenderDrawColor(mRenderer, 0, 0, 0, 0);
@@ -393,23 +583,22 @@ void cWindow::WindowIncrease() {
 		return;
 
 	SetWindowSize( mScaler + 1 );
+	PositionWindow();
 }
 
 void cWindow::WindowDecrease() {
 
-	// If we're in full screen mode remove it
-	if (!mWindowMode) { 
-
-		mWindowMode = true;
-		SetWindowSize(mScaler);
-		//ToggleFullscreen();
-		return;
-	}
+    if (!mWindowMode) {
+        ToggleFullscreen(true);
+        PositionWindow();
+        return;
+    }
 
 	if (!CanChangeToMultiplier(mScaler - 1))
 		return;
 
 	SetWindowSize( mScaler - 1 );
+	PositionWindow();
 }
 
 void cWindow::RenderSurface(const cSurface& pImage, FrameView pView) {
@@ -419,26 +608,45 @@ void cWindow::RenderSurface(const cSurface& pImage, FrameView pView) {
 		static_cast<float>(viewport ? mScreenSize.mWidth : pImage.GetWidth()),
 		static_cast<float>(viewport ? mScreenSize.mHeight : pImage.GetHeight()) };
 
-	const auto windowSize = GetWindowSize();
-	SDL_FRect destination{ 0.0f, 0.0f, static_cast<float>(windowSize.mWidth), static_cast<float>(windowSize.mHeight) };
-	if (viewport && !mWindowMode && !g_Fodder->mParams->mIntegerScaling) {
-		int windowHeight = 0;
-		SDL_GetWindowSize(mWindow, nullptr, &windowHeight);
-		destination.h = static_cast<float>(windowHeight);
-		destination.w = destination.h * static_cast<float>(4.0 / 3.0);
-	}
+    const auto destination = GetViewportRect(pView);
+    auto* texture = pImage.GetTexture();
+    SDL_SetTextureScaleMode(texture, g_Fodder->mParams->mBilinearFilter ? SDL_SCALEMODE_LINEAR : SDL_SCALEMODE_NEAREST);
+    SDL_RenderTexture(mRenderer, texture, &source, &destination);
+}
 
-	if (!mWindowMode) {
-		const SDL_DisplayID display = mWindow ? SDL_GetDisplayForWindow(mWindow) : SDL_GetPrimaryDisplay();
-		if (const auto* mode = SDL_GetCurrentDisplayMode(display)) {
-			destination.x = (mode->w - destination.w) / 2.0f;
-			destination.y = (mode->h - destination.h) / 2.0f;
-		}
-	}
-
-	auto* texture = pImage.GetTexture();
-	SDL_SetTextureScaleMode(texture, g_Fodder->mParams->mBilinearFilter ? SDL_SCALEMODE_LINEAR : SDL_SCALEMODE_NEAREST);
-	SDL_RenderTexture(mRenderer, texture, &source, &destination);
+SDL_FRect cWindow::GetViewportRect(FrameView pView) const {
+    const auto windowSize = GetWindowSize();
+    SDL_FRect destination{0, 0, static_cast<float>(windowSize.mWidth), static_cast<float>(windowSize.mHeight)};
+    if (mWindowMode && mWindow) {
+        int width = 0, height = 0;
+        if (SDL_GetWindowSize(mWindow, &width, &height)) {
+            destination.w = static_cast<float>(width);
+            destination.h = static_cast<float>(height);
+        }
+    } else if (!mWindowMode) {
+        if (pView == FrameView::Viewport && mWindow && !g_Fodder->mParams->mIntegerScaling) {
+            int height = 0;
+            if (SDL_GetWindowSize(mWindow, nullptr, &height)) {
+                destination.h = static_cast<float>(height);
+                destination.w = destination.h * (4.0f / 3.0f);
+            }
+        }
+        const auto display = mWindow ? SDL_GetDisplayForWindow(mWindow) : SDL_GetPrimaryDisplay();
+        if (const auto* mode = SDL_GetCurrentDisplayMode(display)) {
+            destination.x = (mode->w - destination.w) / 2.0f;
+            destination.y = (mode->h - destination.h) / 2.0f;
+        }
+    }
+    if (pView == FrameView::Viewport && mFitScene) {
+        const float scale = std::min(destination.w / mScreenSize.mWidth, destination.h / mScreenSize.mHeight);
+        const float width = mScreenSize.mWidth * scale;
+        const float height = mScreenSize.mHeight * scale;
+        destination.x += (destination.w - width) / 2.0f;
+        destination.y += (destination.h - height) / 2.0f;
+        destination.w = width;
+        destination.h = height;
+    }
+    return destination;
 }
 
 bool cWindow::isFullscreen() const {
@@ -471,21 +679,20 @@ bool cWindow::isGrabbed() const {
     return SDL_GetWindowMouseGrab(mWindow);
 }
 
-void cWindow::ToggleFullscreen() {
-
-	if (mWindowMode) {
-
-		mScalerPrevious = mScaler;
-		SetWindowSize( CalculateFullscreenSize() );
-
-        if (mWindow) {
-		    SDL_SetWindowFullscreen( mWindow, true );
-        }
-		mWindowMode = false;
-	} else {
-		mWindowMode = true;
-		SetWindowSize( mScalerPrevious );
-	}
+void cWindow::ToggleFullscreen(bool pStepDown) {
+    if (mWindowMode) {
+        mScalerPrevious = mScaler;
+        mWindowMode = false;
+        SetWindowSize(CalculateFullscreenSize());
+        if (mWindow)
+            SDL_SetWindowFullscreen(mWindow, true);
+    } else {
+        mWindowMode = true;
+        if (mWindow)
+            SDL_SetWindowFullscreen(mWindow, false);
+        // Minus steps through sizes, while F11 restores the previous window size.
+        SetWindowSize(pStepDown ? LargestWindowScale() : mScalerPrevious);
+    }
 }
 
 void cWindow::ClearResized() {
@@ -504,29 +711,21 @@ void cWindow::SetMousePositionInWindow(float pX, float pY) {
     SDL_WarpMouseInWindow(mWindow, pX, pY);
 }
 
-void cWindow::SetScreenSize( const cDimension& pDimension ) {
-
-	mScreenSize = pDimension;
+void cWindow::SetScreenSize(const cDimension& pDimension) {
+    mScreenSize = pDimension;
+    mFitScene = false;
 }
 
-/**
- * Set the window size / resolution using the aspect ratio of the original resolution
- * 
- * @param pDimension Original resolution
- */
-void cWindow::SetOriginalRes( const cDimension& pDimension ) {
+void cWindow::SetSceneSize(const cDimension& pDimension) {
+    mScreenSize = pDimension;
+    mFitScene = pDimension.mWidth && pDimension.mHeight;
+}
 
+void cWindow::SetOriginalRes(const cDimension& pDimension) {
     if (mOriginalResolution == pDimension)
         return;
-
-	mOriginalResolution = pDimension;
-	
-
-	if (!mWindowMode) {
-		ToggleFullscreen();
-		ToggleFullscreen();
-	} else
-		SetWindowSize( mScaler );
+    mOriginalResolution = pDimension;
+    SetWindowSize(mWindowMode ? mScaler : CalculateFullscreenSize());
 }
 
 void cWindow::SetWindowTitle( const std::string& pWindowTitle ) {
@@ -545,22 +744,26 @@ bool cWindow::GetWindowBordersSize(int* pTop, int* pLeft, int* pBottom, int* pRi
     return SDL_GetWindowBordersSize(mWindow, pTop, pLeft, pBottom, pRight);
 }
 
-void cWindow::SetWindowSize( const int pMultiplier ) {
+void cWindow::SetWindowSize(const int pMultiplier) {
+    if (pMultiplier < 1)
+        return;
 
-	if (pMultiplier < 1 )
-		return;
+    const bool scaleChanged = mScaler != pMultiplier;
+    mScaler = pMultiplier;
+    if (!mWindow)
+        return;
+    if (!mWindowMode) {
+        mResized |= scaleChanged;
+        return;
+    }
 
-	mScaler = pMultiplier;
-
-	if (mWindow) {
-		if (mWindowMode) {
-			SDL_SetWindowFullscreen( mWindow, false );
-		}
-		SDL_SetWindowSize( mWindow, GetWindowSize().mWidth, GetWindowSize().mHeight );
-		PositionWindow();
-		
-		mResized = true;
-	}
+    int width = 0, height = 0;
+    const auto wanted = GetWindowSize();
+    if (SDL_GetWindowSize(mWindow, &width, &height) &&
+        (width != wanted.getWidth() || height != wanted.getHeight())) {
+        SDL_SetWindowSize(mWindow, wanted.mWidth, wanted.mHeight);
+        mResized = true;
+    }
 }
 
 cPosition cWindow::GetWindowPosition() const {
@@ -606,4 +809,40 @@ bool cWindowNull::InitWindow(const std::string& pWindowTitle) {
 
 
     return true;
+}
+
+cWindow::Scene::Scene(cWindow& pWindow, int pWidth, int pHeight, bool pAbsolutePointer)
+    : mWindow(pWindow), mAbsolutePointer(pAbsolutePointer) {
+    SDL_GetRenderLogicalPresentation(mWindow.GetRenderer(), &mPreviousWidth, &mPreviousHeight, &mPreviousMode);
+    SDL_SetRenderLogicalPresentation(mWindow.GetRenderer(), pWidth, pHeight, SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    if (mAbsolutePointer) {
+        mPreviousRelative = SDL_GetWindowRelativeMouseMode(mWindow.GetWindow());
+        mWindow.SetRelativeMouseMode(false);
+    }
+}
+
+cWindow::Scene::~Scene() {
+    SDL_SetRenderLogicalPresentation(mWindow.GetRenderer(), mPreviousWidth, mPreviousHeight, mPreviousMode);
+    if (mAbsolutePointer)
+        mWindow.SetRelativeMouseMode(mPreviousRelative);
+}
+
+SDL_FPoint cWindow::Scene::Pointer(const std::optional<cPosition>& pClick) const {
+    SDL_FPoint pointer{};
+    if (pClick) {
+        pointer = {static_cast<float>(pClick->mX), static_cast<float>(pClick->mY)};
+    } else if (const auto gamepad = g_Fodder ? g_Fodder->mMouseMotion.GetGamepadPosition() : std::nullopt) {
+        pointer = {static_cast<float>(gamepad->mX), static_cast<float>(gamepad->mY)};
+    } else {
+        SDL_GetMouseState(&pointer.x, &pointer.y);
+    }
+    SDL_RenderCoordinatesFromWindow(mWindow.GetRenderer(), pointer.x, pointer.y, &pointer.x, &pointer.y);
+    return pointer;
+}
+
+cWindow::Texture cWindow::CreateTexture(SDL_Surface* pSurface, bool pBilinear) const {
+    Texture texture(pSurface ? SDL_CreateTextureFromSurface(mRenderer, pSurface) : nullptr, SDL_DestroyTexture);
+    if (texture)
+        SDL_SetTextureScaleMode(texture.get(), pBilinear ? SDL_SCALEMODE_LINEAR : SDL_SCALEMODE_NEAREST);
+    return texture;
 }

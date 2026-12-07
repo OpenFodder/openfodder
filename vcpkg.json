@@ -9,6 +9,11 @@
       "features": [ "libxmp", "libflac", "mpg123" ]
     },
     {
+      "name": "libgme",
+      "default-features": false,
+      "features": [ "spc", "vgm" ]
+    },
+    {
       "name": "libxmp",
       "default-features": false,
       "platform": "windows"

@@ -35,6 +35,22 @@ class cWindow {
         float mMouseRemainderY = 0.0f;
         std::atomic<bool> mResetMouseRemainder{false};
 
+        SDL_Gamepad* mGamepad = nullptr;
+        SDL_JoystickID mGamepadId = 0;
+        std::array<SDL_Scancode, SDL_GAMEPAD_BUTTON_COUNT> mGamepadKeys{};
+        std::array<unsigned, 2> mGamepadClickSources{};
+        std::optional<SDL_FPoint> mGamepadPointer;
+        uint64 mGamepadLastTick = 0;
+
+        void OpenGamepad(SDL_JoystickID pId);
+        void ReleaseGamepadInputs();
+        void GamepadButton(SDL_GamepadButton pButton, bool pPressed);
+        void GamepadClick(size_t pButton, unsigned pSource, bool pPressed);
+        void MoveGamepadPointer();
+        void QueueGamepadPointer(eEventType pType);
+        void QueueGamepadKey(SDL_Scancode pKey, bool pPressed);
+        int LargestWindowScale() const;
+
 		cDimension			mOriginalResolution;
 
 		cDimension			mScreenSize;
@@ -44,12 +60,33 @@ class cWindow {
 		bool				mWindowMode;
         bool                mHasFocus;
 		bool				mResized;
+        bool                mFitScene = false;
 		bool				mBilinearFilter;
 
 	protected:
 
 
 	public:
+
+        class Scene {
+            cWindow& mWindow;
+            int mPreviousWidth = 0;
+            int mPreviousHeight = 0;
+            SDL_RendererLogicalPresentation mPreviousMode = SDL_LOGICAL_PRESENTATION_DISABLED;
+            bool mPreviousRelative = false;
+            bool mAbsolutePointer;
+
+        public:
+            Scene(cWindow& pWindow, int pWidth, int pHeight, bool pAbsolutePointer = false);
+            ~Scene();
+            Scene(const Scene&) = delete;
+            Scene& operator=(const Scene&) = delete;
+
+            SDL_FPoint Pointer(const std::optional<cPosition>& pClick) const;
+        };
+
+        using Texture = std::unique_ptr<SDL_Texture, decltype(&SDL_DestroyTexture)>;
+        Texture CreateTexture(SDL_Surface* pSurface, bool pBilinear) const;
 
 							cWindow();
 		virtual				~cWindow();
@@ -87,12 +124,14 @@ class cWindow {
 
 		void				SetScreenSize( const cDimension& pDimension );
 		void				SetOriginalRes( const cDimension& pDimension );
+        void                SetSceneSize(const cDimension& pDimension);
+        SDL_FRect           GetViewportRect(FrameView pView = FrameView::Viewport) const;
 
 		void				SetWindowTitle( const std::string& pWindowTitle );
 		void				SetWindowSize(const int pMultiplier);
         bool                GetWindowBordersSize(int* pTop, int* pLeft, int* pBottom, int* pRight) const;
 
-		void				ToggleFullscreen();
+		void				ToggleFullscreen(bool pStepDown = false);
 		void				ClearResized();
 
 		SDL_Renderer*		GetRenderer() const { return mRenderer; };

@@ -843,8 +843,7 @@ int16 cFodderMultiplayer::Network_Recruit_Show() {
         mSurface->palette_SetFromNew();
         mSurface->surfaceSetToPalette();
 
-        Map_Load();
-        Briefing_Intro_Helicopter_Play(false, mMapLoaded->getTileType());
+        Briefing_Play_Mission_Intro();
     }
 
     mGraphics->LoadUiSprites();

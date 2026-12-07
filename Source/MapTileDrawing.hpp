@@ -48,4 +48,22 @@ void DrawTiles(const Region& pRegion, cSurface& pSurface, DrawTile pDrawTile) {
 	}
 }
 
+inline void DrawIndexedTiles(const Region& region, cSurface& surface, Pass pass,
+                             const std::vector<uint8>& tiles) {
+    DrawTiles(region, surface, [&](uint16 tile, uint8* destination, int stride, int left, int top) {
+        if (tile >= tiles.size() / (TileSize * TileSize)) {
+            if (pass == Pass::Overview)
+                return;
+            tile = 0;
+        }
+
+        const uint8* source = tiles.data() + tile * TileSize * TileSize + top * TileSize + left;
+        for (int row = top; row < TileSize; ++row) {
+            std::copy_n(source, TileSize - left, destination);
+            source += TileSize;
+            destination += stride;
+        }
+    });
+}
+
 } // namespace MapTileDrawing

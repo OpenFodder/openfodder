@@ -4,8 +4,9 @@ This document describes how to build Open Fodder from source.
 
 ## Windows (Visual Studio 2022 or 2026 + CMake)
 
-SDL3, SDL3_mixer and FFmpeg are installed by vcpkg during CMake configuration. The
-registry and vcpkg tool are pinned to the revision in `vcpkg-configuration.json`.
+During CMake configuration, vcpkg installs SDL3, SDL3_mixer, and libgme (for
+SNES and Genesis audio). It also installs FFmpeg when enabled. The registry and
+vcpkg tool are pinned to the revision in `vcpkg-configuration.json`.
 The mixer retains MOD, FLAC and MP3 support through libxmp, libFLAC and mpg123;
 WAV and Ogg Vorbis support are built in. Git and network access are
 required on the first build; subsequent builds reuse the vcpkg binary cache.
@@ -93,29 +94,11 @@ variants to avoid retaining old DLLs.
 
 On Linux the build links against system-installed SDL3 and SDL3_mixer, so you
 must install them in a way that provides CMake package config files.
-The CI workflow builds and installs them from source:
+From the repository root, run the same helper used by the Linux CI and release jobs.
+It installs the Ubuntu build packages and builds the pinned SDL3 and SDL3_mixer releases.
 
-```
-sudo apt-get update
-sudo apt-get install -y cmake ninja-build build-essential git pkg-config \
-  libasound2-dev libpulse-dev libudev-dev libx11-dev libxext-dev \
-  libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxtst-dev \
-  libwayland-dev libxkbcommon-dev libdrm-dev libgbm-dev \
-  libegl1-mesa-dev libgl1-mesa-dev \
-  libflac-dev libogg-dev libvorbis-dev libmpg123-dev libopusfile-dev \
-  libxmp-dev libcurl4-openssl-dev \
-  libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev
-
-git clone --depth 1 --branch release-3.4.10 https://github.com/libsdl-org/SDL.git /tmp/SDL
-cmake -S /tmp/SDL -B /tmp/SDL/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local
-cmake --build /tmp/SDL/build
-sudo cmake --install /tmp/SDL/build
-
-git clone --depth 1 --branch release-3.2.4 https://github.com/libsdl-org/SDL_mixer.git /tmp/SDL_mixer
-cmake -S /tmp/SDL_mixer -B /tmp/SDL_mixer/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local \
-  -DSDLMIXER_VENDORED=OFF -DSDLMIXER_MOD_XMP=ON -DSDLMIXER_MOD_XMP_LITE=OFF -DSDLMIXER_MOD_XMP_SHARED=OFF
-cmake --build /tmp/SDL_mixer/build
-sudo cmake --install /tmp/SDL_mixer/build
+```bash
+bash Projects/install_linux_deps.sh
 ```
 
 Then configure and build:
@@ -141,27 +124,6 @@ Downloaded sources, installed libraries, caches and compiled output are generate
 under the ignored build directories.
 
 ## Tests (optional)
-
-Both Windows architectures and Linux CI check FFmpeg decoding before packaging.
-To run the same check locally, configure with `-DOPENFODDER_BUILD_MEDIA_TESTS=ON`
-and `-DOPENFODDER_ENABLE_FFMPEG=ON`, build, then run:
-
-```
-ctest --test-dir <build-directory> -C Release --output-on-failure --no-tests=error
-```
-
-The synthetic MPEG fixture checks video decoding/conversion and audio
-decoding/resampling without a display or audio device. See `Tests/VideoMPEG/README.md`.
-
-The staged x64 Windows build can validate WAV, MOD, FLAC, MP3 and Ogg decoding without an
-audio device (use a Python interpreter matching the build architecture):
-
-```powershell
-python Tests/AudioMixer/check.py --runtime Projects/VS-vcpkg-x64-Release-ffmpeg/bin/Release
-```
-
-This checks both streamed and predecoded audio and verifies non-silent PCM
-output. It does not replace listening tests on a real audio device.
 
 The Windows CI test step uses the data and tests repositories and runs:
 

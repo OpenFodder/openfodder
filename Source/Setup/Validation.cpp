@@ -25,7 +25,7 @@
 #include "Setup/Validation.hpp"
 #include "Setup/MountedImage.hpp"
 #include "Utils/md5.hpp"
-#include "Amiga/dernc.hpp"
+#include "Platform/Amiga/dernc.hpp"
 
 #include <algorithm>
 #include <cstring>
@@ -251,10 +251,9 @@ sValidationResult ValidateFolder(const std::string& pFolder, const CancelCheck& 
     // not evidence — it's filename + identical-byte coincidence on a small
     // subset of files. Real data has near-100% MD5 match.
     HashCache hashes;
-    for (size_t i = 0; i < 20; ++i) {
+    for (const auto& kv : KnownGameVersions) {
         if (cancelled && cancelled()) return {};
-        const sGameVersion& kv = ::KnownGameVersions[i];
-        if (kv.mFiles.empty())
+        if (kv.mFiles.empty() || kv.isConsole())
             continue;
 
         // All supported layouts stay inside the chosen folder: installation
@@ -378,7 +377,7 @@ sValidationResult ValidateImage(const cMountedImage& image, const CancelCheck& c
     HashCache hashes;
     for (const auto& version : KnownGameVersions) {
         if (cancelled && cancelled()) return {};
-        if (version.mFiles.empty()) continue;
+        if (version.mFiles.empty() || version.isConsole()) continue;
         sVersionMatch match;
         match.mVersion = &version;
         match.mFilesExpected = version.mFiles.size();

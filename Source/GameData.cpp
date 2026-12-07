@@ -26,6 +26,18 @@
 
 using Json = nlohmann::json;
 
+namespace {
+// Keep the release IDs used by existing save files.
+constexpr int SavedRetailReleaseId(ePlatform pPlatform) {
+    switch (pPlatform) {
+    case ePlatform::ThreeDO: return 10;
+    case ePlatform::SNES: return 11;
+    case ePlatform::Genesis: return 12;
+    default: return eRelease::Retail;
+    }
+}
+}
+
 const char* DEMO_EXTENSION = ".ofd";
 const size_t DEMO_CURRENT_VERSION = 3;
 
@@ -596,10 +608,11 @@ std::string sGameData::ToJson(const std::string& pSaveName) {
 	// Save the current game data version
 	{
 		Json Version;
-		Version["mName"] = g_Fodder->mVersionCurrent->mName;
-		Version["mGame"] = g_Fodder->mVersionCurrent->mGame;
-		Version["mPlatform"] = g_Fodder->mVersionCurrent->mPlatform;
-		Version["mRelease"] = g_Fodder->mVersionCurrent->mRelease;
+		const auto& version = *g_Fodder->mVersionCurrent;
+		Version["mName"] = version.mName;
+		Version["mGame"] = version.mGame;
+		Version["mPlatform"] = version.mPlatform;
+		Version["mRelease"] = version.isRetail() ? SavedRetailReleaseId(version.mPlatform) : int(version.mRelease);
 
 		Save["DataVersion"] = Version;
 	}
@@ -683,7 +696,9 @@ bool sGameData::FromJson(const std::string& pJson) {
              mSavedVersion.mName = LoadedData["DataVersion"]["mName"];
              mSavedVersion.mGame = LoadedData["DataVersion"]["mGame"];
              mSavedVersion.mPlatform = LoadedData["DataVersion"]["mPlatform"];
-             mSavedVersion.mRelease = LoadedData["DataVersion"]["mRelease"];
+             const int release = LoadedData["DataVersion"]["mRelease"];
+             mSavedVersion.mRelease = release == SavedRetailReleaseId(mSavedVersion.mPlatform)
+                 ? eRelease::Retail : static_cast<eRelease>(release);
 
              mMission_Number = LoadedData["mMissionNumber"];
              mRecruits_Available_Count = LoadedData["mRecruits_Available_Count"];

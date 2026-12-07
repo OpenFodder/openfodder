@@ -138,7 +138,7 @@ int cResourceMan::mountImage(std::shared_ptr<Setup::cMountedImage> img,
 
     for (const auto& match : validation.mMatches) {
         const sGameVersion& kv = *match.mVersion;
-		if (kv.mFiles.empty())
+		if (kv.mFiles.empty() || kv.isConsole())
 			continue;     // pseudo-versions (Custom/Random) — handled below
 
 		tStringMap matched;
@@ -169,13 +169,13 @@ int cResourceMan::mountImage(std::shared_ptr<Setup::cMountedImage> img,
 	// Custom/Random pseudo-versions need a retail of the same eGame to be
 	// registered first — mirrors the rule findVersions enforces.
 	if (haveRetailRegistered && g_Fodder && g_Fodder->mParams) {
-		for (size_t i = 0; i < 20; ++i) {
-			const sGameVersion& kv = ::KnownGameVersions[i];
+		for (const auto& kv : KnownGameVersions) {
 			if (!kv.isCustom())
 				continue;
 			if (kv.mGame != g_Fodder->mParams->mDefaultGame)
 				continue;
-			if (mReleasePath.find(&kv) != mReleasePath.end())
+			if (mReleasePath.find(&kv) != mReleasePath.end() ||
+                !g_Fodder->mVersions->GetRetail(kv.mPlatform, kv.mGame))
 				continue;
 			// Keep the same shape findVersions uses: a synthetic base path
 			// for Custom/Random.
@@ -298,8 +298,20 @@ void cResourceMan::addBaseDir(std::string pPath) {
 void cResourceMan::addDefaultDirs() {
 	std::string path;
 	
-	// Working Dir
-	mAllPaths.push_back(getcwd());
+	// Prefer the working directory when the caller supplies a data directory.
+	const auto workingDirectory = getcwd();
+	mAllPaths.push_back(workingDirectory);
+	if (!DirExists(workingDirectory + "/Data")) {
+		if (const char* basePath = SDL_GetBasePath()) {
+			auto executableDirectory = std::filesystem::u8path(basePath).lexically_normal();
+			if (!executableDirectory.has_filename())
+				executableDirectory = executableDirectory.parent_path();
+			if (DirExists((executableDirectory / "Data").u8string()))
+				addDirOnce(executableDirectory.u8string());
+			else if (DirExists((executableDirectory.parent_path() / "Data").u8string()))
+				addDirOnce(executableDirectory.parent_path().u8string());
+		}
+	}
 
 #ifdef WIN32
 	size_t a = 512;
@@ -407,6 +419,10 @@ void cResourceMan::findVersions() {
 	for (auto& ValidPath : mValidPaths) {
 		// Loop all known versions
 		for (auto& KnownVersion : KnownGameVersions) {
+			// Console media is validated by the platform resource loaders.
+			if (KnownVersion.isConsole())
+				continue;
+
 			// If this release has files, continue on
 			if (mReleaseFiles.find(&KnownVersion) != mReleaseFiles.end())
 				continue;
@@ -446,7 +462,7 @@ void cResourceMan::findVersions() {
 			// A very hacky method for ensuring a retail version is available, before allowing Customs
 			if (KnownVersion.isCustom()) {
 				if (g_Fodder->mParams->mDefaultGame == KnownVersion.mGame) {
-					if (haveRetail)
+					if (haveRetail && g_Fodder->mVersions->GetRetail(KnownVersion.mPlatform, KnownVersion.mGame))
 						mReleasePath.insert(std::make_pair(&KnownVersion, base));
 				}
 			} else {
@@ -502,6 +518,19 @@ void cResourceMan::findCustomMaps() {
 	}
 }
 
+void cResourceMan::FindConsoleVersions(const sFodderParameters& pParams) {
+    mConsoleResources.clear();
+    for (const auto& version : KnownGameVersions) {
+        if (auto resources = version.LocateConsoleResources(pParams))
+            mConsoleResources.emplace(&version, std::move(resources));
+    }
+}
+
+std::shared_ptr<cResources> cResourceMan::GetConsoleResources(const sGameVersion& pVersion) const {
+    const auto found = mConsoleResources.find(&pVersion);
+    return found == mConsoleResources.end() ? nullptr : found->second;
+}
+
 void cResourceMan::refresh() {
 	validatePaths();
 
@@ -512,6 +541,10 @@ void cResourceMan::refresh() {
 }
 
 std::string cResourceMan::FindVersionPath(const sGameVersion* pVersion) const {
+	const auto exact = mReleasePath.find(pVersion);
+	if (exact != mReleasePath.end())
+		return exact->second;
+
 
 	for (auto Release = mReleasePath.begin(); Release != mReleasePath.end(); ++Release) {
 
@@ -596,15 +629,18 @@ std::string cResourceMan::PathGenerate(const std::string& pFile, eDataType pData
 }
 
 std::string cResourceMan::FileMD5(const std::string& pFile) {
+	const auto file = FileRead(pFile);
+	return BufferMD5(file->data(), static_cast<uint32>(file->size()));
+}
+
+std::string cResourceMan::BufferMD5(const uint8* pData, uint32 pSize) {
+	if (!pSize)
+		return {};
+
 	md5_context ctx;
 	unsigned char MD5[16];
-
-	auto File = FileRead(pFile);
-	if (!File->size())
-		return "";
-
 	md5_starts(&ctx);
-	md5_update(&ctx, File->data(), (uint32)File->size());
+	md5_update(&ctx, pData, pSize);
 	md5_finish(&ctx, MD5);
 
 	std::string FinalMD5;
@@ -670,6 +706,8 @@ std::vector<const sGameVersion*> cResourceMan::GetAvailable() const {
 		results.push_back(release.first);
 	}
 
+	for (const auto& release : mConsoleResources)
+		results.push_back(release.first);
 	return results;
 }
 
@@ -763,7 +801,7 @@ std::string cResourceMan::GetSave(const std::string &pName) const {
 }
 
 bool cResourceMan::isDataAvailable() const {
-	return mReleasePath.size() > 0;
+	return !mReleasePath.empty() || !mConsoleResources.empty();
 }
 
 bool cResourceMan::isCampaignAvailable(std::string pName) const {

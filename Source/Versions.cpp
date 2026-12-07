@@ -22,6 +22,16 @@
 
 #include "stdafx.hpp"
 #include "Versions_Files.hpp"
+#include "Platform/3DO/Graphics_3DO.hpp"
+#include "Platform/SNES/Graphics_SNES.hpp"
+#include "Platform/SNES/Resource_SNES.hpp"
+#include "Platform/Genesis/Graphics_Genesis.hpp"
+#include "Platform/Genesis/Resource_Genesis.hpp"
+#ifndef OPENFODDER_NO_MIXER
+#include "Platform/3DO/Sound_3DO.hpp"
+#include "Platform/SNES/Sound_SNES.hpp"
+#include "Platform/Genesis/Sound_Genesis.hpp"
+#endif
 
 const std::vector<sTileset> Retail_Tile_Types = {
 	{ eTileTypes_Jungle,	{ eTileSub_0, eTileSub_1 } },
@@ -91,7 +101,7 @@ const std::vector<eGFX_Types> PCFormat_GFX_Types = {
 // Short names: ≤12 chars, all-caps, used in the wizard and any "now playing"
 // UI. They MUST be distinct so ePathKind/ResourceMan diagnostics can refer
 // to a release unambiguously.
-const sGameVersion KnownGameVersions[] = {
+const std::vector<sGameVersion> KnownGameVersions = {
 
 	/* Retail */
 	{ "Cannon Fodder",					eGame::CF1, ePlatform::Amiga,	eRelease::Retail,	"Amiga",	"CF1 AMIGA",	mAmigaFiles },
@@ -99,6 +109,10 @@ const sGameVersion KnownGameVersions[] = {
 	{ "Cannon Fodder",					eGame::CF1, ePlatform::PC,		eRelease::Retail,	"Dos_CD",	"CF1 DOS",	mPCFiles },
 	{ "Cannon Fodder 2",				eGame::CF2, ePlatform::Amiga,	eRelease::Retail,	"Amiga2",	"CF2 AMIGA",	mAmiga2Files },
 	{ "Cannon Fodder 2",				eGame::CF2, ePlatform::PC,		eRelease::Retail,	"Dos2_CD",	"CF2 DOS",	mPC2Files },
+
+	{ "Cannon Fodder", eGame::CF1, ePlatform::ThreeDO, eRelease::Retail, "3DO", "3DO", mThreeDOFiles },
+	{ "Cannon Fodder", eGame::CF1, ePlatform::SNES, eRelease::Retail, "SNES", "SNES", mSNESFiles },
+	{ "Cannon Fodder", eGame::CF1, ePlatform::Genesis, eRelease::Retail, "Genesis", "Genesis", mGenesisFiles },
 
 	/* Amiga Magazine Demos */
 	{ "Cannon Fodder Plus",				eGame::CF1, ePlatform::Amiga,	eRelease::AmigaPower,		    "Plus",				"AP+ DEMO",	mPlusFiles },
@@ -130,35 +144,16 @@ const sGameVersion* cVersions::GetRetail(const ePlatform pPlatform, const eGame 
 
     auto RetailRelease =
         std::find_if(Available.begin(), Available.end(),
-            [pPlatform, pGame](const sGameVersion* a)->bool { return a->mRelease == eRelease::Retail && a->mGame == pGame &&
+            [pPlatform, pGame](const sGameVersion* a)->bool { return a->isRetail() && a->mGame == pGame &&
                                                                 (pPlatform == ePlatform::Any || a->mPlatform == pPlatform); });
 
-    // If we didnt find the platform, revert to any
-    if (RetailRelease == Available.end()) {
-
-        RetailRelease = std::find_if(Available.begin(), Available.end(),
-                            [](const sGameVersion* a)->bool { return a->mRelease == eRelease::Retail; });
-
-        if (RetailRelease == Available.end())
-            return 0;
-    }
-
-    return *RetailRelease;
+    return RetailRelease == Available.end() ? nullptr : *RetailRelease;
 }
 
 bool cVersions::AnyRetailAvailable() const {
     auto Available = g_ResourceMan->GetAvailable();
     for (auto* v : Available) {
-        if (v->mRelease == eRelease::Retail)
-            return true;
-    }
-    return false;
-}
-
-bool cVersions::AnyRetailAvailable(const eGame pGame) const {
-    auto Available = g_ResourceMan->GetAvailable();
-    for (auto* v : Available) {
-        if (v->mRelease == eRelease::Retail && v->mGame == pGame)
+        if (v->isRetail())
             return true;
     }
     return false;
@@ -177,9 +172,9 @@ const sGameVersion* cVersions::GetVersionForMenuChrome() const {
         return brief && font;
     };
 
-    // 1) Any retail (best fidelity).
+    // 1) Desktop retail.
     for (auto* v : Available)
-        if (v->mRelease == eRelease::Retail && hasBriefing(v))
+        if (!v->isConsole() && v->isRetail() && hasBriefing(v))
             return v;
 
     // 2) PCFormat — ships in the repo and has the full PC briefing sheet.
@@ -221,22 +216,13 @@ const sGameVersion* cVersions::GetForAtlasPack(const std::string& pPack) const {
     return nullptr;
 }
 
-const sGameVersion* cVersions::GetForTileset(eTileTypes pTileType, eTileSub pSub, bool pIncludeDemos) const {
-    // Look through all available versions for a campaign name match
+const sGameVersion* cVersions::GetForTileset(eTileTypes pTileType, eTileSub pSub, bool pIncludeDemos,
+                                          std::optional<eGame> pGame, ePlatform pPlatform) const {
     for (auto& Version : g_ResourceMan->GetAvailable()) {
 
-        if ((pIncludeDemos || !Version->isDemo()) && Version->hasTileset(pTileType, pSub))
-            return Version;
-    }
-
-    return 0;
-}
-
-const sGameVersion* cVersions::GetForCampaign(const std::string& pCampaign) const {
-    // Look through all available versions for a campaign name match
-    for (auto& Version : g_ResourceMan->GetAvailable()) {
-
-        if (Version->mName == pCampaign)
+        if ((pPlatform == ePlatform::Any || Version->mPlatform == pPlatform) &&
+            (!pGame || Version->mGame == *pGame) && (pIncludeDemos || !Version->isDemo()) &&
+            Version->hasTileset(pTileType, pSub))
             return Version;
     }
 
@@ -251,8 +237,18 @@ const sGameVersion* cVersions::GetForCampaign(const std::string& pCampaign, cons
             return Version;
     }
 
-    // Couldnt find one for requested platform
-    return GetForCampaign(pCampaign);
+    return nullptr;
+}
+
+const sGameVersion* cVersions::GetForMapMode(const sGameVersion& pVersion, bool pRandom) const {
+    if (pVersion.isConsole())
+        return &pVersion;
+
+    for (const auto* version : g_ResourceMan->GetAvailable()) {
+        if (version->mPlatform == pVersion.mPlatform && (pRandom ? version->isRandom() : version->isSingle()))
+            return version;
+    }
+    return nullptr;
 }
 
 /**
@@ -310,6 +306,8 @@ std::vector<std::string> cVersions::GetCampaignNames() const {
 }
 
 std::shared_ptr<cResources> sGameVersion::GetResources() const {
+    if (isConsole())
+        return g_ResourceMan->GetConsoleResources(*this);
     if (isPC())
         return std::make_shared<cResource_PC_CD>(*this, isPCFormat() ? "CFCOVER.DAT" : "CF_ENG.DAT");
     if (isAmiga())
@@ -317,7 +315,27 @@ std::shared_ptr<cResources> sGameVersion::GetResources() const {
     return nullptr;
 }
 
+std::shared_ptr<cResources> sGameVersion::LocateConsoleResources(const sFodderParameters& pParams) const {
+    const auto locate = [&](auto resources) -> std::shared_ptr<cResources> {
+        if (resources->Locate(pParams))
+            return resources;
+        return nullptr;
+    };
+    switch (mPlatform) {
+    case ePlatform::ThreeDO: return locate(std::make_shared<cResources_3DO>(*this));
+    case ePlatform::SNES: return locate(std::make_shared<cResources_SNES>(*this));
+    case ePlatform::Genesis: return locate(std::make_shared<cResources_Genesis>(*this));
+    default: return nullptr;
+    }
+}
+
 std::unique_ptr<cGraphics> sGameVersion::CreateGraphics(cFodder& pGame) const {
+    if (mPlatform == ePlatform::ThreeDO)
+        return std::make_unique<cGraphics_3DO>(pGame, static_cast<cResources_3DO&>(*pGame.mResources));
+    if (mPlatform == ePlatform::SNES)
+        return std::make_unique<cGraphics_SNES>(pGame, static_cast<cResources_SNES&>(*pGame.mResources));
+    if (mPlatform == ePlatform::Genesis)
+        return std::make_unique<cGraphics_Genesis>(pGame, static_cast<cResources_Genesis&>(*pGame.mResources));
     if (isPC())
         return std::make_unique<cGraphics_PC>(pGame);
     if (isAmiga()) {
@@ -329,11 +347,26 @@ std::unique_ptr<cGraphics> sGameVersion::CreateGraphics(cFodder& pGame) const {
 }
 
 bool sGameVersion::CanUseAmigaSound() const {
+	if (!isPC() || !isRetail())
+		return false;
 	const auto path = getDataPath();
-	return g_ResourceMan->FileExists(path + "JON.INS") && g_ResourceMan->FileExists(path + "JON.SNG");
+	return !path.empty() && g_ResourceMan->FileExists(path + "JON.INS") &&
+		g_ResourceMan->FileExists(path + "JON.SNG");
 }
 
-std::shared_ptr<cSound> sGameVersion::GetSound() const {
+std::shared_ptr<cSound> sGameVersion::GetSound([[maybe_unused]] const std::shared_ptr<cResources>& pResources) const {
+
+    if (isConsole()) {
+#ifndef OPENFODDER_NO_MIXER
+        if (mPlatform == ePlatform::ThreeDO)
+            return std::make_shared<cSound_3DO>(static_cast<const cResources_3DO&>(*pResources));
+        if (mPlatform == ePlatform::SNES)
+            return std::make_shared<cSound_SNES>(static_cast<const cResources_SNES&>(*pResources));
+        if (mPlatform == ePlatform::Genesis)
+            return std::make_shared<cSound_Genesis>(std::static_pointer_cast<const cResources_Genesis>(pResources));
+#endif
+        return std::make_shared<cSound_Null>();
+    }
 
 	// Check for JON.INS in the game data folder, this allows replacing PC audio with Amiga for both CF1 and CF2
 	if (CanUseAmigaSound())
@@ -358,7 +391,9 @@ std::shared_ptr<cSound> sGameVersion::GetSound() const {
 std::string sGameVersion::getDataPath() const {
 	
 	if (isCustom()) {
-		return g_Fodder->mVersions->GetRetail(ePlatform::Any, mGame)->getDataPath();
+		if (const auto* retail = g_Fodder->mVersions->GetRetail(mPlatform, mGame))
+            return retail->getDataPath();
+        return {};
 	}
 
 	return g_ResourceMan->FindVersionPath(this);
@@ -373,7 +408,8 @@ std::string sGameVersion::getDataFilePath(std::string pFile) const {
 
 	// If its custom, check the retail data
 	if (isCustom()) {
-		path = g_Fodder->mVersions->GetRetail(mPlatform, mGame)->getDataFilePath(pFile);
+		if (const auto* retail = g_Fodder->mVersions->GetRetail(mPlatform, mGame))
+            path = retail->getDataFilePath(pFile);
 		if (path.size() && g_ResourceMan->FileExists(path))
 			return path;
 	}
@@ -385,6 +421,8 @@ std::string sGameVersion::getDataFilePath(std::string pFile) const {
 std::vector<eGFX_Types> sGameVersion::getGfxTypes() const {
 	switch (mRelease) {
 	case eRelease::Retail:
+		if (isConsole())
+			return { eGFX_IN_GAME, eGFX_IN_GAME2, eGFX_HILL, eGFX_BRIEFING, eGFX_SERVICE };
 		return Retail_GFX_Types;
 
 	case eRelease::PCFormat:

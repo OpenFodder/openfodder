@@ -47,6 +47,7 @@ class cEvent {
 		cPosition			mPosition;
 		cPosition			mPositionRelative;
 		bool				mHasFocus;
+        bool                mFromGamepad = false;
 
 		// eEvent_FileDrop payload — the dropped path with platform-native
 		// separators preserved.

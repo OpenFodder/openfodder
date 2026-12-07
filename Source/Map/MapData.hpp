@@ -48,6 +48,9 @@ struct sMapParams {
 
 };
 
+constexpr size_t MapSubBankFirstTile = 240;
+constexpr size_t MapTileRuleCount = 400;
+
 class cMapData {
 
 protected:

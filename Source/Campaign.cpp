@@ -77,7 +77,7 @@ std::string cCampaign::GetPath(const bool pTrailingSeperator) const {
     if (mUseCustomPath)
         path = mPath;
     else
-        path = g_ResourceMan->GetCampaignData(mName);
+        path = g_ResourceMan->GetCampaignData(mPath);
 
     if (pTrailingSeperator && path.size())
         path += gPathSeperator;
@@ -175,7 +175,7 @@ bool cCampaign::SaveCampaign() {
 /**
  * Load a campaign
  */
-bool cCampaign::LoadCampaign(const std::string& pName, bool pCustom, bool pDirectPath) {
+bool cCampaign::LoadCampaign(const std::string& pName, const sVersion* pCampaignVersion, bool pDirectPath) {
 
     if (!pName.size())
         return false;
@@ -198,7 +198,9 @@ bool cCampaign::LoadCampaign(const std::string& pName, bool pCustom, bool pDirec
         mAuthor = MissionSet["Author"];
         mName = MissionSet["Name"];
 
-        mIsCustomCampaign = pCustom;
+        mIsCustomCampaign = !pCampaignVersion;
+        if (pCampaignVersion && pCampaignVersion->isRetail())
+            mRetailGame = pCampaignVersion->mGame;
 
         // Loop through the missions in this set
         for (auto& Mission : MissionSet["Missions"]) {
@@ -256,6 +258,7 @@ void cCampaign::Clear(const std::string& pName, const bool pDirectPath) {
     mUseCustomPath = pDirectPath;
     mIsRandom = false;
     mIsCustomCampaign = false;
+    mRetailGame.reset();
     mName = pName;
     mAuthor = "";
     mPath = pName;
@@ -268,35 +271,14 @@ void cCampaign::Clear(const std::string& pName, const bool pDirectPath) {
     mMissions.clear();
 }
 
+std::optional<eGame> cCampaign::GetRetailGame() const {
+    if (mIsCustomMap || mUseCustomPath || mIsRandom)
+        return std::nullopt;
+    return mRetailGame;
+}
+
 std::shared_ptr<cMapData> cCampaign::getCMap(std::shared_ptr<cPhase> pPhase) const {
-
-    auto map = std::make_shared<cOriginalMap>(getMap(pPhase), getSprites(pPhase), mName == "Cannon Fodder 2");
-
-    return map;
-}
-
-tSharedBuffer cCampaign::getMap(std::shared_ptr<cPhase> pPhase) const {
-    std::string FinalName = pPhase->mMapFilename + ".map";
-    std::string FinalPath = GetPathToFile(FinalName);
-
-    // If no campaign folder exists, load from the currently loaded resource
-    if (!g_ResourceMan->FileExists(FinalPath))
-        return g_Resource->fileGet(FinalName);
-
-    // Otherwise load it from the campaign path
-    return g_ResourceMan->FileRead(FinalPath);
-}
-
-tSharedBuffer cCampaign::getSprites(std::shared_ptr<cPhase> pPhase) const {
-    std::string FinalName = pPhase->mMapFilename + ".spt";
-    std::string FinalPath = GetPathToFile(FinalName);
-
-    // If no campaign folder exists, load from the currently loaded resource
-    if (!g_ResourceMan->FileExists(FinalPath))
-        return g_Resource->fileGet(FinalName);
-
-    // Otherwise load it from the campaign path
-    return g_ResourceMan->FileRead(FinalPath);
+    return g_Resource->LoadCampaignPhase(*this, pPhase->mMapFilename);
 }
 
 /**

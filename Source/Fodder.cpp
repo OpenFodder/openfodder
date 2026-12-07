@@ -59,7 +59,14 @@ static const sSavedGame* Game_FindSaveByName(const std::vector<sSavedGame>& pSav
 
 bool cFodder::Game_Save_ToFile(const std::string& pFilename, const std::string& pSaveName)
 {
-    std::ofstream outfile(pFilename, std::ios::binary | std::ios::trunc);
+    const auto path = std::filesystem::u8path(pFilename);
+    std::error_code error;
+    if (path.has_parent_path())
+        std::filesystem::create_directories(path.parent_path(), error);
+    if (error)
+        return false;
+
+    std::ofstream outfile(path, std::ios::binary | std::ios::trunc);
     if (!outfile.is_open())
         return false;
 
@@ -83,10 +90,10 @@ bool cFodder::Game_Load_File(const std::string& pFile)
     if (!SavedData.FromJson(SaveData))
         return false;
 
-    if (SavedData.mSavedVersion.mPlatform != mVersionCurrent->mPlatform)
-    {
-        VersionSwitch(mVersions->GetForCampaign(SavedData.mCampaignName, SavedData.mSavedVersion.mPlatform));
-    }
+    if ((SavedData.mSavedVersion.mPlatform != ePlatform::Any &&
+         SavedData.mSavedVersion.mPlatform != mVersionCurrent->mPlatform) ||
+        SavedData.mSavedVersion.mGame != mVersionCurrent->mGame)
+        return false;
 
     if (SavedData.mCampaignName.size())
     {
@@ -94,9 +101,11 @@ bool cFodder::Game_Load_File(const std::string& pFile)
         {
             SavedData.mCampaign = mGame_Data.mCampaign;
         }
-        else if (!SavedData.mCampaign.LoadCampaign(SavedData.mCampaignName, SavedData.mCampaignName != mVersionCurrent->mName))
+        else
         {
-            return false;
+            const auto* campaignVersion = SavedData.mCampaignName == mVersionCurrent->mName ? mVersionCurrent : nullptr;
+            if (!SavedData.mCampaign.LoadCampaign(SavedData.mCampaignName, campaignVersion))
+                return false;
         }
     }
 
@@ -281,7 +290,6 @@ cFodder::cFodder(std::shared_ptr<cWindow> pWindow)
     mGUI_Mouse_Modifier_Y = 0;
 
     mMouseSpriteCurrent = 0;
-    mService_ExitLoop = 0;
     mKeyCode = 0;
 
     mCameraX = 0;
@@ -300,7 +308,6 @@ cFodder::cFodder(std::shared_ptr<cWindow> pWindow)
     mSidebar_Draw_Y = 0;
     word_3A3BF = 0;
     word_82176 = 0;
-    word_82178 = 0;
 
     mDebug_PhaseSkip = 0;
 
@@ -344,7 +351,6 @@ cFodder::cFodder(std::shared_ptr<cWindow> pWindow)
         mMission_Save_Blocked[x] = 0;
     }
 
-    mService_Promotion_Exit_Loop = 0;
 
     //      Field_0,                 X, Width, Y, Height, mMouseInsideFuncPtr
     mSidebar_OverlayButtons[0] = {
@@ -419,10 +425,13 @@ int16 cFodder::Phase_Cycle()
         do
         {
             Video_Sleep();
+            SettingsShortcut_Run(true);
 
             if (mPhase_Paused)
             {
                 Phase_Paused();
+                if (mExit)
+                    return -1;
                 continue;
             }
 
@@ -528,7 +537,7 @@ void cFodder::Phase_Paused()
 {
     Draw_Phase_Paused();
 
-    while (mPhase_Paused)
+    while (mPhase_Paused && !mExit)
     {
         if (mSurface->isPaletteAdjusting())
             mSurface->palette_FadeTowardNew();
@@ -543,6 +552,8 @@ void cFodder::Phase_Paused()
 
         mWindow->Cycle();
         eventsProcess();
+        if (SettingsShortcut_Run(true))
+            Draw_Phase_Paused();
         SDL_Delay(1);
     }
 
@@ -693,6 +704,8 @@ void cFodder::Video_Sleep(cSurface& pSurface, FrameView pView, FramePacing pPaci
     FrameHandoff::RequestId redraw;
     {
         std::lock_guard<std::mutex> lock(mSurfaceMtx);
+        if (mSound)
+            mSound->Music_Update();
         if (!mStartParams->mDisableVideo)
         {
             PresentFrame(pSurface, pView);
@@ -733,6 +746,8 @@ void cFodder::Video_Sleep(cSurface& pSurface, FrameView pView, FramePacing pPaci
 
     mWindow->Cycle();
     eventsProcess();
+    if (!mMainMenuActive && (!mPhase_In_Progress || mPhase_ShowMapOverview))
+        SettingsShortcut_Run(mPhase_In_Progress);
 }
 
 FrameHandoff::RequestId cFodder::RequestRedraw()
@@ -817,6 +832,15 @@ void cFodder::Phase_Loop_Interrupt()
     if (mStartParams->mNetworkEnabled && mNetSession && mNetSession->IsRunning())
         return;
 #endif
+
+    if (mSettingsOverlayActive)
+    {
+        if (!mSettingsPausePhase)
+            ++mPhase_InterruptTicks;
+        Mouse_ReadInputs();
+        Music_Increase_Channel_Volume();
+        return;
+    }
 
     // Input disabled or Mission not paused?
     if (!mInput_Enabled || !mPhase_Paused)
@@ -1218,7 +1242,6 @@ void cFodder::Phase_EngineReset()
     mMusic_CurrentTrack = 0;
     mMusic_TargetVolume = 0;
     mMusic_SlowVolumeDecrease = 0;
-    word_829F6 = 0;
 
     mSprite_DrawList_Final.clear();
 }
@@ -1540,6 +1563,9 @@ void cFodder::Phase_Soldiers_AttachToSprites()
 
 void cFodder::Music_Check_MapTile_TrackChange()
 {
+    if (!mSound->SupportsTerrainMusic())
+        return;
+
     if (mPhase_Completed_Timer != 0 || mGame_Data.mGamePhase_Data.mIsComplete || mMapTile_Music_Play)
         return;
 
@@ -1605,10 +1631,10 @@ void cFodder::Music_Fade_SwitchTrack()
 {
     int16_t d0 = mMusicTrack_unk;
 
-    if (d0 == 0)
+    if (d0 == 0 || !mSound->SupportsTerrainMusic())
         return;
 
-    int16_t d1 = mSound->Music_GetVolume(0); // byte_A4B5E[0x28];
+    int16_t d1 = mSound->Music_GetVolume(0);
 
     // Changing track?
     if (mMusic_CurrentTrack != d0)
@@ -1636,15 +1662,7 @@ void cFodder::Music_Fade_SwitchTrack()
         }
     }
 
-    // loc_878F4
-    //
     mSound->Music_SetVolume(-1, d1);
-    // byte_A4B5E[0x28] = d1;
-
-    if (word_829F6 == 0)
-    {
-        // byte_A4B5E[0x29] = d1;
-    }
 }
 
 void cFodder::Music_setup_track_unk(int16_t d0, int16_t d1)
@@ -1659,13 +1677,7 @@ void cFodder::Music_setup_track_unk(int16_t d0, int16_t d1)
     }
     else
     {
-        // byte_A4B5E[0x28] = (uint8_t)d1;
         mSound->Music_SetVolume(-1, d1);
-
-        if (word_829F6 == 0)
-        {
-            // byte_A4B5E[0x29] = (uint8_t)d1;
-        }
     }
 }
 
@@ -1685,11 +1697,6 @@ void cFodder::Music_Increase_Channel_Volume()
                 }
             }
         }
-    }
-
-    if (word_82178)
-    {
-        Music_Decrease_Channel_Volume();
     }
 
     if (mMusic_SlowVolumeDecrease)
@@ -1725,7 +1732,6 @@ void cFodder::Music_Play(eMusicCue pCue, int16 pSong, int16 pTileset)
     mMapTile_Music_Play = true;
 
     word_82176 = -1;
-    word_82178 = 0;
 
     mSound->Music_Play(pCue, pSong, pTileset);
     mSound->Music_SetVolume(-1, 0);
@@ -2073,6 +2079,12 @@ void cFodder::Phase_Map_Overview_Show()
 
 void cFodder::eventProcess(const cEvent &pEvent)
 {
+    auto& buttons = pEvent.mFromGamepad ? mGamepadMouseButtons : mMouse_EventLastButtonsPressed;
+    const auto buttonMask = [this, &pEvent](int button) {
+        if (!pEvent.mFromGamepad && UseMissionControlMapping())
+            return mResources->MapMissionMouseButton(button);
+        return button;
+    };
     switch (pEvent.mType)
     {
     case eEvent_Focus:
@@ -2091,35 +2103,39 @@ void cFodder::eventProcess(const cEvent &pEvent)
         break;
 
     case eEvent_KeyDown:
-        keyProcess(pEvent.mButton, true);
+        keyProcess(pEvent.mButton, true, pEvent.mFromGamepad);
         break;
 
     case eEvent_KeyUp:
-        keyProcess(pEvent.mButton, false);
+        keyProcess(pEvent.mButton, false, pEvent.mFromGamepad);
         break;
 
     case eEvent_MouseLeftDown:
-        mMouseMotion.SetPosition(pEvent.mPosition);
-        mMouse_EventLastButtonsPressed |= 1;
+        mMouseMotion.SetPosition(pEvent.mPosition, pEvent.mFromGamepad);
+        buttons |= buttonMask(1);
         break;
 
     case eEvent_MouseRightDown:
-        mMouseMotion.SetPosition(pEvent.mPosition);
-        mMouse_EventLastButtonsPressed |= 2;
+        mMouseMotion.SetPosition(pEvent.mPosition, pEvent.mFromGamepad);
+        buttons |= buttonMask(2);
         break;
 
     case eEvent_MouseLeftUp:
-        mMouseMotion.SetPosition(pEvent.mPosition);
-        mMouse_EventLastButtonsPressed &= ~1;
+        buttons &= ~buttonMask(1);
+        if (!pEvent.mFromGamepad)
+            mMouseMotion.SetPosition(pEvent.mPosition);
         break;
 
     case eEvent_MouseRightUp:
-        mMouseMotion.SetPosition(pEvent.mPosition);
-        mMouse_EventLastButtonsPressed &= ~2;
+        buttons &= ~buttonMask(2);
+        if (!pEvent.mFromGamepad)
+            mMouseMotion.SetPosition(pEvent.mPosition);
         break;
 
     case eEvent_MouseMove:
-        if (mWindow_Focus && !mStartParams->mMouseAlternative)
+        if (pEvent.mFromGamepad)
+            mMouseMotion.SetPosition(pEvent.mPosition, true);
+        else if (mWindow_Focus && !mStartParams->mMouseAlternative)
             mMouseMotion.SetMotion(pEvent.mPosition, pEvent.mPositionRelative);
         else
             mMouseMotion.SetPosition(pEvent.mPosition);
@@ -2168,52 +2184,52 @@ void cFodder::eventsProcess()
     mWindow->EventGet()->clear();
 }
 
-void cFodder::keyProcess(uint8 pKeyCode, bool pPressed)
+void cFodder::keyProcess(uint8 pKeyCode, bool pPressed, bool pFromGamepad)
 {
+    if (mRecruit_Screen_Active && !mSettingsOverlayActive && pPressed)
+        mRecruit_KeyPressed = pKeyCode;
+
+    if (!pFromGamepad && UseMissionControlMapping()) {
+        const auto key = mResources->MapMissionKey(static_cast<SDL_Scancode>(pKeyCode));
+        if (key == SDL_SCANCODE_UNKNOWN && key != pKeyCode)
+            return;
+        pKeyCode = static_cast<uint8>(key);
+    }
+
     if (pPressed)
         mKeyCode = pKeyCode;
     else
         mKeyCode = 0;
 
     if (mBriefing_Screen_Active && pPressed)
-    {
-        if (mParams->mCheatsEnabled && pKeyCode == SDL_SCANCODE_F5)
-            Game_Save_Autosave();
+        Briefing_KeyPressed(pKeyCode);
 
-        if (mParams->mCheatsEnabled && pKeyCode == SDL_SCANCODE_F9 && Game_Load_Latest())
-            mMouse_Exit_Loop = true;
+    if (mSettingsOverlayActive)
+    {
+        if (pPressed)
+            mSettingsOverlayKey = pKeyCode;
+        if (pKeyCode == SDL_SCANCODE_LCTRL || pKeyCode == SDL_SCANCODE_RCTRL)
+            mKeyControlPressed = pPressed ? -1 : 0;
+        return;
     }
 
-    // Switch between platforms
-    if (!mVersionPlatformSwitchDisabled)
+    if (pPressed && (pKeyCode == SDL_SCANCODE_F1 || pKeyCode == SDL_SCANCODE_F3))
     {
-        mVersionPlatformSwitchDisabled = true;
-        if ((mVersionDefault && mVersionDefault->isRetail()) || (mVersionCurrent && mVersionCurrent->isRetail()))
+        if (pKeyCode == SDL_SCANCODE_F3 && mParams->mDemoRecord && mKeyControlPressed)
         {
-            if (pKeyCode == SDL_SCANCODE_F1 && pPressed)
-            {
-                mVersionDefault = mVersions->GetForCampaign(mVersionCurrent->mName, ePlatform::Amiga);
-                mParams->mDefaultPlatform = ePlatform::Amiga;
-                VersionSwitch(mVersionDefault);
-            }
-            if (pKeyCode == SDL_SCANCODE_F2 && pPressed)
-            {
-                mVersionDefault = mVersions->GetForCampaign(mVersionCurrent->mName, ePlatform::PC);
-                mParams->mDefaultPlatform = ePlatform::PC;
-                VersionSwitch(mVersionDefault);
-            }
-        }
-        mVersionPlatformSwitchDisabled = false;
-    }
-
-    if (pKeyCode == SDL_SCANCODE_F3 && pPressed)
-    {
-        if (mParams->mDemoRecord)
-        {
-            mStartParams->mDemoRecordResumeCycle = mGame_Data.mDemoRecorded.mTick - 200;
+            mStartParams->mDemoRecordResumeCycle = mGame_Data.mDemoRecorded.mTick > 200
+                ? mGame_Data.mDemoRecorded.mTick - 200 : 0;
             mGame_Data.mGamePhase_Data.mIsComplete = true;
             mPhase_TryAgain = true;
         }
+        else if (!mStartParams->mNetworkEnabled && !mParams->mDemoPlayback && !mParams->mDemoRecord &&
+                 !mVersionPlatformSwitchDisabled &&
+                 (mMainMenuActive || mConsoleFrontendActive || mRecruit_Screen_Active || mBriefing_Screen_Active ||
+                  (mPhase_In_Progress && (pKeyCode == SDL_SCANCODE_F1 || (mInput_Enabled && !mPhase_Finished)))))
+        {
+            mSettingsShortcut = pKeyCode;
+        }
+        return;
     }
 
     if ((pKeyCode == SDL_SCANCODE_EQUALS && pPressed) || (pKeyCode == SDL_SCANCODE_KP_PLUS && pPressed))
@@ -2406,6 +2422,8 @@ void cFodder::WindowTitleSet(bool pInMission)
 {
     std::stringstream Title;
     Title << mWindowTitle.str();
+    if (mVersionCurrent)
+        Title << " [" << mVersionCurrent->mShortName << "]";
 
     if (pInMission && mGame_Data.mPhase_Current && mGame_Data.mMission_Current)
     {
@@ -2460,12 +2478,19 @@ void cFodder::WindowTitleBaseSetup()
     WindowTitleSet(mPhase_In_Progress);
 }
 
+void cFodder::Sound_InitForVersion()
+{
+    mSound.reset();
+    if (mStartParams->mDisableSound)
+        mSound = std::make_shared<cSound_Null>();
+    else
+        mSound = mVersionCurrent->GetSound(mResources);
+}
+
 /**
- * This function loads a new version of the game, and is generally called on startup,
- * or AFTER a button on the campaign select screen is pushed
- *
+ * Load the data version on startup or when changing campaigns.
  */
-void cFodder::VersionSwitch(const sGameVersion *pVersion)
+void cFodder::VersionSwitch(const sGameVersion *pVersion, bool pReloadMapGraphics)
 {
     if (!pVersion)
         return;
@@ -2473,7 +2498,9 @@ void cFodder::VersionSwitch(const sGameVersion *pVersion)
     if (mVersionCurrent == pVersion)
         return;
 
+    const bool switchDisabled = std::exchange(mVersionPlatformSwitchDisabled, true);
     Image_FadeOut();
+    mVersionPlatformSwitchDisabled = switchDisabled;
 
     mVersionCurrent = pVersion;
 
@@ -2483,17 +2510,12 @@ void cFodder::VersionSwitch(const sGameVersion *pVersion)
     mSound.reset();
 
     mResources = g_Resource = mVersionCurrent->GetResources();
-    mGraphics = mVersionCurrent->CreateGraphics(*this);
-
-    mSound = (mStartParams && mStartParams->mDisableSound)
-        ? std::make_shared<cSound_Null>()
-        : mVersionCurrent->GetSound();
-
-    if (!mResources)
-    {
-        std::cout << "Unknown Platform";
-        exit(1);
+    if (!mResources) {
+        g_Debugger->Error("Resources are unavailable for " + mVersionCurrent->mShortName + ".");
+        Exit(1);
     }
+    mGraphics = mVersionCurrent->CreateGraphics(*this);
+    Sound_InitForVersion();
 
     // Default for legacy file dialogs. MainMenu_Setup chooses the larger
     // campaign picker capacity; save dialogs clamp and restore their own limit.
@@ -2507,42 +2529,72 @@ void cFodder::VersionSwitch(const sGameVersion *pVersion)
 
     if (mPhase_In_Progress)
     {
-        // Reload Map Data
-        Map_Load_Resources();
-        Map_Overview_Prepare();
-        mGraphics->DrawVisibleMap();
-
-        // Redraw sidebar
-        mGUI_Sidebar_Setup = 0;
-        while (mGUI_Sidebar_Setup >= 0)
-            GUI_Sidebar_Setup();
-
-        mSurface->palette_FadeTowardNew();
-        mMusicTrack_unk = mMusic_CurrentTrack;
+        if (pReloadMapGraphics)
+            ReloadPhaseGraphics();
+        mMusicTrack_unk = mSound->SupportsTerrainMusic() ? mMusic_CurrentTrack : 0;
         mMusic_CurrentTrack = 0;
     }
 
     if (mRecruit_Screen_Active && mVersionCurrent->hasGfx(eGFX_HILL))
     {
-        Recruit_Prepare();
-
-        mRecruit_RenderedNext = mRecruit_Rendereds.begin();
-        for (int i = 0; i < mGame_Data.mGamePhase_Data.mSoldiers_Required - mRecruit_Truck_Troops_ToEnter_Count; ++i)
-        {
-            Recruit_Sidebar_Render_SquadName();
-        }
+        mRecruit_KeyPressed = 0;
+        mMouse_Exit_Loop = false;
+        Recruit_Prepare(true);
+        if (mInterruptCallback && !mSettingsOverlayActive)
+            mInterruptCallback();
 
         if (!mStartParams->mDisableSound)
             Music_Play(eMusicCue::Recruitment);
     }
 
     if (mBriefing_Screen_Active && mVersionCurrent->hasBriefingScreen())
+        Briefing_FadeIn_Objectives(false);
+}
+
+void cFodder::ReloadPhaseGraphics()
+{
+    // The live map keeps its collision and destruction rules until the next phase loads.
+    Map_Load_Resources(/*pKeepTileRules=*/true);
+    Map_Overview_Prepare();
+    mGraphics->DrawVisibleMap();
+    if (mPhase_ShowMapOverview && mSurfaceMapOverview)
     {
-        Briefing_Show_PreReady();
-        Briefing_Draw_Mission_Title(0x2C);
-        Briefing_Draw_Phase();
-        Briefing_Draw_With();
-        mSurface->Save();
+        mGraphics->PaletteSetOverview(*mSurfaceMapOverview);
+        mSurfaceMapOverview->Save();
+    }
+
+    mGUI_Sidebar_Setup = 0;
+    while (mGUI_Sidebar_Setup >= 0)
+        GUI_Sidebar_Setup();
+
+    mSurface->palette_FadeTowardNew();
+}
+
+bool cFodder::UseMissionControlMapping() const {
+    return mResources && mPhase_In_Progress && !mMainMenuActive && !mConsoleFrontendActive &&
+        !mSettingsOverlayActive && !mRecruit_Screen_Active && !mBriefing_Screen_Active &&
+        !mStartParams->mNetworkEnabled && !mParams->mDemoPlayback && !mParams->mDemoRecord;
+}
+
+void cFodder::RefreshOptionsAssets(const sFodderParameters& pBefore, bool pInMission)
+{
+    if (!mVersionCurrent || !mMapLoaded)
+        return;
+
+    if (pBefore.mDisableSound != mStartParams->mDisableSound)
+    {
+        Sound_InitForVersion();
+        if (pInMission)
+        {
+            const bool pendingMusicChange = mMapTile_Music_Play;
+            Music_Play_Tileset(mMusic_CurrentTrack > 0 ? mMusic_CurrentTrack : -1);
+            mMapTile_Music_Play = pendingMusicChange;
+            mSound->Music_SetVolume(-1, 0x10);
+        }
+        else if (mRecruit_Screen_Active || mConsoleFrontendActive || mActiveServiceScreen)
+            Music_Play(eMusicCue::Recruitment);
+        else if (mBriefing_Screen_Active)
+            Music_Play(eMusicCue::Briefing);
     }
 }
 
@@ -2686,6 +2738,7 @@ void cFodder::Prepare(std::shared_ptr<sFodderParameters> pParams)
     mStartParams = std::make_shared<sFodderParameters>(*pParams);
 
     g_ResourceMan->refresh();
+    g_ResourceMan->FindConsoleVersions(*mStartParams);
 
     // Cold-start data probe: if no game data has been discovered, bring up
     // SDL video early enough to host the asset-free download window that
@@ -2704,7 +2757,6 @@ void cFodder::Prepare(std::shared_ptr<sFodderParameters> pParams)
         DataNotFound();
 
     mWindow->InitWindow("Open Fodder");
-    mWindow->SetWindowSize((int)mParams->mWindowScale);
 
     mMap = tSharedBuffer();
 
@@ -3104,7 +3156,7 @@ int16 cFodder::Mission_Troop_GetDeviatePotential(sMission_Troop *pData24)
     return mSprite_Bullet_UnitData[Data0].mDeviatePotential;
 }
 
-void cFodder::Game_Save()
+bool cFodder::Game_Save()
 {
     mInput.clear();
     mGUI_Select_File_String_Input_Callback = 0;
@@ -3115,7 +3167,7 @@ void cFodder::Game_Save()
         const std::string SelectedFile = GUI_Save_File("SAVE GAME", SaveFiles);
 
         if (mGUI_SaveLoadAction == 1)
-            return;
+            return false;
 
         const sSavedGame* SelectedSave = Game_FindSaveByFile(SaveFiles, SelectedFile);
 
@@ -3146,13 +3198,13 @@ void cFodder::Game_Save()
             ? g_ResourceMan->GetSave(ExistingSave->mFileName)
             : g_ResourceMan->GetSaveNewName();
 
-        Game_Save_ToFile(Filename, mInput);
+        const bool saved = Game_Save_ToFile(Filename, mInput);
         mMouse_Exit_Loop = false;
-        return;
+        return saved;
     }
 }
 
-void cFodder::Game_Load()
+bool cFodder::Game_Load()
 {
     for (;;)
     {
@@ -3164,7 +3216,7 @@ void cFodder::Game_Load()
 
         const std::string File = GUI_Select_File("SELECT SAVED GAME", SaveFiles, Files, true);
         if (!File.size())
-            return;
+            return false;
 
         if (mGUI_SaveLoadAction == GUI_SAVELOAD_DELETE)
         {
@@ -3177,8 +3229,7 @@ void cFodder::Game_Load()
             continue;
         }
 
-        Game_Load_File(File);
-        return;
+        return Game_Load_File(File);
     }
 }
 
@@ -3200,7 +3251,9 @@ std::vector<sSavedGame> cFodder::Game_Load_Filter(const std::vector<std::string>
                 continue;
 
             // Ensure the game is the same
-            if (NewData.mSavedVersion.mGame != mVersionCurrent->mGame)
+            if (NewData.mSavedVersion.mGame != mVersionCurrent->mGame ||
+                (NewData.mSavedVersion.mPlatform != ePlatform::Any &&
+                 NewData.mSavedVersion.mPlatform != mVersionCurrent->mPlatform))
                 continue;
 
             uint64 Timestamp = NewData.mSavedTimestamp;
@@ -3404,39 +3457,8 @@ void cFodder::sleepLoop(int64 pMilliseconds)
 
 void cFodder::WonGame()
 {
-    if (mParams->mSinglePhase)
-        return;
-
-    mMouseX = -1;
-    mMouseY = -1;
-
-    mWindow->SetScreenSize(mVersionCurrent->GetSecondScreenSize());
-
-    if (mVersionCurrent->isAmigaTheOne())
-    {
-        // mGraphics->LoadAndDrawImage("PRETENTIOUS2", 0x100);
-        mGraphics->LoadAndDrawImage("PRETENTIOUS3", 0x100);
-    }
-    else
-    {
-        Music_Play(eMusicCue::CampaignComplete);
-        mGraphics->LoadAndDrawImage("WON", 0x100);
-    }
-
-    Image_FadeIn();
-    mMouse_Exit_Loop = false;
-
-    for (int count = 10000; count >= 0; --count)
-    {
-        Video_Sleep();
-
-        if (mPhase_Aborted || mMouse_Exit_Loop)
-            break;
-    }
-
-    Image_FadeOut();
-
-    mWindow->SetScreenSize(mVersionCurrent->GetScreenSize());
+    if (!mParams->mSinglePhase)
+        ShowCampaignResults(true);
 }
 
 void cFodder::Game_Setup()
@@ -3466,7 +3488,11 @@ void cFodder::Game_Setup()
 // This function is for viewing/iterating sprites
 void cFodder::Playground()
 {
-    // return;
+    if (mVersionCurrent->isConsole() && !mVersionCurrent->hasGfx(eGFX_IN_GAME)) {
+        g_Debugger->Error("The selected platform has no gameplay sprite support.");
+        Exit(1);
+    }
+
     if (!Campaign_Load(mParams->mCampaignName))
     {
         g_Debugger->Error("Invalid Campaign!");
@@ -3751,15 +3777,25 @@ bool cFodder::RandomMapOptions_RunCampaign()
     return true;
 }
 
+const sGameVersion* cFodder::RandomMapVersion() const
+{
+    if (!mParams->mAtlasPack.empty())
+        return mVersions->GetForAtlasPack(mParams->mAtlasPack);
+
+    const auto platform = mParams->mDefaultPlatform == ePlatform::Any && mVersionCurrent
+        ? mVersionCurrent->mPlatform : mParams->mDefaultPlatform;
+    return mVersions->GetRetail(platform, mParams->mDefaultGame);
+}
+
 bool cFodder::CreateRandom(sMapParams pParams)
 {
     if (pParams.mTileType == eTileTypes_AFX) {
         g_Debugger->Error("Random maps do not support the Christmas demo tileset");
         return false;
     }
-    const sGameVersion* atlasVersion = nullptr;
+    const auto* version = RandomMapVersion();
+    const auto* atlasVersion = mParams->mAtlasPack.empty() ? nullptr : version;
     if (!mParams->mAtlasPack.empty()) {
-        atlasVersion = mVersions->GetForAtlasPack(mParams->mAtlasPack);
         if (!atlasVersion || atlasVersion->getTileTypes().empty()) {
             g_Debugger->Error("Random map atlas pack unavailable: " + mParams->mAtlasPack);
             return false;
@@ -3774,9 +3810,12 @@ bool cFodder::CreateRandom(sMapParams pParams)
             pParams.mTileSub = tilesets.front().Subs.front();
         }
     }
-    const auto* version = atlasVersion ? atlasVersion : mVersions->GetRetail(mParams->mDefaultPlatform, mParams->mDefaultGame);
-    if (!version)
-        version = mVersions->GetRetail(ePlatform::Any, mParams->mDefaultGame);
+    const auto platform = mParams->mDefaultPlatform == ePlatform::Any && mVersionCurrent
+        ? mVersionCurrent->mPlatform : mParams->mDefaultPlatform;
+    if (atlasVersion && platform != ePlatform::Any && atlasVersion->mPlatform != platform) {
+        g_Debugger->Error("The atlas pack belongs to a different platform.");
+        return false;
+    }
     if (!version) {
         g_Debugger->Error("Random maps require non-demo campaign data");
         return false;
@@ -3856,7 +3895,9 @@ void cFodder::Start()
         Demo_Load();
         mGame_Data.mDemoRecorded.playback();
         mParams = mGame_Data.mDemoRecorded.mParams;
-        mParams->mDefaultPlatform = mStartParams->mDefaultPlatform;
+        const auto platform = mGame_Data.mDemoRecorded.mRecordedPlatform;
+        if (!IsConsolePlatform(mParams->mDefaultPlatform))
+            mParams->mDefaultPlatform = platform == ePlatform::Any ? mStartParams->mDefaultPlatform : platform;
 
         mOpenFodder_Intro_Done = false;
     }
@@ -3870,7 +3911,26 @@ Start:;
     mVersionDefault = 0;
     mVersionCurrent = 0;
 
-    VersionSwitch(mVersions->GetRetail(mParams->mDefaultPlatform, mParams->mDefaultGame));
+    const auto requestedPlatform = mParams->mDefaultPlatform;
+    const auto* startVersion = mVersions->GetRetail(requestedPlatform, mParams->mDefaultGame);
+    if (!startVersion && requestedPlatform == ePlatform::Amiga) {
+        const auto* demo = mVersions->GetDemo();
+        if (demo && demo->isAmiga() && demo->mGame == mParams->mDefaultGame)
+            startVersion = demo;
+    }
+    if (!startVersion && requestedPlatform != ePlatform::Any) {
+        for (const auto* version : g_ResourceMan->GetAvailable()) {
+            if (version->mPlatform == requestedPlatform && version->mGame == mParams->mDefaultGame && !version->isCustom()) {
+                startVersion = version;
+                break;
+            }
+        }
+        if (!startVersion) {
+            g_Debugger->Error("No usable game data for the selected platform.");
+            Exit(1);
+        }
+    }
+    VersionSwitch(startVersion);
 
     if (!mVersionCurrent)
     {
@@ -3882,16 +3942,15 @@ Start:;
     }
 
     // First-run / "data missing" wizard. We trigger when:
-    //  - no retail data was found for either CF1 or CF2 (the engine fell back
-    //    to a demo or to nothing recognisable), OR
+    //  - no desktop retail data or usable console preset was found, OR
     //  - the user passed --setup explicitly to re-run the wizard.
     // The wizard runs over the demo background that VersionSwitch just
     // loaded, so all the GUI primitives are already wired up.
 #ifndef EMSCRIPTEN
     if (!mParams->mDemoPlayback)
     {
-        const bool noRetail = !mVersions->AnyRetailAvailable();
-        if (noRetail || mParams->mForceSetupWizard)
+        const bool needsGameData = !mVersions->AnyRetailAvailable();
+        if (needsGameData || mParams->mForceSetupWizard)
         {
             // mForceSetupWizard is one-shot: clear it so we don't loop on every
             // restart of the Start: label.
@@ -3929,11 +3988,14 @@ Start:;
     {
         mGame_Data.mCampaign.SetSingleMapCampaign();
         mCustom_Mode = eCustomMode_Map;
+        mCustomRandomMap = mParams->mRandom;
 
-        if (mParams->mRandom)
-            VersionSwitch(mVersions->GetForCampaign("Random Map", mParams->mDefaultPlatform));
-        else
-            VersionSwitch(mVersions->GetForCampaign("Single Map", mParams->mDefaultPlatform));
+        const auto* version = mVersions->GetForMapMode(*mVersionCurrent, mCustomRandomMap);
+        if (!version) {
+            g_Debugger->Error("Random and single-map modes require retail data for the selected platform.");
+            Exit(1);
+        }
+        VersionSwitch(version);
 
         if (mParams->mRandomMenuOnStart && mParams->mRandom) {
             mParams->mRandomMenuOnStart = false;
@@ -3951,8 +4013,11 @@ Start:;
     }
     else
     {
-        // Select campaign menu
-        if (!(mParams->mCampaignName.size() && Campaign_Load(mParams->mCampaignName)))
+        if (!mParams->mCampaignName.empty() && !Campaign_Load(mParams->mCampaignName)) {
+            g_Debugger->Error("The requested campaign is unavailable for the selected release.");
+            Exit(1);
+        }
+        if (mParams->mCampaignName.empty())
         {
             Campaign_Selection();
             // Exit pushed?
@@ -4019,7 +4084,7 @@ bool cFodder::GameOverCheck()
             if (mParams->mCheatsEnabled)
                 Game_Save_Autosave();
 
-            if (mVersionDefault->isRandom())
+            if (mCustomRandomMap || mVersionDefault->isRandom())
             {
                 mGame_Data.mMission_Recruitment = -1;
             }
@@ -4055,7 +4120,7 @@ int16 cFodder::Mission_Loop()
         // Single / Random Map mode
         if (mCustom_Mode == eCustomMode_Map)
         {
-            if (mVersionDefault->mName == "Random Map")
+            if (mCustomRandomMap)
             {
                 if (!mGame_Data.mCampaign.isRandom())
                 {
@@ -4083,22 +4148,23 @@ int16 cFodder::Mission_Loop()
             {
                 mGame_Data.mMission_Recruitment = 0;
 
+                switch (Recruit_Show())
                 {
-                    switch (Recruit_Show())
-                    {
-                    case 0: // Start Mission
-                        break;
-
-                    case -1: // Return to version select
-                        return -1;
-
-                    case -2: // Custom set mode
-                        return -2;
-
-                    case -3: // Load/Save pressed
-                        continue;
-                    }
+                case 0: // Start Mission
+                    break;
+                case -1: // Return to version select
+                    return -1;
+                case -2: // Custom set mode
+                    return -2;
+                case -3: // Load/Save pressed
+                    continue;
                 }
+            }
+            else if (mGame_Data.mMission_Recruitment && mVersionCurrent->isConsole() &&
+                     !mParams->mSkipBriefing)
+            {
+                mGame_Data.mMission_Recruitment = 0;
+                Briefing_Play_Mission_Intro();
             }
         }
 
@@ -4110,9 +4176,7 @@ int16 cFodder::Mission_Loop()
             switch (Briefing_Show())
             {
             case -1:
-                if (mCustom_Mode == eCustomMode_Map &&
-                    mVersionDefault &&
-                    mVersionDefault->mName == "Random Map" &&
+                if (mCustom_Mode == eCustomMode_Map && mCustomRandomMap &&
                     mGame_Data.mCampaign.isRandom())
                 {
                     mPhase_Aborted = false;
@@ -4176,6 +4240,8 @@ int16 cFodder::Mission_Loop()
                     if (!mPhase_Aborted)
                         Service_Show();
                 }
+                if (!mPhase_Aborted)
+                    ShowCampaignResults(false);
                 break;
             }
         }

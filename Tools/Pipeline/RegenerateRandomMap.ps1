@@ -34,7 +34,8 @@ param(
     [ValidateSet('low', 'normal', 'high')][string]$Pickups = 'normal',
     [ValidateSet('sparse', 'normal', 'dense', 'heavy')][string]$Cover = 'normal',
     [ValidateRange(1, 3600)][int]$TimeoutSeconds = 300,
-    [switch]$NoHeadless
+    [switch]$NoHeadless,
+    [ValidateSet('Amiga', 'PC', '3DO', 'SNES')][string]$Platform = 'Amiga'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -217,7 +218,7 @@ $args = @(
     '--random-seed', [string]$Seed,
     '--random-tileset', $engineTerrain,
     '--random-profile', $Profile,
-    '--amiga',
+    ('--' + $Platform.ToLowerInvariant()),
     '--engine', $engine,
     '--skipintro',
     '--skipbriefing',

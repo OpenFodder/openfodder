@@ -22,7 +22,7 @@
 
 #include "stdafx.hpp"
 #include "FileSystem.hpp"
-#include "Amiga/dernc.hpp"
+#include "Platform/Amiga/dernc.hpp"
 #include "Tools/RouteOracleReplay.hpp"
 #include "Utils/json.hpp"
 

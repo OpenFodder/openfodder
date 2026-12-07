@@ -7,6 +7,7 @@ scripts, and analysis scripts.
 ## Repository Layout
 
 - `Source/` - C++ engine, compiled to `openfodder.exe`.
+  - `Source/Platform/` - Amiga, PC, 3DO, and SNES resource, graphics, and sound implementations.
 - `Run/` - runtime data and JS map-generation scripts.
   - `Run/Scripts/MapGen/` - generator implementation loaded by the executable.
   - `Run/Data/Amiga/` - base/sub `.blk` tilesets and palettes used by renderers.

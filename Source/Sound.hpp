@@ -75,6 +75,8 @@ private:
 
 	virtual void		Music_Play(eMusicCue pCue, int16 pSong = -1, int16 pTileset = 0) = 0;
 	virtual void		Music_Stop() = 0;
+	virtual void		Music_Update() {}
+	virtual bool		SupportsTerrainMusic() const { return false; }
 	virtual void		Music_SetVolume(int16 pChannel, int16 pVolume) {};
 	virtual int16		Music_GetVolume(int16 pChannel) { return 0; }
 	virtual void		Stop() {

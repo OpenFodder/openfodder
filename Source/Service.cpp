@@ -22,171 +22,149 @@
 
 #include "stdafx.hpp"
 
+namespace {
+constexpr int ServiceRowSpacing = 0x40;
+
+struct ServiceRollRow {
+    int16 mRecruitID;
+    int16 mRank;
+    int16 mPromotedRank;
+    size_t mRankEntry = 0;
+    int mY = 0;
+};
+}
+
 void cFodder::Service_Show() {
     if (mParams->mSkipService)
         return;
 
     word_82176 = 0;
 
-	mWindow->SetScreenSize(mVersionCurrent->GetScreenSize());
-    mVersionPlatformSwitchDisabled = true;
+    mWindow->SetScreenSize(mVersionCurrent->GetScreenSize());
 
     WindowTitleSet(false);
 
-    mGraphics->LoadServiceGraphics();
-    mGraphics->PaletteSet();
-
+    const auto switchDisabled = std::exchange(mVersionPlatformSwitchDisabled, true);
+    bool desktopArtLoaded = false;
     Music_Play(eMusicCue::Recruitment);
-    Service_KIA_Loop();
+    Service_Roll_Loop(cGraphics::ServiceScreen::Casualties, desktopArtLoaded);
 
-    if(!mVersionCurrent->isAmigaTheOne())
-        Service_Promotion_Loop();
+    if (!mVersionCurrent->isAmigaTheOne()) {
+        if (!mExit)
+            Service_Roll_Loop(cGraphics::ServiceScreen::Promotions, desktopArtLoaded);
+        for (auto& troop : mGame_Data.mSoldiers_Allocated)
+            troop.Promote();
+    }
 
+    mWindow->SetScreenSize(mVersionCurrent->GetScreenSize());
     Mouse_Setup();
-
     mGraphics->LoadUiSprites();
-    mVersionPlatformSwitchDisabled = false;
     mPhase_Aborted = false;
+    mVersionPlatformSwitchDisabled = switchDisabled;
 }
 
-void cFodder::Service_KIA_Loop() {
-    Mouse_Setup();
-    mService_Promotion_Exit_Loop = 0;
-
-    if (Service_KIA_Troop_Prepare() < 0)
+void cFodder::Service_Roll_Loop(cGraphics::ServiceScreen pScreen, bool& pDesktopArtLoaded) {
+    const bool promotions = pScreen == cGraphics::ServiceScreen::Promotions;
+    std::vector<ServiceRollRow> rows;
+    if (promotions) {
+        for (const auto& troop : mGame_Data.mSoldiers_Allocated) {
+            if (troop.mSprite != INVALID_SPRITE_PTR)
+                rows.push_back({troop.mRecruitID, troop.mRank, troop.GetPromotedRank()});
+        }
+    } else {
+        for (size_t i = mGame_Data.mGamePhase_Data.mHeroesCount; i < mGame_Data.mHeroes.size(); ++i) {
+            const auto& hero = mGame_Data.mHeroes[i];
+            rows.push_back({hero.mRecruitID, hero.mRank, hero.mRank});
+        }
+    }
+    mService_Draw_List.clear();
+    if (rows.empty())
         return;
 
-    mSurface->clearBuffer();
+    const auto art = mGraphics->LoadConsoleServiceArt(pScreen);
+    if (art && !art->mScreenSize.mWidth)
+        return;
+    if (!art && !pDesktopArtLoaded) {
+        mGraphics->LoadServiceGraphics();
+        pDesktopArtLoaded = true;
+    }
 
-    mGraphics->DrawServiceHeader(cGraphics::ServiceScreen::Casualties);
-
-    mMouse_Exit_Loop = false;
-    mService_ExitLoop = 0;
-    mGraphics->PaletteSet();
-    mSurface->Save();
-
-    mInterruptCallback = [this]() {
-        Service_Draw_List(eGFX_SERVICE);
-        if (mInterruptTick % 2 == 0)
-            Service_ScrollUp_DrawList();
-    };
-
-    do {
-        Video_Sleep();
-        Video_Sleep();
-
-        // Allow exit when all names have scrolled off-screen OR on mouse click.
-        // Network_Stop() is called before Service_Show(), so there is no
-        // desync risk — both machines run these screens independently.
-        if (mService_Promotion_Exit_Loop == -1 || mMouse_Exit_Loop) {
-            mMouse_Exit_Loop = false;
-            mSurface->paletteNew_SetToBlack();
-            mService_ExitLoop = 1;
-        }
-
-        if (mSurface->isPaletteAdjusting())
-            mSurface->palette_FadeTowardNew();
-
-    } while (mSurface->isPaletteAdjusting() || mService_ExitLoop == 0);
-
-    mInterruptCallback = nullptr;
-}
-
-void cFodder::Service_Promotion_Loop() {
     Mouse_Setup();
-    mService_Promotion_Exit_Loop = 0;
-
-    if (Service_Promotion_Prepare_Draw() < 0)
-        goto loc_18001;
-
-    mSurface->clearBuffer();
-    mGraphics->DrawServiceHeader(cGraphics::ServiceScreen::Promotions);
-
-    mService_ExitLoop = 0;
+    bool finishing = false;
     mMouse_Exit_Loop = false;
-    mGraphics->PaletteSet();
+    mActiveServiceScreen = pScreen;
+    mSurface->clearBuffer();
+
+    const int startY = art ? art->mScreenSize.getHeight() : 0xE8;
+    if (!art)
+        Service_Mission_Text_Prepare(startY);
+    int y = startY;
+    for (auto& row : rows) {
+        y += ServiceRowSpacing;
+        row.mY = y;
+        if (!art)
+            row.mRankEntry = Service_Draw_Troop_And_Rank(row.mRecruitID, row.mRank, y);
+    }
+    const int lastVisibleScroll = art ? rows.back().mY + 1 : mService_Draw_List.back().mY + 4;
+    if (art) {
+        mWindow->SetSceneSize(art->mScreenSize);
+        mGraphics->DrawConsoleServiceHeader(*art);
+    } else {
+        mGraphics->DrawServiceHeader(pScreen);
+        mGraphics->PaletteSet();
+    }
     mSurface->Save();
 
-    mInterruptCallback = [this]() {
-        Service_Draw_List(eGFX_SERVICE);
-        if (mInterruptTick % 2 == 0)
-            Service_ScrollUp_DrawList();
-        Service_Promotion_Check();
+    const auto mission = "Mission " + std::to_string(mGame_Data.mMission_Number);
+    int scroll = 0;
+    mInterruptCallback = [&]() {
+        if (art) {
+            mGraphics->DrawConsoleServiceRow(*art, mission, startY - scroll, -1);
+            for (const auto& row : rows) {
+                mGraphics->DrawConsoleServiceRow(*art, Recruit_Get(row.mRecruitID)->mName,
+                    row.mY - scroll, row.mRank);
+            }
+        } else {
+            Service_Draw_List(eGFX_SERVICE, scroll);
+        }
+        if (art || mInterruptTick % 2 == 0)
+            ++scroll;
+
+        if (!promotions)
+            return;
+
+        // Update the ranks for the next draw using each layout's badge position.
+        const int promotionY = art ? startY / 2 : (getCameraHeight() - 8) / 2;
+        for (auto& row : rows) {
+            const int rankY = art ? row.mY : mService_Draw_List[row.mRankEntry].mY;
+            if (rankY - scroll >= promotionY || row.mRank == row.mPromotedRank)
+                continue;
+
+            row.mRank = row.mPromotedRank;
+            if (!art) {
+                mService_Draw_List[row.mRankEntry].mFrame = row.mRank;
+                mService_Draw_List[row.mRankEntry + 1].mFrame = row.mRank;
+            }
+        }
     };
+
     do {
         Video_Sleep();
         Video_Sleep();
 
-        // Allow exit when all names have scrolled off-screen OR on mouse click.
-        if (mService_Promotion_Exit_Loop == -1 || mMouse_Exit_Loop) {
+        if (!finishing && (scroll > lastVisibleScroll || mMouse_Exit_Loop)) {
             mMouse_Exit_Loop = false;
             mSurface->paletteNew_SetToBlack();
-            mService_ExitLoop = 1;
+            finishing = true;
         }
 
         if (mSurface->isPaletteAdjusting())
             mSurface->palette_FadeTowardNew();
 
-    } while (mSurface->isPaletteAdjusting() || mService_ExitLoop == 0);
+    } while (!mExit && (mSurface->isPaletteAdjusting() || !finishing));
 
+    mActiveServiceScreen.reset();
     mInterruptCallback = nullptr;
-
-loc_18001:;
-
-    for (auto& Troop : mGame_Data.mSoldiers_Allocated) {
-        Troop.Promote();
-    }
-}
-
-int16 cFodder::Service_KIA_Troop_Prepare() {
-    mService_Draw_List.clear();
-
-    int y = 0xE8;
-    Service_Mission_Text_Prepare(y);
-    y += 0x40;
-
-    if (mGame_Data.mHeroes.empty() || mGame_Data.mGamePhase_Data.mHeroesCount == mGame_Data.mHeroes.size())
-        return -1;
-
-   
-    for (size_t i = mGame_Data.mGamePhase_Data.mHeroesCount; i < mGame_Data.mHeroes.size(); ++i) {
-
-        auto& Hero = mGame_Data.mHeroes[i];
-
-        Service_Draw_Troop_And_Rank(Hero.mRecruitID, Hero.mRank, y);
-        y += 0x40;
-    }
-
-    return 0;
-}
-
-int16 cFodder::Service_Promotion_Prepare_Draw() {
-    mService_Draw_List.clear();
-
-    int y = 0xE8;
-    Service_Mission_Text_Prepare(y);
-    y += 0x40;
-    size_t Drawn = mService_Draw_List.size();
-
-    for (auto& Troop : mGame_Data.mSoldiers_Allocated) {
-
-        if (Troop.mSprite != INVALID_SPRITE_PTR) {
-            int16 ax = Troop.mRecruitID;
-            int8 bl = Troop.mRank;
-
-            bl &= 0xFF;
-
-            Service_Draw_Troop_And_Rank(ax, bl, y);
-
-            y += 0x40;
-        }
-    }
-
-    // No names drawn?
-    if (Drawn == mService_Draw_List.size())
-        return -1;
-
-    return 0;
 }
 
 void cFodder::Service_Draw_String(const std::string& pText, const bool pLarge, const size_t pY) {
@@ -200,9 +178,10 @@ void cFodder::Service_Draw_String(const std::string& pText, const bool pLarge, c
 
 }
 
-void cFodder::Service_Draw_Troop_And_Rank(int16 pRecruitID, int16 pRank, int pY) {
+size_t cFodder::Service_Draw_Troop_And_Rank(int16 pRecruitID, int16 pRank, int pY) {
 
     mService_Draw_List.emplace_back(PLATFORM_BASED(9, 0), PLATFORM_BASED(0, 1), 0x60, pY);
+    const size_t rankEntry = mService_Draw_List.size();
     mService_Draw_List.emplace_back(2, pRank, 0x64, pY + 4);
     mService_Draw_List.emplace_back(2, pRank, 0xCC, pY + 4);
 
@@ -219,61 +198,26 @@ void cFodder::Service_Draw_Troop_And_Rank(int16 pRecruitID, int16 pRank, int pY)
     }
 
     Service_Draw_String(tmpString.str(), true, (size_t) pY + 6);
+    return rankEntry;
 }
 
-void cFodder::Service_Promotion_Check() {
-    auto* Troop = &mGame_Data.mSoldiers_Allocated[0];
-
-    if (!mService_Draw_List.size())
-        return;
-
-    for( size_t x = 0; x < mService_Draw_List.size() - 1; ++x) {
-        auto Draw = &mService_Draw_List[x];
-
-        if (Draw->mSpriteType != 2)
-            continue;
-
-        int16 newRank = Troop->GetPromotedRank();
-        if (Troop->mRecruitID == -1) {
-            ++Troop;
-            --x;
-            continue;
-        }
-        ++Troop;
-        ++x;
-
-        if (Draw->mY >= (getCameraHeight() - 8) / 2)
-            continue;
-
-        (Draw+0)->mFrame = newRank;
-        (Draw+1)->mFrame = newRank;
-    }
-}
-
-void cFodder::Service_Draw_List(eGFX_Types pSheet) {
+void cFodder::Service_Draw_List(eGFX_Types pSheet, int pScroll) {
 
     for(auto& Draw : mService_Draw_List) {
 
-        if (Draw.mY < 8)
+        const int y = Draw.mY - pScroll;
+        if (y < 8)
             continue;
 
         const auto* sprite = mGraphics->GetSpriteFrame(pSheet, Draw.mSpriteType, Draw.mFrame);
         mGraphics->DrawServiceEntry(sprite->MakeDraw(*mGraphics,
-            static_cast<int16>(Draw.mX + 16), static_cast<int16>(Draw.mY + 16)));
+            static_cast<int16>(Draw.mX + 16), static_cast<int16>(y + 16)));
     }
 }
 
 void cFodder::Service_ScrollUp_DrawList() {
-    mService_Promotion_Exit_Loop = -1;
-
-    for (auto& Draw : mService_Draw_List) {
-
-        Draw.mY -= 1;
-
-        if(Draw.mY >= -4)
-            mService_Promotion_Exit_Loop = 0;
-
-    }
+    for (auto& draw : mService_Draw_List)
+        --draw.mY;
 }
 
 void cFodder::Service_Draw_String(const std::string& pText, const uint8* pData28, int16 pData0, int16 pData8, int16 pDataC) {

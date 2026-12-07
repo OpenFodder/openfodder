@@ -19,7 +19,7 @@ extern "C" EMSCRIPTEN_KEEPALIVE const char* openfodder_web_state() {
         "\"menuData\":\"%s\",\"tileset\":%d,\"tileSub\":%d}",
         unsigned(game.mInterruptTick), unsigned(game.mMission_EngineTicks),
         int(redraw.mPending), int(redraw.mCompleted), int(game.mPhase_In_Progress),
-        int(game.mPhase_Paused), int(game.mExit), unsigned(game.mCampaignList.size()),
+        int(game.mPhase_Paused), int(game.mExit), unsigned(game.mCampaignChoices.size()),
         int(game.mMouseX), int(game.mMouseY), int(game.mInputMouseX), int(game.mInputMouseY),
         mousePosition.mX, mousePosition.mY,
         int(game.mMouseButtonStatus), unsigned(game.mParams->mSleepDelta),

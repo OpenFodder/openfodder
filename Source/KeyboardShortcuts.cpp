@@ -95,8 +95,8 @@ cKeyboardShortcuts::~cKeyboardShortcuts()
 bool cKeyboardShortcuts::Cycle()
 {
     static const sShortcutLine SystemLines[] = {
-        { 0x46, "F1", "AMIGA" },
-        { 0x54, "F2", "PC" },
+        { 0x46, "F1", "PLATFORM" },
+        { 0x54, "F3", "OPTIONS" },
         { 0x62, "F11", "FULLSCREEN" },
         { 0x70, "F12", "MOUSE LOCK" },
         { 0x7E, "PLUS", "SIZE UP" },

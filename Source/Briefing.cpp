@@ -235,21 +235,41 @@ void cFodder::Briefing_Draw_Phase() {
 }
 
 void cFodder::Briefing_Show_PreReady() {
+    mBriefing_Ready = false;
 
-    if (mVersionCurrent->isDemo() && !mGame_Data.mCampaign.isCustom() && !mGame_Data.mCampaign.isRandom())
+    if (!mGraphics->GetBriefingObjectivesLayout().mScreenSize.mWidth) {
+        if (mVersionCurrent->isDemo() && !mGame_Data.mCampaign.isCustom() && !mGame_Data.mCampaign.isRandom())
+            return;
+        if (!mVersionCurrent->hasBriefingScreen() && !mGame_Data.mCampaign.isRandom())
+            VersionSwitch(mVersionDefault);
+    }
+
+    Briefing_FadeIn_Objectives(true);
+}
+
+void cFodder::Briefing_FadeIn_Objectives(bool pRefreshPalette) {
+    const bool hasSceneLayout = mGraphics->GetBriefingObjectivesLayout().mScreenSize.mWidth != 0;
+    if (!hasSceneLayout) {
+        mWindow->SetScreenSize(mVersionCurrent->GetScreenSize());
+        mSurface->clearBuffer();
+        mGraphics->PaletteSet();
+    }
+
+    Briefing_Draw_Objectives(mBriefing_Ready);
+    Image_FadeIn(pRefreshPalette && !hasSceneLayout);
+}
+
+void cFodder::Briefing_KeyPressed(uint8 pKeyCode) {
+    if (!mSettingsOverlayActive && mVersionCurrent->isConsole() &&
+        (pKeyCode == SDL_SCANCODE_RETURN || pKeyCode == SDL_SCANCODE_KP_ENTER || pKeyCode == SDL_SCANCODE_SPACE))
+        mMouse_Exit_Loop = true;
+
+    if (!mParams->mCheatsEnabled)
         return;
-
-    if (!mVersionCurrent->hasGfx(eGFX_BRIEFING) && !mGame_Data.mCampaign.isRandom())
-        VersionSwitch(mVersionDefault);
-
-	mWindow->SetScreenSize(mVersionCurrent->GetScreenSize());
-    mSurface->clearBuffer();
-    mGraphics->PaletteSet();
-
-    Briefing_Draw_Mission_Title(0x2C);
-    Briefing_Draw_Phase();
-
-    Image_FadeIn();
+    if (pKeyCode == SDL_SCANCODE_F5)
+        Game_Save_Autosave();
+    else if (pKeyCode == SDL_SCANCODE_F9 && Game_Load_Latest())
+        mMouse_Exit_Loop = true;
 }
 
 void cFodder::Briefing_Show_Ready() {
@@ -257,12 +277,12 @@ void cFodder::Briefing_Show_Ready() {
     if (mVersionCurrent->isDemo() && !mGame_Data.mCampaign.isCustom() && !mGame_Data.mCampaign.isRandom())
         return;
 
-    Briefing_Draw_Mission_Title(0x2C);
-    Briefing_Draw_Phase();
-    Briefing_Draw_With();
+    mBriefing_Ready = true;
+    Briefing_Draw_Objectives(mBriefing_Ready);
 
     mSurface->Save();
-    mMouse_Exit_Loop = false;
+    if (!mVersionCurrent->isConsole())
+        mMouse_Exit_Loop = false;
 
     int netAutoAdvanceTimer = 0;
 
@@ -288,6 +308,67 @@ void cFodder::Briefing_Show_Ready() {
 
     Image_FadeOut();
     Mouse_Setup();
+}
+
+void cFodder::Briefing_Set_Objectives_Scene_Size() {
+    const auto size = mGraphics->GetBriefingObjectivesLayout().mScreenSize;
+    if (size.mWidth) {
+        mWindow->SetSceneSize({size.mWidth,
+            std::min(size.mHeight, static_cast<unsigned>(mSurface->GetHeight() - 32))});
+    }
+}
+
+void cFodder::Briefing_Draw_Objectives(bool pReady) {
+    const auto layout = mGraphics->GetBriefingObjectivesLayout();
+    if (!layout.mScreenSize.mWidth) {
+        Briefing_Draw_Mission_Title(0x2C);
+        Briefing_Draw_Phase();
+        if (pReady)
+            Briefing_Draw_With();
+        return;
+    }
+
+    Briefing_Set_Objectives_Scene_Size();
+    const auto screen = mWindow->GetScreenSize();
+    mSurface->clearBuffer();
+    mSurface->paletteNew_SetToBlack();
+    if (!mGraphics->ApplyBriefingFontPalette(*mSurface, false))
+        return;
+
+    const int bottom = std::min(220, screen.getHeight() - 3);
+    const int width = screen.getWidth();
+    Briefing_DrawBox(layout.mLeftMargin, 90, width - layout.mLeftMargin - layout.mRightMargin,
+        bottom - 90, cSurface::BriefingFontLineColor);
+
+    const auto draw = [&](const std::string& text, int y, bool large = false, bool underline = false) {
+        if (large) {
+            const int x = (width - String_MeasureWidth(mFont_Underlined_Width, text)) / 2;
+            String_Print_Large(text, underline, x, y);
+        } else {
+            String_Print_Small_CentreInBox(text, 0, width, y);
+        }
+    };
+    draw(Briefing_Get_Mission_Title(), 3, true, true);
+    draw("PHASE " + std::to_string(mGame_Data.mMission_Phase) + " OF " +
+        std::to_string(mGame_Data.mMission_Current->NumberOfPhases()), layout.mPhaseY);
+    draw(mGame_Data.mPhase_Current->GetName(), 57, true, true);
+    draw("BRIEFING", 98, true);
+    Phase_Goals_Set();
+    int y = 132;
+    for (size_t i = 0; i < mMissionGoal_Titles.size(); ++i) {
+        if (mGame_Data.mGamePhase_Data.mGoals_Remaining[i]) {
+            draw(mMissionGoal_Titles[i], y);
+            y += 12;
+        }
+    }
+    if (pReady) {
+        const int soldiers = mGame_Data.mGamePhase_Data.mSoldiers_Available;
+        draw("WITH " + std::to_string(soldiers) + (soldiers == 1 ? " SOLDIER YOU MUST" : " SOLDIERS YOU MUST"), 118);
+        const int recruits = mGame_Data.mRecruits_Available_Count;
+        draw(recruits ? std::to_string(recruits) + (recruits == 1 ? " RECRUIT REMAINING" : " RECRUITS REMAINING")
+                      : "THIS IS YOUR LAST CHANCE", bottom - 34);
+        draw("GO FOR IT", bottom - 17, true);
+    }
 }
 
 void cFodder::Briefing_Draw_With() {
@@ -368,11 +449,15 @@ int16 cFodder::Briefing_Show() {
 	if (mVersionCurrent->isDemo() && mVersionDefault->isDemo())
 		return 1;
 
+	const bool console = mVersionCurrent->isConsole();
 
-	// Show the Briefing screen for Retail and Custom 
+	// Show the Briefing screen for Retail and Custom
 	if (mVersionCurrent->hasBriefingScreen() || mCustom_Mode != eCustomMode_None || mGame_Data.mCampaign.isRandom()) {
         
         mBriefing_Screen_Active = true;
+        mBriefing_Aborted = 0;
+        if (console)
+            mMouse_Exit_Loop = false;
 
         if (!mStartParams->mDisableSound && mVersionCurrent->isPC() && mVersionCurrent->isRetail() &&
             !mVersionCurrent->CanUseAmigaSound())
@@ -398,6 +483,8 @@ int16 cFodder::Briefing_Show() {
 		Briefing_Show_Ready();
 
         mBriefing_Screen_Active = false;
+        if (console)
+            Window_UpdateScreenSize();
 
 		// Aborted?
 		if (mBriefing_Aborted == -1) {
@@ -474,41 +561,25 @@ void cFodder::Briefing_Intro_Helicopter_Draw_Mission_Name() {
         Briefing_Draw_Mission_Title(0xB5);
 }
 
+void cFodder::Briefing_Play_Mission_Intro() {
+    Map_Load();
+    Briefing_Intro_Helicopter_Play(false, mMapLoaded->getTileType());
+}
+
 void cFodder::Briefing_Intro_Helicopter_Play(const bool pShowHelicopter, eTileTypes pTileset) {
 
     // Single maps
     if (mCustom_Mode == eCustomMode_Map)
         return;
 
-    // If we don't have the briefing graphics, there is no point in switching here,
-    //  As the correct background for the map intro won't exist
-    if (!mVersionCurrent->hasGfx(eGFX_BRIEFING))
-        return;
-
-    // This transition can run without the normal mouse-input updates.
-    // Hide a cursor left by a modal/focus change before resizing or fading.
-    SDL_HideCursor();
-
-    mSurface->clearBuffer();
-    mWindow->SetScreenSize(mVersionCurrent->GetScreenSize());
-
-    // Shrink the SDL window to the original 320-wide frame for the
-    // duration of this intro. Gameplay windows are wider when
-    // --columns is raised, but this animation was authored for 320
-    // pixels wide, so rendering it in a wide window stretches it.
-    // SetOriginalRes() resizes the SDL window (by the current scaler);
-    // SetScreenSize() alone only changes the cropped source rectangle.
-    mWindow->SetOriginalRes(mVersionCurrent->GetScreenSize());
-
     if (pTileset >= eTileTypes_Hid)
         pTileset = eTileTypes_Jungle;
-
-    mGraphics->LoadBriefingGraphics(pTileset);
+    if (!mGraphics->PrepareBriefingAnimation(pTileset, mParams->mSkipBriefing))
+        return;
     mMouse_Exit_Loop = false;
     Music_Play(eMusicCue::Briefing);
     Briefing_Intro_Helicopter_Start();
 
-    //Briefing_Intro_Helicopter_Draw_Mission_Name();
     mSurface->Save();
 
     // Prior to mission 4, the UFO is not shown on the mission intro
@@ -522,9 +593,5 @@ void cFodder::Briefing_Intro_Helicopter_Play(const bool pShowHelicopter, eTileTy
     mVersionPlatformSwitchDisabled = false;
     mWindow->ToggleVSync(false);
 
-    // Restore the gameplay window (wide again if --columns was raised).
-    // Callers also restore it in Phase_Prepare, but doing it here means
-    // the window is back to gameplay size immediately after the intro,
-    // not only once the next phase starts.
     Window_UpdateScreenSize();
 }

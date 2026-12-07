@@ -1309,21 +1309,34 @@ int16 cFodder::Recruit_Show()
     if (!mStartParams->mDisableSound)
         mSound->Music_Play(eMusicCue::Recruitment);
 
-    // Retail / Custom set show the Recruitment Hill
-    if (mVersionCurrent->isRetail() || mVersionCurrent->isPCFormat() || mVersionCurrent->isRandom() || mCustom_Mode == eCustomMode_Set)
+    if (mVersionCurrent->isRetail() ||
+        mVersionCurrent->isPCFormat() || mVersionCurrent->isRandom() || mCustom_Mode == eCustomMode_Set)
     {
         // Network mode: skip interactive recruitment (auto-select defaults).
         // Both machines must make identical choices to stay in sync.
         if (!mStartParams->mNetworkEnabled) {
-            // Recruit Screen
-            if (Recruit_Loop())
-                return -1;
-
-            Recruit_CheckLoadSaveButtons();
-
-            // Did we just load/save a game?
-            if (mRecruit_Button_Load_Pressed || mRecruit_Button_Save_Pressed)
+            bool resume = false;
+            for (;;)
             {
+                const auto result = Recruit_Loop(std::exchange(resume, false));
+                if (result == RecruitResult::Aborted)
+                    return -1;
+                if (result == RecruitResult::Options) {
+                    mGraphics->ShowRecruitmentOptions();
+                    resume = true;
+                    continue;
+                }
+                if (!mRecruit_Button_Load_Pressed && !mRecruit_Button_Save_Pressed)
+                    break;
+
+                const bool wasDisabled = std::exchange(mVersionPlatformSwitchDisabled, true);
+                const bool completed = mRecruit_Button_Load_Pressed ? Game_Load() : Game_Save();
+                mVersionPlatformSwitchDisabled = wasDisabled;
+                if (!completed) {
+                    resume = true;
+                    continue;
+                }
+
                 mRecruit_Mission_Restarting = true;
                 mGame_Data.mMission_Recruitment = -1;
                 mPhase_Aborted = true;
@@ -1355,36 +1368,27 @@ int16 cFodder::Recruit_Show()
     GameData_Backup();
 
     // Retail or Custom Mode
-    if (mVersionCurrent->isRetail() ||
-        mCustom_Mode != eCustomMode_None)
-    {
-        Map_Load();
-
-        // Show the intro for the briefing screen
-        Briefing_Intro_Helicopter_Play(false, mMapLoaded->getTileType());
-    }
+    if (mVersionCurrent->isRetail() || mCustom_Mode != eCustomMode_None)
+        Briefing_Play_Mission_Intro();
 
     mGraphics->LoadUiSprites();
 
     return 0;
 }
 
-void cFodder::Recruit_Prepare()
+void cFodder::Recruit_Prepare(bool pPreserveProgress)
 {
-
     mPhase_Aborted = false;
+    mSurface->clearBuffer();
+    mSidebar.ClearDrawTarget();
 
-    Recruit_Truck_Anim_Prepare();
+    if (!pPreserveProgress)
+        Recruit_Truck_Anim_Prepare();
+    mGraphics->PrepareRecruitmentScreen();
     Recruit_Render_Sidebar();
-
-    mGraphics->LoadRecruitmentGraphics();
-    mGraphics->Recruit_Draw_Hill();
-
-    Recruit_Copy_Sprites();
-
-    Recruit_Draw_Graves();
-
-    mGraphics->PaletteSet();
+    mGraphics->DrawRecruitmentScreen();
+    if (mGraphics->HasRecruitmentArt())
+        Recruit_Draw_Graves();
     mSurface->palette_FadeTowardNew();
     mSurface->Save();
 
@@ -1392,15 +1396,18 @@ void cFodder::Recruit_Prepare()
     Recruit_Render_Names_UnusedSlots();
 
     mRecruit_RenderedNext = mRecruit_Rendereds.begin();
-    for (int16 ax = mGame_Data.mGamePhase_Data.mSoldiers_Allocated_Count - 1; ax >= 0; --ax)
+    int revealed = mGame_Data.mGamePhase_Data.mSoldiers_Allocated_Count;
+    if (pPreserveProgress)
+        revealed += std::max(0, mGame_Data.mGamePhase_Data.mSoldiers_Required - mRecruit_Truck_Troops_ToEnter_Count);
+    for (int i = 0; i < revealed; ++i)
         Recruit_Sidebar_Render_SquadName();
 }
 
-bool cFodder::Recruit_Loop()
+cFodder::RecruitResult cFodder::Recruit_Loop(bool pResume)
 {
-
-    mRecruit_Screen_Active = true;
-    mSurface->clearBuffer();
+    mRecruit_Button_Load_Pressed = 0;
+    mRecruit_Button_Save_Pressed = 0;
+    mRecruit_KeyPressed = 0;
 
     // If demo data is loaded, we need to load
     if (mVersionCurrent->isDemo())
@@ -1412,22 +1419,23 @@ bool cFodder::Recruit_Loop()
         }
         // Failed to switch mode?
         if (mVersionCurrent->isDemo())
-            return 0;
+            return RecruitResult::Continue;
     }
 
+    mRecruit_Screen_Active = true;
     mWindow->SetScreenSize(mVersionCurrent->GetScreenSize());
 
     Mouse_Setup();
 
-    mSidebar.ClearDrawTarget();
-    Recruit_Prepare();
+    Recruit_Prepare(pResume);
 
     mGUI_Mouse_Modifier_X = 0;
     mGUI_Mouse_Modifier_Y = 0x1D;
 
     mMouseCursor_Enabled = -1;
 
-    Recruit_Prepare_Anims();
+    if (!pResume)
+        Recruit_Prepare_Anims();
 
     Recruit_Update_Actors();
     Recruit_Update_Actors();
@@ -1438,15 +1446,34 @@ bool cFodder::Recruit_Loop()
     mInterruptCallback = [this]()
     {
         int16 DataC = PLATFORM_BASED(0xB6, 0xBE);
-        DrawGuiSprite(eGFX_HILL, 0x22, mRecruit_Truck_Frame, 0x31, DataC);
+        if (mGraphics->HasRecruitmentTruck())
+            DrawGuiSprite(eGFX_HILL, 0x22, mRecruit_Truck_Frame, 0x31, DataC);
 
         Recruit_Draw_Soldiers();
         mGraphics->CopySidebarToSurface(0x18);
 
-        if (mVersionCurrent->isPC())
+        if (mVersionCurrent->isPC() && mGraphics->HasRecruitmentArt())
             mGraphics->Recruit_Draw_HomeAway();
 
-        if (mMouseCursor_Enabled)
+        const auto [load, save] = mGraphics->RecruitmentSaveLoadButtons();
+        if (load.w && save.w) {
+            const auto drawButton = [this](const SDL_Rect& button, const std::string& label, bool save) {
+                constexpr uint8 color = 0xEF;
+                Briefing_DrawBox(button.x, button.y, button.w - 1, button.h - 1, color);
+                const int x = button.x + 7;
+                const int y = button.y + 4;
+                for (int row = 0; row < 6; ++row) {
+                    const int halfWidth = row < 3 ? row : 0;
+                    const int arrowY = y + (save ? row : 5 - row);
+                    Briefing_Draw_Horizontal_Line(x - halfWidth + 16, x + halfWidth + 16, arrowY + 16, color);
+                }
+                Sidebar_Menu_Print(label, button.x + 13, button.y + 5);
+            };
+            drawButton(load, "LOAD", false);
+            drawButton(save, "SAVE", true);
+        }
+
+        if (mMouseCursor_Enabled && !mSettingsOverlayActive)
             Mouse_DrawCursor();
 
         if (mSurface->isPaletteAdjusting())
@@ -1455,11 +1482,32 @@ bool cFodder::Recruit_Loop()
         mSurfaceRecruit->copyFrom(mSurface);
     };
 
+    bool showOptions = false;
     for (;;)
     {
         {
             std::lock_guard<std::mutex> lock(mSurfaceMtx);
             Recruit_Update_Actors();
+        }
+
+        const auto key = std::exchange(mRecruit_KeyPressed, 0);
+        if (key && mVersionCurrent->isConsole()) {
+            if (key == SDL_SCANCODE_RETURN || key == SDL_SCANCODE_KP_ENTER || key == SDL_SCANCODE_SPACE)
+                break;
+            if (mGraphics->IsRecruitmentOptionsKey(key)) {
+                showOptions = true;
+                break;
+            }
+            if (key == SDL_SCANCODE_L) {
+                mRecruit_Button_Load_Pressed = -1;
+                break;
+            }
+            const size_t mission = mGame_Data.mMission_Number;
+            if (key == SDL_SCANCODE_S && mission > 0 &&
+                (mission > std::size(mMission_Save_Blocked) || !mMission_Save_Blocked[mission - 1])) {
+                mRecruit_Button_Save_Pressed = -1;
+                break;
+            }
         }
 
         if (mMouse_Exit_Loop)
@@ -1496,8 +1544,11 @@ bool cFodder::Recruit_Loop()
     }
 
     mInterruptCallback = nullptr;
+    mWindow->SetScreenSize(mVersionCurrent->GetScreenSize());
 
-    return mPhase_Aborted;
+    if (mPhase_Aborted)
+        return RecruitResult::Aborted;
+    return showOptions ? RecruitResult::Options : RecruitResult::Continue;
 }
 
 void cFodder::Recruit_Draw_String(int32 pParam0, size_t pParam8, size_t pParamC, const std::string &pString)
@@ -2043,6 +2094,11 @@ void cFodder::Recruit_Draw_Soldiers()
         else
             Data0 = 9; // Hill Piece
 
+        if (mGraphics->DrawConsoleRecruitmentActor(Data0, Data4, Data8, DataC))
+            continue;
+        if (!mGraphics->HasRecruitmentSheet())
+            continue;
+
         // loc_1784C
         if (mVersionCurrent->isPC())
         {
@@ -2305,6 +2361,19 @@ bool cFodder::Recruit_Check_Buttons_SaveLoad()
     mRecruit_Button_Load_Pressed = 0;
     mRecruit_Button_Save_Pressed = 0;
 
+    const auto [load, save] = mGraphics->RecruitmentSaveLoadButtons();
+    if (load.w && save.w) {
+        // The internal mouse origin is (-32, 4) relative to the viewport.
+        const SDL_Point pointer{mMouseX + 32, mMouseY - 4};
+        if (SDL_PointInRect(&pointer, &load))
+            mRecruit_Button_Load_Pressed = -1;
+        else if (SDL_PointInRect(&pointer, &save))
+            mRecruit_Button_Save_Pressed = -1;
+        else if (pointer.y < load.y + load.h)
+            return false;
+        return true;
+    }
+
     if (mMouseX <= -16 && mMouseY <= 26)
     {
         mRecruit_Button_Load_Pressed = -1;
@@ -2327,19 +2396,4 @@ bool cFodder::Recruit_Check_Buttons_SaveLoad()
         return false;
 
     return true;
-}
-
-void cFodder::Recruit_CheckLoadSaveButtons()
-{
-
-    mVersionPlatformSwitchDisabled = true;
-    if (mRecruit_Button_Load_Pressed)
-    {
-        Game_Load();
-    }
-    else if (mRecruit_Button_Save_Pressed)
-    {
-        Game_Save();
-    }
-    mVersionPlatformSwitchDisabled = false;
 }

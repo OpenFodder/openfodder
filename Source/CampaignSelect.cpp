@@ -22,7 +22,6 @@
 
 #include "stdafx.hpp"
 
-
 bool cFodder::Campaign_Load(std::string pName) {
 
     // If no campaign name was provided, use the default for the current version
@@ -33,14 +32,15 @@ bool cFodder::Campaign_Load(std::string pName) {
         }
     }
 
-    VersionSwitch(mVersions->GetForCampaign(pName, mParams->mDefaultPlatform));
-    if (!mGame_Data.mCampaign.LoadCampaign(pName, pName != mVersionCurrent->mName)) {
-        // TODO: But what?
-
-        return false;
+    if (pName != mVersionCurrent->mName) {
+        const auto* version = mVersions->GetForCampaign(pName, mVersionCurrent->mPlatform);
+        if (!version && (mVersions->isCampaignKnown(pName) || mVersionCurrent->isConsole()))
+            return false;
+        VersionSwitch(version);
     }
 
-    return true;
+    const auto* campaignVersion = pName == mVersionCurrent->mName ? mVersionCurrent : nullptr;
+    return mGame_Data.mCampaign.LoadCampaign(pName, campaignVersion);
 }
 
 void cFodder::Campaign_Selection() {
@@ -59,12 +59,14 @@ void cFodder::Campaign_Selection() {
     mMouseY_Offset = -8;
 
     mCustom_Mode = eCustomMode_None;
+    mCustomRandomMap = false;
 
-    std::string CampaignFile;
+    CampaignChoice selection;
 
 SelectCampaign:;
 
-    CampaignFile = MainMenu_Run();
+    selection = MainMenu_Run();
+    const auto& CampaignFile = selection.mName;
 
 #ifdef OPENFODDER_ENABLE_NETWORK
     // MP generated-map modes (Coop Random / PvP) come back from
@@ -81,7 +83,7 @@ SelectCampaign:;
 
     // Exit Pressed?
     if (mGUI_SaveLoadAction == 1 || mGUI_SaveLoadAction == 4 ||
-        (!MPSkipsCampaign && !CampaignFile.size())) {
+        (!MPSkipsCampaign && selection.empty())) {
 
         // Return to custom menu
         mDemo_ExitMenu = 1;
@@ -102,15 +104,17 @@ SelectCampaign:;
     // Find a data version to use with this campaign
     // If no version is found, we use the currently loaded one
     {
-        const sGameVersion* Version = mVersions->GetForCampaign(CampaignFile, mVersionCurrent->mPlatform);
-
+        const bool randomMap = selection.mMapMode == MapMode::Random;
+        const bool mapMode = selection.mMapMode != MapMode::None;
+        const auto* Version = selection.mVersion;
         if (!Version) {
-            Version = mVersions->GetForCampaign(CampaignFile);
+            Version = CampaignFile == mVersionCurrent->mName
+                ? mVersionCurrent : mVersions->GetForCampaign(CampaignFile, mVersionCurrent->mPlatform);
         }
 
         // Custom modes must use the graphics platform of their backing retail
         // data, which can differ from the demo used to display the main menu.
-        if (Version && Version->isCustom()) {
+        if (!mapMode && Version && Version->isCustom()) {
             const auto* Retail = mVersions->GetRetail(Version->mPlatform, Version->mGame);
             if (Retail) {
                 for (const auto* Available : g_ResourceMan->GetAvailable()) {
@@ -125,7 +129,7 @@ SelectCampaign:;
 
         // Keep the main menu's loaded scene while configuring a random map.
         // Switching to Custom first replaces its graphics without map assets.
-        if (CampaignFile == "Random Map" && !RandomMapOptions_RunCampaign()) {
+        if (randomMap && !RandomMapOptions_RunCampaign()) {
             if (mExit) {
                 mGUI_SaveLoadAction = 1;
                 return;
@@ -143,15 +147,15 @@ SelectCampaign:;
         mVersionDefault = mVersionCurrent;
 
         // Single Map Mode?
-        if (CampaignFile == "Single Map" || CampaignFile == "Random Map") {
+        if (mapMode) {
 
             mGame_Data.mCampaign.SetSingleMapCampaign();
             mCustom_Mode = eCustomMode_Map;
+            mCustomRandomMap = randomMap;
             return;
 
-            // If no version, it must be a custom campaign
         }
-        else if (!Version) {
+        else if (!mVersions->isCampaignKnown(CampaignFile)) {
 
 			// If version is currently XMAS, it means no retail is available
 			if (mVersionCurrent->isAmigaXmas()) {

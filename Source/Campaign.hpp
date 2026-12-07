@@ -20,6 +20,8 @@
  *
  */
 
+#include <optional>
+
 enum ePhaseObjective {
     eObjective_None = 0,
     eObjective_Kill_All_Enemy = 1,
@@ -171,6 +173,7 @@ private:
     bool mUseCustomPath;
     bool mIsRandom;
     bool mIsCustomMap;
+    std::optional<eGame> mRetailGame;
 
 protected:
 
@@ -184,8 +187,9 @@ public:
 
 	bool LoadCustomMapFromPath(const std::string& pMapName);
 
-    bool LoadCampaign(const std::string& pName, bool pCustom, bool pDirectPath = false);
+    bool LoadCampaign(const std::string& pName, const sVersion* pCampaignVersion, bool pDirectPath = false);
     bool SaveCampaign();
+    std::optional<eGame> GetRetailGame() const;
 
     
     std::string GetPathToCampaign() const;
@@ -193,9 +197,6 @@ public:
     std::string GetPath(const bool pTrailingSeperator = true) const;
 
 	std::shared_ptr<cMapData> getCMap(std::shared_ptr<cPhase> pPhase) const;
-
-	tSharedBuffer getMap(std::shared_ptr<cPhase> pPhase) const;
-	tSharedBuffer getSprites(std::shared_ptr<cPhase> pPhase) const;
 
 	void missionAdd(std::shared_ptr<cMission> pMission) { mMissions.push_back(pMission); }
     std::vector<std::shared_ptr<cMission>> getMissions() { return mMissions; }

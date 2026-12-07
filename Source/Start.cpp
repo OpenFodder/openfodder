@@ -110,7 +110,7 @@ int start(int argc, char *argv[]) {
 void quickServiceScreen() {
 	g_Fodder->VersionSwitch(g_Fodder->mVersions->GetRetail(g_Fodder->mParams->mDefaultPlatform, g_Fodder->mParams->mDefaultGame));
 	g_Fodder->mGame_Data.mCampaign.Clear();
-	g_Fodder->mGame_Data.mCampaign.LoadCampaign("Cannon Fodder", false);
+	g_Fodder->mGame_Data.mCampaign.LoadCampaign(g_Fodder->mVersionCurrent->mName, g_Fodder->mVersionCurrent);
 
 	g_Fodder->Game_Setup();
 	g_Fodder->Map_Load();

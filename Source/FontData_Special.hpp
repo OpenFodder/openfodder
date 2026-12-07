@@ -46,3 +46,4 @@ struct sBriefingSpecialGlyph {
 // Returns the glyph for pAscii, or null if no extra glyph is defined (i.e.
 // String_Print's existing sprite path / skip path applies).
 const sBriefingSpecialGlyph* GetBriefingSpecialGlyph(uint8 pAscii);
+const sBriefingSpecialGlyph* GetCompactBriefingGlyph(uint8 pAscii);

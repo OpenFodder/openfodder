@@ -26,10 +26,8 @@
 
 void cFodder::Map_Add_Structure(const sStructure &pStructure, int16 pTileX, int16 pTileY)
 {
-
     for (const auto &Piece : pStructure.mTiles)
     {
-
         MapTile_Set(pTileX + Piece.mX, pTileY + Piece.mY, Piece.mTileID);
     }
 
@@ -47,7 +45,6 @@ void cFodder::Map_Add_Structure(const sStructure &pStructure, int16 pTileX, int1
 
 void cFodder::Map_Load_Sprites()
 {
-
     Sprite_Clear_All();
 
     mSprites = mMapLoaded->getSprites();
@@ -92,13 +89,11 @@ void cFodder::Map_Count_Sprites()
 
         if (Sprite.mSpriteType == eSprite_Player)
         {
-
             ++HumanCount;
             Sprite.mWeaponFireTimer = 0;
         }
         else
         {
-
             if (Sprite.mSpriteType == eSprite_Enemy_Rocket)
             {
                 Sprite.mPersonType = eSprite_PersonType_AI;
@@ -121,7 +116,6 @@ void cFodder::Map_Count_Sprites()
 
 void cFodder::Map_Create(sMapParams pParams)
 {
-
     if (mVersionCurrent && mVersionCurrent->isAmigaPower())
         pParams.mTileSub = eTileSub_1;
 
@@ -143,6 +137,13 @@ void cFodder::Map_Create(sMapParams pParams)
 void cFodder::Map_Load()
 {
     mMapLoaded = mGame_Data.mCampaign.getCMap(mGame_Data.mPhase_Current);
+    if (!mMapLoaded)
+    {
+        const auto &platform = mVersionCurrent->mShortName;
+        g_Debugger->Error("Could not load " + mGame_Data.mPhase_Current->mMapFilename +
+                          " from " + platform + " campaign data.");
+        Exit(1);
+    }
     mMap = mMapLoaded->getData();
 
     if (!mMap->size())
@@ -153,61 +154,81 @@ void cFodder::Map_Load()
 
 void cFodder::Map_Collect_TileTracks()
 {
-    uint8 *tilePtr = mMap->data() + 0x62;
-
-    uint16_t heightCount = 0, widthCount;
-
     mMapTileTracks.clear();
 
-    while (heightCount < mMapLoaded->getHeight())
+    const int width = mMapLoaded->getWidth();
+    const int height = mMapLoaded->getHeight();
+    if (width <= 0 || height <= 0 || mMap->size() < MapTileDrawing::MapHeaderBytes)
+        return;
+
+    const auto *tiles = mMap->data() + MapTileDrawing::MapHeaderBytes;
+    const size_t availableTiles = (mMap->size() - MapTileDrawing::MapHeaderBytes) / MapTileDrawing::TileEntryBytes;
+    const size_t tileCount = std::min(static_cast<size_t>(width) * height, availableTiles);
+
+    // The Amiga scan stops after recording ten nonzero markers.
+    constexpr size_t maxTracks = 10;
+    for (size_t index = 0; index < tileCount && mMapTileTracks.size() < maxTracks; ++index)
     {
-        widthCount = 0;
-
-        while (widthCount < mMapLoaded->getWidth())
-        {
-            uint16_t tile = (readLE<uint16>(tilePtr) & 0xE000) >> 8;
-
-            if (tile != 0)
-            {
-                mMapTileTracks.emplace_back(widthCount, heightCount, tile >> 5);
-            }
-
-            tilePtr += 2;
-            widthCount++;
-        }
-
-        heightCount++;
+        const uint16 tile = readLE<uint16>(tiles + index * MapTileDrawing::TileEntryBytes);
+        const uint8 track = tile >> 13;
+        if (track != 0)
+            mMapTileTracks.emplace_back(static_cast<uint16>(index % width),
+                                        static_cast<uint16>(index / width), track);
     }
 }
 
-void cFodder::Map_Load_Resources()
+void cFodder::Map_Load_Resources(bool pKeepTileRules)
 {
-    const std::string baseFilename(mMap->begin(), mMap->begin() + 11);
-    const std::string subFilename(mMap->begin() + 0x10, mMap->begin() + 0x10 + 11);
+    const auto tileFilename = [&](size_t offset)
+    {
+        return std::string(mMap->begin() + offset, mMap->begin() + offset + 11);
+    };
+    const auto baseFilename = tileFilename(0);
+    const auto subFilename = tileFilename(0x10);
     const std::string baseStem = baseFilename.substr(0, 7);
     const std::string subStem = subFilename.substr(0, 7);
 
     MapGraphicsAssets assets;
+    assets.mBaseFilename = baseFilename;
+    assets.mSubFilename = subFilename;
     assets.mTerrainPalette = baseStem + ".pal";
     assets.mHelicopterSheet = baseStem.substr(0, 3) + "copt";
     assets.mArmySheet = subStem.substr(0, 3) + "army";
 
-    const auto loadTileBanks = [&]() {
-        assets.mBaseTiles = mResources->fileGet(baseFilename);
-        assets.mSubTiles = mResources->fileGet(subFilename);
-        return !assets.mBaseTiles->empty() && !assets.mSubTiles->empty();
+    const auto loadGraphics = [&]() {
+        return mGraphics->LoadMapGraphics(*mResources, *mMapLoaded, assets);
     };
 
-    if (!loadTileBanks()) {
-        const bool allowDemo = !mGame_Data.mCampaign.isRandom();
-        if (allowDemo || (mVersionDefault && !mVersionDefault->isDemo()))
-            VersionSwitch(mVersionDefault);
+    if (!loadGraphics())
+    {
+        // Retail campaigns keep the same game when selecting compatible resources.
+        const auto &campaign = mGame_Data.mCampaign;
+        const auto *mapVersion = mVersionCurrent;
+        const bool allowDemo = !campaign.isRandom();
+        auto game = mCustom_Mode == eCustomMode_None ? campaign.GetRetailGame() : std::nullopt;
+        if (mMainMenuActive)
+            game = mapVersion->mGame;
+        const auto tryVersion = [&](const sGameVersion *version) {
+            if (!version || version == mapVersion || version == mVersionCurrent)
+                return false;
+            VersionSwitch(version, /*pReloadMapGraphics=*/false);
+            return loadGraphics();
+        };
+        const bool defaultCompatible = mVersionDefault && mVersionDefault->mPlatform == mapVersion->mPlatform &&
+            (!game || mVersionDefault->mGame == *game) && (allowDemo || !mVersionDefault->isDemo());
 
-        if (!loadTileBanks()) {
-            const auto* version = mVersions->GetForTileset(mMapLoaded->getTileType(), mMapLoaded->getTileSub(), allowDemo);
-            if (version)
-                VersionSwitch(version);
-            if (!version || !loadTileBanks()) {
+        if (!defaultCompatible || !tryVersion(mVersionDefault))
+        {
+            const auto *version = mVersions->GetForTileset(mMapLoaded->getTileType(),
+                                                           mMapLoaded->getTileSub(), allowDemo, game, mapVersion->mPlatform);
+            if (!tryVersion(version))
+            {
+                if (game)
+                {
+                    const auto &name = mMainMenuActive ? mapVersion->mName : campaign.getName();
+                    g_Debugger->Error("Could not load compatible " + name + " graphics for " + baseFilename + ".");
+                    Exit(1);
+                }
                 DataNotFound();
                 return;
             }
@@ -216,26 +237,37 @@ void cFodder::Map_Load_Resources()
         mVersionReturnAfterPhase = true;
     }
 
-    constexpr size_t subBankFirstTile = 240;
+    mGraphics->PaletteSet();
+    if (pKeepTileRules)
+        return;
+
     std::memset(mTile_Hit, 0, sizeof mTile_Hit);
     std::memset(mTile_BHit, 0, sizeof mTile_BHit);
+    std::fill(std::begin(mTile_Destroy_Swap), std::end(mTile_Destroy_Swap), -1);
 
-    const auto loadTileRules = [&](const std::string& stem, size_t firstTile) {
-        auto* swaps = reinterpret_cast<uint8*>(&mTile_Destroy_Swap[firstTile]);
-        const size_t swapSize = mResources->fileLoadTo(stem + ".swp", swaps);
-        tool_EndianSwap(swaps, swapSize);
+    const auto loadTileRules = [&](const std::string &stem, size_t firstTile, size_t endTile)
+    {
+        const auto load = [&](const char *extension, auto &table, bool wordData)
+        {
+            const auto data = mResources->fileGet(stem + extension);
+            const size_t capacity = (std::min(endTile, std::size(table)) - firstTile) * sizeof(table[0]);
+            const size_t size = std::min(data->size(), capacity);
+            const size_t copySize = wordData ? size & ~size_t{1} : size;
+            if (copySize == 0)
+                return;
+            auto *destination = reinterpret_cast<uint8 *>(&table[firstTile]);
+            std::memcpy(destination, data->data(), copySize);
+            if (wordData)
+                tool_EndianSwap(destination, copySize);
+        };
 
-        auto* hits = reinterpret_cast<uint8*>(&mTile_Hit[firstTile]);
-        const size_t hitSize = mResources->fileLoadTo(stem + ".hit", hits);
-        tool_EndianSwap(hits, hitSize);
-
-        mResources->fileLoadTo(stem + ".bht", reinterpret_cast<uint8*>(&mTile_BHit[firstTile][0]));
+        load(".hit", mTile_Hit, true);
+        load(".bht", mTile_BHit, false);
+        load(".swp", mTile_Destroy_Swap, true);
     };
-    loadTileRules(baseStem, 0);
-    loadTileRules(subStem, subBankFirstTile);
 
-    mGraphics->LoadMapGraphics(*mResources, assets);
-    mGraphics->PaletteSet();
+    loadTileRules(baseStem, 0, MapSubBankFirstTile);
+    loadTileRules(subStem, MapSubBankFirstTile, std::size(mTile_Hit));
 }
 
 void cFodder::MapTile_UpdateFromCamera()
@@ -273,37 +305,19 @@ void cFodder::Map_Overview_Prepare()
 
 int16 cFodder::Map_Sprite_Check_Around_Position(sSprite *pSprite)
 {
-    int16 Data4 = 0x0A;
-    int16 Data0 = -13;
-
-    int16 ax = Map_Terrain_Get_Type_And_Walkable(pSprite, Data0, Data4);
-    if (ax)
-        return ax;
-
-    Data4 = 0x14;
-    Data0 = -13;
-    ax = Map_Terrain_Get_Type_And_Walkable(pSprite, Data0, Data4);
-    if (ax)
-        return ax;
-
-    Data4 = 0x0A;
-    Data0 = -7;
-    ax = Map_Terrain_Get_Type_And_Walkable(pSprite, Data0, Data4);
-    if (ax)
-        return ax;
-
-    Data4 = 0x14;
-    Data0 = -7;
-    ax = Map_Terrain_Get_Type_And_Walkable(pSprite, Data0, Data4);
-    if (ax)
-        return ax;
+    constexpr std::pair<int16, int16> offsets[] = {{-13, 10}, {-13, 20}, {-7, 10}, {-7, 20}};
+    for (auto [offsetY, offsetX] : offsets)
+    {
+        const int16 terrain = Map_Terrain_Get_Type_And_Walkable(pSprite, offsetY, offsetX);
+        if (terrain != 0)
+            return terrain;
+    }
 
     return 0;
 }
 
 int16 cFodder::Map_Get_Distance_BetweenSprites_Within_Window(const sSprite *pSprite, const sSprite *pSprite2)
 {
-
     auto X1 = pSprite->mPosX;
     auto Y1 = pSprite->mPosY;
 
@@ -313,48 +327,53 @@ int16 cFodder::Map_Get_Distance_BetweenSprites_Within_Window(const sSprite *pSpr
     return Map_Get_Distance_BetweenPoints_Within_Window(X1, Y1, X2, Y2);
 }
 
+namespace
+{
+constexpr int16 distanceOutsideLimit = 1000;
+
+int16 DistanceWithinLimit(int16 &x, const int16 &y, int16 &x2, int16 &y2, int limit, int16 outsideDistance)
+{
+    x2 -= x;
+    if (x2 < 0)
+        x2 = -x2;
+
+    if (x2 >= limit)
+    {
+        x = outsideDistance;
+        return outsideDistance;
+    }
+
+    y2 -= y;
+    if (y2 < 0)
+        y2 = -y2;
+
+    if (y2 >= limit)
+    {
+        x = outsideDistance;
+        return outsideDistance;
+    }
+
+    int scaleShift = 0;
+    while (x2 > 31 || y2 > 31)
+    {
+        x2 >>= 1;
+        y2 >>= 1;
+        ++scaleShift;
+    }
+
+    y2 <<= 5;
+    y2 |= x2;
+    // Clear x before reading the index in case x and y2 alias.
+    x = 0;
+    x = mMap_Distance_Calculations[y2];
+    x <<= scaleShift;
+    return x;
+}
+}
+
 int16 cFodder::Map_Get_Distance_BetweenPoints_Within_Window(int16 &pX, int16 pY, int16 &pX2, int16 &pY2)
 {
-    const int8 *Data24 = mMap_Distance_Calculations;
-    int16 Data10 = 0;
-
-    pX2 -= pX;
-    if (pX2 < 0)
-        pX2 = -pX2;
-
-    if (pX2 >= getWindowWidth())
-        goto loc_29EBB;
-
-    pY2 -= pY;
-    if (pY2 < 0)
-        pY2 = -pY2;
-
-    if (pY2 >= getWindowWidth())
-        goto loc_29EBB;
-
-    for (;;)
-    {
-        if (pX2 <= 0x1F)
-            if (pY2 <= 0x1F)
-                break;
-
-        pX2 >>= 1;
-        pY2 >>= 1;
-        ++Data10;
-    }
-    // loc_29E8C
-    pY2 <<= 5;
-    pY2 |= pX2;
-    pX = 0;
-
-    pX = Data24[pY2];
-    pX <<= Data10;
-    return pX;
-
-loc_29EBB:;
-    pX = 0x3E8;
-
-    return 0x3E8;
+    return DistanceWithinLimit(pX, pY, pX2, pY2, getWindowWidth(), distanceOutsideLimit);
 }
 
 int16 cFodder::Map_PathCheck_CalculateTo(int16 &pX1, int16 &pY1, int16 &pX2, int16 &pY2)
@@ -379,120 +398,80 @@ int16 cFodder::Map_PathCheck_CalculateTo(int16 &pX1, int16 &pY1, int16 &pX2, int
 
 void cFodder::Map_PathCheck_BuildPath(int16 &pX1, int16 &pY1, int16 &pX2, int16 &pY2, int16 &pColumnWidth, int16 &pRowWidth)
 {
-    int16 X = pX2 - pX1;
+    int16 deltaX = pX2 - pX1;
+    int16 deltaY = pY2 - pY1;
+    const int16 targetX = pX2;
 
-    int16 Y = pY2 - pY1;
-
-    int16 Data28 = pX2;
-
-    int16 X_Move, Y_Move;
-
-    // Target to the left?
-    if (X < 0)
+    int16 horizontalStep;
+    if (deltaX < 0)
     {
-        X_Move = -pColumnWidth;
-        X = -X;
+        horizontalStep = -pColumnWidth;
+        deltaX = -deltaX;
         pColumnWidth = -1;
     }
     else
     {
-        X_Move = pColumnWidth;
+        horizontalStep = pColumnWidth;
         pColumnWidth = 1;
     }
 
-    // loc_2A56A
-    //  If target position is above us
-    if (Y < 0)
+    int16 verticalStep;
+    if (deltaY < 0)
     {
-        Y_Move = -pRowWidth;
-        Y = -Y;
+        verticalStep = -pRowWidth;
+        deltaY = -deltaY;
         pRowWidth = -1;
     }
     else
     {
-        Y_Move = pRowWidth;
+        verticalStep = pRowWidth;
         pRowWidth = 1;
     }
 
-    // loc_2A59D
-    pX2 = 0;
-    if (Y == 0)
-        pX2 = 1;
-    else
-        pX2 = 0;
-
-    pX2 = -pX2;
-
+    // Use pX2 as the error accumulator. Start with a horizontal step on a flat path.
+    pX2 = deltaY == 0 ? -1 : 0;
     mMap_PathToDest.clear();
 
-loc_2A5BA:;
-
-    // Reached target?
-    if (Data28 == pX1 && pY2 == pY1)
-        return;
-
-    // Move up/down
-    if (pX2 >= 0)
+    while (pX1 != targetX || pY1 != pY2)
     {
-        pY1 += pRowWidth;
-        pX2 -= X;
-        mMap_PathToDest.push_back(Y_Move);
-        goto loc_2A5BA;
+        if (pX2 >= 0)
+        {
+            pY1 += pRowWidth;
+            pX2 -= deltaX;
+            mMap_PathToDest.push_back(verticalStep);
+        }
+        else
+        {
+            pX1 += pColumnWidth;
+            pX2 += deltaY;
+            mMap_PathToDest.push_back(horizontalStep);
+        }
     }
-
-    // Move left/right
-    // loc_2A601
-    pX1 += pColumnWidth;
-    pX2 += Y;
-    mMap_PathToDest.push_back(X_Move);
-    goto loc_2A5BA;
 }
 
 int16 cFodder::Map_PathCheck_IsWalkable(int16 &pTileHit)
 {
+    const int32 startTile = mCheckPattern_Position.mY * mMapLoaded->getWidth() + mCheckPattern_Position.mX;
+    const auto *mapStart = mMap->data();
+    const auto *mapEnd = mapStart + mMap->size();
+    const auto *mapTile = mapStart + MapTileDrawing::MapHeaderBytes + startTile * MapTileDrawing::TileEntryBytes;
 
-    int32 Data4 = mCheckPattern_Position.mY;
-
-    uint8 *MapTilePtr = mMap->data() + 0x60;
-    uint16 TileID = 0;
-
-    Data4 *= mMapLoaded->getWidth();
-    Data4 += mCheckPattern_Position.mX;
-
-    MapTilePtr += (Data4 << 1);
-
-    for (size_t x = 0; x < mMap_PathToDest.size(); ++x)
+    for (size_t index = 0; index < mMap_PathToDest.size(); ++index)
     {
-        int16 Movement = mMap_PathToDest[x];
-
-        if (Movement == 0 || (x + 1) >= mMap_PathToDest.size())
-            goto loc_2A728;
-
-        if (mMap_PathToDest[x + 1] == 0)
-            goto loc_2A728;
-
-        MapTilePtr += Movement;
-        Movement = mMap_PathToDest[++x];
-
-    loc_2A728:;
-        MapTilePtr += Movement;
-
-        // loc_2A6A1
-        if (MapTilePtr > mMap->data() && MapTilePtr < mMap->data() + mMap->size())
+        int16 step = mMap_PathToDest[index];
+        // When two nonzero steps are consecutive, check terrain after both steps.
+        if (step != 0 && index + 1 < mMap_PathToDest.size() && mMap_PathToDest[index + 1] != 0)
         {
-            TileID = readLE<uint16>(MapTilePtr);
+            mapTile += step;
+            step = mMap_PathToDest[++index];
         }
-        else
-            TileID = 0;
+        mapTile += step;
 
-        pTileHit = mTile_Hit[TileID & 0x1FF];
-
-        // Tile has hit?
+        const uint16 tileId = mapTile > mapStart && mapTile < mapEnd ? readLE<uint16>(mapTile) : 0;
+        pTileHit = mTile_Hit[tileId & 0x1FF];
         if (pTileHit >= 0)
         {
             pTileHit &= 0x0F;
-
-            // Check if tile is passable
             if (mTiles_NotWalkable[pTileHit])
             {
                 pTileHit = -1;
@@ -512,90 +491,73 @@ int16 cFodder::Map_PathCheck_IsWalkable(int16 &pTileHit)
  */
 int16 cFodder::Map_Get_Distance_BetweenPoints(int16 &pPosX, int16 &pPosY, int16 &pPosX2, int16 &pDistanceMax, int16 &pPosY2)
 {
-    const int8 *Data24 = mMap_Distance_Calculations;
-
     pPosX2 -= pPosX;
     if (pPosX2 < 0)
         pPosX2 = -pPosX2;
 
     if (pPosX2 >= pDistanceMax)
-        goto loc_2A7DB;
+    {
+        pPosX = distanceOutsideLimit;
+        return distanceOutsideLimit;
+    }
 
     pPosY2 -= pPosY;
     if (pPosY2 < 0)
         pPosY2 = -pPosY2;
 
     if (pPosY2 >= pDistanceMax)
-        goto loc_2A7DB;
-
-    pDistanceMax = 0;
-    for (;;)
     {
-        if (pPosX2 <= 0x1F)
-            if (pPosY2 <= 0x1F)
-                break;
+        pPosX = distanceOutsideLimit;
+        return distanceOutsideLimit;
+    }
 
+    // The caller's limit becomes the scale shift once both deltas pass the cutoff.
+    pDistanceMax = 0;
+    while (pPosX2 > 31 || pPosY2 > 31)
+    {
         pPosX2 >>= 1;
         pPosY2 >>= 1;
         ++pDistanceMax;
     }
-    // loc_2A7AD
+
     pPosY2 <<= 5;
     pPosY2 |= pPosX2;
+    // Clear pPosX before reading the index in case pPosX and pPosY2 alias.
     pPosX = 0;
-
-    pPosX = Data24[pPosY2];
+    pPosX = mMap_Distance_Calculations[pPosY2];
     pPosX <<= pDistanceMax;
-
     return pPosX;
-
-loc_2A7DB:;
-    pPosX = 0x3E8;
-    return 0x3E8;
 }
 
 int32 cFodder::Map_Get_Distance_BetweenPositions(cPosition pPos1, cPosition pPos2, int32 pDistanceMax)
 {
-
     pPos2.mX -= pPos1.mX;
     if (pPos2.mX < 0)
         pPos2.mX = -pPos2.mX;
 
     if (pPos2.mX >= pDistanceMax)
-        goto loc_2A7DB;
+        return distanceOutsideLimit;
 
     pPos2.mY -= pPos1.mY;
     if (pPos2.mY < 0)
         pPos2.mY = -pPos2.mY;
 
     if (pPos2.mY >= pDistanceMax)
-        goto loc_2A7DB;
+        return distanceOutsideLimit;
 
-    pDistanceMax = 0;
-    for (;;)
+    int scaleShift = 0;
+    while (pPos2.mX > 31 || pPos2.mY > 31)
     {
-        if (pPos2.mX <= 0x1F)
-            if (pPos2.mY <= 0x1F)
-                break;
-
         pPos2.mX >>= 1;
         pPos2.mY >>= 1;
-        ++pDistanceMax;
+        ++scaleShift;
     }
-    // loc_2A7AD
-    pPos2.mY <<= 5;
-    pPos2.mY |= pPos2.mX;
 
-    if (pPos2.mY >= sizeof(mMap_Distance_Calculations) / sizeof(mMap_Distance_Calculations[0]) - 1)
-        goto loc_2A7DB;
+    const int index = (pPos2.mY << 5) | pPos2.mX;
+    if (static_cast<size_t>(index) >= std::size(mMap_Distance_Calculations) - 1)
+        return distanceOutsideLimit;
 
-    pPos1.mX = mMap_Distance_Calculations[pPos2.mY];
-    pPos1.mX <<= pDistanceMax;
-
-    return pPos1.mX;
-
-loc_2A7DB:;
-    return 0x3E8;
+    return mMap_Distance_Calculations[index] << scaleShift;
 }
 
 /**
@@ -623,7 +585,6 @@ int16 cFodder::Map_Terrain_Get_Type_And_Walkable(int16 &pY, int16 &pX)
  */
 int16 cFodder::Map_Terrain_Get_Type_And_Walkable(sSprite *pSprite, int16 &pY, int16 &pX)
 {
-
     pY += pSprite->mPosY;
     if (pY >= 0)
     {
@@ -678,60 +639,50 @@ int16 cFodder::Tile_GetTerrainFeature(const int16 pTileID, int16 pX, int16 pY)
     return (TerrainType & 0x0F);
 }
 
-int16 cFodder::Map_Terrain_Get(int16 &pY, int16 &pX, int16 &pData10, int16 &pData14)
+namespace
 {
+int16 ReadTerrainTileId(const cMapData &map, const std::vector<uint8> &data, unsigned int x, unsigned int y)
+{
+    const unsigned int column = x / MapTileDrawing::TileSize;
+    const unsigned int row = y / MapTileDrawing::TileSize;
+    const int width = map.getWidth();
 
-    if ((pY >> 4) > mMapLoaded->getHeight() || (pX >> 4) > mMapLoaded->getWidth())
-        return 0;
+    // Preserve the linear lookup at column == width.
+    if (column > static_cast<unsigned int>(width) || row > static_cast<unsigned int>(map.getHeight()))
+        return -1;
 
-    int32 MapPtr = (pY >> 4) * mMapLoaded->getWidth();
-    MapPtr += (pX >> 4);
-    MapPtr <<= 1;
+    const int64 tile = static_cast<int64>(row) * width + column;
+    const int64 byteOffset = MapTileDrawing::MapHeaderBytes + tile * MapTileDrawing::TileEntryBytes;
+    if (byteOffset + MapTileDrawing::TileEntryBytes > static_cast<int64>(data.size()))
+        return -1;
 
-    if (mMap->data() + (0x60 + MapPtr) >= mMap->data() + mMap->size())
-        return 0;
-
-    uint16 TileID = readLE<uint16>(mMap->data() + (0x60 + MapPtr)) & 0x1FF;
-
-    // There is two tables, the HIT and the BHIT
-    // HIT contains the type of terrain used by a tile, a value < 0 indicates
-    // the tile contains two terrain types.
-    // This is determined by looking up the terrain type and row
-    //  then checking if a bit is set for the column.
-    //  The bit being set, means we use the upper 4 bits as the terrain type
-    //  Not being set, means we use the lower 4 bits
-
-    // eTerrainFeature
-    int16 TerrainType = Tile_GetTerrainFeature(TileID, pData10, pData14);
-
-    pY = mTiles_NotWalkable[TerrainType];
-    pX = TerrainType;
-
-    return mTiles_NotWalkable[TerrainType];
+    return readLE<uint16>(data.data() + byteOffset) & 0x1FF;
+}
 }
 
-int16 cFodder::Map_Terrain_Get(int16 pX, int16 pY)
+int16 cFodder::Map_Terrain_Get(int16 &pY, int16 &pX, int16 &pData10, int16 &pData14)
 {
+    const int16 tileId = ReadTerrainTileId(*mMapLoaded, *mMap, pX, pY);
+    if (tileId < 0)
+        return 0;
 
-    if ((pY >> 4) > mMapLoaded->getHeight() || (pX >> 4) > mMapLoaded->getWidth())
+    const int16 terrainType = Tile_GetTerrainFeature(tileId, pData10, pData14);
+    pY = mTiles_NotWalkable[terrainType];
+    pX = terrainType;
+    return mTiles_NotWalkable[terrainType];
+}
+
+int16 cFodder::Map_Terrain_Get(unsigned int pX, unsigned int pY)
+{
+    const int16 tileId = ReadTerrainTileId(*mMapLoaded, *mMap, pX, pY);
+    if (tileId < 0)
         return -1;
 
-    int32 MapPtr = (pY >> 4) * mMapLoaded->getWidth();
-    MapPtr += (pX >> 4);
-    MapPtr <<= 1;
-
-    if (mMap->data() + (0x60 + MapPtr) >= mMap->data() + mMap->size())
-        return -1;
-
-    uint16 TileID = readLE<uint16>(mMap->data() + (0x60 + MapPtr)) & 0x1FF;
-
-    // eTerrainFeature
-    return Tile_GetTerrainFeature(TileID, pX, pY);
+    return Tile_GetTerrainFeature(tileId, pX % MapTileDrawing::TileSize, pY % MapTileDrawing::TileSize);
 }
 
 int16 cFodder::Map_Terrain_GetMoveable_WithCache(const int8 *pMovementData, int16 &pX, int16 &pY, int16 &pData10, int16 &pData14)
 {
-
     pData10 = pX;
     pData14 = pY;
 
@@ -786,48 +737,12 @@ int16 cFodder::Map_Terrain_Get_Moveable(const int8 *pMovementData, int16 &pX, in
 
 void cFodder::Map_Distance_Within_DoubleWindow(int16 &pX, int16 &pY, int16 &pX2, int16 &pY2)
 {
-    int16 Data10 = 0;
-
-    pX2 -= pX;
-    if (pX2 < 0)
-        pX2 = -pX2;
-
-    if (pX2 >= getWindowWidth() * 2)
-        goto loc_2B403;
-
-    pY2 -= pY;
-    if (pY2 < 0)
-        pY2 = -pY2;
-
-    if (pY2 >= getWindowWidth() * 2)
-        goto loc_2B403;
-
-    for (;;)
-    {
-        if (pX2 <= 31)
-            if (pY2 <= 31)
-                break;
-
-        pX2 >>= 1;
-        pY2 >>= 1;
-        Data10 += 1;
-    }
-
-    pY2 <<= 5;
-    pY2 |= pX2;
-    pX = 0;
-    pX = mMap_Distance_Calculations[pY2];
-
-    pX <<= Data10;
-    return;
-
-loc_2B403:;
-    pX = getWindowWidth() * 2;
+    const int distanceLimit = getWindowWidth() * 2;
+    DistanceWithinLimit(pX, pY, pX2, pY2, distanceLimit, static_cast<int16>(distanceLimit));
 }
 
 bool cFodder::MapTile_Update_Position()
 {
-
     MapTile_Update_Y();
     MapTile_Update_X();
 
@@ -865,7 +780,6 @@ bool cFodder::MapTile_Update_Position()
 
 void cFodder::MapTile_Move_Right(int16 pPanTiles)
 {
-
     for (; pPanTiles > 0; --pPanTiles)
     {
 
@@ -881,7 +795,6 @@ void cFodder::MapTile_Move_Right(int16 pPanTiles)
 
 void cFodder::MapTile_Move_Left(int16 pPanTiles)
 {
-
     for (; pPanTiles > 0; --pPanTiles)
     {
 
@@ -897,7 +810,6 @@ void cFodder::MapTile_Move_Left(int16 pPanTiles)
 
 void cFodder::MapTile_Move_Down(int16 pPanTiles)
 {
-
     for (; pPanTiles > 0; --pPanTiles)
     {
 
@@ -913,7 +825,6 @@ void cFodder::MapTile_Move_Down(int16 pPanTiles)
 
 void cFodder::MapTile_Move_Up(int16 pPanTiles)
 {
-
     for (; pPanTiles > 0; --pPanTiles)
     {
 
@@ -978,19 +889,26 @@ void cFodder::MapTile_Update_X()
     mMapTile_SpeedX_Previous = mMapTile_SpeedX >> 16;
 }
 
+namespace
+{
+int64 CameraTileByteOffset(const cMapData &map, int32 cameraOffset, size_t x, size_t y)
+{
+    const int width = map.getWidth();
+    if (x > static_cast<size_t>(width) || y > static_cast<size_t>(map.getHeight()))
+        return -1;
+
+    const int64 tile = (static_cast<int64>(y) + 1) * width + static_cast<int64>(x);
+    return cameraOffset + tile * MapTileDrawing::TileEntryBytes;
+}
+}
+
 int32 cFodder::MapTile_Get(const size_t pTileX, const size_t pTileY)
 {
-
-    if ((int32)pTileX > mMapLoaded->getWidth() || (int32)pTileY > mMapLoaded->getHeight())
+    const int64 byteOffset = CameraTileByteOffset(*mMapLoaded, mMapTile_Ptr, pTileX, pTileY);
+    if (byteOffset < 0 || byteOffset + MapTileDrawing::TileEntryBytes > static_cast<int64>(mMap->size()))
         return -1;
 
-    size_t Tile = (((pTileY * mMapLoaded->getWidth()) + pTileX)) + mMapLoaded->getWidth();
-
-    uint8 *CurrentMapPtr = mMap->data() + mMapTile_Ptr + (Tile * 2);
-    if (CurrentMapPtr > mMap->data() + mMap->size())
-        return -1;
-
-    return readLE<int16>(CurrentMapPtr);
+    return readLE<int16>(mMap->data() + byteOffset);
 }
 
 /**
@@ -998,115 +916,68 @@ int32 cFodder::MapTile_Get(const size_t pTileX, const size_t pTileY)
  */
 void cFodder::MapTile_Set(const size_t pTileX, const size_t pTileY, const size_t pTileID)
 {
-
-    if ((int32)pTileX > mMapLoaded->getWidth() || (int32)pTileY > mMapLoaded->getHeight())
+    const int64 byteOffset = CameraTileByteOffset(*mMapLoaded, mMapTile_Ptr, pTileX, pTileY);
+    if (byteOffset < 0 || byteOffset + MapTileDrawing::TileEntryBytes > static_cast<int64>(mMap->size()))
         return;
 
-    size_t Tile = (((pTileY * mMapLoaded->getWidth()) + pTileX)) + mMapLoaded->getWidth();
-
-    uint8 *CurrentMapPtr = mMap->data() + mMapTile_Ptr + (Tile * 2);
-    if (CurrentMapPtr > mMap->data() + mMap->size())
-        return;
-
-    writeLEWord(CurrentMapPtr, (uint16)pTileID);
+    writeLEWord(mMap->data() + byteOffset, static_cast<uint16>(pTileID));
 }
 
 void cFodder::Map_Destroy_Tiles()
 {
-    uint8 *MapPtr = 0;
-    const int16 *IndestructibleTypes = 0;
-    int32 Data0, Data4, MapTile, TileType;
-    sMapPosition LastTile;
-
     if (mMap_Destroy_Tiles_Countdown)
     {
         --mMap_Destroy_Tiles_Countdown;
         return;
     }
 
-    for (auto &Tile : mMap_Destroy_Tiles)
+    for (const auto tile : mMap_Destroy_Tiles)
     {
-        bool TriggerExplosion = false;
+        // A negative Y forces an explosion even for an indestructible tile.
+        const bool forceExplosion = tile.mY < 0;
+        const int32 pixelY = forceExplosion ? -tile.mY : tile.mY;
+        mMap_Destroy_Tile_X = tile.mX;
+        mMap_Destroy_Tile_Y = pixelY;
 
-        LastTile = Tile;
+        const int32 column = tile.mX >> 4;
+        const int32 row = pixelY >> 4;
+        const int32 tileIndex = row * mMapLoaded->getWidth() + column;
+        const size_t byteOffset = MapTileDrawing::MapHeaderBytes + tileIndex * MapTileDrawing::TileEntryBytes;
+        if (byteOffset >= mMap->size())
+            continue;
 
-        Data0 = Tile.mX;
-        Data4 = Tile.mY;
+        auto *mapTile = mMap->data() + byteOffset;
+        const uint16 tileId = readLE<uint16>(mapTile) & 0x1FF;
+        if (tileId >= std::size(mTile_Destroy_Swap))
+            continue;
 
-        mMap_Destroy_Tile_X = Tile.mX;
-        mMap_Destroy_Tile_Y = Tile.mY;
+        const int16 replacementTile = mTile_Destroy_Swap[tileId];
+        if (replacementTile < 0)
+            continue;
 
-        if (mMap_Destroy_Tile_Y < 0)
+        if (!forceExplosion)
         {
-            TriggerExplosion = true;
-            Data4 = -Data4;
-            mMap_Destroy_Tile_Y = -Tile.mY;
+            const int16 *indestructible = mTiles_Indestructible[mMapLoaded->getTileType()];
+            while (*indestructible >= 0 && *indestructible != tileId)
+                ++indestructible;
+            if (*indestructible >= 0)
+                continue;
         }
-        // loc_2DE89
-        Data4 >>= 4;
-        Data4 *= mMapLoaded->getWidth();
 
-        Data0 >>= 4;
-        Data4 += Data0;
-        Data4 <<= 1;
+        // Keep the queue intact so this explosion can be retried.
+        if (Sprite_Create_Building_Explosion_Wrapper(mMap_Destroy_Tile_X, mMap_Destroy_Tile_Y))
+            return;
 
-        // In some cases, tiles outside the map can be 'destroyed'. This continue prevents memory corruption
-        if ((size_t)(0x60 + Data4) >= mMap->size())
-            continue;
+        mMap_Destroy_Tiles_Countdown = 1;
+        writeLEWord(mapTile, replacementTile);
+        mMap_Destroy_Tile_LastTile = replacementTile;
 
-        MapPtr = mMap->data() + 0x60 + Data4;
-        MapTile = readLE<uint16>(MapPtr);
-        MapTile &= 0x1FF;
-        TileType = MapTile;
-
-        Data4 = mTile_Destroy_Swap[MapTile];
-        if (Data4 < 0)
-            continue;
-
-        if (TriggerExplosion)
-            goto loc_2DF7B;
-
-        IndestructibleTypes = mTiles_Indestructible[mMapLoaded->getTileType()];
-
-        int16 ax;
-        do
-        {
-            if (*IndestructibleTypes < 0)
-                goto loc_2DF7B;
-
-            ax = *IndestructibleTypes;
-            IndestructibleTypes++;
-
-        } while (TileType != ax);
+        const auto processed = std::find(mMap_Destroy_Tiles.begin(), mMap_Destroy_Tiles.end(), tile);
+        mMap_Destroy_Tiles.erase(mMap_Destroy_Tiles.begin(), processed + 1);
+        return;
     }
 
     mMap_Destroy_Tiles.clear();
-    return;
-
-    // seg010:064C
-    // UNUNSED BLOCK
-
-loc_2DF7B:;
-    Data0 = Sprite_Create_Building_Explosion_Wrapper(mMap_Destroy_Tile_X, mMap_Destroy_Tile_Y);
-    if (Data0)
-        return;
-
-    mMap_Destroy_Tiles_Countdown = 1;
-    writeLEWord(MapPtr, Data4);
-    mMap_Destroy_Tile_LastTile = Data4;
-
-    while (!(*mMap_Destroy_Tiles.begin() == LastTile))
-        Map_Destroy_Tiles_Next();
-
-    Map_Destroy_Tiles_Next();
-
-}
-
-void cFodder::Map_Destroy_Tiles_Next()
-{
-
-    if (mMap_Destroy_Tiles.size())
-        mMap_Destroy_Tiles.erase(mMap_Destroy_Tiles.begin());
 }
 
 /**

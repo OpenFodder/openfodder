@@ -1,24 +1,30 @@
 #pragma once
 
+struct PlatformChoice {
+    const sGameVersion* version;
+    std::string label;
+};
+
 class cOptionsMenu {
 public:
-    cOptionsMenu();
-    ~cOptionsMenu();
 
-    void Open();
-    void Close();
+    void Open(bool pInMission, std::vector<PlatformChoice> pChoices = {});
 
     // Draw (called from interrupt callback)
     void Draw();
 
-    // Per-frame (optional) logic; safe to call from the menu loop
-    void Tick();
+    void OnKey(uint8 pKey);
 
     // GUI callback entrypoints (called by cFodder trampolines)
     void OnUp();
     void OnDown();
     void OnBack();
     void OnRowClick(int16 pAction, int16 pArg);
+
+    const PlatformChoice* SelectedPlatform() const {
+        return mSelectedPlatform >= 0 ? &mChoices[mSelectedPlatform] : nullptr;
+    }
+    bool IsPlatformPicker() const { return !mChoices.empty(); }
 
     bool IsDone() const { return mDone; }
     bool WasApplied() const { return mApplied; }
@@ -30,20 +36,17 @@ private:
         Toggle,
         IntRange,
         EnumCycle,
-        Action,
-        Spacer,
     };
 
     enum class eOptSection : uint8_t {
         Video,
         Input,
-        Audio,
         Skip,
         Engine,
     };
 
     struct sOptItem {
-        eOptType type = eOptType::Spacer;
+        eOptType type = eOptType::Toggle;
         eOptSection section = eOptSection::Video;
         const char* label = "";
         int id = 0;
@@ -53,9 +56,6 @@ private:
         int maxv = 0;
         int step = 1;
 
-        // EnumCycle
-        const char** enumNames = nullptr;
-        int enumCount = 0;
     };
 
     enum eGUI_Action : int16 {
@@ -74,13 +74,12 @@ private:
         GUIACT_OPT_SAVE,
         GUIACT_OPT_CANCEL,
 
-        // Action rows (Defaults / Back)
-        GUIACT_OPT_ACTION,        // arg = OPT_DEFAULTS / OPT_BACK
+        GUIACT_OPT_ACTION,
         GUIACT_OPT_ADD_DATA,
+        GUIACT_PLATFORM_PICK,
     };
 
     enum eOptId : int {
-        // existing...
         OPT_WINDOW_MODE = 1,
         OPT_WINDOW_SCALE,
         OPT_INTEGER_SCALING,
@@ -93,18 +92,12 @@ private:
         OPT_DISABLE_SOUND,
         OPT_CHEATS,
 
-        OPT_SLEEP_DELTA,
-        OPT_MAX_SPRITES,
-        OPT_MAX_SPAWN,
 
         OPT_DEFAULTS,
-        OPT_BACK,
 
-        // ---- add these ----
         OPT_WINDOW_COLUMNS,
         OPT_WINDOW_ROWS,
         OPT_COPY_PROTECTION,
-        OPT_DEFAULT_PLATFORM,
         OPT_DEFAULT_GAME,
 
         OPT_SKIP_INTRO,
@@ -121,10 +114,11 @@ private:
     void BuildPageItems();
     void ChangePage(int pageIndex);
     void RestoreSnapshot();
+    void ApplyPreferences(const sFodderParameters& pBefore);
 
     // Value accessors (from sFodderParameters on cFodder)
-    int  GetInt(int optId) const;
-    void SetInt(int optId, int v);
+    int  GetInt(const sOptItem& item) const;
+    void SetInt(const sOptItem& item, int v);
 
     // Actions
     void ResetDefaults();
@@ -132,21 +126,22 @@ private:
     // Formatting + interaction
     std::string FormatValue(const sOptItem& it) const;
 
-    int  MouseToItemIndex() const;
     void Adjust(sOptItem& it, int dir);
 
-    // Layout helpers (match your existing UI)
-    int RowY0() const { return 0x44; }
     int RowH()  const { return 17; }
     
     bool AllowInput(int16 action, int16 arg);
 
-    void RecalcShownItems();
-    void ClampScroll();
-    bool IsAdjustable(const sOptItem& it) const;
-    void PrimaryActivate(sOptItem& it);
 
 private:
+    bool mInMission = false;
+    std::vector<PlatformChoice> mChoices;
+    int16 mPlatformFocus = 0;
+    int16 mSelectedPlatform = -1;
+    const sGameVersion* mOriginalVersion = nullptr;
+    const sGameVersion* mOriginalDefault = nullptr;
+    sFodderParameters mRuntimeSnapshot;
+
     bool mDone = false;
     bool mApplied = false;
     bool mAddGameData = false;
@@ -154,6 +149,7 @@ private:
     int16_t mCurrentIndex = 0;
     int16_t mShownItems = 8;
     int16_t mCount = 0;
+    uint32_t mOpenedAt = 0;
 
     // Debounce / repeat limiting (milliseconds)
     uint32_t mLastInputMs = 0;
@@ -163,9 +159,12 @@ private:
     std::vector<sOptItem> mItems;
     std::vector<int> mPageItems;
     int16_t mCurrentPage = 0;
+    struct Page {
+        eOptSection section;
+        const char* label;
+        const char* description;
+    };
+    std::vector<Page> mPages;
     sFodderParameters mSnapshot;
-    bool mSnapshotValid = false;
 
-    // Keep drawn strings alive for GUI draw calls (c_str pointers)
-    std::vector<std::string> mDrawStrings;
 };

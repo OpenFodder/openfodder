@@ -22,6 +22,7 @@
 
 namespace cxxopts {
 	class Options;
+	class ParseResult;
 }
 
 #include <array>
@@ -54,6 +55,7 @@ enum eNetworkMenuStart {
 	eNetworkMenuStart_FindLan,
 	eNetworkMenuStart_FindInternet,
 };
+
 
 class sFodderParameters {
 public:
@@ -99,6 +101,13 @@ public:
 
 	ePlatform mDefaultPlatform; // Default platform to use
 	eGame mDefaultGame;			// Default game to use for single/random
+
+	std::string mThreeDOData;
+	std::string mSNESRom;
+	std::string mGenesisRom;
+
+
+public:
 
 	bool mDemoRecord;               // Recording a demo
 	bool mDemoPlayback;             // Playing back a demo
@@ -231,6 +240,9 @@ public:
 
 		mDefaultPlatform = ePlatform::Any;
 		mDefaultGame = eGame::CF1;
+		mThreeDOData.clear();
+		mSNESRom.clear();
+		mGenesisRom.clear();
 
 		mDemoRecord = false;
 		mDemoPlayback = false;
@@ -290,18 +302,14 @@ public:
 
 protected:
 	virtual void PrepareOptions();
-	virtual bool ProcessCLI(int argc, char *argv[]);
-	bool ProcessINI();
+	void ProcessINI(const cxxopts::ParseResult& pOptions);
 
 
 public:
 	std::string ToJson();
 	bool FromJson(const std::string& pJson);
 
-	bool Process(int argc, char *argv[]) {
-		ProcessINI();
-		return ProcessCLI(argc, argv);
-	}
+	bool Process(int argc, char *argv[]);
 
 	bool SaveIni();
 

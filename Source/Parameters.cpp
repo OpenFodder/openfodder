@@ -238,6 +238,11 @@ bool sFodderParameters::FromJson(const std::string& pJson) {
 		mRandomMapProfileName = LoadedData["mRandomMapProfileName"];
 	mDefaultPlatform = LoadedData["mDefaultPlatform"];
 	mCampaignName = LoadedData["mCampaignName"];
+	// Older console replays stored the map platform separately.
+	if (LoadedData.value("mSNESMaps", false))
+		mDefaultPlatform = ePlatform::SNES;
+	else if (LoadedData.value("mThreeDOMaps", false))
+		mDefaultPlatform = ePlatform::ThreeDO;
 	mUnitTesting = LoadedData["mUnitTesting"];
 	mSinglePhase = LoadedData["mSinglePhase"];
 
@@ -286,6 +291,12 @@ void sFodderParameters::PrepareOptions() {
 
 		("pc", "Default to PC platform data", cxxopts::value<bool>()->default_value("false"))
 		("amiga", "Default to Amiga platform data", cxxopts::value<bool>()->default_value("false"))
+		("3do", "Use the 3DO release")
+		("snes", "Use the SNES release")
+		("genesis", "Use the Genesis / Mega Drive release")
+		("3do-data", "Directory containing extracted 3DO disc files (default Data/3DO)", cxxopts::value<std::string>()->default_value(""), "PATH")
+		("genesis-rom", "Cannon Fodder Genesis ROM (default Data/Genesis/Cannon Fodder (Europe).gen)", cxxopts::value<std::string>()->default_value(""), "PATH")
+		("snes-rom", "Cannon Fodder SNES ROM (default Data/SNES/Cannon Fodder.sfc)", cxxopts::value<std::string>()->default_value(""), "PATH")
 		("engine", "Default to engine (single map/random)", cxxopts::value<std::string>()->default_value("cf1"), "cf1")
 
 		("columns", "Number of camera columns", cxxopts::value<std::uint32_t>()->default_value("22"), "22")
@@ -376,16 +387,18 @@ void sFodderParameters::PrepareOptions() {
 		;
 }
 
-bool sFodderParameters::ProcessCLI(int argc, char *argv[]) {
+bool sFodderParameters::Process(int argc, char *argv[]) {
 
 	if (!mCliOptions)
 		PrepareOptions();
 
 	try {
 		auto result = mCliOptions->parse(argc, argv);
+		ProcessINI(result);
 
 		if (result["appveyor"].as<bool>()) {
 			mAppVeyor = true;
+			g_Fodder->mParams->mAppVeyor = true;
 		}
 
 		if (result["help"].as<bool>() == true) {
@@ -394,10 +407,23 @@ bool sFodderParameters::ProcessCLI(int argc, char *argv[]) {
 			return false;
 		}
 
-		if (result.count("pc"))
-			mDefaultPlatform = ePlatform::PC;
-		if (result.count("amiga"))
-			mDefaultPlatform = ePlatform::Amiga;
+        unsigned platformChoices = 0;
+        for (const auto& info : GamePlatforms) {
+            if (result.count(info.mConfigName) && result[info.mConfigName].as<bool>()) {
+                mDefaultPlatform = info.mPlatform;
+                ++platformChoices;
+            }
+        }
+        if (platformChoices > 1) {
+            g_Debugger->Error("Choose one platform with --pc, --amiga, --3do, --snes or --genesis.");
+            std::exit(EXIT_FAILURE);
+        }
+        for (const auto& option : result.unmatched()) {
+            if (option.rfind("--3do-", 0) == 0 || option.rfind("--snes-", 0) == 0) {
+                g_Debugger->Error("Use --3do or --snes to select the complete release.");
+                std::exit(EXIT_FAILURE);
+            }
+        }
 
 		if (result.count("engine")) {
 			if (result["engine"].as<std::string>() == "cf1")
@@ -412,8 +438,10 @@ bool sFodderParameters::ProcessCLI(int argc, char *argv[]) {
 			g_Debugger->Notice("\nAvailable Campaigns\n\n");
 
 			g_ResourceMan->refresh();
-			for (auto& Name : g_Fodder->mVersions->GetCampaignNames())
-				g_Debugger->Notice(Name);
+            g_ResourceMan->FindConsoleVersions(*this);
+			for (const auto& name : g_Fodder->mVersions->GetCampaignNames())
+                if (g_Fodder->mVersions->GetForCampaign(name, mDefaultPlatform))
+                    g_Debugger->Notice(name);
 
 			return false;
 		}
@@ -443,7 +471,6 @@ bool sFodderParameters::ProcessCLI(int argc, char *argv[]) {
 		}
 
 		mShowAbout = result["about"].as<bool>();
-
 		if (result.count("skipintro"))
 			mSkipIntro = result["skipintro"].as<bool>();
 		if (result.count("disable-intro-video"))
@@ -793,10 +820,9 @@ bool sFodderParameters::SaveIni() {
 
 	if (ini.select("engine")) {
 
-		ini.set("platform",
-			(mDefaultPlatform == ePlatform::Amiga) ? "amiga" :
-			(mDefaultPlatform == ePlatform::PC) ? "pc" :
-			"");
+		const auto platform = std::find_if(std::begin(GamePlatforms), std::end(GamePlatforms),
+			[&](const sPlatformInfo& info) { return info.mPlatform == mDefaultPlatform; });
+		ini.set("platform", platform != std::end(GamePlatforms) ? platform->mConfigName : "");
 
 		ini.set("engine",
 			(mDefaultGame == eGame::CF2) ? "cf2" : "cf1");
@@ -814,6 +840,17 @@ bool sFodderParameters::SaveIni() {
 		ini.set("service", mSkipService ? "true" : "false");
 		ini.set("hill", mSkipRecruit ? "true" : "false");
 	}
+
+    for (const auto& [section, key, path] : {std::tuple{"3do", "data", mThreeDOData},
+                                             std::tuple{"snes", "rom", mSNESRom},
+                                             std::tuple{"genesis", "rom", mGenesisRom}}) {
+        if (!ini.select(section)) {
+            if (path.empty())
+                continue;
+            ini.create(section);
+        }
+        ini.set(key, path);
+    }
 
 	// [paths] — persist user-added search roots and currently-mounted disk
 	// images (both set via the in-game setup wizard or hand-edited). Implicit
@@ -849,12 +886,19 @@ bool sFodderParameters::SaveIni() {
 }
 
 
-bool sFodderParameters::ProcessINI() {
-
+void sFodderParameters::ProcessINI(const cxxopts::ParseResult& options) {
 	INI<> ini("openfodder.ini", false);
+	const bool parsed = ini.parse();
 
-	if (!ini.parse())
-		return false;
+	mThreeDOData = options.count("3do-data") ? options["3do-data"].as<std::string>()
+		: ini.get("3do", "data", "");
+	mSNESRom = options.count("snes-rom") ? options["snes-rom"].as<std::string>()
+		: ini.get("snes", "rom", "");
+	mGenesisRom = options.count("genesis-rom") ? options["genesis-rom"].as<std::string>()
+		: ini.get("genesis", "rom", "");
+
+	if (!parsed)
+		return;
 
 	// Section: Openfodder
 	{
@@ -918,11 +962,13 @@ bool sFodderParameters::ProcessINI() {
 	// Section: Engine
 	{
 		if (ini.select("engine")) {
-			auto platform = str_to_lower(ini.get("platform", ""));
-			if (platform == "amiga")
-				mDefaultPlatform = ePlatform::Amiga;
-			if (platform == "pc")
-				mDefaultPlatform = ePlatform::PC;
+			const auto platform = str_to_lower(ini.get("platform", ""));
+			for (const auto& info : GamePlatforms) {
+				if (platform == info.mConfigName) {
+					mDefaultPlatform = info.mPlatform;
+					break;
+				}
+			}
 
 			auto game = str_to_lower(ini.get("engine", ""));
 			if (game == "cf1")
@@ -985,5 +1031,4 @@ bool sFodderParameters::ProcessINI() {
 		}
 	}
 
-	return true;
 }

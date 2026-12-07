@@ -38,7 +38,7 @@ protected:
 
 public:
 	cOriginalMap() : cMapData() {};
-	cOriginalMap(tSharedBuffer pMapFile, tSharedBuffer pSptFile, const bool pCF2);
+	cOriginalMap(tSharedBuffer pMapFile, tSharedBuffer pSptFile, bool pCF2);
 
 	virtual bool load(tSharedBuffer pMapFile, tSharedBuffer pSptFile, const bool pCF2) override;
 	virtual bool save(std::string pFilename, const bool CF1) override;

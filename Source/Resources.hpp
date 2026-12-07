@@ -20,7 +20,11 @@
  *
  */
 
+#pragma once
+
 struct sGameVersion;
+class cCampaign;
+class cMapData;
 
 struct cResource_File {
 	std::string		mName;
@@ -37,15 +41,21 @@ public:
 	explicit cResources(const sGameVersion& pVersion);
 	virtual ~cResources() = default;
 
-	virtual tSharedBuffer fileGet(std::string pFilename);
+	virtual tSharedBuffer fileGet(const std::string& pFilename) const;
+	std::shared_ptr<cMapData> LoadCampaignPhase(const cCampaign& pCampaign, const std::string& pBasename) const;
+	virtual SDL_Scancode MapMissionKey(SDL_Scancode pKey) const { return pKey; }
+	virtual int MapMissionMouseButton(int pButton) const { return pButton; }
 	virtual tSharedBuffer FindPackFile(const std::string& pFilename) const;
 	size_t fileLoadTo(const std::string& pFilename, uint8* pTarget);
 
 	static tSharedBuffer ReadFile(const std::string& pPath);
 
 protected:
+	const sGameVersion& Version() const { return mVersion; }
 	tSharedBuffer ReadLooseFile(const std::string& pFilename) const;
+	virtual std::shared_ptr<cMapData> LoadRetailPhase(const cCampaign& pCampaign, const std::string& pBasename) const;
 
 private:
+	std::shared_ptr<cMapData> LoadOriginalPhase(const cCampaign& pCampaign, const std::string& pBasename, bool pCF2) const;
 	const sGameVersion& mVersion;
 };

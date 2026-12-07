@@ -22,7 +22,7 @@
 
 #include "stdafx.hpp"
 
-void cFodder::Image_FadeIn() {
+void cFodder::Image_FadeIn(bool pRefreshPalette) {
     // Replay fades still run interrupts with the recording tick paused.
     // Those interrupts update the mouse and camera even without video output.
     if (mStartParams && mStartParams->mDisableVideo &&
@@ -30,7 +30,8 @@ void cFodder::Image_FadeIn() {
         return;
 
     mSurface->Save();
-    mGraphics->PaletteSet();
+    if (pRefreshPalette)
+        mGraphics->PaletteSet();
     mGame_Data.mDemoRecorded.DisableTicks();
     while (mSurface->isPaletteAdjusting()) {
         mSurface->palette_FadeTowardNew();

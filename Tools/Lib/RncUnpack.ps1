@@ -1,5 +1,5 @@
 <#
-RNC1 (ProPack) unpacker, ported from Source/Amiga/dernc.cpp into a single C# class
+RNC1 (ProPack) unpacker, ported from Source/Platform/Amiga/dernc.cpp into a single C# class
 loaded via Add-Type. Original C source: https://github.com/alexandergitter/THViewer
 
 Exposes one PowerShell function:

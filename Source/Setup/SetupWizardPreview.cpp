@@ -21,12 +21,13 @@ static bool VerifyOptionsDataFlow(const std::string& image, const std::string& o
     game.mGraphics->DrawVisibleMap();
     game.Sprites_Draw();
     cOptionsMenu preview;
-    preview.Open(); preview.Draw();
+    preview.Open(false);
+    preview.Draw();
     game.mSurface->palette_SetFromNew();
     game.mSurface->surfaceSetToPalette();
     game.mSurface->draw();
     game.mSurface->SavePng((std::filesystem::path(output) / "options-add-data.png").u8string());
-    preview.Close();
+    game.GUI_Element_Reset();
     const auto scale = game.mWindow->GetScale();
     const int extra = game.mVersionCurrent->isAmiga() ? 25 : 0;
     SDL_unsetenv_unsafe("OPENFODDER_SETUP_PREVIEW_DIR");

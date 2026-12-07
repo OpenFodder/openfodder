@@ -70,12 +70,12 @@ static std::string GUI_SaveDialog_FitText(cFodder* pFodder, const std::string& p
     int Width = 0;
     for (char RawChar : SafeText)
     {
-        const unsigned char Char = (unsigned char)RawChar;
-        const int CharWidth = (int)mFont_Briefing_Width[Char];
+        const char Character[] = {RawChar, '\0'};
+        const int CharWidth = pFodder->String_MeasureWidth(mFont_Briefing_Width, Character);
         if (Width + CharWidth > pMaxPx)
             break;
 
-        Result.push_back((char)Char);
+        Result.push_back(RawChar);
         Width += CharWidth;
     }
 
@@ -122,6 +122,14 @@ static std::string GUI_SaveDialog_FormatDate(uint64 pTimestamp)
     return Result.str();
 }
 
+static void GUI_SaveDialog_DrawTitle(cFodder& pGame, const char* pTitle, bool pUseBriefingFont)
+{
+    if (pUseBriefingFont)
+        pGame.String_Print_Large(pTitle, false, 0x0C);
+    else
+        pGame.GUI_Render_Text_Centred(pTitle, 0x0C);
+}
+
 static void GUI_SaveDialog_PrintLine(cFodder* pFodder, const std::string& pText, size_t pX1, size_t pX2, size_t pY)
 {
     const int MaxPx = (int)pX2 - (int)pX1 - 2;
@@ -131,13 +139,7 @@ static void GUI_SaveDialog_PrintLine(cFodder* pFodder, const std::string& pText,
 static void GUI_SaveDialog_PrintCentre(cFodder* pFodder, const std::string& pText, size_t pX1, size_t pX2, size_t pY)
 {
     const int MaxPx = (int)pX2 - (int)pX1 - 2;
-    const std::string Text = GUI_SaveDialog_FitText(pFodder, pText, MaxPx);
-    const int32 TextWidth = pFodder->String_MeasureWidth(mFont_Briefing_Width, Text);
-    int32 X = (int32)pX1 + (((int32)pX2 - (int32)pX1) - TextWidth) / 2;
-    if (X < (int32)pX1)
-        X = (int32)pX1;
-
-    pFodder->String_Print(eGFX_BRIEFING, mFont_Briefing_Width, 0, (size_t)X, pY, Text);
+    pFodder->String_Print_Small_CentreInBox(GUI_SaveDialog_FitText(pFodder, pText, MaxPx), pX1, pX2, pY);
 }
 
 static void GUI_SaveDialog_DrawBoxText(cFodder* pFodder,
@@ -145,35 +147,15 @@ static void GUI_SaveDialog_DrawBoxText(cFodder* pFodder,
     size_t pX1,
     size_t pX2,
     size_t pY,
-    size_t pColorShadow,
-    size_t pColorPrimary,
+    uint8 pColorShadow,
+    uint8 pColorPrimary,
     eTextAlign pAlign,
     size_t pPadPx)
 {
-    pFodder->mGUI_Temp_X = (int16)pX1;
-    pFodder->mGUI_Temp_Y = (int16)pY;
-    const int32 Width = (int32)pX2 - (int32)pX1;
-    pFodder->mGUI_Temp_Width = (int16)((Width > 0) ? Width : 0);
-
     const int MaxPx = (int)pX2 - (int)pX1 - ((int)pPadPx * 2);
-    const std::string Text = GUI_SaveDialog_FitText(pFodder, pText, MaxPx);
-    const int32 TextWidth = pFodder->String_MeasureWidth(mFont_Briefing_Width, Text);
-
-    int32 TextX = (int32)pX1 + (int32)pPadPx;
-    if (pAlign == eTextAlign::Right)
-        TextX = (int32)pX2 - (int32)pPadPx - TextWidth;
-    else if (pAlign == eTextAlign::Centre)
-        TextX = (int32)pX1 + (Width - TextWidth) / 2;
-
-    if (TextX < (int32)pX1)
-        TextX = (int32)pX1;
-
-    pFodder->String_Print(eGFX_BRIEFING, mFont_Briefing_Width, 0, (size_t)TextX, pY, Text);
-
-    if (!pFodder->mGUI_Draw_LastHeight)
-        pFodder->mGUI_Draw_LastHeight = 6;
-
-    pFodder->GUI_Box_Draw(pColorShadow, pColorPrimary);
+    const auto [shadow, border] = pFodder->mGraphics->SaveDialogColors(pColorShadow, pColorPrimary);
+    pFodder->GUI_Button_Draw_SmallBoxAt(GUI_SaveDialog_FitText(pFodder, pText, MaxPx),
+        pX1, pX2, pY, shadow, border, pAlign, pPadPx);
 }
 
 static void GUI_SaveDialog_DrawDetails(cFodder* pFodder, const sSavedGame* pSave, size_t pX1, size_t pX2, size_t pY1, const std::string& pEmptyText = "NO SAVES")
@@ -182,8 +164,9 @@ static void GUI_SaveDialog_DrawDetails(cFodder* pFodder, const sSavedGame* pSave
     const size_t TextX1 = pX1 + 5;
     const size_t TextX2 = pX2 - 5;
 
-    pFodder->Briefing_DrawBox((int16)pX1, (int16)pY1, (int16)(pX2 - pX1), (int16)BoxH, 0xF3);
-    pFodder->Briefing_DrawBox((int16)(pX1 - 1), (int16)(pY1 - 1), (int16)(pX2 - pX1), (int16)BoxH, 0xF2);
+    const auto [shadow, border] = pFodder->mGraphics->SaveDialogColors(0xF2, cSurface::BriefingFontLineColor);
+    pFodder->Briefing_DrawBox((int16)pX1, (int16)pY1, (int16)(pX2 - pX1), (int16)BoxH, border);
+    pFodder->Briefing_DrawBox((int16)(pX1 - 1), (int16)(pY1 - 1), (int16)(pX2 - pX1), (int16)BoxH, shadow);
 
     if (!pSave)
     {
@@ -271,11 +254,9 @@ static void GUI_SaveDialog_DrawRows(cFodder* pFodder,
     {
         const bool Selected = (DataC == pFodder->mGUI_Select_File_SelectedFileIndex);
         const size_t RowY = pRowY + (DataC * pRowH);
-        const size_t Shadow = Selected ? 0xF2 : 0xB2;
-        const size_t Primary = Selected ? 0xF3 : 0xB3;
-        const std::string SaveName = GUI_SaveDialog_FitText(pFodder, FileIT->mName, (int)(pX2 - pX1 - 8));
-
-        GUI_SaveDialog_DrawBoxText(pFodder, SaveName, pX1, pX2, RowY, Shadow, Primary, eTextAlign::Left, 4);
+        const uint8 Shadow = Selected ? 0xF2 : 0xB2;
+        const uint8 Primary = Selected ? 0xF3 : 0xB3;
+        GUI_SaveDialog_DrawBoxText(pFodder, FileIT->mName, pX1, pX2, RowY, Shadow, Primary, eTextAlign::Left, 4);
         pFodder->GUI_Button_Setup(pButtonFunc);
     }
 }
@@ -1291,6 +1272,12 @@ void cFodder::GUI_Sidebar_Squad_Split_Icon_Draw()
 
 void cFodder::DrawGuiSprite(eGFX_Types pSheet, int32 pSpriteType, int32 pFrame, size_t pPositionX, size_t pPositionY, cSurface* pTarget)
 {
+    if (mGraphics->DrawConsoleRecruitmentSprite(pSheet, pSpriteType, pFrame,
+            static_cast<int16>(pPositionX), static_cast<int16>(pPositionY), pTarget))
+        return;
+    if (mRecruit_Screen_Active && pSheet == eGFX_RECRUIT && !mGraphics->HasRecruitmentSheet())
+        return;
+
     const auto* sprite = mGraphics->GetSpriteFrame(pSheet, pSpriteType, pFrame);
     auto draw = sprite->MakeDraw(*mGraphics, static_cast<int16>(pPositionX + 16), static_cast<int16>(pPositionY + 16));
     if (sprite->mRowCount > mGUI_Draw_LastHeight)
@@ -1534,15 +1521,15 @@ std::string SelectSingleMap(cFodder& game, const std::vector<std::string>& maps)
             MenuPresentation::Frame frame(game);
             MenuPresentation::Title(game, "SINGLE MAP", "CHOOSE A MISSION TO PLAY");
             if (maps.empty()) {
-                game.String_Print_Small_CentreInBox("NO CUSTOM MAPS FOUND", 14, 306, 89 + extra / 2);
-                game.String_Print_Small_CentreInBox("ADD .MAP FILES TO DATA/CUSTOM/MAPS", 14, 306, 110 + extra / 2);
+                MenuPresentation::Text(game, "NO CUSTOM MAPS FOUND", 14, 306, 89 + extra / 2);
+                MenuPresentation::Text(game, "ADD .MAP FILES TO DATA/CUSTOM/MAPS", 14, 306, 110 + extra / 2);
             }
             for (int row = 0; row < pageSize && state.page + row < state.count; ++row) {
                 const int index = state.page + row;
                 const auto& file = maps[index];
                 const auto label = file.substr(0, file.find_last_of('.'));
                 MenuPresentation::Button(game, label, 22, 298, 62 + extra / 2 + row * 18,
-                                         index == state.selected);
+                                         index == state.selected, true);
                 game.GUI_Button_Setup_New([](void* ctx, int16, int16 index) {
                     static_cast<Selection*>(ctx)->selected = index;
                 }, &state, 0, (int16)index);
@@ -1552,7 +1539,7 @@ std::string SelectSingleMap(cFodder& game, const std::vector<std::string>& maps)
                     const bool enabled = direction < 0 ? state.page > 0 : state.page + pageSize < state.count;
                     if (!enabled) continue;
                     MenuPresentation::Button(game, direction < 0 ? "PREVIOUS" : "NEXT",
-                        direction < 0 ? 22 : 170, direction < 0 ? 150 : 298, 155 + extra / 2);
+                        direction < 0 ? 22 : 170, direction < 0 ? 150 : 298, 155 + extra / 2, false, true);
                     game.GUI_Button_Setup_New([](void* ctx, int16, int16 delta) {
                         auto& state = *static_cast<Selection*>(ctx);
                         state.page += delta * 5;
@@ -1560,13 +1547,13 @@ std::string SelectSingleMap(cFodder& game, const std::vector<std::string>& maps)
                     }, &state, 0, (int16)direction);
                 }
             }
-            MenuPresentation::Button(game, "BACK", 14, 145, 175 + extra);
+            MenuPresentation::Button(game, "BACK", 14, 145, 175 + extra, false, true);
             game.GUI_Button_Setup_New([](void* ctx, int16, int16) {
                 auto& state = *static_cast<Selection*>(ctx);
                 state.cancelled = state.done = true;
             }, &state);
             if (!maps.empty()) {
-                MenuPresentation::Button(game, "START MISSION", 165, 306, 175 + extra);
+                MenuPresentation::Button(game, "START MISSION", 165, 306, 175 + extra, false, true);
                 game.GUI_Button_Setup_New([](void* ctx, int16, int16) {
                     static_cast<Selection*>(ctx)->done = true;
                 }, &state);
@@ -1625,16 +1612,21 @@ std::string cFodder::GUI_Select_File(const char *pTitle, const std::vector<sSave
 
     do
     {
-        size_t YOffset = PLATFORM_BASED(0, 25);
-
         mSurface->clearBuffer();
+        const auto [UseBriefingFont, YOffset] = mGraphics->PrepareSaveDialog(pSaveDialog);
         GUI_Element_Reset();
-        GUI_Render_Text_Centred(pTitle, 0x0C);
+        GUI_SaveDialog_DrawTitle(*this, pTitle, UseBriefingFont);
 
-        GUI_Button_Draw("UP", 0x24);
+        const auto scrollButton = [&](const char* text, size_t y) {
+            if (UseBriefingFont)
+                GUI_SaveDialog_DrawBoxText(this, text, 0x68, 0xD8, y, 0xBF, 0xBC, eTextAlign::Centre, 2);
+            else
+                GUI_Button_Draw(text, y);
+        };
+        scrollButton("UP", 0x24);
         GUI_Button_Setup(&cFodder::GUI_Button_Load_Up);
 
-        GUI_Button_Draw("DOWN", 0x99 + YOffset);
+        scrollButton("DOWN", 0x99 + YOffset);
         GUI_Button_Setup(&cFodder::GUI_Button_Load_Down);
 
         if (pSaveDialog)
@@ -1745,12 +1737,11 @@ std::string cFodder::GUI_Save_File(const char* pTitle, const std::vector<sSavedG
 
     do
     {
-        size_t YOffset = PLATFORM_BASED(0, 25);
-
         mSurface->clearBuffer();
+        const auto [UseBriefingFont, YOffset] = mGraphics->PrepareSaveDialog(true, true);
         GUI_Element_Reset();
 
-        GUI_Render_Text_Centred(pTitle, 0x0C);
+        GUI_SaveDialog_DrawTitle(*this, pTitle, UseBriefingFont);
 
         const size_t ListX1 = 0x12;
         const size_t ListX2 = 0x94;
@@ -1835,6 +1826,7 @@ bool cFodder::GUI_Confirm_Dialog(const std::string& pTitle, const std::string& p
     mGUI_Select_File_String_Input_Callback = 0;
 
     mSurface->clearBuffer();
+    mGraphics->PrepareSaveDialog(true);
     GUI_Element_Reset();
 
     GUI_SaveDialog_PrintCentre(this, pTitle, 0x20, 0x120, 0x34);
@@ -1861,8 +1853,6 @@ void cFodder::GUI_Select_File_Loop(bool pShowCursor)
         Mouse_Setup();
     }
     mGUI_SaveLoadAction = 0;
-
-    mGraphics->PaletteSet();
 
     mSurface->Save();
     bool mShow = false;

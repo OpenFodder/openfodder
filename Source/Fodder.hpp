@@ -25,6 +25,7 @@
 #include "FrameHandoff.hpp"
 #include "MouseMotion.hpp"
 #include <atomic>
+#include <optional>
 #include "GameData.hpp"
 #include "Network/NetworkTypes.hpp"
 #include "RandomMapOptionsMenu.hpp"
@@ -48,7 +49,6 @@ enum eSquad_Weapon_SplitMode {
     eSquad_Weapon_Split_None = 2
 };
 
-enum class eTextAlign { Left, Centre, Right };
 
 struct sMapPosition {
     int16   mX;
@@ -110,7 +110,14 @@ public:
     bool					mOpenFodder_Intro_Done;
     bool                    mSoundDisabled;
 
+    std::optional<cGraphics::ServiceScreen> mActiveServiceScreen;
     bool                    mVersionPlatformSwitchDisabled;
+    bool                    mMainMenuActive = false;
+    bool                    mConsoleFrontendActive = false;
+    bool                    mSettingsOverlayActive = false;
+    bool                    mSettingsPausePhase = false;
+    uint8                   mSettingsShortcut = 0;
+    uint8                   mSettingsOverlayKey = 0;
 
     const sGameVersion*     mVersionDefault;		// Version to switch back to when looking for data
     const sGameVersion*     mVersionCurrent;		// Version currently being used
@@ -287,6 +294,7 @@ public:
     int16           mMouse_Exit_Loop;
     MouseMotion     mMouseMotion;
     uint32          mMouse_EventLastButtonsPressed;
+    uint32          mGamepadMouseButtons = 0;
     cPosition       mMouse_EventLastWheel;
     bool            mMouse_Locked;
     uint64          mMouse_LeftWindow;
@@ -320,8 +328,6 @@ public:
     int16           mMusic_SlowVolumeDecrease;
     
     int16           word_82176;
-    int16           word_82178;
-    int16           word_829F6;
 
     int16           mCamera_Panning_ToTarget;
     int32           mCamera_AccelerationX;
@@ -631,7 +637,7 @@ public:
 
     int16           mTile_Hit[512];
     int8	        mTile_BHit[512][8];
-    int16           mTile_Destroy_Swap[400];
+    int16           mTile_Destroy_Swap[MapTileRuleCount];
 
     int16           mMapTile_Column_CurrentScreen;
     int16           mMapTile_Row_CurrentScreen;
@@ -642,10 +648,10 @@ public:
     int16           mKeyControlPressed;
 
     int16           mMouseSpriteCurrent;
-    int16           mService_ExitLoop;
 
 
     bool            mBriefing_Screen_Active;
+    bool            mBriefing_Ready = false;
     int32           mBriefingHelicopter_ScreenX;
     int32           mBriefingHelicopter_ScreenY;
     int16           mBriefingHelicopter_DirectionIndex;
@@ -669,7 +675,6 @@ public:
     int16           mInputMouseX;
     int16           mInputMouseY;
 
-    int16           mService_Promotion_Exit_Loop;
     std::vector<sService_Draw> mService_Draw_List;
 
     int16           byte_44AC0;
@@ -679,6 +684,8 @@ public:
     int16           mCustom_ExitMenu;
 
     eCustomMode     mCustom_Mode;
+    bool            mCustomRandomMap = false;
+    const sGameVersion* RandomMapVersion() const;
 
     int64           mTicks;
     int64           mTicksDiff;
@@ -695,12 +702,21 @@ public:
 
     void            MainMenu_PrepareScenery();
 
-    void            MainMenu_Setup();
+    void            MainMenu_Setup(const sGameVersion* pVersion = nullptr);
 
     enum class eMainMenuPage { Home, Campaigns, Help, Keys };
     eMainMenuPage   mMainMenuPage = eMainMenuPage::Home;
-    std::string     mMainMenuSelection;
-    std::string     MainMenu_Run();
+    enum class MapMode { None, Single, Random };
+    struct CampaignChoice {
+        std::string mName;
+        const sGameVersion* mVersion = nullptr;
+        MapMode mMapMode = MapMode::None;
+
+        bool empty() const { return mName.empty() && mMapMode == MapMode::None; }
+    };
+    std::vector<CampaignChoice> mCampaignChoices;
+    CampaignChoice mMainMenuSelection;
+    CampaignChoice MainMenu_Run();
     void            MainMenu_Draw();
     void            MainMenu_CreateBackground();
     void            MainMenu_Button(const std::string& pText, int16 pX, int16 pY,
@@ -709,7 +725,7 @@ public:
     void            MainMenu_Cycle();
     void            MainMenu_Loop();
 
-    void            Image_FadeIn();
+    void            Image_FadeIn(bool pRefreshPalette = true);
     void            Image_FadeOut();
 
 	bool			Engine_Loop();
@@ -762,7 +778,7 @@ public:
     bool            Map_RenderPng(const std::string& pMapPath, const std::string& pOutputPath, bool pAddCoords, bool pAddTileIds, size_t pScale);
     void            Map_Load_Sprites();
     void			Map_Count_Sprites();
-    void            Map_Load_Resources();
+    void            Map_Load_Resources(bool pKeepTileRules = false);
     void            Map_Collect_TileTracks();
 
     void            Music_Check_MapTile_TrackChange();
@@ -869,8 +885,9 @@ public:
 
     /* Recruitment */
     int16           Recruit_Show();
-    void            Recruit_Prepare();
-    bool            Recruit_Loop();
+    void            Recruit_Prepare(bool pPreserveProgress = false);
+    enum class RecruitResult { Continue, Aborted, Options };
+    RecruitResult   Recruit_Loop(bool pResume);
     void            Recruit_Draw_String(int32 pParam0, size_t pParam8, size_t pParamC, const std::string& pString);
     void            Recruit_Truck_Anim_Prepare();
     void            Recruit_Truck_Anim_CopyFrames(uint16** pDi, const int16* pSource);
@@ -899,17 +916,13 @@ public:
 
     /* Promotion / Heroes */
     void            Service_Show();
-    void            Service_KIA_Loop();
-    void            Service_Promotion_Loop();
-    int16           Service_KIA_Troop_Prepare();
-    int16           Service_Promotion_Prepare_Draw();
-    void            Service_Draw_Troop_And_Rank(int16 pRecruitID, int16 pRank, int pY);
+    void            Service_Roll_Loop(cGraphics::ServiceScreen pScreen, bool& pDesktopArtLoaded);
+    size_t          Service_Draw_Troop_And_Rank(int16 pRecruitID, int16 pRank, int pY);
     void            Service_Draw_String(const std::string& pText, const bool pLarge, const size_t pY);
-    void            Service_Draw_List(eGFX_Types pSheet);
+    void            Service_Draw_List(eGFX_Types pSheet, int pScroll = 0);
     void            Service_ScrollUp_DrawList();
     void            Service_Draw_String(const std::string& pText, const uint8* pData28, int16 pData0, int16 pData8, int16 pDataC);
     void            Service_Mission_Text_Prepare(int pY);
-    void            Service_Promotion_Check();
 
     /* End Promotion / Heroes */
 
@@ -932,9 +945,14 @@ public:
 
 	int16			Briefing_Show();
 	void            Briefing_Show_PreReady();
+    void            Briefing_FadeIn_Objectives(bool pRefreshPalette);
+    void            Briefing_KeyPressed(uint8 pKeyCode);
 	void            Briefing_Show_Ready();
 
     void			Briefing_Intro_Helicopter_Play(const bool pShowHelicopter = false, eTileTypes pTileset = eTileTypes_Jungle);
+    void            Briefing_Draw_Objectives(bool pReady);
+    void            Briefing_Set_Objectives_Scene_Size();
+    void            Briefing_Play_Mission_Intro();
     void            Intro_Print_String(const sIntroString* pString);
 
     void            Sprite_Frame_Modifier_Update();
@@ -1228,7 +1246,7 @@ public:
     int16           Map_Terrain_Get_Type_And_Walkable(int16& pY, int16& pX);
     int16           Map_Terrain_Get_Type_And_Walkable(sSprite* pSprite, int16& pY, int16& pX);
     int16           Map_Terrain_Get(int16& pY, int16& pX, int16& pData10, int16& pData14);
-    int16           Map_Terrain_Get(int16 pX, int16 pY);
+    int16           Map_Terrain_Get(unsigned int pX, unsigned int pY);
     int16           Tile_GetTerrainFeature(const int16 pTileID, int16 pX, int16 pY);
 
     void            Squad_Walk_Target_SetAll(int16 pValue);
@@ -1274,14 +1292,13 @@ public:
     void            Squad_Walk_Target_Reset(int16 pData0);
     void            Sprite_Handle_Explosion_MapTiles(sSprite* pSprite);
     void            Map_Destroy_Tiles();
-    void            Map_Destroy_Tiles_Next();
 
     bool					Game_Load_File(const std::string& pFile);
     bool                    Game_Load_Latest();
-    void					Game_Load();
+    bool					Game_Load();
     std::vector<sSavedGame>	Game_Load_Filter(const std::vector<std::string>& pFiles);
 
-    void					Game_Save();
+    bool					Game_Save();
     bool                    Game_Save_ToFile(const std::string& pFilename, const std::string& pSaveName);
     void                    Game_Save_Autosave();
 	bool			GameOverCheck();
@@ -1303,7 +1320,12 @@ public:
     std::string     GUI_Select_File(const char* pTitle, const std::vector<sSavedGame>& pSave, const std::vector<std::string> &pMaps, bool pSaveDialog = false);
     std::string     GUI_Save_File(const char* pTitle, const std::vector<sSavedGame>& pSave);
 
-    bool            Options_Menu_Run();
+    bool            Options_Menu_Run(bool pInMission = false);
+    bool            SettingsShortcut_Run(bool pInMission);
+    bool            UseMissionControlMapping() const;
+    bool            SettingsOverlay_Run(cOptionsMenu& pMenu, bool pInMission);
+    void            RefreshOptionsAssets(const sFodderParameters& pBefore, bool pInMission);
+    void            ReloadPhaseGraphics();
     bool            Setup_Wizard_Run(bool pHaveAnyVersion);
 
     // Drag-and-drop sink: paths arriving via SDL_EVENT_DROP_FILE land here
@@ -1374,7 +1396,7 @@ public:
 
     void            MapTiles_ResetScrollState();
 
-    void            Recruit_CheckLoadSaveButtons();
+    uint8           mRecruit_KeyPressed = 0;
     void            GUI_Sidebar_Grenades_Draw();
 
     void            GUI_Prepare_Button_Grenade();
@@ -1500,6 +1522,7 @@ public:
 
     void            sleepLoop(int64 pMilliseconds);
     int16           ShowImage_ForDuration(const std::string& pFilename, uint16 pDuration, size_t pBackColor = 0, bool pCanAbort = true);
+    void            ShowCampaignResults(bool pWon);
 
     void            Mouse_UpdateButtons();
     int16           Mouse_Button_Left_Toggled();
@@ -1510,11 +1533,10 @@ public:
     virtual void    Mouse_ReadInputs();
     void            Mouse_Inputs_Check();
     void            Mouse_Setup();
-    bool            Mouse_IsOnBorder() const;
 
     void            eventProcess(const cEvent& pEvent);
     void            eventsProcess();
-    void            keyProcess(uint8 pKeyCode, bool pPressed);
+    void            keyProcess(uint8 pKeyCode, bool pPressed, bool pFromGamepad);
 
     void            Game_Setup();
 
@@ -1559,7 +1581,8 @@ public:
     bool            Demo_Load();
     void            Window_UpdateScreenSize();
 
-    void            VersionSwitch(const sGameVersion* pVersion);
+    void            VersionSwitch(const sGameVersion* pVersion, bool pReloadMapGraphics = true);
+    void            Sound_InitForVersion();
 
 	cDimension		getSurfaceSize() const;
 	cDimension		getWindowSize() const;

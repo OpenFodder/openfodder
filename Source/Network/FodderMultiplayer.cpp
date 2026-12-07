@@ -97,10 +97,19 @@ Start:;
 
     VersionSwitch(mVersions->GetRetail(mParams->mDefaultPlatform, mParams->mDefaultGame));
 
+    if (!mVersionCurrent && mParams->mDefaultPlatform != ePlatform::Any) {
+        g_Debugger->Error("No usable game data for the selected multiplayer platform.");
+        Exit(1);
+    }
     if (!mVersionCurrent) {
         VersionSwitch(mVersions->GetDemo());
         if (!mVersionCurrent)
             return;
+    }
+
+    if (!mVersionCurrent->supportsMultiplayer()) {
+        g_Debugger->Error("Multiplayer requires an Amiga or DOS release.");
+        Exit(1);
     }
 
     if (mParams->mDemoRecord && mGame_Data.mDemoRecorded.mRecordedPlatform == ePlatform::Any)
@@ -228,7 +237,7 @@ int16 cFodderMultiplayer::Mission_Loop() {
         }
         // Single / Random Map mode
         else if (mCustom_Mode == eCustomMode_Map) {
-            if (mVersionDefault->mName == "Random Map") {
+            if (mCustomRandomMap) {
                 if (!mGame_Data.mCampaign.isRandom()) {
                     const uint32 RandomSeed = mStartParams->mRandomMapOptionsEnabled
                         ? mStartParams->mRandomMapSeed

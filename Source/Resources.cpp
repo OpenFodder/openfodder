@@ -21,13 +21,33 @@
  */
 
 #include "stdafx.hpp"
-#include "Amiga/dernc.hpp"
+#include "Platform/Amiga/dernc.hpp"
 
 cResources::cResources(const sGameVersion& pVersion) : mVersion(pVersion) {
 }
 
-tSharedBuffer cResources::fileGet(std::string pFilename) {
+tSharedBuffer cResources::fileGet(const std::string& pFilename) const {
 	return ReadLooseFile(pFilename);
+}
+
+std::shared_ptr<cMapData> cResources::LoadCampaignPhase(const cCampaign& pCampaign, const std::string& pBasename) const {
+	const auto game = pCampaign.GetRetailGame();
+	if (game == mVersion.mGame)
+		return LoadRetailPhase(pCampaign, pBasename);
+	return LoadOriginalPhase(pCampaign, pBasename, game == eGame::CF2);
+}
+
+std::shared_ptr<cMapData> cResources::LoadRetailPhase(const cCampaign& pCampaign, const std::string& pBasename) const {
+	return LoadOriginalPhase(pCampaign, pBasename, mVersion.isCannonFodder2());
+}
+
+std::shared_ptr<cMapData> cResources::LoadOriginalPhase(const cCampaign& pCampaign, const std::string& pBasename, bool pCF2) const {
+	const auto read = [&](const char* pExtension) {
+		const auto filename = pBasename + pExtension;
+		const auto path = pCampaign.GetPathToFile(filename);
+		return g_ResourceMan->FileExists(path) ? g_ResourceMan->FileRead(path) : fileGet(filename);
+	};
+	return std::make_shared<cOriginalMap>(read(".map"), read(".spt"), pCF2);
 }
 
 tSharedBuffer cResources::FindPackFile(const std::string& pFilename) const {

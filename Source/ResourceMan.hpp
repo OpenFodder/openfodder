@@ -22,6 +22,9 @@
 
 #pragma once
 
+class cResources;
+class sFodderParameters;
+
 namespace Setup { class cMountedImage; struct sValidationResult; }
 
 // How a search root entered the engine's mAllPaths list. Drives:
@@ -66,6 +69,7 @@ class cResourceMan {
 	std::multimap<const sGameVersion*, tStringMap> mReleaseFiles;
 
 	std::string mCustomMapPath;
+	std::map<const sGameVersion*, std::shared_ptr<cResources>> mConsoleResources;
 
 protected:
 	void addBaseDir(std::string pPath);
@@ -130,6 +134,8 @@ public:
 	std::string GetTestPath(const sGameVersion* pVersion, const std::string pFile) const;
 	std::string GetScriptPath(const std::string& pType) const;
 
+	void FindConsoleVersions(const sFodderParameters& pParams);
+	std::shared_ptr<cResources> GetConsoleResources(const sGameVersion& pVersion) const;
 	std::vector<const sGameVersion*> GetAvailable() const;
 	std::vector<std::string> GetCampaigns() const;
 	std::vector<std::string> GetSaves() const;
@@ -155,6 +161,7 @@ public:
 	bool				FileExists(const std::string& pPath) const;
 	bool				DirExists(const std::string& pPath) const;
 	std::string			FileMD5(const std::string& pFile);
+	static std::string BufferMD5(const uint8* pData, uint32 pSize);
 
 	std::string			getcwd();
 

@@ -1037,19 +1037,6 @@ static void SetupCaption(const std::string& text, int y) {
 // Compact 4x5 lettering for collection locations. Use the existing briefing
 // glyph painter so its palette and shadow match the rest of the menu.
 static void SetupCollectionPath(std::string path, int x, int y) {
-    static const uint8 letters[][5] = {
-        {6,9,15,9,9}, {14,9,14,9,14}, {7,8,8,8,7}, {14,9,9,9,14},
-        {15,8,14,8,15}, {15,8,14,8,8}, {7,8,11,9,7}, {9,9,15,9,9},
-        {7,2,2,2,7}, {1,1,1,9,6}, {9,10,12,10,9}, {8,8,8,8,15},
-        {9,15,15,9,9}, {9,13,11,9,9}, {6,9,9,9,6}, {14,9,14,8,8},
-        {6,9,9,11,7}, {14,9,14,10,9}, {7,8,6,1,14}, {7,2,2,2,2},
-        {9,9,9,9,6}, {9,9,9,6,6}, {9,9,15,15,9}, {9,9,6,9,9},
-        {5,5,2,2,2}, {15,1,6,8,15},
-        {6,9,9,9,6}, {2,6,2,2,7}, {6,9,2,4,15}, {14,1,6,1,14},
-        {9,9,15,1,1}, {15,8,14,1,14}, {7,8,14,9,6}, {15,1,2,4,4},
-        {6,9,6,9,6}, {6,9,7,1,14}
-    };
-    const std::string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     std::string text;
     for (unsigned char c : path) {
         if ((c & 0xC0) == 0x80) continue;
@@ -1059,30 +1046,30 @@ static void SetupCollectionPath(std::string path, int x, int y) {
     if (text.size() > maxLetters)
         text = ".." + text.substr(text.size() - (maxLetters - 2));
     for (unsigned char c : text) {
-        uint8 rows[5]{};
-        const auto index = alphabet.find(char(c));
-        if (index != std::string::npos) {
-            std::copy_n(letters[index], 5, rows);
-        } else {
-            const char* pattern = nullptr;
-            switch (c) {
-            case ':': pattern = "02020"; break;
-            case '/': pattern = "11248"; break;
-            case '\\': pattern = "88421"; break;
-            case '.': pattern = "00002"; break;
-            case '-': pattern = "00600"; break;
-            case '_': pattern = "0000F"; break;
-            case '(': pattern = "24442"; break;
-            case ')': pattern = "42224"; break;
-            case '[': pattern = "64446"; break;
-            case ']': pattern = "62226"; break;
-            case ' ': break;
-            default: pattern = "69202"; break;
-            }
-            if (pattern)
-                for (size_t row = 0; row < 5; ++row)
-                    rows[row] = pattern[row] == 'F' ? 15 : uint8(pattern[row] - '0');
+        if (const auto* glyph = GetCompactBriefingGlyph(c)) {
+            g_Fodder->String_Print_DrawTinyGlyph(glyph, x, y);
+            x += 5;
+            continue;
         }
+        uint8 rows[5]{};
+        const char* pattern = nullptr;
+        switch (c) {
+        case ':': pattern = "02020"; break;
+        case '/': pattern = "11248"; break;
+        case '\\': pattern = "88421"; break;
+        case '.': pattern = "00002"; break;
+        case '-': pattern = "00600"; break;
+        case '_': pattern = "0000F"; break;
+        case '(': pattern = "24442"; break;
+        case ')': pattern = "42224"; break;
+        case '[': pattern = "64446"; break;
+        case ']': pattern = "62226"; break;
+        case ' ': break;
+        default: pattern = "69202"; break;
+        }
+        if (pattern)
+            for (size_t row = 0; row < 5; ++row)
+                rows[row] = pattern[row] == 'F' ? 15 : uint8(pattern[row] - '0');
         sBriefingSpecialGlyph glyph{};
         glyph.mAscii = c;
         glyph.mWidth = 4;

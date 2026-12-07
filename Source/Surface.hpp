@@ -45,6 +45,7 @@ public:
 class cSurface {
     static constexpr uint8 TransparentOverlayPixel = 0xFF;
     void SetBackdropMask(const uint8* pForeground, size_t pSize);
+    bool mBriefingFontPalette = false;
 
 protected:
     bool            mIsLoadedImage;
@@ -57,6 +58,8 @@ protected:
 	uint8*			mSurfaceBufferSaved;
 	size_t			mSurfaceBufferSize;
     std::vector<uint8> mBackdropMask;
+    const cSurface* mOverlayPalette = nullptr;
+    uint16 mBackdropBrightness = 128;
 
 	SDL_Surface*	mSDLSurface;
 	SDL_Texture*	mTexture;
@@ -71,6 +74,10 @@ protected:
 	
 
 public:
+    static constexpr uint8 BriefingFontPaletteStart = 1;
+    static constexpr uint8 BriefingFontPaletteSize = 16;
+    static constexpr uint8 BriefingFontLineColor = 0xF3;
+
     class OutlinedOverlay {
         cSurface& mSurface;
         std::vector<uint8> mBackground;
@@ -78,7 +85,8 @@ public:
     public:
         enum class Backdrop { Normal, Dimmed };
 
-        explicit OutlinedOverlay(cSurface& pSurface, Backdrop pBackdrop = Backdrop::Normal);
+        explicit OutlinedOverlay(cSurface& pSurface, Backdrop pBackdrop = Backdrop::Normal,
+            const cSurface* pOverlayPalette = nullptr, uint16 pBackdropBrightness = 128);
         ~OutlinedOverlay();
         OutlinedOverlay(const OutlinedOverlay&) = delete;
         OutlinedOverlay& operator=(const OutlinedOverlay&) = delete;
@@ -114,7 +122,9 @@ public:
 	bool			palette_FadeTowardNew();
 	void			palette_SetFromNew();
 
-	void			paletteSet( cPalette* pPalette, uint32 pColorID = 0, uint32 pColors = g_MaxColors, bool pUseNow = false );
+	void			paletteSet( const cPalette* pPalette, uint32 pColorID = 0, uint32 pColors = g_MaxColors, bool pUseNow = false );
+    void            SetBriefingFontPalette(const cPalette* pColors, const cPalette& pLineColor);
+    bool            HasBriefingFontPalette() const;
 
 	void			paletteNew_SetToBlack();
 	void			paletteNew_SetDimmed(uint8 pScale);

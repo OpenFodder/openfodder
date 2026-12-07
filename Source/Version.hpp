@@ -23,8 +23,29 @@
 enum ePlatform {
 	Any = 0,
 	PC = 1,
-	Amiga = 2
+	Amiga = 2,
+	ThreeDO = 3,
+	SNES = 4,
+	Genesis = 5
 };
+
+struct sPlatformInfo {
+	ePlatform mPlatform;
+	const char* mConfigName;
+	const char* mDisplayName;
+};
+
+inline constexpr sPlatformInfo GamePlatforms[]{
+	{ePlatform::Amiga, "amiga", "AMIGA"},
+	{ePlatform::PC, "pc", "DOS"},
+	{ePlatform::ThreeDO, "3do", "3DO"},
+	{ePlatform::SNES, "snes", "SNES"},
+	{ePlatform::Genesis, "genesis", "GENESIS"},
+};
+
+inline constexpr bool IsConsolePlatform(ePlatform pPlatform) {
+	return pPlatform == ePlatform::ThreeDO || pPlatform == ePlatform::SNES || pPlatform == ePlatform::Genesis;
+}
 
 enum eRelease {
 	Retail = 0,
@@ -129,6 +150,10 @@ struct sVersion {
 		return mRelease == eRelease::Retail;
 	}
 
+	bool isConsole() const {
+		return IsConsolePlatform(mPlatform);
+	}
+
 	bool isPCFormat() const {
 		return mRelease == eRelease::PCFormat;
 	}
@@ -165,8 +190,12 @@ struct sVersion {
 		return mPlatform == ePlatform::PC;
 	}
 
+	bool supportsMultiplayer() const {
+		return isAmiga() || isPC();
+	}
+
 	bool isSingle() const {
-		return mName == "Single Map";
+		return mRelease == eRelease::Custom;
 	}
 
 	/**

@@ -118,8 +118,8 @@ inline void writeLEWord( const void *buffer, uint16 pValue ) {
 
 #include "Parameters.hpp"
 
-#include "PC/Resource_PC_CD.hpp"
-//#include "Amiga/Resource_Amiga_File.hpp"
+#include "Platform/PC/Resource_PC_CD.hpp"
+//#include "Platform/Amiga/Resource_Amiga_File.hpp"
 
 #include "CopyProtection.hpp"
 #include "IntroData.hpp"
@@ -146,18 +146,18 @@ inline void writeLEWord( const void *buffer, uint16 pValue ) {
 
 #include "Structures/Barracks.hpp"
 
-#include "PC/Graphics_PC.hpp"
+#include "Platform/PC/Graphics_PC.hpp"
 #include "Sound_Null.hpp"
 #ifndef OPENFODDER_NO_MIXER
-#include "PC/Sound_PC.hpp"
-#include "PC/Sound_PC2.hpp"
+#include "Platform/PC/Sound_PC.hpp"
+#include "Platform/PC/Sound_PC2.hpp"
 #endif
 
-#include "Amiga/paula.hpp"
-#include "Amiga/rjp1.hpp"
-#include "Amiga/Sound_Amiga.hpp"
-#include "Amiga/Graphics_Amiga.hpp"
-#include "Amiga/Graphics_Amiga2.hpp"
+#include "Platform/Amiga/paula.hpp"
+#include "Platform/Amiga/rjp1.hpp"
+#include "Platform/Amiga/Sound_Amiga.hpp"
+#include "Platform/Amiga/Graphics_Amiga.hpp"
+#include "Platform/Amiga/Graphics_Amiga2.hpp"
 
 #include "About.hpp"
 #include "KeyboardShortcuts.hpp"

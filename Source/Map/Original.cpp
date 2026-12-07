@@ -22,7 +22,7 @@
 
 #include "stdafx.hpp"
 
-cOriginalMap::cOriginalMap(tSharedBuffer pMapFile, tSharedBuffer pSptFile, const bool pCF2) {
+cOriginalMap::cOriginalMap(tSharedBuffer pMapFile, tSharedBuffer pSptFile, bool pCF2) {
 
 	load(pMapFile, pSptFile, pCF2);
 }
@@ -72,7 +72,7 @@ void cOriginalMap::SetTileTypeFromHeader() {
 	}
 
 	// Tile Sub
-	if (mData->data()[16] == '1')
+	if (mData->data()[16] == '1' || mData->data()[22] == '1')
 		mParams.mTileSub = eTileSub_1;
 }
 

@@ -32,6 +32,6 @@ $configureArgs = @('-S', $projectRoot, '-B', $buildDir, '-G', $generator, '-A', 
 if ($Platform -eq 'Win32') { $configureArgs += '-DWITH_ASM=OFF' }
 & $cmakeExe @configureArgs
 if ($LASTEXITCODE -ne 0) { throw 'CMake configure failed.' }
-& $cmakeExe --build $buildDir --config $Configuration -- /m
+& $cmakeExe --build $buildDir --config $Configuration --parallel
 if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 Write-Output "Built $buildDir/bin/$Configuration/openfodder.exe. Deploy it with every DLL in that directory."

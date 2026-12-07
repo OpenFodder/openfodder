@@ -24,17 +24,23 @@ constexpr int kMenuJungleShiftColumns = 4;
 
 void cFodder::MainMenu_Button(const std::string& pText, int16 pX, int16 pY,
                             int16 pWidth, int16 pAction, int16 pArg) {
-    const bool Available = (pAction != RandomMap && pAction != SingleMap) ||
-        mVersions->isCampaignAvailable(pAction == RandomMap ? "Random Map" : "Single Map");
+    const bool mapMode = pAction == RandomMap || pAction == SingleMap;
+    const bool Available = mapMode ? mVersions->GetForMapMode(*mVersionCurrent, pAction == RandomMap) != nullptr :
+        pAction != Multiplayer || mVersionCurrent->supportsMultiplayer();
     const bool Hover = Available && mMouseX + 0x20 >= pX && mMouseX + 0x20 <= pX + pWidth &&
                        mMouseY >= pY && mMouseY <= pY + 15;
     if (!Available) {
         const int Width = Sidebar_Menu_MeasureWidth(pText);
         Sidebar_Menu_Print(pText, pX + (pWidth - Width) / 2, pY + 5, eSidebarMenuColor::Inactive);
         return;
+    } else {
+        std::string Text = NetworkMenu_FitText(pText, pWidth - 12);
+        if (pAction == PickCampaign) {
+            while (!Text.empty() && String_MeasureWidth(mFont_Briefing_Width, Text) > pWidth - 12)
+                Text.pop_back();
+        }
+        String_Print_Small_CentreInBox(Text, pX, pX + pWidth, pY + 5);
     }
-    const std::string Text = NetworkMenu_FitText(pText, pWidth - 12);
-    String_Print_Small_CentreInBox(Text, pX, pX + pWidth, pY + 5);
     mGUI_Temp_X = pX + 3;
     mGUI_Temp_Y = pY;
     mGUI_Temp_Width = pWidth - 4;
@@ -57,15 +63,14 @@ void cFodder::MainMenu_OnAction(int16 pAction, int16 pArg) {
         mMainMenuPage = mMainMenuPage == eMainMenuPage::Keys ? eMainMenuPage::Help : eMainMenuPage::Home;
         break;
     case RandomMap:
-    case SingleMap:
-        // These modes were previously exposed only when their backing data
-        // version was installed. Keep that availability rule after splitting
-        // the main menu from the campaign list.
-        if (!mVersions->isCampaignAvailable(pAction == RandomMap ? "Random Map" : "Single Map"))
-            break;
-        mMainMenuSelection = pAction == RandomMap ? "Random Map" : "Single Map";
-        mGUI_SaveLoadAction = 2;
+    case SingleMap: {
+        const bool random = pAction == RandomMap;
+        if (const auto* version = mVersions->GetForMapMode(*mVersionCurrent, random)) {
+            mMainMenuSelection = {{}, version, random ? MapMode::Random : MapMode::Single};
+            mGUI_SaveLoadAction = 2;
+        }
         break;
+    }
     case Multiplayer: GUI_Button_Show_Multiplayer(); break;
     case Options: GUI_Button_Show_Options(); break;
     case Keys: mMainMenuPage = eMainMenuPage::Keys; break;
@@ -73,7 +78,8 @@ void cFodder::MainMenu_OnAction(int16 pAction, int16 pArg) {
     case Quit: GUI_Button_Load_Exit(); break;
     case PickCampaign:
         if (pArg >= 0 && pArg < mGUI_Select_File_Count) {
-            mMainMenuSelection = mCampaignList[pArg];
+            mMainMenuSelection = mStartParams->mNetworkEnabled
+                ? CampaignChoice{mCampaignList[pArg]} : mCampaignChoices[pArg];
             mGUI_SaveLoadAction = 2;
         }
         break;
@@ -87,17 +93,20 @@ void cFodder::MainMenu_Draw() {
     const int16 ExtraHeight = PLATFORM_BASED(0, 25);
     GUI_Element_Reset();
 
-    cSurface::OutlinedOverlay overlay(*mSurface);
-
     const bool Picker = mMainMenuPage == eMainMenuPage::Campaigns;
+    const auto* nativeFont = mGraphics->PrepareMenuPalette(*mSurface2);
+    cSurface::OutlinedOverlay overlay(*mSurface, cSurface::OutlinedOverlay::Backdrop::Normal,
+        nativeFont);
 
     mString_GapCharID = 0;
-    String_Print_Large(Picker ? "CAMPAIGNS" :
-                       mMainMenuPage == eMainMenuPage::Help ? "HELP" :
-                       mMainMenuPage == eMainMenuPage::Keys ? "CONTROLS" : "OPEN FODDER", false, 19);
+    String_Print_Large(Picker ? "CAMPAIGNS" : mMainMenuPage == eMainMenuPage::Help ? "HELP" :
+        mMainMenuPage == eMainMenuPage::Keys ? "CONTROLS" : "OPEN FODDER", false, 19);
 
     if (mMainMenuPage == eMainMenuPage::Home) {
-        Sidebar_Menu_Print("CHOOSE YOUR MISSION", 122, 42, eSidebarMenuColor::Inactive);
+        if (nativeFont)
+            String_Print_Small("CHOOSE YOUR MISSION", 42);
+        else
+            Sidebar_Menu_Print("CHOOSE YOUR MISSION", 122, 42, eSidebarMenuColor::Inactive);
         int16 Y = 57 + ExtraHeight / 2;
         MainMenu_Button("CAMPAIGNS", 82, Y, 156, Campaigns); Y += 25;
         MainMenu_Button("RANDOM MAP", 82, Y, 156, RandomMap); Y += 25;
@@ -105,7 +114,7 @@ void cFodder::MainMenu_Draw() {
 #ifdef OPENFODDER_ENABLE_NETWORK
         MainMenu_Button("MULTIPLAYER", 82, Y, 156, Multiplayer);
 #endif
-        if (!mVersions->isCampaignAvailable("Random Map"))
+        if (!mVersions->GetForMapMode(*mVersionCurrent, true))
             Sidebar_Menu_Print("MAP MODES REQUIRE RETAIL DATA", 104, 161 + ExtraHeight / 2,
                                eSidebarMenuColor::Inactive);
         MainMenu_Button("OPTIONS", 18, 175 + ExtraHeight, 82, Options);
@@ -113,17 +122,23 @@ void cFodder::MainMenu_Draw() {
         MainMenu_Button("QUIT", 238, 175 + ExtraHeight, 64, Quit);
     }
     else if (Picker) {
-        Sidebar_Menu_Print("SELECT A CAMPAIGN", 126, 41, eSidebarMenuColor::Inactive);
-        mGUI_Select_File_Count = (int16)mCampaignList.size();
+        const std::string prompt = "SELECT A CAMPAIGN";
+        if (nativeFont)
+            String_Print_Small(prompt, 41);
+        else
+            Sidebar_Menu_Print(prompt, (320 - Sidebar_Menu_MeasureWidth(prompt)) / 2, 41, eSidebarMenuColor::Inactive);
+        const bool network = mStartParams->mNetworkEnabled;
+        mGUI_Select_File_Count = static_cast<int16>(network ? mCampaignList.size() : mCampaignChoices.size());
         mGUI_Select_File_CurrentIndex = std::max<int16>(0, std::min<int16>(
             mGUI_Select_File_CurrentIndex,
             std::max<int16>(0, mGUI_Select_File_Count - mGUI_Select_File_ShownItems)));
         for (int16 Row = 0; Row < mGUI_Select_File_ShownItems; ++Row) {
             const int16 Index = mGUI_Select_File_CurrentIndex + Row;
             if (Index >= mGUI_Select_File_Count) break;
-            MainMenu_Button(mCampaignList[Index], 16, 53 + Row * 20, 288, PickCampaign, Index);
+            const auto& name = network ? mCampaignList[Index] : mCampaignChoices[Index].mName;
+            MainMenu_Button(name, 16, 53 + Row * 20, 288, PickCampaign, Index);
         }
-        if (mCampaignList.empty())
+        if (!mGUI_Select_File_Count)
             String_Print_Small("NO CAMPAIGNS INSTALLED", 90);
         if (mGUI_Select_File_Count > mGUI_Select_File_ShownItems) {
             const int16 Y = 154 + ExtraHeight;
@@ -138,7 +153,7 @@ void cFodder::MainMenu_Draw() {
         Sidebar_Menu_Print("SYSTEM", 70, 42);
         Sidebar_Menu_Print("MISSION", 228, 42);
         const char* System[][2] = {
-            {"F1", "AMIGA"}, {"F2", "PC"}, {"F11", "FULLSCREEN"},
+            {"F1", "PLATFORM"}, {"F3", "OPTIONS"}, {"F11", "FULLSCREEN"},
             {"F12", "MOUSE LOCK"}, {"PLUS", "SIZE UP"}, {"MINUS", "SIZE DOWN"},
             {"ESC", "BACK ABORT"}
         };
@@ -210,6 +225,9 @@ void cFodder::MainMenu_CreateBackground() {
     Map_Create(sMapParams(21, 15, Set->Type, Sub));
     mMapTile_Ptr += kMenuMapStartOffset;
 
+    if (!mVersionCurrent->isCannonFodder1())
+        return;
+
     if (Set->Type == eTileTypes_AFX) {
         std::copy(kMainMenuMap_AF.begin(), kMainMenuMap_AF.end(), mMap->begin() + 0x60);
     }
@@ -252,44 +270,60 @@ void cFodder::MainMenu_CreateBackground() {
     }
 }
 
-void cFodder::MainMenu_Setup() {
+void cFodder::MainMenu_Setup(const sGameVersion* pVersion) {
+    if (pVersion && pVersion != mVersionCurrent) {
+        // Build the background from the new release's tilesets after switching.
+        mPhase_In_Progress = false;
+        VersionSwitch(pVersion);
+    }
+
     mCampaignList.clear();
+    mCampaignChoices.clear();
 
     mPhase_In_Progress = true;
     mPhase_Aborted = false;
     mGUI_SaveLoadAction = 0;
 
-    for (auto& Name : mVersions->GetCampaignNames()) {
-        if (Name != "Single Map" && Name != "Random Map" &&
-            g_ResourceMan->isCampaignAvailable(Name))
-            mCampaignList.push_back(Name);
+    const auto available = g_ResourceMan->GetAvailable();
+    for (const auto& name : mVersions->GetCampaignNames()) {
+        if (name == "Single Map" || name == "Random Map" || !g_ResourceMan->isCampaignAvailable(name))
+            continue;
+
+        const auto* version = name == mVersionCurrent->mName ? mVersionCurrent :
+            mVersions->GetForCampaign(name, mVersionCurrent->mPlatform);
+        if (version)
+            mCampaignList.push_back(name);
+        else
+            version = mVersions->GetForCampaign(name);
+        if (version)
+            mCampaignChoices.push_back({name, version});
     }
 
-    {
-        auto Files = g_ResourceMan->GetCampaigns();
-
-        // Append all custom campaigns to the list
-        for (auto& File : Files) {
-            size_t Pos = File.find_first_of(".");
-            std::string FileName = File.substr(0, Pos);
-
-            // Don't add known campaigns
-            if (mVersions->isCampaignKnown(FileName))
+    const sGameVersion* customVersion = mVersionCurrent;
+    if (customVersion->isConsole()) {
+        const auto desktop = std::find_if(available.begin(), available.end(), [](const sGameVersion* version) {
+            return !version->isConsole() && version->isRetail();
+        });
+        customVersion = desktop == available.end() ? nullptr : *desktop;
+    }
+    if (customVersion) {
+        for (const auto& name : g_ResourceMan->GetCampaigns()) {
+            if (mVersions->isCampaignKnown(name))
                 continue;
 
-            mCampaignList.push_back(FileName);
+            mCampaignChoices.push_back({name, customVersion});
+            if (!mVersionCurrent->isConsole())
+                mCampaignList.push_back(name);
         }
     }
 
     mGUI_Select_File_CurrentIndex = 0;
-    mGUI_Select_File_Count = (int16)mCampaignList.size();
+    mGUI_Select_File_Count = static_cast<int16>(mCampaignChoices.size());
     mGUI_Select_File_ShownItems = PLATFORM_BASED(5, 6);
     mGUI_Select_File_SelectedFileIndex = 0;
 
     MainMenu_CreateBackground();
     MainMenu_PrepareScenery();
-    Music_Play(eMusicCue::Menu, 4, mMapLoaded->getTileType());
-    mSound->Music_SetVolume(-1, 0x10);
 
     if (mGUI_SaveLoadAction != 3) {
         mSurface->palette_FadeTowardNew();
@@ -317,8 +351,8 @@ void cFodder::MainMenu_PrepareScenery() {
 
     // Restricted magazine releases may not have the jungle/AFX scenery or
     // matching sprite sheets. Their base-only background needs no actors.
-    if (mMapLoaded->getTileType() != eTileTypes_Jungle &&
-        mMapLoaded->getTileType() != eTileTypes_AFX)
+    if (!mVersionCurrent->isCannonFodder1() ||
+        (mMapLoaded->getTileType() != eTileTypes_Jungle && mMapLoaded->getTileType() != eTileTypes_AFX))
         return;
 
     mSquad_CurrentVehicle = &mSprites[x];
@@ -405,11 +439,15 @@ void cFodder::MainMenu_PrepareScenery() {
     mSoundDisabled = false;
 }
 
-std::string cFodder::MainMenu_Run() {
+cFodder::CampaignChoice cFodder::MainMenu_Run() {
 
+    mSound->Music_Stop();
+    mMainMenuActive = true;
     mMainMenuPage = eMainMenuPage::Home;
-    mMainMenuSelection.clear();
+    mMainMenuSelection = {};
+
     MainMenu_Setup();
+    WindowTitleBaseSetup();
     MapTiles_ResetScrollState();
     mMapTile_Ptr += kMenuMapStartOffset;
 
@@ -472,11 +510,13 @@ std::string cFodder::MainMenu_Run() {
         mGUI_SaveLoadAction = 0;
     }
 
+    mMainMenuActive = false;
+    mSettingsShortcut = 0;
     mInterruptCallback = nullptr;
     mPhase_In_Progress = false;
 
     if (mGUI_SaveLoadAction == 1)
-        return "";
+        return {};
 
     if (!mMainMenuSelection.empty())
         return mMainMenuSelection;
@@ -487,13 +527,17 @@ std::string cFodder::MainMenu_Run() {
     // returned name is unused on the MP gameplay path; Mission_Loop reads
     // mNetworkGameMode directly to route to CreateRandom).
     const size_t pickIdx = (size_t)mGUI_Select_File_CurrentIndex + (size_t)mGUI_Select_File_SelectedFileIndex;
-    if (pickIdx >= mCampaignList.size())
-        return "";
+    if (!mStartParams->mNetworkEnabled || pickIdx >= mCampaignList.size())
+        return {};
 
-    return mCampaignList[pickIdx];
+    return {mCampaignList[pickIdx]};
 }
 
 void cFodder::MainMenu_Cycle() {
+    if (SettingsShortcut_Run(false)) {
+        if (mInterruptCallback) mInterruptCallback();
+        return;
+    }
 
     if (mPhase_InterruptTicks >= 3) {
         mPhase_InterruptTicks = 0;

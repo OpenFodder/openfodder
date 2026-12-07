@@ -707,7 +707,7 @@
   ],
   "evidence": [
     "Source/Sprites/Sprite_Civilian.cpp",
-    "Source/Amiga/SpriteData_Amiga.hpp",
+    "Source/Platform/Amiga/SpriteData_Amiga.hpp",
     "Run/Data/Amiga/*.spt"
   ],
   "preview": "MapDumps/Birds/index.html"

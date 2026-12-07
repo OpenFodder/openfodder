@@ -42,15 +42,14 @@ namespace {
 
     bool CampaignTerrainAvailable(const sCampaignTerrainChoice& pChoice)
     {
-        return !pChoice.mProfile || g_Fodder->mVersions->GetForTileset(pChoice.mTileset, eTileSub_0, false);
+        const auto* version = g_Fodder->RandomMapVersion();
+        return version && !version->isDemo() && version->hasTileset(pChoice.mTileset);
     }
 
     const char* CampaignTerrainProfile(const sCampaignTerrainChoice& pChoice)
     {
-        const auto* Version = g_Fodder->mVersionDefault;
-        if (!Version || Version->isDemo() || !Version->hasTileset(pChoice.mTileset))
-            Version = g_Fodder->mVersions->GetForTileset(pChoice.mTileset, eTileSub_0, false);
-        return Version && Version->isCannonFodder2() ? pChoice.mCF2Profile : pChoice.mProfile;
+        const auto* version = g_Fodder->RandomMapVersion();
+        return version && version->isCannonFodder2() ? pChoice.mCF2Profile : pChoice.mProfile;
     }
 }
 
@@ -174,7 +173,7 @@ void cRandomMapOptionsMenu::Draw()
 
     const int extra = PLATFORM_BASED(0, 25);
     g_Fodder->mString_GapCharID = 0;
-    g_Fodder->String_Print_Large("RANDOM MAP", false, 19);
+    MenuPresentation::Text(*g_Fodder, "RANDOM MAP", 0, 320, 19, true);
     DrawTabs(39);
     const std::string description = mTab == eTab::Main ? "SHAPE YOUR NEXT MISSION" : "EQUIP YOUR NEXT MISSION";
     const int width = g_Fodder->Sidebar_Menu_MeasureWidth(description);
@@ -205,7 +204,8 @@ void cRandomMapOptionsMenu::Draw()
     const int footer = 175 + extra;
     if (mContext == eContext::Campaign) {
         if (CanStart()) DrawTab("START MISSION", ACT_START, false, 165, 306, footer);
-        else g_Fodder->String_Print_Small_CentreInBox("ENTER A SEED", 165, 306, footer + 5);
+        else MenuPresentation::Text(*g_Fodder, CampaignTerrainAvailable(CampaignTerrains[mCampaignTerrainIndex])
+            ? "ENTER A SEED" : "NO COMPATIBLE TERRAIN", 165, 306, footer + 5);
         DrawTab("BACK", ACT_BACK, false, 14, 145, footer);
     } else DrawTab("DONE", ACT_BACK, false, 90, 230, footer);
 }
@@ -220,7 +220,7 @@ void cRandomMapOptionsMenu::DrawTab(const char* pLabel, int16 pAction, bool pAct
 {
     const bool hover = g_Fodder->mMouseX + 0x20 >= int(pX1) && g_Fodder->mMouseX + 0x20 <= int(pX2) &&
         g_Fodder->mMouseY >= pY && g_Fodder->mMouseY <= pY + 15;
-    g_Fodder->String_Print_Small_CentreInBox(pLabel, pX1, pX2, pY + 5);
+    MenuPresentation::Text(*g_Fodder, pLabel, pX1, pX2, pY + 5);
     if (hover || pActive) g_Fodder->Briefing_DrawBox(pX1, pY, pX2 - pX1, 16, 0xF3);
     g_Fodder->mGUI_Temp_X = int16(pX1);
     g_Fodder->mGUI_Temp_Y = pY;
@@ -231,9 +231,9 @@ void cRandomMapOptionsMenu::DrawTab(const char* pLabel, int16 pAction, bool pAct
 
 void cRandomMapOptionsMenu::DrawValueButton(const char* pLabel, const std::string& pValue, int16 pY, int16 pAction)
 {
-    g_Fodder->String_Print_Small_Left(pLabel, 22, pY + 5);
+    MenuPresentation::LeftText(*g_Fodder, pLabel, 22, pY + 5);
     const std::string value = NetworkMenu_FitText(pValue, 152);
-    g_Fodder->String_Print_Small_CentreInBox(value, 126, 286, pY + 5);
+    MenuPresentation::Text(*g_Fodder, value, 126, 286, pY + 5);
     // Clicking the value or its chevron advances to the next choice.
     g_Fodder->String_Print_Small(">", 292, pY + 5);
     const bool hover = g_Fodder->mMouseX + 0x20 >= 124 && g_Fodder->mMouseX + 0x20 <= 304 &&
@@ -248,15 +248,15 @@ void cRandomMapOptionsMenu::DrawValueButton(const char* pLabel, const std::strin
 
 void cRandomMapOptionsMenu::DrawField(const char* pLabel, const std::string& pValue, int16 pY, int16 pAction, bool pActive)
 {
-    g_Fodder->String_Print_Small_Left(pLabel, 22, pY + 5);
+    MenuPresentation::LeftText(*g_Fodder, pLabel, 22, pY + 5);
     const std::string value = pValue.empty() ? "ENTER SEED" : pValue;
     DrawTab(value.c_str(), pAction, pActive, 124, 258, pY);
 }
 
 void cRandomMapOptionsMenu::DrawStaticValue(const char* pLabel, const std::string& pValue, int16 pY)
 {
-    g_Fodder->String_Print_Small_Left(pLabel, 22, pY + 5);
-    g_Fodder->String_Print_Small_CentreInBox(NetworkMenu_FitText(pValue, 174), 126, 304, pY + 5);
+    MenuPresentation::LeftText(*g_Fodder, pLabel, 22, pY + 5);
+    MenuPresentation::Text(*g_Fodder, NetworkMenu_FitText(pValue, 174), 126, 304, pY + 5);
 }
 
 void cRandomMapOptionsMenu::DrawFooter()
@@ -267,7 +267,7 @@ void cRandomMapOptionsMenu::DrawFooter()
         mContext == eContext::Campaign && mMapType == eMapType::SkidooJump ? "THIS LAYOUT INCLUDES A REQUIRED SKIDOO" :
         mContext == eContext::Campaign && mMapType == eMapType::Random ? "SOME LAYOUTS SET THEIR OWN SUPPORT" :
         "CHANGES APPLY TO THE NEXT MAP";
-    g_Fodder->String_Print_Small_CentreInBox(hint, 14, 306, 165 + PLATFORM_BASED(0, 25) / 2);
+    MenuPresentation::Text(*g_Fodder, hint, 14, 306, 165 + PLATFORM_BASED(0, 25) / 2);
 }
 
 void cRandomMapOptionsMenu::HandleTextInput()
@@ -332,7 +332,8 @@ void cRandomMapOptionsMenu::SelectField(int16 pAction)
 bool cRandomMapOptionsMenu::CanStart() const
 {
     uint32 ParsedSeed = 0;
-    return NetworkMenu_UInt32FromText(mSeedText, ParsedSeed);
+    return (mContext != eContext::Campaign || CampaignTerrainAvailable(CampaignTerrains[mCampaignTerrainIndex])) &&
+        NetworkMenu_UInt32FromText(mSeedText, ParsedSeed);
 }
 
 void cRandomMapOptionsMenu::SyncSeedValue()
@@ -361,7 +362,10 @@ void cRandomMapOptionsMenu::InferMapType()
 
     const std::string& ProfileName = mOptions.mProfileName;
     if (mContext == eContext::Campaign) {
-        mCampaignTerrainIndex = 0;
+        const auto firstAvailable = std::find_if(std::begin(CampaignTerrains), std::end(CampaignTerrains),
+            CampaignTerrainAvailable);
+        mCampaignTerrainIndex = firstAvailable == std::end(CampaignTerrains)
+            ? 0 : firstAvailable - std::begin(CampaignTerrains);
         for (size_t Index = 0; Index < std::size(CampaignTerrains); ++Index) {
             const auto& Choice = CampaignTerrains[Index];
             const bool ExplicitProfile = (Choice.mProfile && ProfileName == Choice.mProfile) ||
@@ -459,9 +463,10 @@ bool cRandomMapOptionsMenu::MapTypeSupported(eMapType pType, eNetworkMapTerrain 
 void cRandomMapOptionsMenu::CycleTerrain()
 {
     if (mContext == eContext::Campaign) {
+        const auto current = mCampaignTerrainIndex;
         do {
             mCampaignTerrainIndex = (mCampaignTerrainIndex + 1) % std::size(CampaignTerrains);
-        } while (!CampaignTerrainAvailable(CampaignTerrains[mCampaignTerrainIndex]));
+        } while (mCampaignTerrainIndex != current && !CampaignTerrainAvailable(CampaignTerrains[mCampaignTerrainIndex]));
         mOptions.mMapTerrain = CampaignTerrains[mCampaignTerrainIndex].mTerrain;
         if (!MapTypeSupported(mMapType, mOptions.mMapTerrain))
             mMapType = eMapType::Random;

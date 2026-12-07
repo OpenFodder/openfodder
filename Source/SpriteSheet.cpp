@@ -23,8 +23,13 @@
 #include "stdafx.hpp"
 
 SpriteSource sSpriteSheet::GetDrawSource(cGraphics& pGraphics) const {
-	auto source = pGraphics.GetSpriteSource(mLoadSegment, mPalleteIndex & 0xFF);
-	source.mData += mLoadOffset;
+	return pGraphics.GetSpriteFrameSource(*this);
+}
+
+SpriteSource cGraphics::GetSpriteFrameSource(const sSpriteSheet& pFrame) {
+	auto source = GetSpriteSource(pFrame.mLoadSegment, pFrame.mPalleteIndex & 0xFF);
+	if (source.mData)
+		source.mData += pFrame.mLoadOffset;
 	return source;
 }
 

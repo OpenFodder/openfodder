@@ -65,8 +65,60 @@ UPDATE button that checks for newer compatible releases.
 
 #### How to play
 
-Open Fodder supports six demos from the Amiga platform, and three retail releases (See below for supported versions).
-  
+Open Fodder supports retail releases and demos across Amiga, DOS, 3DO, SNES and Genesis / Mega Drive.
+
+**Campaigns** lists Cannon Fodder, Cannon Fodder 2 and installed demos by
+campaign name. **F1** selects the platform. A campaign uses that platform
+when available, or its installed release when it is exclusive to another platform.
+DOS releases can use the Amiga sound files supplied in their data directory.
+Use `--amiga`, `--pc`, `--3do`, `--snes` or `--genesis` to select a release at launch, or
+set `platform` under `[engine]` in `openfodder.ini`.
+
+**F3** opens Options from the main menu or pauses a local mission. **Save**
+writes preferences. **Cancel**, **Esc** or **F3** restores the settings from
+when you opened Options.
+
+##### Gamepads
+
+Connect an SDL-recognized controller before or during play. Use the left stick
+to move the pointer and the D-pad to navigate menus that support arrow keys.
+
+| Control | Action |
+| --- | --- |
+| Bottom face button (A / Cross), left trigger or left bumper | Click / move troops |
+| Right trigger or right bumper | Fire. Hold the move and fire controls together to use the selected special weapon. |
+| Left face button (X / Square) | Switch weapon |
+| Top face button (Y / Triangle) | Map |
+| Right face button (B / Circle) | Back |
+| Start / Options | Confirm in menus or pause combat |
+| Back / Share | Open Open Fodder Options |
+
+Open Fodder uses one controller at a time. Use the keyboard to enter save names.
+
+##### Cannon Fodder on 3DO
+
+Put the extracted disc files in `Data/3DO` or pass `--3do-data PATH`. Select
+**3DO** in the platform picker or start with `--3do`. The selected release
+supplies the maps, terrain, gameplay sprites, intro and Boot Hill artwork.
+The disc also supplies supported music, sound effects and intro audio.
+At Boot Hill, use the load and save icons or press **L** or **S** to open
+Open Fodder's named saves. 3DO replays require the disc files.
+
+##### Cannon Fodder on Genesis / Mega Drive
+
+Put the European cartridge dump at `Data/Genesis/Cannon Fodder (Europe).gen`
+or pass `--genesis-rom PATH`. Select **Genesis** in the platform picker or
+launch with `--genesis`. It plays the shared Cannon Fodder campaign using the
+cartridge's phase data, artwork, and audio.
+
+##### Cannon Fodder on SNES
+
+Put the European revision 0 cartridge dump at `Data/SNES/Cannon Fodder.sfc`
+or pass `--snes-rom PATH`. Select **SNES** in the platform picker or start with
+`--snes`. The cartridge supplies the intro, Boot Hill, briefing, mission maps,
+and combat graphics. At Boot Hill, the top-left **Load** and top-right **Save**
+buttons open Open Fodder's named saves. **Tab** opens SNES controls and stereo settings.
+
 ##### Command Line Parameters
 ```
   OpenFodder [OPTION...]
@@ -74,7 +126,10 @@ Open Fodder supports six demos from the Amiga platform, and three retail release
       --about                   About
   -h, --help                    Help
       --pc                      Default to PC platform data
-      --amiga                   Default to Amiga platform data
+      --amiga                   Use the Amiga release
+      --3do                     Use the 3DO release
+      --snes                    Use the SNES release
+      --genesis                 Use the Genesis / Mega Drive release
       --engine cf1              Default to engine (single map/random)
                                 (default: cf1)
       --columns 22              Number of camera columns (default: 22)
@@ -118,8 +173,8 @@ Open Fodder supports six demos from the Amiga platform, and three retail release
 ##### Hot Keys
   
 ```
-* F1:    Switch to Amiga version (if available)
-* F2:    Switch to PC version (if available)
+* F1:    Choose an installed version
+* F3:    Open Options
 * F8:    Toggle bilinear filter
 * F9:    Make current squad invincible (with --cheats enabled)
 * F10:   Complete current map (with --cheats enabled)

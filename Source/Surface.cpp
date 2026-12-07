@@ -146,6 +146,7 @@ void cSurface::palette_SetFromNew() {
 
 void cSurface::paletteNew_SetToBlack() {
 
+    mBriefingFontPalette = false;
 	for (size_t cx = 0; cx < g_MaxColors; ++cx) {
 		mPaletteNew[cx].mBlue = 0;
 		mPaletteNew[cx].mRed = 0;
@@ -165,7 +166,11 @@ void cSurface::paletteNew_SetDimmed(uint8 pScale) {
 	mPaletteAdjusting = true;
 }
 
-void cSurface::paletteSet( cPalette* pPalette, uint32 pColorID, uint32 pColors, bool pUseNow ) {
+void cSurface::paletteSet( const cPalette* pPalette, uint32 pColorID, uint32 pColors, bool pUseNow ) {
+
+    if (pColorID < BriefingFontPaletteStart + BriefingFontPaletteSize &&
+        pColorID + pColors > BriefingFontPaletteStart)
+        mBriefingFontPalette = false;
 
 	// immediately switch to this new palette?
 	if (pUseNow) {
@@ -264,17 +269,31 @@ inline void cSurface::paletteSDLColorSet( size_t id, cPalette *pPalette ) {
 	mPaletteSDL[id] = SDL_MapRGB(format, nullptr, pPalette->mRed << 2, pPalette->mGreen << 2, pPalette->mBlue << 2);
 }
 
-cSurface::OutlinedOverlay::OutlinedOverlay(cSurface& pSurface, Backdrop pBackdrop)
+void cSurface::SetBriefingFontPalette(const cPalette* pColors, const cPalette& pLineColor) {
+    paletteSet(pColors, BriefingFontPaletteStart, BriefingFontPaletteSize);
+    paletteSet(&pLineColor, BriefingFontLineColor, 1);
+    mBriefingFontPalette = true;
+}
+
+bool cSurface::HasBriefingFontPalette() const {
+    const auto& surface = mOverlayPalette ? *mOverlayPalette : *this;
+    return surface.mBriefingFontPalette;
+}
+
+cSurface::OutlinedOverlay::OutlinedOverlay(cSurface& pSurface, Backdrop pBackdrop,
+    const cSurface* pOverlayPalette, uint16 pBackdropBrightness)
     : mSurface(pSurface),
       mBackground(pSurface.mSurfaceBuffer, pSurface.mSurfaceBuffer + pSurface.mSurfaceBufferSize),
       mBackdrop(pBackdrop) {
+    mSurface.mOverlayPalette = pOverlayPalette;
+    mSurface.mBackdropBrightness = pBackdrop == Backdrop::Dimmed ? pBackdropBrightness : 256;
     std::fill_n(mSurface.mSurfaceBuffer, mBackground.size(), TransparentOverlayPixel);
 }
 
 cSurface::OutlinedOverlay::~OutlinedOverlay() {
     auto* foreground = mSurface.mSurfaceBuffer;
     const size_t stride = mSurface.mWidth;
-    if (mBackdrop == Backdrop::Dimmed)
+    if (mBackdrop == Backdrop::Dimmed || mSurface.mOverlayPalette)
         mSurface.SetBackdropMask(foreground, mBackground.size());
 
     // Edge pixels still composite, but only interior pixels cast an outline.
@@ -294,6 +313,7 @@ cSurface::OutlinedOverlay::~OutlinedOverlay() {
 }
 
 void cSurface::dimBackdrop(const std::vector<uint8>& pForeground) {
+    mBackdropBrightness = 128;
     SetBackdropMask(pForeground.data(), pForeground.size());
 }
 
@@ -334,8 +354,15 @@ void cSurface::draw(const int16 pSkipX, const int16 pSkipY) {
 			if (currentPixel) {
 				*bufferTarget = (currentPixel < g_MaxColors) ? mPaletteSDL[currentPixel] : 0;
                 const size_t pixel = size_t(bufferCurrent - mSurfaceBuffer - 1);
-                if (pixel < mBackdropMask.size() && mBackdropMask[pixel])
-                    *bufferTarget = (*bufferTarget & 0xFF000000) | ((*bufferTarget & 0x00FEFEFE) >> 1);
+                const bool background = pixel < mBackdropMask.size() && mBackdropMask[pixel];
+                if (mOverlayPalette && !background && currentPixel < g_MaxColors)
+                    *bufferTarget = mOverlayPalette->mPaletteSDL[currentPixel];
+                if (background) {
+                    const uint32 source = *bufferTarget;
+                    const uint32 redBlue = (((source & 0x00FF00FF) * mBackdropBrightness) >> 8) & 0x00FF00FF;
+                    const uint32 green = (((source & 0x0000FF00) * mBackdropBrightness) >> 8) & 0x0000FF00;
+                    *bufferTarget = (source & 0xFF000000) | redBlue | green;
+                }
 			}
 
 			++bufferTarget;
@@ -346,11 +373,13 @@ void cSurface::draw(const int16 pSkipX, const int16 pSkipY) {
 		SDL_UpdateTexture(mTexture, NULL, mSDLSurface->pixels, mSDLSurface->pitch);
 	}
     mBackdropMask.clear();
+    mOverlayPalette = nullptr;
 }
 
 void cSurface::copyFrom(const cSurface* pFrom) {
 	
 	memcpy(mSurfaceBuffer, pFrom->mSurfaceBuffer, mSurfaceBufferSize);
+    mBriefingFontPalette = pFrom->mBriefingFontPalette;
 
 	for (size_t cx = 0; cx < g_MaxColors; ++cx) {
 		mPalette[cx] = pFrom->mPalette[cx];
@@ -410,6 +439,7 @@ void cSurface::mergeSurfaceBuffer( const cSurface* pFrom ) {
 
 void cSurface::clearBuffer(size_t pColor) {
 
+    mBriefingFontPalette = false;
 	memset(mSurfaceBuffer, (int) pColor, mSurfaceBufferSize);
 	memset(mSurfaceBufferSaved, (int) pColor, mSurfaceBufferSize);
 
@@ -569,6 +599,7 @@ void cSurface::Save() {
 }
 
 void cSurface::Restore() {
-	
 	memcpy( mSurfaceBuffer, mSurfaceBufferSaved, mSurfaceBufferSize );
+    mBackdropMask.clear();
+    mOverlayPalette = nullptr;
 }

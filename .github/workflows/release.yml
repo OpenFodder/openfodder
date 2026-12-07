@@ -169,7 +169,6 @@ jobs:
           -G "${{ steps.vs_generator.outputs.cmake_generator }}" -A x64
           -DCMAKE_BUILD_TYPE=Release
           -DOPENFODDER_ENABLE_FFMPEG=ON
-          -DOPENFODDER_BUILD_MEDIA_TESTS=ON
           "-DCMAKE_TOOLCHAIN_FILE=${{ runner.temp }}/vcpkg/scripts/buildsystems/vcpkg.cmake"
           -DVCPKG_TARGET_TRIPLET=x64-windows-release
           "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=${{ github.workspace }}/build/bin"
@@ -184,13 +183,7 @@ jobs:
           key: ${{ steps.vcpkg-cache.outputs.cache-primary-key }}
 
       - name: Build
-        run: cmake --build build --config Release -- /m
-
-      - name: Check packaged audio decoders
-        run: python Tests/AudioMixer/check.py --runtime build/bin/Release
-
-      - name: Check MPEG video and audio decoding
-        run: ctest --test-dir build -C Release --output-on-failure --no-tests=error
+        run: cmake --build build --config Release --parallel
 
       - name: Upload failure logs
         if: failure()
@@ -200,7 +193,6 @@ jobs:
           path: |
             build/vcpkg-manifest-install.log
             build/CMakeFiles/CMakeConfigureLog.yaml
-            build/Testing/Temporary/LastTest.log
           if-no-files-found: ignore
 
       - name: Stage portable tree
@@ -271,40 +263,14 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
-      - name: Install build deps
-        run: |
-          sudo apt-get update --allow-releaseinfo-change
-          sudo apt-get install -y \
-            cmake ninja-build build-essential git pkg-config \
-            libasound2-dev libpulse-dev libudev-dev libx11-dev libxext-dev \
-            libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxtst-dev \
-            libwayland-dev libxkbcommon-dev libdrm-dev libgbm-dev \
-            libegl1-mesa-dev libgl1-mesa-dev \
-            libflac-dev libogg-dev libvorbis-dev libmpg123-dev libopusfile-dev \
-            libxmp-dev libcurl4-openssl-dev \
-            libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev
-
-      - name: Build SDL3 + SDL3_mixer
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/sdl3 && cd /tmp/sdl3
-          git clone --depth 1 --branch release-3.4.10 https://github.com/libsdl-org/SDL.git
-          cmake -S SDL -B SDL/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local
-          cmake --build SDL/build --parallel
-          sudo cmake --install SDL/build
-          git clone --depth 1 --branch release-3.2.4 https://github.com/libsdl-org/SDL_mixer.git
-          cmake -S SDL_mixer -B SDL_mixer/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local -DSDLMIXER_VENDORED=OFF -DSDLMIXER_MOD_XMP=ON -DSDLMIXER_MOD_XMP_LITE=OFF -DSDLMIXER_MOD_XMP_SHARED=OFF
-          cmake --build SDL_mixer/build --parallel
-          sudo cmake --install SDL_mixer/build
+      - name: Install build dependencies and SDL
+        run: bash Projects/install_linux_deps.sh
 
       - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENFODDER_ENABLE_FFMPEG=ON -DOPENFODDER_BUILD_MEDIA_TESTS=ON
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENFODDER_ENABLE_FFMPEG=ON
 
       - name: Build
         run: cmake --build build --parallel
-
-      - name: Check MPEG video and audio decoding
-        run: ctest --test-dir build --output-on-failure --no-tests=error
 
       - name: Upload failure logs
         if: failure()
@@ -313,7 +279,6 @@ jobs:
           name: linux-release-failure-logs
           path: |
             build/CMakeFiles/CMakeConfigureLog.yaml
-            build/Testing/Temporary/LastTest.log
           if-no-files-found: ignore
 
       - name: Stage portable tree

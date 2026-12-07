@@ -104,13 +104,24 @@ void cFodder::String_Print_Large(std::string pText, const bool pOverAndUnderLine
 	String_Print(eGFX_BRIEFING, mFont_Underlined_Width, pOverAndUnderLine == true ? 1 : 3, pX, pY, pText);
 }
 
+namespace {
+const ConsoleBriefingFont::Glyph& BriefingGlyph(const ConsoleBriefingFont& pFont, bool pLarge, uint8 pCharacter) {
+    const auto& glyphs = pLarge ? pFont.mLarge : pFont.mSmall;
+    const auto& glyph = glyphs[pCharacter < 128 ? std::toupper(pCharacter) : ' '];
+    return glyph.mAdvance ? glyph : glyphs[' '];
+}
+}
+
 int32 cFodder::String_MeasureWidth(const uint8* pWidths, const char* pString) {
+    const bool large = pWidths == mFont_Underlined_Width;
+    const auto* font = mGraphics && mSurface && (large || pWidths == mFont_Briefing_Width) &&
+        mSurface->HasBriefingFontPalette() ? mGraphics->BriefingFont() : nullptr;
     int32 w = 0;
     for (const char* Text = pString; *Text; ++Text) {
         uint8 Char = (uint8)(*Text);
         if (Char == 0xFE || Char == 0xFD || Char == 0xFF)
             break;
-        w += pWidths[Char];
+        w += font ? BriefingGlyph(*font, large, Char).mAdvance : pWidths[Char];
     }
     return w;
 }
@@ -382,6 +393,30 @@ void cFodder::DrawText(eGFX_Types pSheet, const uint8* pWidths, int32 pFontSprit
     const bool smallBriefingFont = pWidths == mFont_Briefing_Width;
     mGUI_Temp_Y = static_cast<int16>(pY);
     mGUI_Draw_LastHeight = 0;
+
+    const bool largeBriefingFont = pWidths == mFont_Underlined_Width;
+    if (pSheet == eGFX_BRIEFING && (smallBriefingFont || largeBriefingFont) &&
+        (pTarget ? *pTarget : *mSurface).HasBriefingFontPalette()) {
+        if (const auto* font = mGraphics->BriefingFont()) {
+            const auto start = pX;
+            for (; *pText; ++pText) {
+                const auto ch = static_cast<uint8>(*pText);
+                if (ch >= 0xFD)
+                    break;
+                const auto& glyph = BriefingGlyph(*font, largeBriefingFont, ch);
+                const auto height = mGraphics->DrawBriefingGlyph(glyph, pX, pY, pTarget);
+                mGUI_Draw_LastHeight = std::max<int16>(mGUI_Draw_LastHeight, height);
+                pX += glyph.mAdvance;
+            }
+            if (largeBriefingFont && pFontSpriteID == 1 && pX > start) {
+                ConsoleBriefingFont::Glyph line{{int(pX - start), 1,
+                    std::vector<uint8>(pX - start, cSurface::BriefingFontLineColor)}, int(pX - start)};
+                mGraphics->DrawBriefingGlyph(line, start, int(pY) - 2, pTarget);
+                mGraphics->DrawBriefingGlyph(line, start, pY + std::max(16, mGUI_Draw_LastHeight + 1), pTarget);
+            }
+            return;
+        }
+    }
 
     for (; *pText; ++pText) {
         const auto character = static_cast<uint8>(*pText);

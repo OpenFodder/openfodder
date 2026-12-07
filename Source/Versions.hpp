@@ -21,11 +21,14 @@
  */
 
 #include <string_view>
+#include <optional>
 
 struct sFile {
 	const char* mName;
 	std::string_view mChecksum;
 	std::string_view mAlternateChecksum{};
+	// Console readers can identify a release before checking individual assets.
+	bool mReleaseFingerprint = false;
 
 	bool HasChecksum() const { return !mChecksum.empty() || !mAlternateChecksum.empty(); }
 	bool MatchesChecksum(std::string_view pChecksum) const {
@@ -37,6 +40,7 @@ class cResources;
 class cGraphics;
 class cFodder;
 class cSound;
+class sFodderParameters;
 
 struct sGameVersion : public sVersion {
 
@@ -97,8 +101,9 @@ struct sGameVersion : public sVersion {
 	std::vector<sIntroText>* getIntroData() const;
 
     std::shared_ptr<cResources> GetResources() const;
+    std::shared_ptr<cResources> LocateConsoleResources(const sFodderParameters& pParams) const;
     std::unique_ptr<cGraphics> CreateGraphics(cFodder& pGame) const;
-    std::shared_ptr<cSound> GetSound() const;
+    std::shared_ptr<cSound> GetSound(const std::shared_ptr<cResources>& pResources) const;
 	bool CanUseAmigaSound() const;
 
 	std::string getDataPath() const;
@@ -116,22 +121,22 @@ public:
 
     std::vector<std::string> GetCampaignNames() const;
 
-    const sGameVersion* GetForCampaign(const std::string& pCampaign) const;
-    const sGameVersion* GetForCampaign(const std::string& pCampaign, const ePlatform pPlatform) const;
-    const sGameVersion* GetForTileset(eTileTypes pTileType, eTileSub pSub, bool pIncludeDemos = true) const;
+    const sGameVersion* GetForCampaign(const std::string& pCampaign, ePlatform pPlatform = ePlatform::Any) const;
+    const sGameVersion* GetForMapMode(const sGameVersion& pVersion, bool pRandom) const;
+    const sGameVersion* GetForTileset(eTileTypes pTileType, eTileSub pSub, bool pIncludeDemos = true,
+                                    std::optional<eGame> pGame = {}, ePlatform pPlatform = ePlatform::Any) const;
     const sGameVersion* GetForAtlasPack(const std::string& pPack) const;
     const sGameVersion* GetRetail(const ePlatform pPlatform, const eGame pGame) const;
     const sGameVersion* GetDemo() const;
 
     bool AnyRetailAvailable() const;
-    bool AnyRetailAvailable(const eGame pGame) const;
 
     // Pick a version (retail or demo) whose getGfxTypes() includes
     // eGFX_BRIEFING + eGFX_FONT — i.e. one that can draw menu chrome
     // (briefing boxes, fonts, buttons). Used by the first-run setup wizard
     // because most Amiga magazine demos ship without these sheets.
-    // Preference order: any retail → PCFormat → first demo with briefing → null.
+    // Preference order: desktop retail → PCFormat → first demo with briefing → null.
     const sGameVersion* GetVersionForMenuChrome() const;
 };
 
-extern const sGameVersion KnownGameVersions[20];
+extern const std::vector<sGameVersion> KnownGameVersions;

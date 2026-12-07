@@ -29,6 +29,7 @@ void cFodder::Mouse_Setup() {
 
     mMouseMotion.ClearRelative();
     mMouse_EventLastButtonsPressed = 0;
+    mGamepadMouseButtons = 0;
     mButtonPressLeft = 0;
     mButtonPressRight = 0;
     mMouseButtonStatus = 0;
@@ -44,23 +45,32 @@ void cFodder::Mouse_Cursor_Handle() {
     // independently of input ticks and relative capture.
 	static int32 CaptureBlockFrames = 0;
     static bool MouseCapturedGlobal = false;
-	const cDimension scale = mWindow->GetScale();
+    const auto viewport = mWindow->GetViewportRect();
+    const auto screen = mWindow->GetScreenSize();
+    const float scaleX = viewport.w > 0 && screen.mWidth ? viewport.w / screen.mWidth : 1.0f;
+    const float scaleY = viewport.h > 0 && screen.mHeight ? viewport.h / screen.mHeight : 1.0f;
     static bool CursorCaptured = true;
+    static cPosition edgePush;
     const int edgePadding = 2;
+    constexpr int releaseDistance = 4;
     const uint64 recaptureDelayMs = 150;
 
-	mMouseButtonStatus = mMouse_EventLastButtonsPressed;
+	mMouseButtonStatus = mMouse_EventLastButtonsPressed | mGamepadMouseButtons;
 
+    const auto SetInputFromWindowPos = [&](float x, float y) {
+        mInputMouseX = static_cast<int>((x - viewport.x) / scaleX) + MOUSE_POSITION_X_ADJUST;
+        mInputMouseY = static_cast<int>((y - viewport.y) / scaleY) + MOUSE_POSITION_Y_ADJUST;
+    };
     auto UpdateInputFromWindowPos = [&]() {
         float x = 0.0f;
         float y = 0.0f;
         SDL_GetMouseState(&x, &y);
-        mInputMouseX = (static_cast<int>(x) / scale.getWidth()) + MOUSE_POSITION_X_ADJUST;
-        mInputMouseY = (static_cast<int>(y) / scale.getHeight()) + MOUSE_POSITION_Y_ADJUST;
+        SetInputFromWindowPos(x, y);
     };
 
-    auto ReleaseCursor = [&](bool pWarpToEdge) {
+    const auto ReleaseCursor = [&]() {
         CursorCaptured = false;
+        edgePush.Clear();
         mMouse_LeftWindow = static_cast<uint64>(SDL_GetTicks());
         mWindow->SetRelativeMouseMode(false);
         SDL_GetRelativeMouseState(nullptr, nullptr);
@@ -71,31 +81,29 @@ void cFodder::Mouse_Cursor_Handle() {
             MouseCapturedGlobal = false;
         }
 
-        if (!pWarpToEdge)
-            return;
-
-        const cDimension windowSize = mWindow->GetWindowSize();
-        int x = (mMouseX - MOUSE_POSITION_X_ADJUST) * scale.getWidth();
-        int y = (mMouseY - MOUSE_POSITION_Y_ADJUST) * scale.getHeight();
-        if (x < 0)
-            x = 0;
-        else if (x >= windowSize.getWidth())
-            x = windowSize.getWidth() - 1;
-        if (y < 0)
-            y = 0;
-        else if (y >= windowSize.getHeight())
-            y = windowSize.getHeight() - 1;
-        mWindow->SetMousePositionInWindow(static_cast<float>(x), static_cast<float>(y));
+        int width = 0, height = 0;
+        if (SDL_GetWindowSize(mWindow->GetWindow(), &width, &height) && width > 0 && height > 0) {
+            const float x = viewport.x + (mMouseX - MOUSE_POSITION_X_ADJUST) * scaleX;
+            const float y = viewport.y + (mMouseY - MOUSE_POSITION_Y_ADJUST) * scaleY;
+            mWindow->SetMousePositionInWindow(std::clamp(x, 0.0f, static_cast<float>(width - 1)),
+                std::clamp(y, 0.0f, static_cast<float>(height - 1)));
+        }
     };
+
+    if (const auto gamepad = mMouseMotion.GetGamepadPosition()) {
+        edgePush.Clear();
+        SetInputFromWindowPos(static_cast<float>(gamepad->mX), static_cast<float>(gamepad->mY));
+        return;
+    }
 
     if (mStartParams->mMouseAlternative) {
         const auto position = mMouseMotion.GetPosition();
-        mInputMouseX = (position.mX / scale.getWidth()) + MOUSE_POSITION_X_ADJUST;
-        mInputMouseY = (position.mY / scale.getHeight()) + MOUSE_POSITION_Y_ADJUST;
+        SetInputFromWindowPos(static_cast<float>(position.mX), static_cast<float>(position.mY));
         return;
     }
 
     if (!mWindow_Focus) {
+        edgePush.Clear();
         if (CursorCaptured) {
             CursorCaptured = false;
             mWindow->SetRelativeMouseMode(false);
@@ -113,7 +121,8 @@ void cFodder::Mouse_Cursor_Handle() {
         return;
     }
 
-    // Free cursor mode: wait for window mouse enter event to recapture.
+    // An unlocked pointer can cross a letterbox gutter before leaving the window.
+    // Recapture it only after it moves back inside the rendered scene.
     if (!CursorCaptured) {
         const uint64 now = static_cast<uint64>(SDL_GetTicks());
         const bool canRecapture = (now - mMouse_LeftWindow) > recaptureDelayMs;
@@ -122,12 +131,9 @@ void cFodder::Mouse_Cursor_Handle() {
         if (canRecapture && inside) {
             float wx = 0.0f, wy = 0.0f;
             SDL_GetMouseState(&wx, &wy);
-            const cDimension windowSize = mWindow->GetWindowSize();
             const bool awayFromEdge =
-                (wx > edgePadding) &&
-                (wy > edgePadding) &&
-                (wx < static_cast<float>(windowSize.getWidth() - edgePadding)) &&
-                (wy < static_cast<float>(windowSize.getHeight() - edgePadding));
+                wx > viewport.x + edgePadding && wy > viewport.y + edgePadding &&
+                wx < viewport.x + viewport.w - edgePadding && wy < viewport.y + viewport.h - edgePadding;
             if (!awayFromEdge)
                 return;
 
@@ -143,39 +149,39 @@ void cFodder::Mouse_Cursor_Handle() {
         return;
     }
 
-    if (!mParams->mMouseLocked && !mWindow->isFullscreen()) {
-        if (Mouse_IsOnBorder() && !mMouseButtonStatus) {
-            ReleaseCursor(true);
-            return;
-        }
-    }
-
     if (mWindow->isResized()) {
         mWindow->ClearResized();
         mMouseMotion.ClearRelative();
+        edgePush.Clear();
     } else if (CaptureBlockFrames > 0) {
         --CaptureBlockFrames;
         mMouseMotion.ClearRelative();
     } else {
         const auto position = mMouseMotion.ConsumeRelative(mMouseX, mMouseY);
+        if (!mParams->mMouseLocked && !mWindow->isFullscreen() && !mMouseButtonStatus) {
+            // Reaching an edge leaves the pointer available for controls on that row.
+            // Only further motion out of the scene releases capture.
+            const auto outside = [](int pTravel, int pCurrent, int pNext, int pMin, int pMax) {
+                if (pCurrent == pMin && pNext <= pMin)
+                    return std::min(pTravel, 0) + pNext - pMin;
+                if (pCurrent == pMax && pNext >= pMax)
+                    return std::max(pTravel, 0) + pNext - pMax;
+                return 0;
+            };
+            edgePush.mX = outside(edgePush.mX, mMouseX, position.mX, MOUSE_POSITION_X_ADJUST,
+                MOUSE_POSITION_X_ADJUST + screen.getWidth() - 1);
+            edgePush.mY = outside(edgePush.mY, mMouseY, position.mY, MOUSE_POSITION_Y_ADJUST,
+                MOUSE_POSITION_Y_ADJUST + screen.getHeight() - 1);
+            if (std::abs(edgePush.mX) >= releaseDistance || std::abs(edgePush.mY) >= releaseDistance) {
+                ReleaseCursor();
+                return;
+            }
+        } else {
+            edgePush.Clear();
+        }
         mInputMouseX = position.mX;
         mInputMouseY = position.mY;
     }
-}
-
-bool cFodder::Mouse_IsOnBorder() const {
-    const cDimension ScreenSize = mWindow->GetScreenSize();
-
-    if (mMouseX <= MOUSE_POSITION_X_ADJUST)
-        return true;
-    if (mMouseX >= ScreenSize.getWidth() + MOUSE_POSITION_X_ADJUST - 1)
-        return true;
-    if (mMouseY <= MOUSE_POSITION_Y_ADJUST)
-        return true;
-    if (mMouseY >= ScreenSize.getHeight() + MOUSE_POSITION_Y_ADJUST - 1)
-        return true;
-
-    return false;
 }
 
 void cFodder::Mouse_ReadInputs() {

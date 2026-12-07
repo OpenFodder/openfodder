@@ -1,4 +1,4 @@
-"""RNC1 unpacker, ported from Source/Amiga/dernc.cpp.
+"""RNC1 unpacker, ported from Source/Platform/Amiga/dernc.cpp.
 
 Use: import dernc; raw = dernc.unpack(open('foo.blk','rb').read())
 """
