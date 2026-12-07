@@ -126,6 +126,15 @@ if(MSVC)
     set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT openfodder)
 endif()
 
+if(UNIX AND NOT EMSCRIPTEN AND NOT CMAKE_RUNTIME_OUTPUT_DIRECTORY)
+    get_property(_multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+    if(NOT _multi_config)
+        # Keep local single-config builds beside the runtime data.
+        set_target_properties(openfodder PROPERTIES
+            RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/Run")
+    endif()
+endif()
+
 target_include_directories(openfodder PRIVATE
     Source
     ${CMAKE_CURRENT_BINARY_DIR}/Source)

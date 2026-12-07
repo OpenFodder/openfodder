@@ -101,12 +101,24 @@ It installs the Ubuntu build packages and builds the pinned SDL3 and SDL3_mixer 
 bash Projects/install_linux_deps.sh
 ```
 
-Then configure and build:
+## Build and run on Linux or macOS
 
-```
-cmake -S . -B build -G Ninja -DOPENFODDER_ENABLE_FFMPEG=ON
+On macOS, install SDL3 and SDL3_mixer with their CMake package config files.
+Once the dependencies are available, run these commands from the repository root:
+
+```bash
+git submodule update --init --recursive
+cmake -S . -B build -G Ninja
 cmake --build build
+(cd Run && ./openfodder)
 ```
+
+Single-config builds (such as Ninja and Unix Makefiles) put the executable in
+`Run/openfodder`, beside the demo data, campaigns, and scripts. Builds in
+different single-config build directories share this output path. To keep
+separate executables or stage a package, set `CMAKE_RUNTIME_OUTPUT_DIRECTORY`
+at configure time. For an executable in a custom output directory, launch it
+with `Run/` as the working directory to use the checkout's runtime data.
 
 ## Build support files
 
@@ -120,8 +132,8 @@ and workflow changes. These files are build inputs:
 - The remaining CMake modules, version-header template and GGPO patches support
   dependency discovery, version information and networking.
 
-Downloaded sources, installed libraries, caches and compiled output are generated
-under the ignored build directories.
+Downloaded sources, installed libraries, caches and intermediate build files are
+generated under the ignored build directories.
 
 ## Tests (optional)
 

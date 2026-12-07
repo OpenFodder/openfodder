@@ -31,7 +31,7 @@ jobs:
       - name: Install build dependencies and SDL
         run: bash Projects/install_linux_deps.sh
       - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENFODDER_ENABLE_FFMPEG=ON
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENFODDER_ENABLE_FFMPEG=ON -DCMAKE_RUNTIME_OUTPUT_DIRECTORY="$PWD/build"
       - name: Build
         run: cmake --build build --parallel
       - name: Upload failure logs
