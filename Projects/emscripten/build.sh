@@ -13,7 +13,6 @@ if ! command -v emcmake >/dev/null 2>&1; then
 fi
 emcmake cmake -S "$root" -B "$build_dir" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release -DOPENFODDER_ENABLE_NETWORK=OFF \
-    -DOPENFODDER_WEB_RETAIL_DATA=OFF \
-    -DOPENFODDER_ENABLE_FFMPEG=OFF -DOPENFODDER_AUTO_FFMPEG=OFF "$@"
+    -DOPENFODDER_WEB_RETAIL_DATA=OFF "$@"
 cmake --build "$build_dir" --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-8}"
 echo "Built $root/RunE/OpenFodder.html"

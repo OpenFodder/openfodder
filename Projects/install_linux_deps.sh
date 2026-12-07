@@ -9,8 +9,7 @@ sudo apt-get install -y \
     libwayland-dev libxkbcommon-dev libdrm-dev libgbm-dev \
     libegl1-mesa-dev libgl1-mesa-dev \
     libflac-dev libogg-dev libvorbis-dev libmpg123-dev libopusfile-dev \
-    libxmp-dev libcurl4-openssl-dev \
-    libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev
+    libxmp-dev libcurl4-openssl-dev
 
 build_dir="$(mktemp -d)"
 trap 'rm -rf -- "$build_dir"' EXIT

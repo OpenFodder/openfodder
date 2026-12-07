@@ -18,17 +18,5 @@
       "default-features": false,
       "platform": "windows"
     }
-  ],
-  "features": {
-    "ffmpeg": {
-      "description": "FFmpeg MPEG intro video and audio playback",
-      "dependencies": [
-        {
-          "name": "ffmpeg",
-          "default-features": false,
-          "features": [ "mpeg-intro" ]
-        }
-      ]
-    }
-  }
+  ]
 }

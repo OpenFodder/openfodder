@@ -21,7 +21,9 @@
  */
 
 #include "stdafx.hpp"
+#ifndef __EMSCRIPTEN__
 #include "VideoMPEG.hpp"
+#endif
 #include <utility>
 
 void cFodder::Intro_OpenFodder() {
@@ -115,7 +117,7 @@ void cFodder::Intro_Main() {
 }
 
 void cGraphics::PlayIntro() {
-#ifdef OPENFODDER_ENABLE_FFMPEG
+#ifndef __EMSCRIPTEN__
 	mGame.Intro_PlayVideo();
 #endif
 
@@ -263,6 +265,7 @@ int16 cFodder::Intro_Play() {
     return mImage_Aborted;
 }
 
+#ifndef __EMSCRIPTEN__
 void cFodder::Intro_PlayVideo() {
     if (!mVersionCurrent->isRetail() || !mVersionCurrent->isCannonFodder1()) {
 		return;
@@ -270,32 +273,28 @@ void cFodder::Intro_PlayVideo() {
 
 	if (mStartParams && (mStartParams->mDisableVideo || mStartParams->mDisableIntroVideo))
 		return;
-#ifdef OPENFODDER_ENABLE_FFMPEG
 	cVideoMPEG introVideo;
 	if (!introVideo.LoadIntroFromData())
 		return;
 
-	if (!introVideo.Play())
-		return;
-
-	mMouseButtonStatus = false;
 	mPhase_Aborted = false;
 
     Mouse_Setup();
 
 	uint64 lastTick = SDL_GetTicks();
-	while (introVideo.isPlaying()) {
+	for (;;) {
 		uint64 nowTick = SDL_GetTicks();
 		double deltaSeconds = (nowTick - lastTick) / 1000.0;
 		lastTick = nowTick;
 
-		introVideo.Update(deltaSeconds);
+		if (!introVideo.Update(deltaSeconds))
+			break;
 		introVideo.Render();
 
 		mWindow->Cycle();
 		eventsProcess();
 
-		if (mMouseButtonStatus || mPhase_Aborted) {
+		if (mMouse_EventLastButtonsPressed || mGamepadMouseButtons || mPhase_Aborted) {
 			break;
 		}
 
@@ -303,11 +302,10 @@ void cFodder::Intro_PlayVideo() {
         RequestRedraw();
 	}
 
-	introVideo.Stop();
-	mMouseButtonStatus = false;
+	Mouse_Setup();
 	mPhase_Aborted = false;
-    #endif
 }
+#endif
 
 
 void cFodder::Intro_Print_String(const sIntroString* pString) {

@@ -107,12 +107,9 @@ jobs:
   # Windows x64 portable build.
   #
   # Produces OpenFodder-<version>-win64.zip with:
-  #   openfodder.exe + SDL/audio/FFmpeg runtime DLLs + about.png
+  #   openfodder.exe + SDL/audio runtime DLLs + about.png
   #   Run/Data + Run/Scripts + Run/Campaigns + Run/Saves + Run/Tests
-  #   COPYING + README.md + openfodder.ini.example
-  #
-  # FFmpeg is required for MPEG intro playback. Windows bundles its DLLs;
-  # Linux links against the distribution's FFmpeg libraries.
+  #   COPYING + COPYING.MIT.txt + README.md + openfodder.ini.example
   # ---------------------------------------------------------------------------
   build-windows:
     needs: verify-tag
@@ -147,7 +144,7 @@ jobs:
           path: |
             ${{ runner.temp }}/vcpkg-downloads
             ${{ runner.temp }}/vcpkg-binarycache
-          key: ${{ runner.os }}-x64-vcpkg-${{ steps.vs_generator.outputs.toolchain_key }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'cmake/triplets/*.cmake', 'cmake/ports/**') }}
+          key: ${{ runner.os }}-x64-vcpkg-${{ steps.vs_generator.outputs.toolchain_key }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'cmake/triplets/*.cmake') }}
           restore-keys: |
             ${{ runner.os }}-x64-vcpkg-${{ steps.vs_generator.outputs.toolchain_key }}-
             ${{ runner.os }}-x64-vcpkg-
@@ -168,7 +165,6 @@ jobs:
           cmake -S . -B build
           -G "${{ steps.vs_generator.outputs.cmake_generator }}" -A x64
           -DCMAKE_BUILD_TYPE=Release
-          -DOPENFODDER_ENABLE_FFMPEG=ON
           "-DCMAKE_TOOLCHAIN_FILE=${{ runner.temp }}/vcpkg/scripts/buildsystems/vcpkg.cmake"
           -DVCPKG_TARGET_TRIPLET=x64-windows-release
           "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=${{ github.workspace }}/build/bin"
@@ -223,7 +219,7 @@ jobs:
           }
 
           # Top-level docs.
-          Copy-Item "COPYING"                  $stageRoot -Force -ErrorAction SilentlyContinue
+          Copy-Item "COPYING", "COPYING.MIT.txt" $stageRoot -Force
           Copy-Item "README.md"                $stageRoot -Force -ErrorAction SilentlyContinue
           Copy-Item "openfodder.ini.example"   $stageRoot -Force -ErrorAction SilentlyContinue
 
@@ -251,7 +247,7 @@ jobs:
           if-no-files-found: error
 
   # ---------------------------------------------------------------------------
-  # Linux x64 build (SDL3 via /usr/local and distribution FFmpeg libraries).
+  # Linux x64 build (SDL3 via /usr/local).
   # ---------------------------------------------------------------------------
   build-linux:
     needs: verify-tag
@@ -267,7 +263,7 @@ jobs:
         run: bash Projects/install_linux_deps.sh
 
       - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENFODDER_ENABLE_FFMPEG=ON -DCMAKE_RUNTIME_OUTPUT_DIRECTORY="$PWD/build"
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_RUNTIME_OUTPUT_DIRECTORY="$PWD/build"
 
       - name: Build
         run: cmake --build build --parallel
@@ -296,7 +292,7 @@ jobs:
             if [ -d "Run/$d" ]; then cp -r "Run/$d" "$stage/"; fi
           done
           [ -f Run/about.png ]                && cp Run/about.png "$stage/"
-          [ -f COPYING ]                       && cp COPYING "$stage/"
+          cp COPYING COPYING.MIT.txt "$stage/"
           [ -f README.md ]                     && cp README.md "$stage/"
           [ -f openfodder.ini.example ]        && cp openfodder.ini.example "$stage/"
 

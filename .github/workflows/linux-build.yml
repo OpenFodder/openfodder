@@ -31,7 +31,7 @@ jobs:
       - name: Install build dependencies and SDL
         run: bash Projects/install_linux_deps.sh
       - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENFODDER_ENABLE_FFMPEG=ON -DCMAKE_RUNTIME_OUTPUT_DIRECTORY="$PWD/build"
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_RUNTIME_OUTPUT_DIRECTORY="$PWD/build"
       - name: Build
         run: cmake --build build --parallel
       - name: Upload failure logs
@@ -43,7 +43,7 @@ jobs:
             build/CMakeFiles/CMakeConfigureLog.yaml
           if-no-files-found: ignore
       - name: Package
-        run: python -m zipfile -c OpenFodder-linux-latest.zip build/openfodder README.md COPYING openfodder.ini.example
+        run: python -m zipfile -c OpenFodder-linux-latest.zip build/openfodder README.md COPYING COPYING.MIT.txt openfodder.ini.example
       - name: Upload artifact
         # actions/upload-artifact@v4 — pinned by commit SHA.
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

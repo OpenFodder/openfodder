@@ -20,47 +20,26 @@
  *
  */
 
-#ifdef OPENFODDER_ENABLE_FFMPEG
+#pragma once
+
+struct plm_t;
+
 class cVideoMPEG {
-protected:
-	struct sVideoMPEG_FFmpeg* mFF;
-	bool			mLoaded;
-	bool			mPlaying;
-	bool			mLoop;
-
-	double			mPlaybackClock;
-	double			mNextVideoTime;
-
-	SDL_Texture*	mTexture;
-	SDL_AudioStream* mAudioStream;
-
-	int				mVideoWidth;
-	int				mVideoHeight;
-
-protected:
-	std::string		FindIntroPath() const;
-	void			CleanupFFmpeg();
-	void			ResetTiming();
-	bool			DecodeNextFrame();
-
 public:
-					cVideoMPEG();
-					~cVideoMPEG();
+    cVideoMPEG() = default;
+    ~cVideoMPEG();
+    cVideoMPEG(const cVideoMPEG&) = delete;
+    cVideoMPEG& operator=(const cVideoMPEG&) = delete;
 
-	bool			LoadIntroFromData();
-	bool			LoadFromFile(const std::string& pPath);
+    bool LoadIntroFromData();
+    bool Update(double pDeltaSeconds);
+    void Render();
 
-	void			SetLoop(const bool pLoop);
-	bool			Play();
-	void			Stop();
+private:
+    static std::string FindIntroPath();
 
-	bool			Update(const double pDeltaSeconds);
-	void			Render();
-
-	bool			isPlaying() const { return mPlaying; }
-	bool			isLoaded() const { return mLoaded; }
-
-	int				GetWidth() const { return mVideoWidth; }
-	int				GetHeight() const { return mVideoHeight; }
+    plm_t* mDecoder = nullptr;
+    SDL_Texture* mTexture = nullptr;
+    SDL_AudioStream* mAudioStream = nullptr;
+    bool mHasFrame = false;
 };
-#endif

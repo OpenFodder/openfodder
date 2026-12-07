@@ -5,7 +5,7 @@ This document describes how to build Open Fodder from source.
 ## Windows (Visual Studio 2022 or 2026 + CMake)
 
 During CMake configuration, vcpkg installs SDL3, SDL3_mixer, and libgme (for
-SNES and Genesis audio). It also installs FFmpeg when enabled. The registry and
+SNES and Genesis audio). The registry and
 vcpkg tool are pinned to the revision in `vcpkg-configuration.json`.
 The mixer retains MOD, FLAC and MP3 support through libxmp, libFLAC and mpg123;
 WAV and Ogg Vorbis support are built in. Git and network access are
@@ -19,20 +19,15 @@ From the repository root:
 Projects\build_vs.cmd
 Projects\build_vs.cmd Win32 Release
 Projects\build_vs.cmd x64 Debug
-Projects\build_vs.cmd x64 Release noffmpeg # Explicitly omit MPEG intro playback
 ```
 
 The helper bootstraps a project-local vcpkg checkout in `build/vcpkg-tool`,
 selects the installed Visual Studio generator, and keeps separate build trees
-for each architecture, configuration and video option. FFmpeg is enabled by
-default. The explicit `noffmpeg` option produces a build without MPEG intro playback.
+for each architecture and configuration.
 
-Output is in `Projects/VS-vcpkg-<platform>-<configuration>-<video>/bin/<configuration>/`.
-For example, the default build produces
-`Projects/VS-vcpkg-x64-Release-ffmpeg/bin/Release/openfodder.exe`.
-Copy the executable and **every DLL in that directory** alongside the runtime
-data in `Run/` to play. Include `libxmp.dll`: the mixer loads it dynamically,
-so a missing copy can disable MOD music even when the executable starts.
+The helper places `openfodder.exe` and its runtime DLLs in `Run/`, beside the
+game data. Launch the executable from there. Each build updates this shared
+output directory.
 
 ### Option B: Run CMake manually
 
@@ -45,7 +40,6 @@ installed Visual Studio version):
 cmake -S . -B build/windows-x64 -G "Visual Studio 17 2022" -A x64 `
   "-DCMAKE_TOOLCHAIN_FILE=$PWD/build/vcpkg-tool/scripts/buildsystems/vcpkg.cmake" `
   -DVCPKG_TARGET_TRIPLET=x64-windows-release `
-  -DOPENFODDER_ENABLE_FFMPEG=ON `
   "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=$PWD/build/windows-x64/bin"
 cmake --build build/windows-x64 --config Release
 ```
@@ -60,35 +54,22 @@ libsodium and GGPO) retain their existing build paths.
 
 The helper and Release CI use `x64-windows-release` or `x86-windows-release`.
 These triplets set `VCPKG_BUILD_TYPE=release`, avoiding a second Debug build of
-FFmpeg and every other dependency. For Debug builds, the helper uses the
+dependencies. For Debug builds, the helper uses the
 standard `x64-windows` / `x86-windows` triplets in separate build directories.
 
 Keep the vcpkg binary cache: repeated builds can restore compiled libraries.
 CI saves that cache immediately after dependency configuration succeeds, even
 if a later engine build or test fails. Cache keys include the manifest, pinned
-registry, architecture, Visual Studio version, runner image, triplets and port overlays.
+registry, architecture, Visual Studio version, runner image, and triplets.
 Older caches can supply unchanged packages and downloads; vcpkg checks package
 compatibility before reuse.
 The Windows CI and release jobs share cache keys, so a release can reuse the
 same dependency packages built by CI on the same branch or default branch.
 
-### FFmpeg intro video
+### CD32 intro video
 
-FFmpeg is the only MPEG video decoder. The Windows helper and both release jobs
-enable it. Manual CMake builds should pass `-DOPENFODDER_ENABLE_FFMPEG=ON`;
-this also enables the manifest's `ffmpeg` feature. On Windows, the FFmpeg port
-overlay builds only MPEG-1 video and MP2 audio decoding, MPEG program-stream
-reading, local file access, and the video/audio conversion libraries. Encoders,
-other codecs, network support, devices and hardware backends are disabled.
-This matches `Run/Data/Intro.mpg`; music and sound formats handled by SDL_mixer
-are unaffected. The Windows package must include all five FFmpeg runtime DLLs
-from the build output directory. See `cmake/ports/ffmpeg/README.openfodder.md`.
-
-Linux/macOS can auto-detect system FFmpeg, but explicit enabling makes missing
-libraries a configuration error. An intentional build without MPEG playback
-requires `-DOPENFODDER_ENABLE_FFMPEG=OFF` (and, on non-Windows platforms,
-`-DOPENFODDER_AUTO_FFMPEG=OFF`). Use separate output directories for the two
-variants to avoid retaining old DLLs.
+Desktop builds include the bundled PL_MPEG decoder for the optional MPEG-1/MP2
+intro movie in `Run/Data/Intro.mpg`.
 
 ## Linux (Ubuntu example)
 
@@ -127,8 +108,6 @@ and workflow changes. These files are build inputs:
 
 - `BootstrapVcpkg.ps1` installs the pinned vcpkg tool used locally and in CI.
 - `triplets/` selects Release-only Windows dependency builds.
-- `ports/ffmpeg/` overrides the standard vcpkg recipe to build only the intro's
-  codecs. It includes the upstream recipe's license and applies no source patches.
 - The remaining CMake modules, version-header template and GGPO patches support
   dependency discovery, version information and networking.
 

@@ -7,20 +7,11 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE "Release")
 endif()
 
-# FFmpeg is the only MPEG video decoder. Builds without it omit MPEG playback.
-option(OPENFODDER_ENABLE_FFMPEG "Enable FFmpeg intro video playback" OFF)
-# vcpkg resolves manifest features during project(), before dependency discovery.
-list(REMOVE_ITEM VCPKG_MANIFEST_FEATURES ffmpeg)
-if(OPENFODDER_ENABLE_FFMPEG)
-    list(APPEND VCPKG_MANIFEST_FEATURES ffmpeg)
-endif()
-
 project(openfodder VERSION 1.5.4 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
-option(OPENFODDER_AUTO_FFMPEG "Auto-enable FFmpeg when found (non-Windows)" ON)
 option(OPENFODDER_ENABLE_NETWORK "Enable GGPO rollback networking for cooperative multiplayer" ON)
 option(OPENFODDER_ENABLE_CAPSIMAGE "Build the native SOS SDK for IPF/CT RAW disks" ON)
 option(OPENFODDER_BUILD_DISK_TESTS "Build ADF disk-set checks" OFF)
@@ -72,9 +63,9 @@ list(APPEND GAMEENGINE_SOURCE "${CMAKE_SOURCE_DIR}/Source/Utils/miniz.c")
 source_group(TREE "${CMAKE_SOURCE_DIR}/Source" FILES ${GAMEENGINE_HEADERS} ${GAMEENGINE_SOURCE})
 
 if(EMSCRIPTEN)
-    # The browser entry point schedules the shared game flow with Asyncify;
-    # only native setup/updating is excluded.
-    list(FILTER GAMEENGINE_SOURCE EXCLUDE REGEX "Source/Setup/(ColdStart|SetupWizard|UpdateChecker).cpp$")
+    # The browser entry point schedules the shared game flow with Asyncify.
+    # Exclude native setup, updating and CD32 movie playback.
+    list(FILTER GAMEENGINE_SOURCE EXCLUDE REGEX "Source/(Setup/(ColdStart|SetupWizard|UpdateChecker)|VideoMPEG)[.]cpp$")
 endif()
 
 # segrax/firy â€” disk-image filesystem library (ADF/D64/FAT, soon ISO9660).
@@ -152,20 +143,6 @@ if(NOT EMSCRIPTEN)
     include(cmake/ConsoleAudio.cmake)
 endif()
 
-if(NOT EMSCRIPTEN AND (OPENFODDER_ENABLE_FFMPEG OR (OPENFODDER_AUTO_FFMPEG AND NOT WIN32)))
-    list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/cmake")
-    if(OPENFODDER_ENABLE_FFMPEG)
-        find_package(FFmpeg REQUIRED)
-    else()
-        find_package(FFmpeg QUIET)
-    endif()
-    if(FFmpeg_FOUND)
-        target_compile_definitions(openfodder PRIVATE OPENFODDER_ENABLE_FFMPEG)
-        target_include_directories(openfodder PRIVATE ${FFMPEG_INCLUDE_DIRS})
-        target_link_libraries(openfodder PRIVATE ${FFMPEG_LIBRARIES})
-    endif()
-endif()
-
 if(OPENFODDER_SETUP_DIAGNOSTICS AND NOT EMSCRIPTEN)
     set_source_files_properties(Source/Setup/SetupWizard.cpp Source/Setup/SetupWizardPreview.cpp Source/GUI_Element.cpp
         Source/Network/MultiplayerMenu.cpp Source/Network/FodderMultiplayer.cpp
@@ -218,7 +195,7 @@ endif()
 
 if(WIN32)
     # vcpkg's app-local deployment also copies linked transitive dependencies
-    # (including FFmpeg when enabled). libxmp uses SDL_LoadObject, so it is not
+    # automatically. libxmp uses SDL_LoadObject, so it is not
     # discoverable from the executable's import table and must be copied here.
     set(_runtime_dlls "")
     foreach(_runtime_target IN ITEMS SDL3::SDL3 SDL3_mixer::SDL3_mixer libxmp::xmp_shared FluidSynth::libfluidsynth gme::gme)

@@ -123,7 +123,7 @@ jobs:
           path: |
             ${{ runner.temp }}/vcpkg-downloads
             ${{ runner.temp }}/vcpkg-binarycache
-          key: ${{ runner.os }}-${{ matrix.arch }}-vcpkg-${{ steps.vs_generator.outputs.toolchain_key }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'cmake/triplets/*.cmake', 'cmake/ports/**') }}
+          key: ${{ runner.os }}-${{ matrix.arch }}-vcpkg-${{ steps.vs_generator.outputs.toolchain_key }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'cmake/triplets/*.cmake') }}
           restore-keys: |
             ${{ runner.os }}-${{ matrix.arch }}-vcpkg-${{ steps.vs_generator.outputs.toolchain_key }}-
             ${{ runner.os }}-${{ matrix.arch }}-vcpkg-
@@ -141,7 +141,6 @@ jobs:
         run: >-
           cmake -S . -B Projects/VS -G "${{ steps.vs_generator.outputs.cmake_generator }}"
           -A ${{ matrix.cmake_platform }} ${{ matrix.cmake_extra_args }}
-          -DOPENFODDER_ENABLE_FFMPEG=ON
           "-DCMAKE_TOOLCHAIN_FILE=${{ runner.temp }}/vcpkg/scripts/buildsystems/vcpkg.cmake"
           -DVCPKG_TARGET_TRIPLET=${{ matrix.vcpkg_triplet }}
           "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=${{ github.workspace }}/Projects/VS/bin"
@@ -203,6 +202,7 @@ jobs:
             "$runtimeDir/openfodder.exe",
             "$env:GITHUB_WORKSPACE/README.md",
             "$env:GITHUB_WORKSPACE/COPYING",
+            "$env:GITHUB_WORKSPACE/COPYING.MIT.txt",
             "$env:GITHUB_WORKSPACE/openfodder.ini.example"
           ) + @(Get-ChildItem -LiteralPath $runtimeDir -Filter '*.dll' -File | Select-Object -ExpandProperty FullName)
           $items += @(Get-ChildItem -LiteralPath $runtimeDir -Filter 'CAPSImage-LICENCE.txt' -File | Select-Object -ExpandProperty FullName)

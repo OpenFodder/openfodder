@@ -4,6 +4,5 @@
     "repository": "https://github.com/microsoft/vcpkg",
     "baseline": "a0500e27083be7e7aa344e537f2d4684fab5b86e"
   },
-  "overlay-triplets": [ "cmake/triplets" ],
-  "overlay-ports": [ "cmake/ports" ]
+  "overlay-triplets": [ "cmake/triplets" ]
 }

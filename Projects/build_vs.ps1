@@ -1,7 +1,6 @@
 param(
     [ValidateSet('x64', 'Win32')][string]$Platform = 'x64',
     [ValidateSet('Release', 'Debug')][string]$Configuration = 'Release',
-    [ValidateSet('noffmpeg', 'ffmpeg')][string]$Video = 'ffmpeg',
     [string]$VcpkgRoot
 )
 $ErrorActionPreference = 'Stop'
@@ -21,13 +20,12 @@ $cmakeExe = if ($cmake) { $cmake.Source } else {
 }
 if (-not (Test-Path -LiteralPath $cmakeExe)) { throw 'CMake was not found.' }
 
-$buildDir = Join-Path $PSScriptRoot "VS-vcpkg-$Platform-$Configuration-$Video"
+$buildDir = Join-Path $PSScriptRoot "VS-vcpkg-$Platform-$Configuration"
 $triplet = if ($Platform -eq 'Win32') { 'x86-windows' } else { 'x64-windows' }
 if ($Configuration -eq 'Release') { $triplet += '-release' }
-$ffmpeg = if ($Video -eq 'ffmpeg') { 'ON' } else { 'OFF' }
 $configureArgs = @('-S', $projectRoot, '-B', $buildDir, '-G', $generator, '-A', $Platform,
     "-DCMAKE_TOOLCHAIN_FILE=$VcpkgRoot/scripts/buildsystems/vcpkg.cmake",
-    "-DVCPKG_TARGET_TRIPLET=$triplet", "-DOPENFODDER_ENABLE_FFMPEG=$ffmpeg",
+    "-DVCPKG_TARGET_TRIPLET=$triplet",
     # Drop any output-directory override cached by older versions of
     # this script so the CMake default (stage into Run/) applies.
     '-UCMAKE_RUNTIME_OUTPUT_DIRECTORY')
