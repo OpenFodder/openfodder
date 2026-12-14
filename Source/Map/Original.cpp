@@ -88,56 +88,27 @@ void cOriginalMap::loadCF1Map(tSharedBuffer pMapData) {
 }
 
 void cOriginalMap::loadCF1Spt(tSharedBuffer pSpriteData, bool pCF2) {
-	tool_EndianSwap((uint8*)pSpriteData->data(), pSpriteData->size());
+	// Five big-endian words per record. Ignore any incomplete trailing record.
+	const size_t count = pSpriteData->size() / 10;
+	mSprites.clear();
+	mSprites.reserve(count);
+	for (size_t i = 0; i < count; ++i) {
+		const auto* record = pSpriteData->data() + i * 10;
+		const auto type = readBEWord(record + 8);
 
-	uint16* SptPtr = (uint16*)pSpriteData->data();
-	uint16* SptFileEnd = SptPtr + (pSpriteData->size() / 2);
+		// Some CF2 maps omit a companion slot after types 114-117.
+		const bool extraSlot = pCF2 && type == 4 && !mSprites.empty()
+			&& mSprites.back().mSpriteType >= 114 && mSprites.back().mSpriteType <= 117;
 
-	size_t Sprites = pSpriteData->size() / 8;
-	mSprites.resize(Sprites < g_Fodder->mParams->mSpritesMax ? g_Fodder->mParams->mSpritesMax : Sprites);
-	sSprite* Sprite = mSprites.data();
+		mSprites.emplace_back();
+		auto& sprite = mSprites.back();
+		sprite.mSheetIndex = 0x7C;
+		sprite.mPosX = sprite.mTargetX = readBEWord(record + 4) + 0x10;
+		sprite.mPosY = sprite.mTargetY = readBEWord(record + 6);
+		sprite.mSpriteType = type;
 
-
-	for (uint16 HumanCount = 0; SptPtr != SptFileEnd; ++Sprite) {
-		if (Sprite >= mSprites.data() + mSprites.size()) {
-			break;
-		}
-
-		++SptPtr;
-		Sprite->mSheetIndex = 0x7C;
-
-		uint16 ax = HumanCount / 8;
-		Sprite->field_32 = ax;
-		++SptPtr;
-
-		ax = SptPtr[0];
-		++SptPtr;
-		Sprite->mPosX = ax + 0x10;
-		Sprite->mTargetX = ax + 0x10;
-
-		ax = SptPtr[0];
-		++SptPtr;
-		Sprite->mPosY = ax;
-		Sprite->mTargetY = ax;
-
-		ax = SptPtr[0];
-		++SptPtr;
-		Sprite->mSpriteType = ax;
-
-		// 114B
-
-		// HACK: Some SPT files don't contain enough null sprites between entries
-		//       This causes some sprites to be overwritten by null/lights on later missions in CF2
-		if (pCF2) {
-			if (Sprite > mSprites.data())
-				if (Sprite->mSpriteType == 4 && (Sprite - 1)->mSpriteType >= 114 && (Sprite - 1)->mSpriteType <= 117) {
-					if ((Sprite + 1) >= (mSprites.data() + mSprites.size())) {
-						break;
-					}
-
-					++Sprite;
-				}
-		}
+		if (extraSlot)
+			mSprites.emplace_back();
 	}
 }
 

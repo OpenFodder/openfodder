@@ -288,7 +288,7 @@ void cFodder::Sprite_Hostage_Update_IdleFrame(sSprite* pSprite) {
 
 void cFodder::Sprite_Advance_SearchIndex(sSprite* pSprite) {
     ++pSprite->mSpriteScanIndex;
-    if (pSprite->mSpriteScanIndex >= (mParams->mSpritesMax - 2))
+    if (pSprite->mSpriteScanIndex >= (mSprites.size() - 2))
 		pSprite->mSpriteScanIndex = 0;
 }
 

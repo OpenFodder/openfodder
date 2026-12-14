@@ -2040,14 +2040,14 @@ loc_1280A:;
 
 void cFodder::Phase_Show_Complete()
 {
-    Sprite_Destroy(&mSprites[40]);
+    Sprite_Destroy(&mSprites[mSprites.size() - 5]);
 
     if (mGame_Data.mMission_Phases_Remaining == 1)
-        Phase_TextSprite_Create_Mission(&mSprites[41]);
+        Phase_TextSprite_Create_Mission(&mSprites[mSprites.size() - 4]);
     else
-        Phase_TextSprite_Create_Phase(&mSprites[41]);
+        Phase_TextSprite_Create_Phase(&mSprites[mSprites.size() - 4]);
 
-    Phase_TextSprite_Create_Complete(&mSprites[42]);
+    Phase_TextSprite_Create_Complete(&mSprites[mSprites.size() - 3]);
 }
 
 void cFodder::Phase_TextSprite_Create_Mission(sSprite *pData2C)
@@ -2105,10 +2105,10 @@ void cFodder::Phase_TextSprite_Prepare(sSprite *pData2C)
 void cFodder::Phase_Show_TryAgain()
 {
 
-    Sprite_Destroy(&mSprites[40]);
+    Sprite_Destroy(&mSprites[mSprites.size() - 5]);
 
-    Phase_TextSprite_Create_Try(&mSprites[41]);
-    Phase_TextSprite_Create_Again(&mSprites[42]);
+    Phase_TextSprite_Create_Try(&mSprites[mSprites.size() - 4]);
+    Phase_TextSprite_Create_Again(&mSprites[mSprites.size() - 3]);
 
     if (!mStartParams->mDisableSound)
         Music_Play(0x0F);
@@ -2928,10 +2928,10 @@ void cFodder::Draw_Phase_Paused()
 
 void cFodder::Phase_GameOver()
 {
-    sSprite *Data24 = &mSprites[40];
+    sSprite *Data24 = &mSprites[mSprites.size() - 5];
     Sprite_Destroy(Data24);
 
-    sSprite *Data2C = &mSprites[41];
+    sSprite *Data2C = &mSprites[mSprites.size() - 4];
     Phase_TextSprite_Create_GameOver(Data2C);
 }
 
