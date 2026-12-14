@@ -730,9 +730,9 @@ void cFodderMultiplayer::Phase_Show_Complete() {
         return;
     }
 
-    Sprite_Destroy(&mSprites[40]);
-    Sprite_Destroy(&mSprites[41]);
-    Sprite_Destroy(&mSprites[42]);
+    Sprite_Destroy(&mSprites[mSprites.size() - 5]);
+    Sprite_Destroy(&mSprites[mSprites.size() - 4]);
+    Sprite_Destroy(&mSprites[mSprites.size() - 3]);
 
     if (!mStartParams->mDisableSound)
         Music_Play(eMusicCue::MissionComplete);
@@ -2211,11 +2211,11 @@ int16 cFodderMultiplayer::Sprite_Find_Hostile_By_Types(sSprite* pSprite, int16& 
     if (!Sprite_UseNetworkHostilityRules())
         return cFodder::Sprite_Find_Hostile_By_Types(pSprite, pData0, pData4, pData8, pDataC, pData10, pData28);
 
-    const size_t MaxChecks = (mParams && mParams->mSpritesMax > 2) ? (mParams->mSpritesMax - 2) : mSprites.size();
+    const size_t MaxChecks = mSprites.size() > 2 ? mSprites.size() - 2 : mSprites.size();
 
     for (size_t Check = 0; Check < MaxChecks; ++Check) {
         if (Sprite_Find_By_Types(pSprite, pData0, pData4, pData8, pDataC, pData10, pData28)) {
-            if (!mParams || !mParams->isOriginalSpriteMax())
+            if (!mParams || mSprites.size() != sFodderParameters::MIN_SPRITES_MAX)
                 return -1;
 
             continue;

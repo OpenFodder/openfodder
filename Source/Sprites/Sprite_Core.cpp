@@ -554,7 +554,7 @@ int16 cFodder::Sprite_Find_By_Types(sSprite* pSprite, int16& pData0, int16& pDat
 	// Meaning it takes 43 cycles to check all sprites, including empty sprite slots
 	// this becomes problematic when you increase maxsprites, especially insane high values like
 	//  1,000,000
-	if (!mParams->isOriginalSpriteMax()) {
+	if (mSprites.size() != sFodderParameters::MIN_SPRITES_MAX) {
 		bool Looped = false;
 
 		// So if we arnt using default max sprites,
@@ -564,7 +564,7 @@ int16 cFodder::Sprite_Find_By_Types(sSprite* pSprite, int16& pData0, int16& pDat
 		NextSprite2:;
 			pData28 = &mSprites[pSprite->mSpriteScanIndex];
 
-			if (pSprite->mSpriteScanIndex >= (mParams->mSpritesMax - 2)) {
+			if (pSprite->mSpriteScanIndex >= (mSprites.size() - 2)) {
 				pSprite->mSpriteScanIndex = 0;
 				if (Looped == true)
 					return -1;
@@ -631,7 +631,7 @@ loc_2439F:;
 
 NextSprite:;
     pSprite->mSpriteScanIndex++;
-    if (pSprite->mSpriteScanIndex >= (mParams->mSpritesMax - 2))
+    if (pSprite->mSpriteScanIndex >= (mSprites.size() - 2))
         pSprite->mSpriteScanIndex = 0;
 
     goto loc_243DD;
@@ -858,12 +858,29 @@ void cFodder::Sprite_SetDirectionMod(sSprite* pSprite) {
 
 sSprite* cFodder::Sprite_Add(size_t pSpriteID, int16 pSpriteX, int16 pSpriteY) {
 
+    sSprite* First = nullptr, *Second = nullptr, *Third = nullptr, *Fourth = nullptr;
+
+#ifdef _OFED
+    // A placement can use four consecutive slots. Only grow while editing,
+    // before taking pointers, since gameplay keeps pointers into this vector.
+    auto slot = std::search_n(mSprites.begin(), mSprites.end(), 4, -32768,
+        [](const sSprite& sprite, int x) { return sprite.mPosX == x; });
+    if (slot == mSprites.end()) {
+        const size_t start = mSprites.size();
+        mSprites.resize(start + sFodderParameters::MIN_SPRITES_MAX);
+        Squad_Set_Squad_Leader();
+        First = &mSprites[start];
+    } else {
+        First = &*slot;
+    }
+    for (int i = 0; i < 4; ++i)
+        First[i].Clear();
+    Second = First + 1;
+#else
     int16 Data0 = 3;
-
-    sSprite* First = 0, *Second = 0, *Third = 0, *Fourth = 0;
-
     if (Sprite_Get_Free_Max42(Data0, First, Second))
         return First;
+#endif
 
     Third = Second + 1;
     Fourth = Third + 1;
@@ -961,7 +978,7 @@ int16 cFodder::Sprite_Find_In_Region(sSprite* pSprite, sSprite*& pData24, int16 
 
     pData24 = mSprites.data();
 
-    for (int32 Data1C = mParams->getSpritesMax() - 2; Data1C >= 0; --Data1C, ++pData24) {
+    for (int32 Data1C = static_cast<int32>(mSprites.size()) - 2; Data1C >= 0; --Data1C, ++pData24) {
         int16 Data4 = pData24->mSpriteType;
 
         if (!mSprite_Can_Be_RunOver[Data4])
@@ -1153,7 +1170,7 @@ void cFodder::Sprite_Frame_Modifier_Update() {
 void cFodder::Sprite_Handle_Loop() {
     sSprite* Data20 = mSprites.data();
 
-    for (int32 Data1C = mParams->getSpritesMax() - 2; Data1C > 0; --Data1C, ++Data20) {
+    for (int32 Data1C = static_cast<int32>(mSprites.size()) - 2; Data1C > 0; --Data1C, ++Data20) {
 
         if (Data20->mPosX == -32768)
             continue;
@@ -1929,7 +1946,7 @@ int16 cFodder::Sprite_Get_Free_Max42(int16& pData0, sSprite*& pData2C, sSprite*&
             pData2C = mSprites.data();
 
             // Loop all sprites
-             for (int32_t Data1C = mParams->getSpritesMax() - 5; Data1C >= 0; --Data1C, ++pData2C) {
+             for (int32_t Data1C = static_cast<int32>(mSprites.size()) - 5; Data1C >= 0; --Data1C, ++pData2C) {
 
                 // Sprite free?
                 if (pData2C->mPosX != -32768)
@@ -1954,7 +1971,7 @@ int16 cFodder::Sprite_Get_Free_Max42(int16& pData0, sSprite*& pData2C, sSprite*&
             pData2C = mSprites.data();
 
             // Loop all sprites
-             for (int32_t Data1C = mParams->getSpritesMax() - 4; Data1C >= 0; --Data1C, ++pData2C) {
+             for (int32_t Data1C = static_cast<int32>(mSprites.size()) - 4; Data1C >= 0; --Data1C, ++pData2C) {
 
                 // Sprite free?
                 if (pData2C->mPosX != -32768)
@@ -1973,9 +1990,9 @@ int16 cFodder::Sprite_Get_Free_Max42(int16& pData0, sSprite*& pData2C, sSprite*&
         }
         else {
             // Only looking for 1 sprite
-            pData2C = &mSprites[mParams->getSpritesMax() - 3];
+            pData2C = &mSprites[static_cast<int32>(mSprites.size()) - 3];
 
-            for (int32 Data1C = mParams->getSpritesMax() - 3; Data1C >= 0; --Data1C) {
+            for (int32 Data1C = static_cast<int32>(mSprites.size()) - 3; Data1C >= 0; --Data1C) {
 
                 // Free?
                 if (pData2C->mPosX == -32768) {
@@ -2004,8 +2021,8 @@ int16 cFodder::Sprite_Get_Free_Max29(int16& pData0, sSprite*& pData2C, sSprite*&
     if (pData0 == 2)
         goto loc_21B91;
 
-    pData2C = &mSprites[mParams->getSpritesMax() - 16];
-     for (int32_t Data1C = mParams->getSpritesMax() - 16; Data1C >= 0; --Data1C, --pData2C) {
+    pData2C = &mSprites[static_cast<int32>(mSprites.size()) - 16];
+     for (int32_t Data1C = static_cast<int32>(mSprites.size()) - 16; Data1C >= 0; --Data1C, --pData2C) {
 
         if (pData2C->mPosX == -32768) {
             pData2C->Clear();
@@ -2024,7 +2041,7 @@ loc_21B4B:;
 loc_21B91:;
     pData2C = mSprites.data();
 
-     for (int32_t Data1C = mParams->getSpritesMax() - 17; Data1C >= 0; --Data1C, ++pData2C) {
+     for (int32_t Data1C = static_cast<int32>(mSprites.size()) - 17; Data1C >= 0; --Data1C, ++pData2C) {
 
         if (pData2C->mPosX != -32768)
             continue;

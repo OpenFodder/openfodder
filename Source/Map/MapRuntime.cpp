@@ -49,16 +49,13 @@ void cFodder::Map_Load_Sprites()
 
     mSprites = mMapLoaded->getSprites();
 
-    if (mSprites.size() < mParams->mSpritesMax)
-    {
-        size_t start = mSprites.size();
-        mSprites.resize(mParams->mSpritesMax);
-
-        for (; start < mSprites.size(); ++start)
-        {
-            mSprites[start].Clear();
-        }
-    }
+    // Keep the last five slots available for phase text and engine bookkeeping.
+    // Crowded maps also need working space for sprites spawned during play.
+    const size_t configured = mParams->mSpritesMax;
+    const size_t capacity = mSprites.size() + 5 > configured
+        ? mSprites.size() + sFodderParameters::MIN_SPRITES_MAX
+        : configured;
+    mSprites.resize(capacity);
 
     Squad_Set_Squad_Leader();
     Map_Count_Sprites();

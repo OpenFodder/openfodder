@@ -168,12 +168,12 @@ void cFodder::Sprite_Handle_Player(sSprite *pSprite) {
 		// The original engine checked 1 sprite per cycle, this is problematic 
 		// with max sprites gets bigger, especially at 100,000. So we check every sprite
 		//  every cycle, if not using the original parameters.
-		if (!mParams->isOriginalSpriteMax()) {
+		if (mSprites.size() != sFodderParameters::MIN_SPRITES_MAX) {
 			bool looped = false;
 
 			while (Data28->mPosX == -32768) {
 				++pSprite->mSpriteScanIndex;
-				if (pSprite->mSpriteScanIndex >= (mParams->mSpritesMax - 2)) {
+				if (pSprite->mSpriteScanIndex >= (mSprites.size() - 2)) {
 					pSprite->mSpriteScanIndex = 0;
 					if (looped)
 						break;
@@ -226,7 +226,7 @@ void cFodder::Sprite_Handle_Player(sSprite *pSprite) {
     loc_1901C:;
         pSprite->mWeaponFireTimer = 0;
         pSprite->mSpriteScanIndex++;
-        if (pSprite->mSpriteScanIndex >= (mParams->mSpritesMax - 2))
+        if (pSprite->mSpriteScanIndex >= (mSprites.size() - 2))
 			pSprite->mSpriteScanIndex = 0;
 
         goto loc_191C3;
