@@ -1,6 +1,9 @@
 {
   "name": "openfodder",
   "version-string": "0.0.0",
+  "overrides": [
+    { "name": "libgme", "version": "0.6.3#2" }
+  ],
   "dependencies": [
     { "name": "sdl3", "version>=": "3.4.0", "platform": "windows" },
     {
