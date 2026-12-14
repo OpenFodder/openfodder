@@ -74,12 +74,19 @@ async def check_menu(browser, url, artifacts):
         await context.close()
 
 
+async def wait_for_gameplay(page):
+    # The runtime is visible before the mission resets its tick counter.
+    await page.wait_for_function(
+        f"() => {{ const state = {STATE}; return state.inProgress && state.engine >= 3; }}",
+        timeout=20000)
+
+
 async def check_campaign(browser, url, name, index, artifacts):
     args = ["--skipintro", "--alternate-mouse", "--window", "--campaign", name,
             "--mission", "1", "--phase", "1", "--skipbriefing"]
     context, page, errors = await open_game(browser, url, args)
     try:
-        await page.wait_for_function(f"({STATE}).engine >= 3", timeout=20000)
+        await wait_for_gameplay(page)
         output = await page.locator("#output").text_content()
         assert not output, f"Unexpected startup output in {name}: {output}"
         before = await page.evaluate(STATE)
@@ -135,7 +142,7 @@ async def check_audio_unlock(playwright, args, url):
             ["--skipintro", "--alternate-mouse", "--window", "--campaign", "PC Format",
              "--mission", "1", "--phase", "1", "--skipbriefing"])
         try:
-            await page.wait_for_function(f"({STATE}).engine >= 3", timeout=20000)
+            await wait_for_gameplay(page)
             initial_state = await page.evaluate("Module.SDL3.audioContext.state")
             assert initial_state in ("suspended", "running"), initial_state
             await page.locator("canvas").click(position={"x": 400, "y": 300})

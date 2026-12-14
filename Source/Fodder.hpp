@@ -400,7 +400,7 @@ public:
 
     bool            mPhase_Complete;
     int16           mPhase_Completed_Timer;
-    volatile bool   mPhase_In_Progress;
+    volatile bool   mPhase_In_Progress = false;
     bool            mPhase_Paused;
     bool            mPhase_TryAgain;
     bool            mPhase_TryingAgain;
@@ -494,7 +494,7 @@ public:
     int16           mSprite_Bullet_Deviate_Counter;
     int32           dword_3B1CB;
 			
-    int16           mMission_EngineTicks;
+    int16           mMission_EngineTicks = 0;
     bool            mRecruit_Mission_Restarting;
     sSprite*        mMission_Troops_SpritePtrs[9];
 
