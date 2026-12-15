@@ -1783,6 +1783,10 @@ void cFodder::Sprite_Reached_MapEdge(sSprite* pSprite) {
 
     const auto previousX = static_cast<int16>(mStoredSpriteX & 0xFFFF);
     const auto previousY = static_cast<int16>(mStoredSpriteY & 0xFFFF);
+    // Older demos recorded their inputs against the packed-X edge comparison.
+    const bool legacyEdges = (mParams->mDemoPlayback || mParams->mDemoRecord) &&
+        mGame_Data.mDemoRecorded.mVersion < sGameRecorded::MapEdgeFixVersion;
+    const auto edgeCheckX = legacyEdges ? mStoredSpriteX : previousX;
 
     if (pSprite->mPosY < 0 || pSprite->mPosY <= 13) {
         pSprite->mPosY = previousY;
@@ -1795,30 +1799,23 @@ void cFodder::Sprite_Reached_MapEdge(sSprite* pSprite) {
             mSprite_Reached_Target = -1;
         }
     }
-    //loc_204E1
     if (pSprite->mPosX <= 0) {
-        if (previousX <= 0)
+        if (edgeCheckX <= 0)
             return;
+    } else {
+        const auto width = mMapLoaded->getWidthPixels();
+        // The edge margin below allows movement for sprites already in the margin.
+        if (!legacyEdges && pSprite->mPosX >= width) {
+            pSprite->mPosX = width - 1;
+            pSprite->mPosXFrac = 0;
+            mSprite_Reached_Target = -1;
+            return;
+        }
 
-        goto loc_20521;
+        if (pSprite->mPosX + 12 < width || edgeCheckX + 16 >= width)
+            return;
     }
 
-    const auto width = mMapLoaded->getWidthPixels();
-    // The edge margin below allows movement for sprites already in the margin.
-    if (pSprite->mPosX >= width) {
-        pSprite->mPosX = width - 1;
-        pSprite->mPosXFrac = 0;
-        mSprite_Reached_Target = -1;
-        return;
-    }
-
-    if (pSprite->mPosX + 12 < width)
-        return;
-
-    if (previousX + 16 >= width)
-        return;
-
-loc_20521:;
     pSprite->mPosX = previousX;
     mSprite_Reached_Target = -1;
 }
