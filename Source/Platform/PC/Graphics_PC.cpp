@@ -23,6 +23,7 @@
 #include "stdafx.hpp"
 #include "Platform/PC/SpriteData_PC.hpp"
 #include "MapTileDrawing.hpp"
+#include <algorithm>
 
 namespace {
 
@@ -135,9 +136,15 @@ void cGraphics_PC::DrawMapTiles(const MapTileDrawing::Region& pRegion, cSurface&
 }
 
 void cGraphics_PC::DrawMapOverviewMarker(cSurface& pTarget, int pX, int pY) {
+	constexpr int markerSize = 16;
+	const int maxX = static_cast<int>(pTarget.GetWidth()) - markerSize;
+	const int maxY = static_cast<int>(pTarget.GetHeight()) - markerSize;
+	if (maxX < 0 || maxY < 0)
+		return;
+
 	auto source = GetSpriteSource(eGFX_PSTUFF, 0xF0);
 	source.mData += 0x46B8;
-	DrawSprite({ source, pX, pY, 16, 16 }, &pTarget);
+	DrawSprite({ source, std::clamp(pX, 0, maxX), std::clamp(pY, 0, maxY), markerSize, markerSize }, &pTarget);
 }
 
 void cGraphics_PC::DrawSprite(const SpriteDraw& pDraw, cSurface* pTarget, const uint8* pRowPalette) {

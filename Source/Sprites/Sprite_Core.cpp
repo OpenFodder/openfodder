@@ -1781,33 +1781,45 @@ loc_2035C:;
 
 void cFodder::Sprite_Reached_MapEdge(sSprite* pSprite) {
 
+    const auto previousX = static_cast<int16>(mStoredSpriteX & 0xFFFF);
+    const auto previousY = static_cast<int16>(mStoredSpriteY & 0xFFFF);
+
     if (pSprite->mPosY < 0 || pSprite->mPosY <= 13) {
-        pSprite->mPosY = mStoredSpriteY;
+        pSprite->mPosY = previousY;
         mSprite_Reached_Target = -1;
     }
 
     if (pSprite->mPosY >= mMapLoaded->getHeightPixels()) {
         if (pSprite->mAnimState == eSprite_Anim_None || pSprite->mAnimState >= eSprite_Anim_Slide1) {
-            pSprite->mPosY = mStoredSpriteY;
+            pSprite->mPosY = previousY;
             mSprite_Reached_Target = -1;
         }
     }
     //loc_204E1
     if (pSprite->mPosX <= 0) {
-        if (mStoredSpriteX <= 0)
+        if (previousX <= 0)
             return;
 
         goto loc_20521;
     }
 
-    if (pSprite->mPosX + 12 < mMapLoaded->getWidthPixels())
+    const auto width = mMapLoaded->getWidthPixels();
+    // The edge margin below allows movement for sprites already in the margin.
+    if (pSprite->mPosX >= width) {
+        pSprite->mPosX = width - 1;
+        pSprite->mPosXFrac = 0;
+        mSprite_Reached_Target = -1;
+        return;
+    }
+
+    if (pSprite->mPosX + 12 < width)
         return;
 
-    if (mStoredSpriteX + 16 >= mMapLoaded->getWidthPixels())
+    if (previousX + 16 >= width)
         return;
 
 loc_20521:;
-    pSprite->mPosX = mStoredSpriteX;
+    pSprite->mPosX = previousX;
     mSprite_Reached_Target = -1;
 }
 

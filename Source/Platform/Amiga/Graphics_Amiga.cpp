@@ -315,7 +315,14 @@ void cGraphics_Amiga::DrawMapOverviewMarker(cSurface& pTarget, int pX, int pY) {
     }
 	auto source = GetSpriteSource(eGFX_PSTUFF, 0xF0);
 	source.mData += 113 * SpriteSheetRowBytes + 6;
-	DrawSprite({ source, pX, pY, 2, 16 }, &pTarget);
+	constexpr int markerWidth = 16;
+	constexpr int markerHeight = 16;
+	const int maxX = static_cast<int>(pTarget.GetWidth()) - markerWidth;
+	const int maxY = static_cast<int>(pTarget.GetHeight()) - markerHeight;
+	if (maxX < 0 || maxY < 0)
+		return;
+
+	DrawSprite({ source, std::clamp(pX, 0, maxX), std::clamp(pY, 0, maxY), 2, markerHeight }, &pTarget);
 }
 
 void cGraphics_Amiga::DrawSprite(const SpriteDraw& pDraw, cSurface* pTarget, const uint8*) {
