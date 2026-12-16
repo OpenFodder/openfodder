@@ -39,7 +39,7 @@ constexpr int SavedRetailReleaseId(ePlatform pPlatform) {
 }
 
 const char* DEMO_EXTENSION = ".ofd";
-const size_t DEMO_CURRENT_VERSION = sGameRecorded::MapEdgeFixVersion;
+const size_t DEMO_CURRENT_VERSION = 3;
 
 sGamePhaseData::sGamePhaseData() {
     Clear();

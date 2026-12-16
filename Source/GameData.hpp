@@ -112,8 +112,6 @@ struct cStateRecorded {
 };
 
 struct sGameRecorded {
-    static constexpr int16 MapEdgeFixVersion = 4;
-
     int16 mVersion;
     int16 mSeed[4];
     int16 mInputTicks;
