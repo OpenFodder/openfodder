@@ -62,7 +62,7 @@ public:
 
     const std::string& LastError() const { return mError; }
 
-    size_t DiskCount() const { return mDisks.empty() ? (mImage || !mRawFiles.empty() ? 1 : 0) : mDisks.size(); }
+    size_t DiskCount() const { return mDisks.empty() ? (mImage || !mRawFiles.empty() || !mOperaFiles.empty() ? 1 : 0) : mDisks.size(); }
 
     // Path that was passed to Open(). Used for INI persistence and as the
     // human-readable label in the wizard.
@@ -106,6 +106,11 @@ private:
     firy::spImage mImage;
     std::vector<std::shared_ptr<cMountedImage>> mDisks;
     std::map<std::string, tSharedBuffer> mRawFiles;
+    struct sOperaFile {
+        uint64_t mOffset;
+        uint32_t mSize;
+    };
+    std::map<std::string, sOperaFile> mOperaFiles;
 
     // basename-lower → in-image absolute path. Built once at Open() time so
     // every subsequent FileRead is a single hash lookup.
@@ -115,6 +120,7 @@ private:
     void IndexTree();
     bool OpenSingle(const std::string& pImagePath);
     bool OpenSensibleDisk(const std::string& pImagePath);
+    bool OpenOperaDisc(const std::string& pImagePath);
 };
 
 // -- Global registry ---------------------------------------------------------

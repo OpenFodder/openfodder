@@ -2,22 +2,34 @@
 #include "Resource_3DO.hpp"
 #include "FileSystem.hpp"
 #include "MapTileDrawing.hpp"
+#include "Setup/MountedImage.hpp"
+
+std::string cResources_3DO::FilePath(const std::string& pFilename) const {
+    if (Setup::VirtualPathIs(mDirectory))
+        return g_ResourceMan->GetFilePath(&Version(), pFilename);
+    return mDirectory + "/" + pFilename;
+}
 
 bool cResources_3DO::Locate(const sFodderParameters& pParams) {
     const auto& release = Version();
-    mDirectory.clear();
-    const auto directory = pParams.mThreeDOData.empty()
-        ? g_ResourceMan->GetGlobalDataFilePath(release.mDataPath)
-        : FileSystem::Resolve(pParams.mThreeDOData).u8string();
-    if (g_ResourceMan->DirExists(directory) &&
-        std::all_of(release.mFiles.begin(), release.mFiles.end(), [&](const sFile& file) {
-            return !file.mReleaseFingerprint ||
-                file.MatchesChecksum(g_ResourceMan->FileMD5(directory + "/" + file.mName));
-        })) {
+    const auto locate = [&](const std::string& directory) {
+        if (!Setup::VirtualPathIs(directory) && !g_ResourceMan->DirExists(directory))
+            return false;
         mDirectory = directory;
-        return true;
+        return std::all_of(release.mFiles.begin(), release.mFiles.end(), [&](const sFile& file) {
+            return !file.mReleaseFingerprint || file.MatchesChecksum(g_ResourceMan->FileMD5(FilePath(file.mName)));
+        });
+    };
+    if (!pParams.mThreeDOData.empty()) {
+        if (locate(FileSystem::Resolve(pParams.mThreeDOData).u8string())) return true;
+    } else {
+        if (locate(g_ResourceMan->FindVersionPath(&release))) return true;
+        for (const auto& path : g_ResourceMan->getValidPaths()) {
+            if (locate(path + g_ResourceMan->PathGenerate(release.mDataPath, eData))) return true;
+        }
     }
 
+    mDirectory.clear();
     if (!pParams.mThreeDOData.empty() || pParams.mDefaultPlatform == ePlatform::ThreeDO)
         g_Debugger->Error("Cannon Fodder 3DO data incomplete or unsupported. Use Data/3DO or --3do-data PATH.");
     return false;
@@ -32,7 +44,7 @@ tSharedBuffer cResources_3DO::fileGet(const std::string& pFilename) const {
     if (file == Version().mFiles.end())
         return std::make_shared<std::vector<uint8>>();
 
-    auto data = g_ResourceMan->FileRead(mDirectory + "/" + file->mName);
+    auto data = g_ResourceMan->FileRead(FilePath(file->mName));
     if (!file->MatchesChecksum(cResourceMan::BufferMD5(data->data(), static_cast<uint32>(data->size()))))
         data->clear();
     return data;

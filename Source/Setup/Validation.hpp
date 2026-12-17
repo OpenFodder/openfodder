@@ -55,6 +55,7 @@ struct sVersionMatch {
                                                 // directly (i.e. the picked folder IS the release
                                                 // folder, no Data/<release>/ wrapping). Used by
                                                 // CommitPick to copy from this folder to cwd/Data/.
+    std::string         mCartridgePath;          // Validated cartridge file, under its source name.
     bool                IsComplete() const { return mFilesExpected > 0 && mFilesFound == mFilesExpected; }
     bool                IsRetail() const;       // True iff mVersion->mRelease == eRelease::Retail
 
@@ -80,6 +81,8 @@ struct sValidationResult {
 // touches g_ResourceMan's internal state.
 using CancelCheck = std::function<bool()>;
 sValidationResult ValidateFolder(const std::string& pFolder, const CancelCheck& pCancelled = {});
+bool LooksLikeCartridgePath(const std::string& pPath);
+sValidationResult ValidateCartridge(const std::string& pPath, const CancelCheck& pCancelled = {});
 
 // Explicit folder picks inspect two levels of child folders for collections.
 // Each candidate also supports the usual Data/ and installation layouts.

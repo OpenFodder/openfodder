@@ -31,14 +31,8 @@ bool cResources_Genesis::Locate(const sFodderParameters& pParams) {
     const auto path = pParams.mGenesisRom.empty()
         ? g_ResourceMan->GetGlobalDataFilePath(release.mDataPath + "/" + cartridge.mName)
         : FileSystem::Resolve(pParams.mGenesisRom).u8string();
-    mRom.reset();
-    if (!path.empty()) {
-        auto rom = g_ResourceMan->FileRead(path);
-        if (rom->size() == RomSize && cartridge.MatchesChecksum(cResourceMan::BufferMD5(rom->data(), rom->size()))) {
-            mRom = std::move(rom);
-            return true;
-        }
-    }
+    mRom = release.ReadCartridge(path);
+    if (mRom) return true;
 
     if (!pParams.mGenesisRom.empty() || pParams.mDefaultPlatform == ePlatform::Genesis)
         g_Debugger->Error("Cannon Fodder Genesis ROM missing or unsupported. Put Cannon Fodder (Europe).gen in Data/Genesis or pass --genesis-rom PATH.");

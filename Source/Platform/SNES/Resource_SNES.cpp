@@ -104,16 +104,8 @@ bool cResources_SNES::Locate(const sFodderParameters& pParams) {
     const auto path = pParams.mSNESRom.empty()
         ? g_ResourceMan->GetGlobalDataFilePath(release.mDataPath + "/" + cartridge.mName)
         : FileSystem::Resolve(pParams.mSNESRom).u8string();
-    if (!path.empty()) {
-        auto rom = g_ResourceMan->FileRead(path);
-        const size_t header = rom->size() == RomSize + 512 ? 512 : 0;
-        if (rom->size() == RomSize + header &&
-            cartridge.MatchesChecksum(cResourceMan::BufferMD5(rom->data() + header, RomSize))) {
-            mRom = std::move(rom);
-            mHeader = header;
-            return true;
-        }
-    }
+    mRom = release.ReadCartridge(path, &mHeader);
+    if (mRom) return true;
     if (!pParams.mSNESRom.empty() || pParams.mDefaultPlatform == ePlatform::SNES)
         g_Debugger->Error("Cannon Fodder SNES ROM missing or unsupported. Use the European revision 0 ROM in Data/SNES or pass --snes-rom PATH.");
     return false;

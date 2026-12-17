@@ -97,6 +97,9 @@ static std::string GameName(const sGameVersion* version) {
     const char* platform = version->mDataPath == "Amiga_CD" ? " - AMIGA CD32" :
                            version->mDataPath == "Amiga" || version->mDataPath == "Amiga2" ? " - AMIGA DISKS" :
                            version->mPlatform == ePlatform::Amiga ? " - AMIGA" :
+                           version->mPlatform == ePlatform::ThreeDO ? " - 3DO" :
+                           version->mPlatform == ePlatform::SNES ? " - SNES" :
+                           version->mPlatform == ePlatform::Genesis ? " - GENESIS" :
                            version->mPlatform == ePlatform::PC ? " - PC" : "";
     return version->mName + platform;
 }
@@ -338,6 +341,9 @@ std::shared_ptr<cSetupWizard::sReadResult> cSetupWizard::ReadPick(
             imagePath = result->tempIso;
         } else if (LooksLikeImagePath(path)) {
             imagePath = path;
+        } else if (LooksLikeCartridgePath(path) && !g_ResourceMan->DirExists(path)) {
+            result->validation = ValidateCartridge(path, isCancelled);
+            return result;
         }
         if (!imagePath.empty()) {
             if (isCancelled()) return result;
@@ -388,12 +394,20 @@ bool cSetupWizard::DispatchPick(const std::string& pPath, std::shared_ptr<sReadR
     }
 
     std::error_code pathError;
-    mBrowsePath = std::filesystem::is_directory(pPath, pathError) ? pPath :
-                  std::filesystem::path(pPath).parent_path().string();
+    const auto path = std::filesystem::u8path(pPath);
+    const bool directory = std::filesystem::is_directory(path, pathError);
+    mBrowsePath = directory ? pPath : path.parent_path().u8string();
 
     // .cue/.bin sheets: parse + extract track-1 to temp + mount.
     if (LooksLikeCueSheet(pPath))
         return DispatchCueSheet(pPath, read);
+
+    if (!directory && LooksLikeCartridgePath(pPath)) {
+        auto result = read ? read->validation : ValidateCartridge(pPath);
+        ExcludeAvailable(result, mAvailableAtOpen);
+        EnterResult(result);
+        return true;
+    }
 
     // Standalone .mpg / .mp2 — CD32 second-track intro videos that the user
     // has already extracted from the disc. Copy directly to Run/Data/Intro.mpg.
@@ -680,6 +694,22 @@ int cSetupWizard::CommitCopyFromRawFolder() {
         std::error_code copyError;
         std::filesystem::create_directories(destination, copyError);
         if (copyError) return -1;
+
+        if (match.mVersion->isCartridge()) {
+            const auto rom = match.mVersion->ReadCartridge(match.mCartridgePath);
+            if (!rom) return -1;
+            const auto target = FileSystem::Resolve((destination / match.mVersion->mFiles.front().mName).u8string(), true);
+            if (target.empty()) return -1;
+            if (!std::filesystem::equivalent(std::filesystem::u8path(match.mCartridgePath), target, copyError)) {
+                std::ofstream out(target, std::ios::binary | std::ios::trunc);
+                if (!out.write(reinterpret_cast<const char*>(rom->data()), rom->size())) return -1;
+                out.close();
+                if (!out) return -1;
+            }
+            ++totalWritten;
+            anyVersionCopied = true;
+            continue;
+        }
 
         for (const auto& kf : match.mVersion->mFiles) {
             const auto source = FileSystem::Resolve(srcDir + kf.mName);
@@ -1130,6 +1160,9 @@ void cSetupWizard::DrawLocate() {
             if (candidate.mIsImage) {
                 detail = std::to_string(candidate.mDisks) + " " + candidate.mFormat +
                     (candidate.mDisks == 1 ? " DISK" : " DISKS");
+                const auto filename = folder.filename().u8string();
+                const auto tag = filename.find_first_of("([");
+                if (tag != std::string::npos) detail += " - " + filename.substr(tag);
                 std::transform(detail.begin(), detail.end(), detail.begin(), [](unsigned char c) { return char(std::toupper(c)); });
             } else if (!collection && best && !best->IsComplete()) {
                 detail = "FILES MISSING";
@@ -1366,8 +1399,10 @@ bool cFodder::Setup_Wizard_Run(bool pHaveAnyVersion) {
         // manager so VersionSwitch can pick up retail data on the next call,
         // and persist the new [paths] section.
         g_ResourceMan->refresh();
-        if (mStartParams)
+        if (mStartParams) {
+            g_ResourceMan->FindConsoleVersions(*mStartParams);
             mStartParams->SaveIni();
+        }
     }
 
     mMouse_Button_Left_Toggle = 0;

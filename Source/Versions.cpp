@@ -22,6 +22,7 @@
 
 #include "stdafx.hpp"
 #include "Versions_Files.hpp"
+#include "FileSystem.hpp"
 #include "Platform/3DO/Graphics_3DO.hpp"
 #include "Platform/SNES/Graphics_SNES.hpp"
 #include "Platform/SNES/Resource_SNES.hpp"
@@ -313,6 +314,31 @@ std::shared_ptr<cResources> sGameVersion::GetResources() const {
     if (isAmiga())
         return std::make_shared<cResources>(*this);
     return nullptr;
+}
+
+std::optional<size_t> sGameVersion::CartridgeHeaderSize(uintmax_t pSize) const {
+    if (mPlatform == ePlatform::Genesis && pSize == 0x200000) return 0;
+    if (mPlatform == ePlatform::SNES) {
+        if (pSize == 0x180000) return 0;
+        if (pSize == 0x180000 + 512) return 512;
+    }
+    return std::nullopt;
+}
+
+tSharedBuffer sGameVersion::ReadCartridge(const std::string& pPath, size_t* pHeader) const {
+    const auto path = FileSystem::Resolve(pPath);
+    if (path.empty() || mFiles.size() != 1) return nullptr;
+    std::ifstream input(path, std::ios::binary | std::ios::ate);
+    const auto size = static_cast<std::streamoff>(input.tellg());
+    if (size < 0) return nullptr;
+    const auto header = CartridgeHeaderSize(size);
+    if (!header) return nullptr;
+    auto rom = std::make_shared<std::vector<uint8_t>>(static_cast<size_t>(size));
+    if (!input.seekg(0) || !input.read(reinterpret_cast<char*>(rom->data()), size) ||
+        !mFiles.front().MatchesChecksum(cResourceMan::BufferMD5(rom->data() + *header, uint32(rom->size() - *header))))
+        return nullptr;
+    if (pHeader) *pHeader = *header;
+    return rom;
 }
 
 std::shared_ptr<cResources> sGameVersion::LocateConsoleResources(const sFodderParameters& pParams) const {

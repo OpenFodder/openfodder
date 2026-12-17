@@ -8,6 +8,7 @@ struct sGameVersion;
 
 class cResources_3DO : public cResources {
     std::string mDirectory;
+    std::string FilePath(const std::string& pFilename) const;
 
 public:
     explicit cResources_3DO(const sGameVersion& pRelease) : cResources(pRelease) {}

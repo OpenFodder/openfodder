@@ -142,8 +142,43 @@ static std::string UnpackedFileHash(const std::string& path, const CancelCheck& 
 using HashCache = std::map<std::string, std::pair<std::string, std::string>>;
 
 static bool LooksAuthentic(const sVersionMatch& match) {
+    if (match.mVersion && match.mVersion->mPlatform == ePlatform::ThreeDO)
+        return match.mFilesFound > 0 && match.IsAuthentic();
     return match.mFilesFound > 0 && (match.mFilesMd5Checked == 0 ||
         match.mFilesMd5Match * 2 > match.mFilesMd5Checked);
+}
+
+bool LooksLikeCartridgePath(const std::string& path) {
+    const auto extension = ToLower(std::filesystem::u8path(path).extension().u8string());
+    return extension == ".sfc" || extension == ".smc" ||
+           extension == ".gen" || extension == ".md" || extension == ".bin";
+}
+
+static bool MatchCartridge(const std::string& path, sVersionMatch& match) {
+    const auto resolved = FileSystem::Resolve(path);
+    if (resolved.empty() || !match.mVersion->ReadCartridge(resolved.u8string())) return false;
+    match.mCartridgePath = resolved.generic_u8string();
+    match.mFilesFound = match.mFilesMd5Checked = match.mFilesMd5Match = 1;
+    return true;
+}
+
+sValidationResult ValidateCartridge(const std::string& path, const CancelCheck& cancelled) {
+    sValidationResult result;
+    result.mInputFolder = result.mResolvedRoot = path;
+    for (const auto& version : KnownGameVersions) {
+        if (cancelled && cancelled()) return {};
+        if (!version.isCartridge()) continue;
+        sVersionMatch match;
+        match.mVersion = &version;
+        match.mResolvedPath = path;
+        match.mFilesExpected = version.mFiles.size();
+        match.mIsRawFolder = true;
+        if (MatchCartridge(path, match)) {
+            result.mMatches.push_back(std::move(match));
+            break;
+        }
+    }
+    return result;
 }
 
 // Scan ONE folder against ONE known version's mFiles manifest. Returns a
@@ -177,6 +212,20 @@ static sVersionMatch ScanFolderForVersion(const std::string& pFolder,
     m.mResolvedPath = base;
 
     auto baseFiles = FileSystem::List(StripTrailingSlash(base), "", false);
+
+    if (pVersion.isCartridge()) {
+        const auto* canonicalName = pVersion.mFiles.front().mName;
+        if (MatchCartridge(base + canonicalName, m)) return m;
+        for (const auto& filename : baseFiles) {
+            if (cancelled && cancelled()) return {};
+            if (LooksLikeCartridgePath(filename) && !FileSystem::Equal(filename, canonicalName) &&
+                MatchCartridge(base + filename, m)) {
+                m.mIsRawFolder = true;
+                break;
+            }
+        }
+        return m;
+    }
 
     // Build a lowercase index of files actually on disk for O(N+M) matching.
     std::vector<std::pair<std::string,std::string>> diskLower; // <lower,original>
@@ -253,7 +302,7 @@ sValidationResult ValidateFolder(const std::string& pFolder, const CancelCheck& 
     HashCache hashes;
     for (const auto& kv : KnownGameVersions) {
         if (cancelled && cancelled()) return {};
-        if (kv.mFiles.empty() || kv.isConsole())
+        if (kv.mFiles.empty())
             continue;
 
         // All supported layouts stay inside the chosen folder: installation
@@ -377,7 +426,7 @@ sValidationResult ValidateImage(const cMountedImage& image, const CancelCheck& c
     HashCache hashes;
     for (const auto& version : KnownGameVersions) {
         if (cancelled && cancelled()) return {};
-        if (version.mFiles.empty() || version.isConsole()) continue;
+        if (version.mFiles.empty() || (version.isConsole() && version.mPlatform != ePlatform::ThreeDO)) continue;
         sVersionMatch match;
         match.mVersion = &version;
         match.mFilesExpected = version.mFiles.size();

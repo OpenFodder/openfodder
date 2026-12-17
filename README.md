@@ -97,8 +97,17 @@ Open Fodder uses one controller at a time. Use the keyboard to enter save names.
 
 ##### Cannon Fodder on 3DO
 
-Put the extracted disc files in `Data/3DO` or pass `--3do-data PATH`. Select
-**3DO** in the platform picker or start with `--3do`. The selected release
+Both European and USA retail discs work. Unzip the disc archive and choose
+its `.cue` in the setup wizard, with the matching `.bin` beside it. Select
+**Copy Game Files** to install the disc assets. You can also put extracted
+disc files in `Data/3DO` or pass `--3do-data PATH`.
+
+| Redump data track | MD5 | SHA-1 |
+| --- | --- | --- |
+| Cannon Fodder (Europe).bin | `af2d5626f35565b1ceedb4e825891706` | `b8d4bc36bc7e4ef5e0b176d16dd5face1f1a03c1` |
+| Cannon Fodder (USA).bin | `c236f4464795636d55a40a17f6752aa4` | `a566a1183f037ea22e54eb5ca298f6250b4233b4` |
+
+Select **3DO** in the platform picker or start with `--3do`. The selected release
 supplies the maps, terrain, gameplay sprites, intro and Boot Hill artwork.
 The disc also supplies supported music, sound effects and intro audio.
 At Boot Hill, use the load and save icons or press **L** or **S** to open
@@ -106,15 +115,17 @@ Open Fodder's named saves. 3DO replays require the disc files.
 
 ##### Cannon Fodder on Genesis / Mega Drive
 
-Put the European cartridge dump at `Data/Genesis/Cannon Fodder (Europe).gen`
-or pass `--genesis-rom PATH`. Select **Genesis** in the platform picker or
+Select your European ROM in the setup wizard and choose **Copy Game Files**.
+You can also place it at `Data/Genesis/Cannon Fodder (Europe).gen` or pass
+`--genesis-rom PATH`. Select **Genesis** in the platform picker or
 launch with `--genesis`. It plays the shared Cannon Fodder campaign using the
 cartridge's phase data, artwork, and audio.
 
 ##### Cannon Fodder on SNES
 
-Put the European revision 0 cartridge dump at `Data/SNES/Cannon Fodder.sfc`
-or pass `--snes-rom PATH`. Select **SNES** in the platform picker or start with
+Select your European revision 0 ROM in the setup wizard and choose **Copy Game Files**.
+The wizard accepts ROMs with a 512-byte copier header. You can also place it at
+`Data/SNES/Cannon Fodder.sfc` or pass `--snes-rom PATH`. Select **SNES** in the platform picker or start with
 `--snes`. The cartridge supplies the intro, Boot Hill, briefing, mission maps,
 and combat graphics. At Boot Hill, the top-left **Load** and top-right **Save**
 buttons open Open Fodder's named saves. **Tab** opens SNES controls and stereo settings.

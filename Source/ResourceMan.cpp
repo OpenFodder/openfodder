@@ -138,7 +138,7 @@ int cResourceMan::mountImage(std::shared_ptr<Setup::cMountedImage> img,
 
     for (const auto& match : validation.mMatches) {
         const sGameVersion& kv = *match.mVersion;
-		if (kv.mFiles.empty() || kv.isConsole())
+		if (kv.mFiles.empty() || (kv.isConsole() && kv.mPlatform != ePlatform::ThreeDO))
 			continue;     // pseudo-versions (Custom/Random) — handled below
 
 		tStringMap matched;
@@ -702,8 +702,9 @@ std::string	cResourceMan::GetCampaignData(const std::string& pName) {
 
 std::vector<const sGameVersion*> cResourceMan::GetAvailable() const {
 	std::vector<const sGameVersion*> results;
-	for (auto release : mReleasePath) {
-		results.push_back(release.first);
+	for (const auto& release : mReleasePath) {
+		if (!release.first->isConsole())
+			results.push_back(release.first);
 	}
 
 	for (const auto& release : mConsoleResources)

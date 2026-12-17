@@ -25,6 +25,7 @@
 #include "Setup/CapsImageLoader.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <cerrno>
 #include <cstring>
@@ -69,6 +70,7 @@ bool cMountedImage::Open(const std::string& pImagePath) {
     mError.clear();
     mFiles.clear();
     mRawFiles.clear();
+    mOperaFiles.clear();
     mDisks.clear();
     mImage.reset();
     mImagePath.clear();
@@ -149,6 +151,7 @@ bool cMountedImage::Open(const std::string& pImagePath) {
 }
 
 bool cMountedImage::OpenSingle(const std::string& pImagePath) {
+    if (OpenOperaDisc(pImagePath)) return true;
     if (OpenSensibleDisk(pImagePath)) return true;
     const auto extension = toLower(std::filesystem::path(pImagePath).extension().string());
     if (extension == ".ipf" || extension == ".raw") return false;
@@ -169,6 +172,86 @@ bool cMountedImage::OpenSingle(const std::string& pImagePath) {
     (void)pImagePath;
     return false;
 #endif
+}
+
+bool cMountedImage::OpenOperaDisc(const std::string& path) {
+    // CUE data tracks are already converted to 2048-byte sectors by the wizard.
+    constexpr uint32_t blockSize = 2048;
+    constexpr uint32_t directoryHeaderSize = 20;
+    constexpr uint32_t fixedRecordSize = 68;
+    constexpr uint32_t endOfDirectory = 0xffffffff;
+    const auto word = [](const uint8_t* bytes) {
+        return uint32_t(bytes[0]) << 24 | uint32_t(bytes[1]) << 16 |
+               uint32_t(bytes[2]) << 8 | uint32_t(bytes[3]);
+    };
+    std::ifstream input(std::filesystem::u8path(path), std::ios::binary | std::ios::ate);
+    const auto size = input.tellg();
+    if (size < blockSize || size % blockSize != 0) return false;
+    const auto imageSize = static_cast<uint64_t>(size);
+    std::array<uint8_t, blockSize> block;
+    const auto readBlock = [&](uint64_t number) {
+        if (number >= imageSize / blockSize) return false;
+        input.seekg(static_cast<std::streamoff>(number * blockSize));
+        return bool(input.read(reinterpret_cast<char*>(block.data()), block.size()));
+    };
+    const uint8_t label[] = {1, 'Z', 'Z', 'Z', 'Z', 'Z', 1};
+    if (!readBlock(0) || !std::equal(std::begin(label), std::end(label), block.begin()) ||
+        word(block.data() + 0x4c) != blockSize || word(block.data() + 0x5c) != blockSize)
+        return false;
+
+    // OperaFS directory links are relative to the first block of the directory.
+    using Directory = std::pair<uint32_t, std::string>;
+    std::vector<Directory> pending{{word(block.data() + 0x64), ""}};
+    std::set<uint64_t> visited;
+    std::map<std::string, std::string> names;
+    std::map<std::string, sOperaFile> files;
+    while (!pending.empty()) {
+        const auto [first, parent] = std::move(pending.back());
+        pending.pop_back();
+        for (uint32_t next = 0; next != endOfDirectory;) {
+            const auto sector = uint64_t(first) + next;
+            if (!visited.insert(sector).second || !readBlock(sector)) return false;
+            next = word(block.data());
+            const auto used = word(block.data() + 12);
+            auto position = word(block.data() + 16);
+            if (position < directoryHeaderSize || position > used || used > blockSize) return false;
+            while (position < used) {
+                if (used - position < fixedRecordSize + 4) return false;
+                const auto* record = block.data() + position;
+                const auto flags = word(record);
+                const auto lastAvatar = word(record + 64);
+                if (lastAvatar >= (used - position - fixedRecordSize) / 4) return false;
+                position += fixedRecordSize + 4 * (lastAvatar + 1);
+
+                const auto* name = reinterpret_cast<const char*>(record + 32);
+                const std::string basename(name, std::find(name, name + 32, '\0'));
+                if (basename.empty() || basename == "." || basename == ".." ||
+                    basename.find_first_of("/\\:") != std::string::npos)
+                    return false;
+                const auto inImage = parent + "/" + basename;
+                const auto firstBlock = word(record + 68);
+                const auto type = flags & 0xff;
+                if (type == 7) {
+                    if (word(record + 12) != blockSize) return false;
+                    pending.emplace_back(firstBlock, inImage);
+                } else if (type == 2) {
+                    const auto offset = uint64_t(firstBlock) * blockSize;
+                    const auto bytes = word(record + 16);
+                    if (word(record + 12) != blockSize || word(record + 28) != 0 ||
+                        offset > imageSize || bytes > imageSize - offset)
+                        return false;
+                    if (names.emplace(toLower(basename), inImage).second)
+                        files.emplace(inImage, sOperaFile{offset, bytes});
+                }
+                if (flags & 0xc0000000) break;
+            }
+        }
+    }
+    if (files.empty()) return false;
+    mImagePath = path;
+    mFiles = std::move(names);
+    mOperaFiles = std::move(files);
+    return true;
 }
 
 // SOS directory/block layout: https://github.com/OpenFodder/SOS_Unpacker
@@ -254,6 +337,7 @@ bool cMountedImage::OpenSensibleDisk(const std::string& path) {
 
 std::string cMountedImage::ImageTypeShort() const {
     if (!mDisks.empty()) return mDisks.front()->ImageTypeShort();
+    if (!mOperaFiles.empty()) return "3do";
     if (!mRawFiles.empty()) return toLower(std::filesystem::path(mImagePath).extension().string()).substr(1) + "-sos";
 #ifdef OPENFODDER_HAS_FIRY
     return mImage ? mImage->imageTypeShort() : std::string{};
@@ -358,6 +442,16 @@ tSharedBuffer cMountedImage::Read(const std::string& requestedPath) const {
     // Resource consumers may unpack or modify their buffer. Preserve the
     // mounted disk's bytes for subsequent reads, just like the firy path.
     if (raw != mRawFiles.end()) return std::make_shared<std::vector<uint8_t>>(*raw->second);
+    if (!mOperaFiles.empty()) {
+        const auto file = mOperaFiles.find(pInImagePath);
+        if (file == mOperaFiles.end()) return nullptr;
+        std::ifstream input(std::filesystem::u8path(mImagePath), std::ios::binary);
+        if (!input.seekg(static_cast<std::streamoff>(file->second.mOffset))) return nullptr;
+        auto bytes = std::make_shared<std::vector<uint8_t>>(file->second.mSize);
+        if (!bytes->empty() && !input.read(reinterpret_cast<char*>(bytes->data()), bytes->size()))
+            return nullptr;
+        return bytes;
+    }
     if (!mDisks.empty()) {
         for (size_t i = 0; i < mDisks.size(); ++i) {
             const std::string prefix = "/@disk/" + std::to_string(i) + "/";

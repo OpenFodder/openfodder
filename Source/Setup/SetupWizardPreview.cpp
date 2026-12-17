@@ -2,6 +2,8 @@
 #include "stdafx.hpp"
 #include "Setup/SetupWizard.hpp"
 #ifdef OPENFODDER_SETUP_DIAGNOSTICS
+#include "FileSystem.hpp"
+#include "Setup/CueSheet.hpp"
 #include "Setup/DiskImageList.hpp"
 #include "Setup/FileBrowser.hpp"
 #include <filesystem>
@@ -395,6 +397,97 @@ bool cSetupWizard::VerifyScreens(const std::string& output, const std::string& f
         }
         require(capture("welcome"), "welcome render");
         waitForCheck();
+        if (LooksLikeCartridgePath(folder)) {
+            const auto path = fs::u8path(folder);
+            const auto found = ValidateFolder(path.parent_path().u8string());
+            require(std::any_of(found.mMatches.begin(), found.mMatches.end(), [&](const sVersionMatch& match) {
+                return match.IsComplete() && match.IsAuthentic() &&
+                    FileSystem::Equal(match.mCartridgePath, path.generic_u8string());
+            }), "folder discovery recognizes the cartridge under its source filename");
+            mBrowsePath = path.parent_path().u8string();
+            EnterBrowse();
+            require(mBrowser && mBrowser->EntryCount() == 2, "cartridge appears beside the parent folder in the browser");
+            g_Fodder->mMouseX = 160 - 32;
+            g_Fodder->mMouseY = 84 + PLATFORM_BASED(0, 25) / 3;
+            require(capture("browse-cartridge"), "cartridge browser renders");
+            g_Fodder->GUI_Handle_Element_Mouse_Check(g_Fodder->mGUI_Elements);
+            waitForCheck();
+            require(mScreen == eScreen::Result && mLastResult.mMatches.size() == 1, "selected ROM recognized");
+            const auto match = mLastResult.mMatches.front();
+            const auto* version = match.mVersion;
+            require(version->isCartridge() && match.IsComplete() && match.IsAuthentic(), "ROM checksum matches");
+            require(capture("cartridge-found"), "cartridge result renders");
+            require(CommitCopyFromRawFolder() == 1, "setup imports the ROM under its canonical name");
+            g_ResourceMan->refresh();
+            g_ResourceMan->FindConsoleVersions(*g_Fodder->mStartParams);
+            auto& game = *g_Fodder;
+            game.VersionSwitch(version, false);
+            require(game.mVersionCurrent == version && game.Campaign_Load("Cannon Fodder"), "select installed cartridge campaign");
+            game.Game_Setup();
+            game.Phase_Prepare();
+            require(game.mPhase_In_Progress && game.mVersionCurrent == version && game.Phase_Cycle() == 1,
+                    "first mission runs from the installed cartridge");
+            std::cout << "PASS: " << version->mShortName << " folder discovery, ROM browser, import, and first gameplay frame\n";
+            return true;
+        }
+        if (LooksLikeCueSheet(folder)) {
+            QueuePick(fs::u8path(folder).parent_path().u8string());
+            waitForCheck();
+            if (mScreen == eScreen::Locate) {
+                const auto candidate = std::find_if(mCandidates.begin(), mCandidates.end(), [&](const sScanCandidate& entry) {
+                    return entry.mIsImage && FileSystem::Equal(entry.mPath, folder);
+                });
+                require(candidate != mCandidates.end(), "CUE appears in the disk chooser");
+                require(capture("disc-choices"), "disk chooser renders");
+                mCandidateStart = static_cast<int>(candidate - mCandidates.begin());
+                g_Fodder->mMouseX = 160 - 32;
+                g_Fodder->mMouseY = 65;
+                Draw();
+                mLastInputMs = 0;
+                g_Fodder->GUI_Handle_Element_Mouse_Check(g_Fodder->mGUI_Elements);
+            }
+            waitForCheck();
+            require(mScreen == eScreen::Result && mLastMountedId > 0 &&
+                    FileSystem::Equal(mLastResult.mInputFolder, folder), "selected disc read through setup");
+            const auto match = std::find_if(mLastResult.mMatches.begin(), mLastResult.mMatches.end(),
+                [](const sVersionMatch& entry) {
+                    return entry.IsRetail() && entry.IsComplete() && entry.IsAuthentic();
+                });
+            require(match != mLastResult.mMatches.end(), "all disc game files match their checksums");
+            const auto* version = match->mVersion;
+            require(capture("disc-found"), "disc result renders");
+            require(CommitCopyFromImage() >= int(version->mFiles.size()), "setup imports all disc assets");
+            g_ResourceMan->refresh();
+            g_ResourceMan->FindConsoleVersions(*g_Fodder->mStartParams);
+            if (!version->isConsole()) {
+                require(!g_ResourceMan->FindVersionPath(version).empty(), "imported disc release is playable");
+                std::cout << "PASS: " << version->mShortName << " disc discovery, checksums and setup import\n";
+                return true;
+            }
+            const auto resources = version->GetResources();
+            require(bool(resources), "installed 3DO release is available to the engine");
+            auto& game = *g_Fodder;
+            game.VersionSwitch(version, false);
+            require(game.mVersionCurrent == version && game.Campaign_Load("Cannon Fodder"), "select installed 3DO campaign");
+            for (const auto& file : version->mFiles) {
+                require(!resources->fileGet(file.mName)->empty(), "installed 3DO asset passes runtime checksum");
+                const auto name = fs::u8path(file.mName);
+                if (name.extension() == ".MAP")
+                    require(bool(resources->LoadCampaignPhase(game.mGame_Data.mCampaign, name.stem().u8string())),
+                            "3DO campaign map and sprites load");
+            }
+            game.Game_Setup();
+            game.Phase_Prepare();
+            require(game.mPhase_In_Progress && game.mVersionCurrent == version, "first mission runs with 3DO graphics");
+            require(game.Phase_Cycle() == 1, "first mission advances a gameplay frame");
+            game.DrawWorld();
+            game.mSurface->palette_SetFromNew();
+            game.mSurface->surfaceSetToPalette();
+            game.mSurface->draw();
+            require(game.mSurface->SavePng((fs::path(output) / "3do-first-mission.png").u8string()), "3DO mission frame renders");
+            std::cout << "PASS: 3DO disc discovery, setup import, runtime checksums, campaign maps and first mission render\n";
+            return true;
+        }
         if (std::getenv("OPENFODDER_INSTALLED_FOLDER_CHECK")) {
             QueuePick(folder);
             waitForCheck();
@@ -678,7 +771,8 @@ bool cSetupWizard::VerifyScreens(const std::string& output, const std::string& f
                 for (const auto& match : mLastResult.mMatches) {
                     for (const auto& file : match.mVersion->mFiles) {
                         const auto target = g_ResourceMan->getcwd() + "/Data/" + match.mVersion->mDataPath + "/" + file.mName;
-                        require(g_ResourceMan->FileMD5(target) == g_ResourceMan->FileMD5(match.mResolvedPath + file.mName),
+                        const auto source = match.mVersion->isCartridge() ? match.mCartridgePath : match.mResolvedPath + file.mName;
+                        require(g_ResourceMan->FileMD5(target) == g_ResourceMan->FileMD5(source),
                                 "all imported game files match their sources");
                     }
                 }
@@ -731,6 +825,7 @@ bool cSetupWizard::VerifyScreens(const std::string& output, const std::string& f
         fs::create_directories(incomplete);
         fs::copy_file(retail->mPath, incomplete / fs::path(retail->mPath).filename(), fs::copy_options::overwrite_existing);
         DispatchPick(incomplete.string());
+        waitForCheck();
         require(mScreen == eScreen::Result && !mLastResult.mMatches.empty(), "incomplete set reported");
         require(std::none_of(mLastResult.mMatches.begin(), mLastResult.mMatches.end(),
             [](const sVersionMatch& m) { return m.IsComplete(); }), "incomplete set cannot play");

@@ -22,6 +22,7 @@
 
 #include "stdafx.hpp"
 #include "Setup/FileBrowser.hpp"
+#include "Setup/Validation.hpp"
 #include "Setup/DiskImageList.hpp"
 #include "FileSystem.hpp"
 #include <filesystem>
@@ -199,6 +200,20 @@ void cFileBrowser::RescanCurrent() {
             // same friendly title, so the player can tell the sets apart.
             const auto tag = entry.mName.find_first_of("([");
             if (tag != std::string::npos) entry.mDetail += " - " + entry.mName.substr(tag);
+            entry.mIsDir = false;
+            mEntries.push_back(std::move(entry));
+        }
+        for (const auto& file : g_ResourceMan->DirectoryList(mCurrentPath, "")) {
+            if (!LooksLikeCartridgePath(file)) continue;
+            std::error_code error;
+            const auto path = std::filesystem::u8path(mCurrentPath) / std::filesystem::u8path(file);
+            const auto size = std::filesystem::file_size(path, error);
+            if (error || std::none_of(KnownGameVersions.begin(), KnownGameVersions.end(), [&](const sGameVersion& version) {
+                    return version.CartridgeHeaderSize(size).has_value();
+                })) continue;
+            sEntry entry;
+            entry.mName = file;
+            entry.mDetail = "CARTRIDGE ROM";
             entry.mIsDir = false;
             mEntries.push_back(std::move(entry));
         }

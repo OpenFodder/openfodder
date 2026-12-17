@@ -216,6 +216,13 @@ or the GOG install destination to:
 OpenFodder/Data/Dos2_CD
 ```
   
+#### Consoles
+
+In **Options > Add game data > Browse files**, choose the `.cue` for either
+3DO retail disc or select a supported SNES or Genesis ROM. Choose **Copy Game
+Files** to install it. See the [console release notes](README.md#cannon-fodder-on-3do)
+for the supported releases and 3DO disc checksums.
+
 #### Amiga
 
 Amiga disk images can be played directly; extracting them into `Data/Amiga`

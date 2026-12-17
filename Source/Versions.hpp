@@ -22,6 +22,7 @@
 
 #include <string_view>
 #include <optional>
+#include "SharedBuffer.hpp"
 
 struct sFile {
 	const char* mName;
@@ -76,6 +77,10 @@ struct sGameVersion : public sVersion {
     bool hasBriefingScreen() const {
         return hasGfx(eGFX_BRIEFING);
     }
+
+    bool isCartridge() const { return mPlatform == ePlatform::SNES || mPlatform == ePlatform::Genesis; }
+    std::optional<size_t> CartridgeHeaderSize(uintmax_t pSize) const;
+    tSharedBuffer ReadCartridge(const std::string& pPath, size_t* pHeader = nullptr) const;
 
     bool hasServiceScreen() const {
         return hasGfx(eGFX_SERVICE);
