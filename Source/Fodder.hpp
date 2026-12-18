@@ -43,6 +43,21 @@ enum eWeaponSelected {
     eWeapon_Rocket = 3,
 };
 
+// Held-key bits for direct (WASD / arrows) squad movement. WASD and the
+// arrow keys are separate bits so releasing one of two keys held for the
+// same direction does not cancel the other. The gamepad D-pad arrives as
+// arrow keys, so it direct-moves too.
+enum eDirectMoveKey {
+    eDirectKey_W     = 1 << 0,
+    eDirectKey_A     = 1 << 1,
+    eDirectKey_S     = 1 << 2,
+    eDirectKey_D     = 1 << 3,
+    eDirectKey_Up    = 1 << 4,
+    eDirectKey_Left  = 1 << 5,
+    eDirectKey_Down  = 1 << 6,
+    eDirectKey_Right = 1 << 7,
+};
+
 enum eSquad_Weapon_SplitMode {
     eSquad_Weapon_Split_All = 0,
     eSquad_Weapon_Split_Half = 1,
@@ -266,6 +281,20 @@ public:
     std::mutex      mSpriteMtx;
 
     uint8           mKeyCode;
+
+    // Direct-move (WASD / arrows) prototype state. mDirectMoveSuppressed is
+    // set when a left click issues a classic move order while move keys are
+    // held; direct movement resumes once all move keys are released.
+    uint8           mDirectMoveKeysHeld = 0;
+    bool            mDirectMoveActive = false;
+    bool            mDirectMoveSuppressed = false;
+    int8            mDirectMoveDirX = 0;
+    int8            mDirectMoveDirY = 0;
+    int16           mDirectMoveReissueTicks = 0;
+    bool            mDirectMoveInVehicle = false;
+    int8            mDirectMoveSquad = -1;
+    sSprite*        mDirectMoveLeader = 0;
+    bool            mDirectInteractQueued = false;
 
     tSharedBuffer   mMap;
 	std::shared_ptr<cMapData> mMapLoaded;
@@ -1251,6 +1280,8 @@ public:
 
     void            Squad_Walk_Target_SetAll(int16 pValue);
     void            Squad_Walk_Target_Set(int16 pTargetX, int16 pTargetY, int16 pSquadNumber, int16 pData10);
+    void            Squad_Direct_Target_Set(int16 pDirX, int16 pDirY);
+    bool            Squad_Direct_Interact();
     int16           Squad_Members_Find_In_Region(sSprite* pSprite, int16 pData8, int16 pDataC, int16 pData10, int16 pData14);
 
 
@@ -1461,6 +1492,8 @@ public:
     void            Vehicle_Input_Handle();
     void            Squad_Assign_Target_From_Mouse();
     int16           Vehicle_Try_Exit_On_Mouse();
+    int16           Vehicle_Exit_Current();
+    void            Vehicle_Direct_Target_Set(int16 pDirX, int16 pDirY);
     sSprite*        Vehicle_GetSelectedSquadVehicle() const;
     void            Vehicle_Target_Set();
 
@@ -1532,6 +1565,7 @@ public:
     void            Mouse_DrawCursor();
     virtual void    Mouse_ReadInputs();
     void            Mouse_Inputs_Check();
+    void            DirectMove_Handle();
     void            Mouse_Setup();
 
     void            eventProcess(const cEvent& pEvent);

@@ -1649,8 +1649,7 @@ int16 cFodder::Vehicle_Try_Exit_On_Mouse() {
     int16 Data4 = mMouseY;
     int16 Data8, Data18;
 
-    sSprite* Data20, *Dataa30;
-    sSprite** Dataa2C;
+    sSprite* Data20;
 
     Data0 += mCameraX >> 16;
     Data4 += mCameraY >> 16;
@@ -1691,78 +1690,132 @@ int16 cFodder::Vehicle_Try_Exit_On_Mouse() {
     if (Data4 > Data8)
         goto loc_31689;
 
-    if (!Data20->mHeight)
-        goto loc_31514;
-
-    Data20->mInVehicle = -1;
-    mVehicle_Input_Disabled = true;
-    goto loc_3167D;
-
-loc_31514:;
-    Data0 = -3;
-    Data4 = 8;
-
-    if (Map_Terrain_Get_Type_And_Walkable(Data20, Data0, Data4))
-        goto loc_31689;
-
-    Data0 = mSquad_Selected;
-    if (Data0 < 0)
-        goto loc_31668;
-
-    //seg011:2A84
-    mSquad_EnteredVehicleTimer[Data0] = 0;
-    Dataa2C = mSquads[Data0];
-
-    //loc_31578
-    for (; Data18 >= 0; --Data18) {
-
-        if (*Dataa2C == INVALID_SPRITE_PTR)
-            goto loc_31668;
-
-        sSprite* Sprite = *Dataa2C++;
-
-        if (!Sprite->mInVehicle)
-            continue;
-
-        //seg011:2AE9 
-
-        Sprite->mInVehicle = 0;
-        Dataa30 = Sprite->mCurrentVehicle;
-        Sprite->mCurrentVehicle = 0;
-        Sprite->mVehicleWalkTarget = 0;
-
-        Sprite->mPosX = Dataa30->mPosX;
-        Sprite->mPosY = Dataa30->mPosY;
-
-        if (Sprite->mVehicleType == eVehicle_Turret_TerrainImpactMissile)
-            goto loc_3162B;
-
-        if (Sprite->mVehicleType == eVehicle_Turret_StandardMissile)
-            goto loc_3162B;
-
-        Sprite->mPosX += 0x0F;
-        Sprite->mPosY += -10;
-
-    loc_3162B:;
-        Sprite->mTargetX = Sprite->mPosX;
-        Sprite->mTargetY = Sprite->mPosY;
-        Sprite->mTargetX -= 6;
-        Sprite->mTargetY += 0x10;
-    }
-
-loc_31668:;
-    mVehicle_Input_Disabled = true;
-    Data20->mInVehicle = -1;
-    mMouse_Button_LeftRight_Toggle = false;
-loc_3167D:;
-    Data0 = -1;
-    return -1;
+    return Vehicle_Exit_Current();
 
 loc_31689:;
     Data20->mInVehicle = 0;
 loc_31692:;
     Data0 = 0;
     return 0;
+}
+
+// Exit the selected squad's vehicle: shared by click-on-vehicle
+// (Vehicle_Try_Exit_On_Mouse, after its mouse hit test) and the direct-mode
+// E interact. Body preserved from the original decompiled exit path.
+// Returns -1 if the squad got out (or a helicopter was told to land).
+int16 cFodder::Vehicle_Exit_Current() {
+    sSprite* Data20 = mSquad_CurrentVehicle;
+    if (!Data20)
+        return 0;
+    if (Data20->mPosX == -32768 ||
+        Data20->mPersonType != eSprite_PersonType_Human) {
+        Data20->mInVehicle = 0;
+        return 0;
+    }
+
+    if (Data20->mHeight) {
+        // Airborne helicopter: flag it to land, squad stays aboard.
+        Data20->mInVehicle = -1;
+        mVehicle_Input_Disabled = true;
+        return -1;
+    }
+
+    int16 Data0 = -3;
+    int16 Data4 = 8;
+    if (Map_Terrain_Get_Type_And_Walkable(Data20, Data0, Data4)) {
+        Data20->mInVehicle = 0;
+        return 0;
+    }
+
+    Data0 = mSquad_Selected;
+    if (Data0 >= 0) {
+        mSquad_EnteredVehicleTimer[Data0] = 0;
+        sSprite** Dataa2C = mSquads[Data0];
+
+        // Loop bound is the vehicle sprite type, as in the original: it
+        // always exceeds the 9 squad slots, and INVALID_SPRITE_PTR breaks.
+        for (int16 Data18 = Data20->mSpriteType; Data18 >= 0; --Data18) {
+            if (*Dataa2C == INVALID_SPRITE_PTR)
+                break;
+
+            sSprite* Sprite = *Dataa2C++;
+            if (!Sprite->mInVehicle)
+                continue;
+
+            Sprite->mInVehicle = 0;
+            sSprite* Dataa30 = Sprite->mCurrentVehicle;
+            Sprite->mCurrentVehicle = 0;
+            Sprite->mVehicleWalkTarget = 0;
+
+            Sprite->mPosX = Dataa30->mPosX;
+            Sprite->mPosY = Dataa30->mPosY;
+
+            if (Sprite->mVehicleType != eVehicle_Turret_TerrainImpactMissile &&
+                Sprite->mVehicleType != eVehicle_Turret_StandardMissile) {
+                Sprite->mPosX += 0x0F;
+                Sprite->mPosY += -10;
+            }
+
+            Sprite->mTargetX = Sprite->mPosX - 6;
+            Sprite->mTargetY = Sprite->mPosY + 0x10;
+        }
+    }
+
+    mVehicle_Input_Disabled = true;
+    Data20->mInVehicle = -1;
+    mMouse_Button_LeftRight_Toggle = false;
+    return -1;
+}
+
+// Direct-mode vehicle steering: rolling target ahead of the vehicle in the
+// held direction, refreshed every input interrupt. A zero direction targets
+// the vehicle's own position, stopping it. Mouse aim/fire is untouched
+// (Vehicle_Target_Set); holding left mouse still steers classically and
+// overrides this via Vehicle_Input_Handle.
+void cFodder::Vehicle_Direct_Target_Set(int16 pDirX, int16 pDirY) {
+    sSprite* vehicle = Vehicle_GetSelectedSquadVehicle();
+    if (!vehicle)
+        return;
+
+    // Turrets are stationary; WASD does nothing in one.
+    if (vehicle->mVehicleType == eVehicle_Turret_TerrainImpactMissile ||
+        vehicle->mVehicleType == eVehicle_Turret_StandardMissile ||
+        vehicle->mVehicleType == eVehicle_Turret_HomingMissile)
+        return;
+
+    if (!pDirX && !pDirY) {
+        vehicle->mTargetX = vehicle->mPosX;
+        vehicle->mTargetY = vehicle->mPosY;
+        return;
+    }
+
+    constexpr int16 lookahead = 56;
+    constexpr int16 lookaheadDiagonal = 40; // 56 / sqrt(2), rounded
+    const int16 step = (pDirX && pDirY) ? lookaheadDiagonal : lookahead;
+
+    int32 targetX = vehicle->mPosX + pDirX * step;
+    int32 targetY = vehicle->mPosY + pDirY * step;
+    if (targetX < 0)
+        targetX = 0;
+    if (targetY < 0x14)
+        targetY = 0x14;
+    // Same map-edge clamp as on-foot direct movement: the rolling target
+    // is not bounded by the camera like a classic hold-and-point target.
+    if (mMapLoaded) {
+        const int32 maxX = mMapLoaded->getWidthPixels() - 16;
+        const int32 maxY = mMapLoaded->getHeightPixels() - 1;
+        if (targetX > maxX)
+            targetX = maxX;
+        if (targetY > maxY)
+            targetY = maxY;
+    }
+
+    vehicle->mTargetX = static_cast<int16>(targetX);
+    vehicle->mTargetY = static_cast<int16>(targetY);
+
+    // Camera lead in the drive direction, as classic hold-and-point does.
+    mCamera_PanTargetX = static_cast<int16>(targetX);
+    mCamera_PanTargetY = static_cast<int16>(targetY);
 }
 
 static bool Vehicle_CanFirePlayerWeapon(const sSprite* pVehicle) {

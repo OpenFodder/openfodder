@@ -46,6 +46,14 @@ struct sNetworkPeerEndpoint {
 static constexpr size_t CUSTOM_DEFAULT_MAX_SPRITES = 1000;
 static constexpr size_t CUSTOM_DEFAULT_MAX_SPAWN = 25;
 
+// Control scheme selected in the options menu. Controller (twin-stick)
+// is reserved for the future controller project; it is not selectable yet.
+enum eControlScheme {
+	eControlScheme_Classic = 0,        // Original click-to-move only
+	eControlScheme_KeyboardMouse = 1,  // WASD/arrows move, mouse aims, E interacts
+	eControlScheme_Controller = 2,     // Reserved, not implemented
+};
+
 enum eNetworkMenuStart {
 	eNetworkMenuStart_None = 0,
 	eNetworkMenuStart_Main,
@@ -71,6 +79,7 @@ public:
 	bool mMouseAlternative;		// Use the alternate mouse behaviour
 	bool mMouseLocked;			// Mouse is locked to window
 	float mMouseSpeed;          // Mouse speed scale (SDL relative speed scale)
+	eControlScheme mControlScheme; // Classic / keyboard+mouse (controller reserved)
 
 	bool mWindowMode;           // Start in a window
 	bool mIntegerScaling;       // Use integer scaling in fullscreen mode
@@ -214,6 +223,7 @@ public:
 		mMouseAlternative = false;
 		mMouseLocked = false;
 		mMouseSpeed = 1.5f;
+		mControlScheme = eControlScheme_Classic;
 
 		mWindowMode = false;
 		mIntegerScaling = true;

@@ -27,6 +27,17 @@ const int16 MOUSE_POSITION_Y_ADJUST = 4;
 
 void cFodder::Mouse_Setup() {
 
+    mDirectMoveKeysHeld = 0;
+    mDirectMoveActive = false;
+    mDirectMoveSuppressed = false;
+    mDirectMoveDirX = 0;
+    mDirectMoveDirY = 0;
+    mDirectMoveReissueTicks = 0;
+    mDirectMoveInVehicle = false;
+    mDirectMoveSquad = -1;
+    mDirectMoveLeader = 0;
+    mDirectInteractQueued = false;
+
     mMouseMotion.ClearRelative();
     mMouse_EventLastButtonsPressed = 0;
     mGamepadMouseButtons = 0;
@@ -400,6 +411,153 @@ void cFodder::Mouse_UpdateCursor() {
         mMouseX_Offset = 0;
         mMouseY_Offset = 0;
     }
+}
+
+// Direct-move: WASD / arrow keys (and therefore the gamepad D-pad) steer
+// the selected squad with a rolling target ahead of the leader, on foot or
+// in a vehicle, while the mouse keeps aiming and firing exactly as before.
+// E interacts (enter/exit vehicle, join squad). Runs on the input
+// interrupt, before Mouse_Inputs_Check, so movement continues while fire
+// is held. Only active in the keyboard+mouse control scheme (options
+// menu, Input page). Gated off for network and demo record/playback:
+// neither format carries a move vector yet, so direct movement would
+// desync them.
+
+void cFodder::DirectMove_Handle() {
+    const int8 dirX = static_cast<int8>(
+        ((mDirectMoveKeysHeld & (eDirectKey_D | eDirectKey_Right)) ? 1 : 0) -
+        ((mDirectMoveKeysHeld & (eDirectKey_A | eDirectKey_Left)) ? 1 : 0));
+    const int8 dirY = static_cast<int8>(
+        ((mDirectMoveKeysHeld & (eDirectKey_S | eDirectKey_Down)) ? 1 : 0) -
+        ((mDirectMoveKeysHeld & (eDirectKey_W | eDirectKey_Up)) ? 1 : 0));
+
+    if (!mDirectMoveKeysHeld)
+        mDirectMoveSuppressed = false;
+
+    const bool eligible =
+        mStartParams->mControlScheme == eControlScheme_KeyboardMouse &&
+        mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview &&
+        !mSettingsOverlayActive &&
+        mSquad_Selected >= 0 && mSquad_Selected < NETWORK_MAX_SQUADS &&
+        mSquad_Leader != INVALID_SPRITE_PTR && mSquad_Leader != 0 &&
+        !mStartParams->mNetworkEnabled &&
+        !mParams->mDemoPlayback && !mParams->mDemoRecord;
+    if (!eligible) {
+        mDirectMoveActive = false;
+        mDirectInteractQueued = false;
+        return;
+    }
+
+    // Promote a new leader ourselves when the current one is dead or
+    // dying. The engine normally does this in Sprite_Handle_Player_Rank,
+    // but that handler bails out while mSquad_Walk_Target_Steps is
+    // nonzero -- and the rolling direct target resets that counter to 8
+    // every reissue, so it never reaches zero while a key is held. Left
+    // alone, mSquad_Leader keeps pointing at the corpse until the sprite
+    // slot is destroyed and reused for something else entirely, and the
+    // squad and camera then chase whatever inherited the slot.
+    // Conditions mirror Sprite_Handle_Player_Rank.
+    if (!mSquad_CurrentVehicle &&
+        (mSquad_Leader->mSpriteType != eSprite_Player ||
+        mSquad_Leader->mIsSinking ||
+        (mSquad_Leader->mAnimState &&
+         mSquad_Leader->mAnimState < eSprite_Anim_Slide1))) {
+        sSprite* leader = 0;
+        Squad_UpdateLeader(leader);
+        if (mSquad_Selected < 0 ||
+            mSquad_Leader == INVALID_SPRITE_PTR || mSquad_Leader == 0) {
+            mDirectMoveActive = false;
+            mDirectInteractQueued = false;
+            return;
+        }
+    }
+
+    // A left click issues a classic order (move, sidebar, vehicle); it wins
+    // over held move keys until they are all released.
+    if (mButtonPressLeft) {
+        if (dirX || dirY)
+            mDirectMoveSuppressed = true;
+        mDirectMoveActive = false;
+        return;
+    }
+    // E interact: the order it issues (walk to vehicle / join / exit) wins
+    // over held move keys until they are all released, like a left click.
+    if (mDirectInteractQueued) {
+        mDirectInteractQueued = false;
+        if (Squad_Direct_Interact() && (dirX || dirY))
+            mDirectMoveSuppressed = true;
+        mDirectMoveActive = false;
+        return;
+    }
+
+    if (mDirectMoveSuppressed)
+        return;
+
+    sSprite* vehicle = Vehicle_GetSelectedSquadVehicle();
+    const bool inVehicle = vehicle != 0;
+    if (!inVehicle && mSquad_Leader->mInVehicle) {
+        // Leader is entering a vehicle but it is not the selected squad's
+        // vehicle yet; wait for the transition to settle.
+        mDirectMoveActive = false;
+        return;
+    }
+
+    if (!dirX && !dirY) {
+        if (mDirectMoveActive) {
+            // Released: stop. On foot the followers regroup on the leader;
+            // in a vehicle the vehicle target becomes its own position.
+            if (mSquad_Selected == mDirectMoveSquad) {
+                if (mDirectMoveInVehicle)
+                    Vehicle_Direct_Target_Set(0, 0);
+                else
+                    Squad_Direct_Target_Set(0, 0);
+            }
+            mDirectMoveActive = false;
+            mDirectMoveDirX = 0;
+            mDirectMoveDirY = 0;
+        }
+        return;
+    }
+
+    // Squad switch, leader death, or entering/leaving a vehicle while keys
+    // are held all force an immediate reissue for the new leader.
+    const bool contextChanged =
+        !mDirectMoveActive || inVehicle != mDirectMoveInVehicle ||
+        mSquad_Selected != mDirectMoveSquad ||
+        mSquad_Leader != mDirectMoveLeader;
+    const bool directionChanged =
+        contextChanged || dirX != mDirectMoveDirX || dirY != mDirectMoveDirY;
+
+    if (inVehicle) {
+        // No breadcrumb trail to protect: refresh the rolling vehicle
+        // target every interrupt so steering tracks the keys exactly.
+        Vehicle_Direct_Target_Set(dirX, dirY);
+    }
+    else {
+        if (mDirectMoveReissueTicks > 0)
+            --mDirectMoveReissueTicks;
+        // Reissue early if the leader is about to reach the rolling target,
+        // so he never stalls waiting for the cadence. Reissuing every
+        // interrupt would reset follower cooldowns/animation state in
+        // Squad_Walk_Target_Set, hence the cadence (~4 engine ticks). In
+        // water the leader is slow and target rebuilds reset swim state,
+        // so only direction changes and near-target reissue there.
+        const bool nearTarget =
+            std::abs(mSquad_Leader->mPosX - mSquad_WalkTargetX) < 20 &&
+            std::abs(mSquad_Leader->mPosY - mSquad_WalkTargetY) < 20;
+        const bool cadenceDue =
+            mDirectMoveReissueTicks == 0 && !mSquad_Leader->mInWater;
+        if (directionChanged || cadenceDue || nearTarget) {
+            Squad_Direct_Target_Set(dirX, dirY);
+            mDirectMoveReissueTicks = 12;
+        }
+    }
+    mDirectMoveActive = true;
+    mDirectMoveInVehicle = inVehicle;
+    mDirectMoveSquad = static_cast<int8>(mSquad_Selected);
+    mDirectMoveLeader = mSquad_Leader;
+    mDirectMoveDirX = dirX;
+    mDirectMoveDirY = dirY;
 }
 
 void cFodder::Mouse_Inputs_Check() {
