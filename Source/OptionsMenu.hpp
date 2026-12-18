@@ -85,6 +85,7 @@ private:
         OPT_INTEGER_SCALING,
         OPT_BILINEAR_FILTERING,
         
+        OPT_CONTROLS,
         OPT_ALTERNATE_MOUSE,
         OPT_MOUSE_LOCKED,
         OPT_MOUSE_SPEED,
