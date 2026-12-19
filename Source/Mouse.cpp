@@ -27,7 +27,8 @@ const int16 MOUSE_POSITION_Y_ADJUST = 4;
 
 void cFodder::Mouse_Setup() {
 
-    mDirectMoveKeysHeld = 0;
+    mDirectMoveKeysHeld[0] = 0;
+    mDirectMoveKeysHeld[1] = 0;
     mDirectMoveActive = false;
     mDirectMoveSuppressed = false;
     mDirectMoveDirX = 0;
@@ -37,6 +38,8 @@ void cFodder::Mouse_Setup() {
     mDirectMoveSquad = -1;
     mDirectMoveLeader = 0;
     mDirectInteractQueued = false;
+    mDirectInteractHeld = false;
+    mDirectMoveStopQueued = false;
 
     mMouseMotion.ClearRelative();
     mMouse_EventLastButtonsPressed = 0;
@@ -424,14 +427,15 @@ void cFodder::Mouse_UpdateCursor() {
 // desync them.
 
 void cFodder::DirectMove_Handle() {
+    const uint8 keysHeld = mDirectMoveKeysHeld[0] | mDirectMoveKeysHeld[1];
     const int8 dirX = static_cast<int8>(
-        ((mDirectMoveKeysHeld & (eDirectKey_D | eDirectKey_Right)) ? 1 : 0) -
-        ((mDirectMoveKeysHeld & (eDirectKey_A | eDirectKey_Left)) ? 1 : 0));
+        ((keysHeld & (eDirectKey_D | eDirectKey_Right)) ? 1 : 0) -
+        ((keysHeld & (eDirectKey_A | eDirectKey_Left)) ? 1 : 0));
     const int8 dirY = static_cast<int8>(
-        ((mDirectMoveKeysHeld & (eDirectKey_S | eDirectKey_Down)) ? 1 : 0) -
-        ((mDirectMoveKeysHeld & (eDirectKey_W | eDirectKey_Up)) ? 1 : 0));
+        ((keysHeld & (eDirectKey_S | eDirectKey_Down)) ? 1 : 0) -
+        ((keysHeld & (eDirectKey_W | eDirectKey_Up)) ? 1 : 0));
 
-    if (!mDirectMoveKeysHeld)
+    if (!keysHeld)
         mDirectMoveSuppressed = false;
 
     const bool eligible =
@@ -472,9 +476,51 @@ void cFodder::DirectMove_Handle() {
         }
     }
 
-    // A left click issues a classic order (move, sidebar, vehicle); it wins
-    // over held move keys until they are all released.
-    if (mButtonPressLeft) {
+    // mSquad_CurrentVehicle is only set once every living member is
+    // aboard, so some-but-not-all in a vehicle means boarding is still in
+    // progress. Classic input cannot drive or give orders in that window,
+    // and direct movement does not either (E below can still cancel it).
+    const bool inVehicle = mSquad_CurrentVehicle != 0;
+    bool boarding = false;
+    if (!inVehicle) {
+        sSprite** squad = mSquads[mSquad_Selected];
+        for (int16 i = 0; squad && i < 9 && squad[i] != INVALID_SPRITE_PTR &&
+                        squad[i] != 0; ++i) {
+            if (squad[i]->mInVehicle) {
+                boarding = true;
+                break;
+            }
+        }
+    }
+
+    // Focus was lost while moving: stop where we are rather than running
+    // out the last rolling target.
+    if (mDirectMoveStopQueued) {
+        mDirectMoveStopQueued = false;
+        if (mSquad_Selected == mDirectMoveSquad && !boarding) {
+            if (mDirectMoveInVehicle)
+                Vehicle_Direct_Target_Set(0, 0);
+            else
+                Squad_Direct_Target_Set(0, 0);
+        }
+        mDirectMoveActive = false;
+        mDirectMoveDirX = 0;
+        mDirectMoveDirY = 0;
+        return;
+    }
+
+    // A left click only suppresses held move keys when it actually issues a
+    // classic order. While firing, Mouse_Inputs_Check ignores the click
+    // entirely, and in a vehicle holding left is classic steering that
+    // should hand control straight back on release -- neither should cost
+    // the player a key re-press. On foot, a real click order still wins
+    // until the keys are released.
+    if (mButtonPressLeft && !mButtonPressRight &&
+        !mMouse_Button_LeftRight_Toggle2 && !boarding) {
+        if (inVehicle) {
+            mDirectMoveActive = false;
+            return;
+        }
         if (dirX || dirY)
             mDirectMoveSuppressed = true;
         mDirectMoveActive = false;
@@ -493,11 +539,7 @@ void cFodder::DirectMove_Handle() {
     if (mDirectMoveSuppressed)
         return;
 
-    sSprite* vehicle = Vehicle_GetSelectedSquadVehicle();
-    const bool inVehicle = vehicle != 0;
-    if (!inVehicle && mSquad_Leader->mInVehicle) {
-        // Leader is entering a vehicle but it is not the selected squad's
-        // vehicle yet; wait for the transition to settle.
+    if (boarding) {
         mDirectMoveActive = false;
         return;
     }

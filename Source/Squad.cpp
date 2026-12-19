@@ -297,6 +297,16 @@ void cFodder::Squad_Direct_Target_Set(int16 pDirX, int16 pDirY) {
     // same as a click order does in Mouse_Inputs_Check.
     mSquad_Join_TargetSquad[mSquad_Selected] = -1;
 
+    // A new movement order also cancels an old boarding order, the same as
+    // Squad_Assign_Target_From_Mouse does for a click; without this a
+    // soldier who happens to pass the vehicle still climbs in.
+    if (pDirX || pDirY) {
+        sSprite** squad = mSquads[mSquad_Selected];
+        for (int16 i = 0; squad && i < 9 && squad[i] != INVALID_SPRITE_PTR &&
+                        squad[i] != 0; ++i)
+            squad[i]->mVehicleWalkTarget = 0;
+    }
+
     Squad_Walk_Target_Set(static_cast<int16>(targetX),
                           static_cast<int16>(targetY),
                           mSquad_Selected, mSquad_Leader->mPosX);
@@ -398,6 +408,12 @@ bool cFodder::Squad_Direct_Interact() {
         return true;
     }
 
+    {
+        sSprite** squad = mSquads[mSquad_Selected];
+        for (int16 i = 0; squad && i < 9 && squad[i] != INVALID_SPRITE_PTR &&
+                        squad[i] != 0; ++i)
+            squad[i]->mVehicleWalkTarget = 0;
+    }
     mSquad_Join_TargetSprite[mSquad_Selected] = nearestTroop;
     mSquad_Join_TargetSquad[mSquad_Selected] =
         static_cast<int8>(nearestTroop->field_32);

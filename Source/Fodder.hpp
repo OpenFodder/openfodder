@@ -285,7 +285,10 @@ public:
     // Direct-move (WASD / arrows) prototype state. mDirectMoveSuppressed is
     // set when a left click issues a classic move order while move keys are
     // held; direct movement resumes once all move keys are released.
-    uint8           mDirectMoveKeysHeld = 0;
+    // Held masks per input source (0 keyboard, 1 gamepad): the D-pad
+    // arrives as the same arrow scancodes the keyboard sends, so a shared
+    // mask would let releasing either device stop the other.
+    uint8           mDirectMoveKeysHeld[2] = {0, 0};
     bool            mDirectMoveActive = false;
     bool            mDirectMoveSuppressed = false;
     int8            mDirectMoveDirX = 0;
@@ -295,6 +298,8 @@ public:
     int8            mDirectMoveSquad = -1;
     sSprite*        mDirectMoveLeader = 0;
     bool            mDirectInteractQueued = false;
+    bool            mDirectInteractHeld = false;
+    bool            mDirectMoveStopQueued = false;
 
     tSharedBuffer   mMap;
 	std::shared_ptr<cMapData> mMapLoaded;

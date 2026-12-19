@@ -2099,11 +2099,17 @@ void cFodder::eventProcess(const cEvent &pEvent)
         mWindow_Focus = pEvent.mHasFocus;
         if (!pEvent.mHasFocus) {
             // Key-up events may never arrive while unfocused; never leave a
-            // direct-move vector stuck on.
-            mDirectMoveKeysHeld = 0;
-            mDirectMoveActive = false;
+            // direct-move vector stuck on. Clearing the keys is not enough
+            // on its own: the squad or vehicle would still run out the
+            // rolling target it was last given, so queue a real stop for
+            // DirectMove_Handle to issue on this interrupt.
+            if (mDirectMoveActive)
+                mDirectMoveStopQueued = true;
+            mDirectMoveKeysHeld[0] = 0;
+            mDirectMoveKeysHeld[1] = 0;
             mDirectMoveSuppressed = false;
             mDirectInteractQueued = false;
+            mDirectInteractHeld = false;
         }
         break;
 
@@ -2217,16 +2223,25 @@ void cFodder::keyProcess(uint8 pKeyCode, bool pPressed, bool pFromGamepad)
         default: break;
         }
         if (directKey) {
+            uint8& held = mDirectMoveKeysHeld[pFromGamepad ? 1 : 0];
             if (pPressed)
-                mDirectMoveKeysHeld |= directKey;
+                held |= directKey;
             else
-                mDirectMoveKeysHeld &= ~directKey;
+                held &= ~directKey;
         }
         // E = direct-mode interact (enter/exit vehicle, join squad).
         // Queued here, consumed by DirectMove_Handle so it inherits the
-        // same mission/network/demo gating as direct movement.
-        if (pPressed && !pFromGamepad && pKeyCode == SDL_SCANCODE_E)
-            mDirectInteractQueued = true;
+        // same mission/network/demo gating as direct movement. Only a
+        // fresh press counts -- SDL key repeat would otherwise re-trigger
+        // the action for as long as E is held -- and only while a phase is
+        // actually accepting input, because DirectMove_Handle does not run
+        // while paused and a queued press would fire on resume.
+        if (!pFromGamepad && pKeyCode == SDL_SCANCODE_E) {
+            if (pPressed && !mDirectInteractHeld && mPhase_In_Progress &&
+                !mPhase_Paused && mInput_Enabled && !mSettingsOverlayActive)
+                mDirectInteractQueued = true;
+            mDirectInteractHeld = pPressed;
+        }
     }
 
     if (mRecruit_Screen_Active && !mSettingsOverlayActive && pPressed)

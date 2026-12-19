@@ -1704,7 +1704,13 @@ loc_31692:;
 // E interact. Body preserved from the original decompiled exit path.
 // Returns -1 if the squad got out (or a helicopter was told to land).
 int16 cFodder::Vehicle_Exit_Current() {
-    sSprite* Data20 = mSquad_CurrentVehicle;
+    // mSquad_CurrentVehicle needs the whole squad aboard; falling back to
+    // any member's vehicle lets E cancel a boarding still in progress
+    // instead of doing nothing. The click path only ever calls this with a
+    // current vehicle, so classic behaviour is unchanged.
+    sSprite* Data20 = mSquad_CurrentVehicle
+                          ? mSquad_CurrentVehicle
+                          : Vehicle_GetSelectedSquadVehicle();
     if (!Data20)
         return 0;
     if (Data20->mPosX == -32768 ||
@@ -1739,6 +1745,9 @@ int16 cFodder::Vehicle_Exit_Current() {
                 break;
 
             sSprite* Sprite = *Dataa2C++;
+            // Cancel the boarding order for anyone still on foot, so they
+            // do not climb straight back in.
+            Sprite->mVehicleWalkTarget = 0;
             if (!Sprite->mInVehicle)
                 continue;
 
@@ -1773,7 +1782,10 @@ int16 cFodder::Vehicle_Exit_Current() {
 // (Vehicle_Target_Set); holding left mouse still steers classically and
 // overrides this via Vehicle_Input_Handle.
 void cFodder::Vehicle_Direct_Target_Set(int16 pDirX, int16 pDirY) {
-    sSprite* vehicle = Vehicle_GetSelectedSquadVehicle();
+    // Only the current vehicle, which requires the whole squad aboard:
+    // any-member fallback would let the first soldier in drive away from
+    // the rest.
+    sSprite* vehicle = mSquad_CurrentVehicle;
     if (!vehicle)
         return;
 
