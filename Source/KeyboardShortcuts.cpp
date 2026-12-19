@@ -104,14 +104,19 @@ bool cKeyboardShortcuts::Cycle()
         { 0x9A, "ESC", "BACK ABORT" }
     };
 
+    // WASD/arrows + E apply in the keyboard+mouse control scheme
+    // (options menu, Input page); classic scheme is click-to-move only.
     static const sShortcutLine MissionLines[] = {
-        { 0x46, "P", "PAUSE" },
-        { 0x54, "M", "MAP" },
-        { 0x62, "SPACE", "WEAPON" },
-        { 0x70, "1 2 3", "SQUAD" },
-        { 0x8C, "F5", "AUTOSAVE" },
-        { 0x9A, "F9", "LOAD INVINC" },
-        { 0xA8, "F10", "WIN MISSION" }
+        { 0x40, "P", "PAUSE" },
+        { 0x4B, "M", "MAP" },
+        { 0x56, "SPACE", "WEAPON" },
+        { 0x61, "1 2 3", "SQUAD" },
+        { 0x6C, "WASD", "MOVE SQUAD" },
+        { 0x77, "ARROWS", "MOVE SQUAD" },
+        { 0x82, "E", "INTERACT" },
+        { 0x8D, "F5", "AUTOSAVE" },
+        { 0x98, "F9", "LOAD INVINC" },
+        { 0xA3, "F10", "WIN MISSION" }
     };
 
     g_Fodder->GUI_Element_Reset();

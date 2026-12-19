@@ -111,7 +111,7 @@ void cOptionsMenu::BuildItems() {
     mItems.clear();
     mPages = {
         { eOptSection::Video, "VIDEO", "DISPLAY AND WINDOW SETTINGS" },
-        { eOptSection::Input, "INPUT", "MOUSE AND POINTER SETTINGS" },
+        { eOptSection::Input, "INPUT", "WASD/ARROWS MOVE - E INTERACT" },
         { eOptSection::Skip, "FLOW", "CHOOSE WHICH SCREENS TO SHOW" },
         { eOptSection::Engine, "SYSTEM", "GAME PREFERENCES AND SOUND" },
     };
@@ -122,6 +122,8 @@ void cOptionsMenu::BuildItems() {
     mItems.push_back({ eOptType::Toggle, eOptSection::Video, "Bilinear filtering", OPT_BILINEAR_FILTERING });
     mItems.push_back({ eOptType::Toggle, eOptSection::Video, "Intro videos", OPT_DISABLE_INTRO_VIDEO });
 
+    // EnumCycle range grows to include Controller when twin-stick lands.
+    mItems.push_back({ eOptType::EnumCycle, eOptSection::Input, "Controls", OPT_CONTROLS, 0, 1 });
     mItems.push_back({ eOptType::Toggle, eOptSection::Input, "Alternate mouse", OPT_ALTERNATE_MOUSE });
     mItems.push_back({ eOptType::Toggle, eOptSection::Input, "Mouse locked", OPT_MOUSE_LOCKED });
     mItems.push_back({ eOptType::IntRange, eOptSection::Input, "Mouse speed", OPT_MOUSE_SPEED, 5, 100, 5 });
@@ -208,6 +210,8 @@ void cOptionsMenu::ApplyPreferences(const sFodderParameters& before) {
         ApplyWindowSizingLive(resolutionChanged);
     if (settings.mMouseAlternative != before.mMouseAlternative || settings.mMouseLocked != before.mMouseLocked)
         game.mWindow->SetRelativeMouseMode(!settings.mMouseAlternative || settings.mMouseLocked);
+    if (settings.mControlScheme != before.mControlScheme)
+        runtime.mControlScheme = settings.mControlScheme;
     if (settings.mMouseSpeed != before.mMouseSpeed) {
         runtime.mMouseSpeed = settings.mMouseSpeed;
         game.mWindow->SetMouseSpeed(settings.mMouseSpeed);
@@ -236,6 +240,7 @@ int cOptionsMenu::GetInt(const sOptItem& item) const {
     case OPT_WINDOW_ROWS:      return (int)g_Fodder->mStartParams->mWindowRows;
     case OPT_COPY_PROTECTION:  return g_Fodder->mStartParams->mCopyProtection ? 1 : 0;
 
+    case OPT_CONTROLS:         return g_Fodder->mStartParams->mControlScheme == eControlScheme_KeyboardMouse ? 1 : 0;
     case OPT_ALTERNATE_MOUSE:  return g_Fodder->mStartParams->mMouseAlternative ? 1 : 0;
     case OPT_MOUSE_LOCKED:     return g_Fodder->mStartParams->mMouseLocked ? 1 : 0;
     case OPT_MOUSE_SPEED:      return (int)(g_Fodder->mStartParams->mMouseSpeed * 10.0f + 0.5f);
@@ -289,6 +294,7 @@ void cOptionsMenu::SetInt(const sOptItem& item, int v) {
     case OPT_INTEGER_SCALING:     settings.mIntegerScaling = v != 0; break;
     case OPT_BILINEAR_FILTERING:  settings.mBilinearFilter = v != 0; break;
     case OPT_COPY_PROTECTION:     settings.mCopyProtection = v != 0; break;
+    case OPT_CONTROLS:            settings.mControlScheme = v == 1 ? eControlScheme_KeyboardMouse : eControlScheme_Classic; break;
     case OPT_ALTERNATE_MOUSE:     settings.mMouseAlternative = v != 0; break;
     case OPT_MOUSE_LOCKED:        settings.mMouseLocked = v != 0; break;
     case OPT_MOUSE_SPEED:         settings.mMouseSpeed = clamp_int(v, 5, 100) / 10.0f; break;
@@ -345,6 +351,10 @@ std::string cOptionsMenu::FormatValue(const sOptItem& it) const {
         return std::to_string(v);
     }
 
+
+    if (it.id == OPT_CONTROLS) {
+        return (v == 1) ? "KEYBOARD+MOUSE" : "CLASSIC";
+    }
 
     if (it.id == OPT_DEFAULT_GAME) {
         return (v == 1) ? "CF2" : "CF1";
@@ -568,6 +578,7 @@ void cOptionsMenu::ResetDefaults() {
                        &sFodderParameters::mSkipBriefing, &sFodderParameters::mSkipService,
                        &sFodderParameters::mSkipRecruit})
         settings.*field = defaults.*field;
+    settings.mControlScheme = defaults.mControlScheme;
     settings.mWindowScale = defaults.mWindowScale;
     settings.mMouseSpeed = defaults.mMouseSpeed;
     ApplyPreferences(before);
