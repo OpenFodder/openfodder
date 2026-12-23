@@ -119,7 +119,7 @@ void cOptionsMenu::BuildItems() {
     mItems.push_back({ eOptType::Toggle, eOptSection::Video, "Display mode", OPT_WINDOW_MODE });
     mItems.push_back({ eOptType::IntRange, eOptSection::Video, "Window scale", OPT_WINDOW_SCALE, 0, 6, 1 });
     mItems.push_back({ eOptType::Toggle, eOptSection::Video, "Integer scaling", OPT_INTEGER_SCALING });
-    mItems.push_back({ eOptType::Toggle, eOptSection::Video, "Bilinear filtering", OPT_BILINEAR_FILTERING });
+    mItems.push_back({ eOptType::EnumCycle, eOptSection::Video, "Bilinear filtering", OPT_BILINEAR_FILTERING, 0, 2 });
     mItems.push_back({ eOptType::Toggle, eOptSection::Video, "Intro videos", OPT_DISABLE_INTRO_VIDEO });
 
     mItems.push_back({ eOptType::Toggle, eOptSection::Input, "Alternate mouse", OPT_ALTERNATE_MOUSE });
@@ -189,7 +189,7 @@ void cOptionsMenu::ApplyPreferences(const sFodderParameters& before) {
     auto& runtime = *game.mParams;
 
     for (auto field : {&sFodderParameters::mWindowMode, &sFodderParameters::mIntegerScaling,
-                       &sFodderParameters::mBilinearFilter, &sFodderParameters::mMouseAlternative,
+                       &sFodderParameters::mMouseAlternative,
                        &sFodderParameters::mMouseLocked, &sFodderParameters::mDisableSound,
                        &sFodderParameters::mCopyProtection, &sFodderParameters::mCheatsEnabled,
                        &sFodderParameters::mSkipIntro, &sFodderParameters::mDisableIntroVideo,
@@ -199,6 +199,8 @@ void cOptionsMenu::ApplyPreferences(const sFodderParameters& before) {
             runtime.*field = settings.*field;
     }
 
+    if (settings.mBilinearFilter != before.mBilinearFilter)
+        runtime.mBilinearFilter = settings.mBilinearFilter;
     if (settings.mWindowMode != before.mWindowMode &&
         settings.mWindowMode == game.mWindow->isFullscreen())
         game.mWindow->ToggleFullscreen();
@@ -230,7 +232,7 @@ int cOptionsMenu::GetInt(const sOptItem& item) const {
             return g_Fodder->mWindow->GetScaler();
         return (int)g_Fodder->mStartParams->mWindowScale;
     case OPT_INTEGER_SCALING:  return g_Fodder->mStartParams->mIntegerScaling ? 1 : 0;
-    case OPT_BILINEAR_FILTERING: return g_Fodder->mStartParams->mBilinearFilter ? 1 : 0;
+    case OPT_BILINEAR_FILTERING: return static_cast<int>(g_Fodder->mStartParams->mBilinearFilter);
 
     case OPT_WINDOW_COLUMNS:   return (int)g_Fodder->mStartParams->mWindowColumns;
     case OPT_WINDOW_ROWS:      return (int)g_Fodder->mStartParams->mWindowRows;
@@ -287,7 +289,7 @@ void cOptionsMenu::SetInt(const sOptItem& item, int v) {
     case OPT_WINDOW_COLUMNS:      settings.mWindowColumns = clamp_int(v, 0, 80); break;
     case OPT_WINDOW_ROWS:         settings.mWindowRows = clamp_int(v, 0, 60); break;
     case OPT_INTEGER_SCALING:     settings.mIntegerScaling = v != 0; break;
-    case OPT_BILINEAR_FILTERING:  settings.mBilinearFilter = v != 0; break;
+    case OPT_BILINEAR_FILTERING:  settings.mBilinearFilter = static_cast<BilinearFilter>(v); break;
     case OPT_COPY_PROTECTION:     settings.mCopyProtection = v != 0; break;
     case OPT_ALTERNATE_MOUSE:     settings.mMouseAlternative = v != 0; break;
     case OPT_MOUSE_LOCKED:        settings.mMouseLocked = v != 0; break;
@@ -326,6 +328,12 @@ std::string cOptionsMenu::FormatValue(const sOptItem& it) const {
 
     if (it.id == OPT_WINDOW_MODE)
         return v ? "WINDOWED" : "FULLSCREEN";
+
+    if (it.id == OPT_BILINEAR_FILTERING) {
+        const auto mode = static_cast<BilinearFilter>(v);
+        if (mode == BilinearFilter::Auto) return "AUTO";
+        return mode == BilinearFilter::On ? "ON" : "OFF";
+    }
 
     if (it.type == eOptType::Toggle)
         return v ? "ON" : "OFF";
@@ -561,13 +569,14 @@ void cOptionsMenu::ResetDefaults() {
     const auto before = *g_Fodder->mStartParams;
     auto& settings = *g_Fodder->mStartParams;
     for (auto field : {&sFodderParameters::mWindowMode, &sFodderParameters::mIntegerScaling,
-                       &sFodderParameters::mBilinearFilter, &sFodderParameters::mMouseAlternative,
+                       &sFodderParameters::mMouseAlternative,
                        &sFodderParameters::mMouseLocked, &sFodderParameters::mDisableSound,
                        &sFodderParameters::mCopyProtection, &sFodderParameters::mCheatsEnabled,
                        &sFodderParameters::mSkipIntro, &sFodderParameters::mDisableIntroVideo,
                        &sFodderParameters::mSkipBriefing, &sFodderParameters::mSkipService,
                        &sFodderParameters::mSkipRecruit})
         settings.*field = defaults.*field;
+    settings.mBilinearFilter = defaults.mBilinearFilter;
     settings.mWindowScale = defaults.mWindowScale;
     settings.mMouseSpeed = defaults.mMouseSpeed;
     ApplyPreferences(before);

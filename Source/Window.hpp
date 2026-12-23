@@ -61,7 +61,6 @@ class cWindow {
         bool                mHasFocus;
 		bool				mResized;
         bool                mFitScene = false;
-		bool				mBilinearFilter;
 
 	protected:
 
@@ -113,6 +112,7 @@ class cWindow {
 		void				WindowDecrease();
 
         bool                isFullscreen() const;
+        bool                UseBilinearFilter() const;
         bool                isGrabbed() const;
 		bool				isMouseInside() const;
 		bool				isResized() const;

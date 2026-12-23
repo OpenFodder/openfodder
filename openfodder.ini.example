@@ -18,9 +18,12 @@ scale=auto
 
 ; Use integer scaling (default), or use non-integer scaling to fit the image to display height
 ; while preserving the original 4:3 aspect ratio.
-; When doing non-integer scaling in fullscreen mode, linear filtering is applied
-; to avoid ugly irregular pixels and shimmering artifacts. 
 integer=true
+
+; Bilinear filtering (auto, true, false)
+; Auto applies linear filtering only in fullscreen with integer scaling disabled
+; to reduce shimmering during scrolling. Use true to always enable it or false to disable it.
+bilinear=auto
 
 ; Number of map tiles to draw horizontally (0 for platform default)
 columns=0

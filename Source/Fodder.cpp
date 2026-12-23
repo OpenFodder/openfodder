@@ -2245,16 +2245,15 @@ void cFodder::keyProcess(uint8 pKeyCode, bool pPressed, bool pFromGamepad)
             mWindow->WindowDecrease();
     }
 
-    // Toggle Bilinear Filtering by pressing F8
-    if (pKeyCode == SDL_SCANCODE_F8 && pPressed)
-    {
-        if (g_Fodder->mParams)
-            if(!g_Fodder->mParams->mBilinearFilter)
-                g_Fodder->mParams->mBilinearFilter = true;
-            else
-                g_Fodder->mParams->mBilinearFilter = false;
+    if (pKeyCode == SDL_SCANCODE_F8 && pPressed && mParams) {
+        auto& filter = mParams->mBilinearFilter;
+        switch (filter) {
+        case BilinearFilter::Auto: filter = BilinearFilter::On; break;
+        case BilinearFilter::On:   filter = BilinearFilter::Off; break;
+        case BilinearFilter::Off:  filter = BilinearFilter::Auto; break;
+        }
     }
-    
+
     if (pKeyCode == SDL_SCANCODE_F11 && pPressed)
     {
         mWindow->ToggleFullscreen();

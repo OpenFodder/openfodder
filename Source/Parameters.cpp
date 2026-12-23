@@ -306,7 +306,7 @@ void sFodderParameters::PrepareOptions() {
 		("w,window", "Start in window mode", cxxopts::value<bool>()->default_value("false"))
 		("window-scale", "Set the window scale", cxxopts::value<std::uint32_t>()->default_value("0"))
 		("integer-scaling", "Use integer scaling", cxxopts::value<bool>()->default_value("true"))
-		("bilinear", "Apply bilinear filtering", cxxopts::value<bool>()->default_value("false"))
+		("bilinear", "Override automatic bilinear filtering", cxxopts::value<bool>())
 
 		("cheats", "Enable cheat keys", cxxopts::value<bool>()->default_value("false"))
 		("max-sprite", "Set the maximum sprites", cxxopts::value<std::uint32_t>()->default_value("45"), "45")
@@ -520,9 +520,8 @@ bool sFodderParameters::Process(int argc, char *argv[]) {
 		if (result.count("integer-scaling"))
 			mIntegerScaling = result["integer-scaling"].as<bool>();
 
-
 		if (result.count("bilinear"))
-			mBilinearFilter = result["bilinear"].as<bool>();
+			mBilinearFilter = result["bilinear"].as<bool>() ? BilinearFilter::On : BilinearFilter::Off;
 
 		mRandom = result["random"].as<bool>();
 		if (result["random-save"].count()) {
@@ -798,7 +797,8 @@ bool sFodderParameters::SaveIni() {
 
 		ini.set("scale", (mWindowScale == 0) ? "auto" : std::to_string(mWindowScale));
 		ini.set("integer", mIntegerScaling ? "true" : "false");
-		ini.set("bilinear", mBilinearFilter ? "true" : "false");
+		ini.set("bilinear", mBilinearFilter == BilinearFilter::Auto ? "auto" :
+		                    mBilinearFilter == BilinearFilter::On ? "true" : "false");
 
 		ini.set("columns", (mWindowColumns == 0) ? "0" : std::to_string(mWindowColumns));
 		ini.set("rows", (mWindowRows == 0) ? "0" : std::to_string(mWindowRows));
@@ -908,10 +908,9 @@ void sFodderParameters::ProcessINI(const cxxopts::ParseResult& options) {
 			else
 				mWindowMode = false;
 
-			if (ini.get("bilinear", "false") == "true")
-				mBilinearFilter = true;
-			else
-				mBilinearFilter = false;
+			const auto bilinear = ini.get("bilinear", "auto");
+			mBilinearFilter = bilinear == "true" ? BilinearFilter::On :
+			                  bilinear == "false" ? BilinearFilter::Off : BilinearFilter::Auto;
 
 			if (ini.get("cheats", "false") == "true")
 				mCheatsEnabled = true;

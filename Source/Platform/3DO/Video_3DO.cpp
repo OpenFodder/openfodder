@@ -435,7 +435,7 @@ void cGraphics_3DO::PlayIntro() {
     };
     constexpr SDL_FRect screen{0, 0, 320, 240};
     const auto showImage = [&](SDL_Surface* image, uint64 duration) {
-        const auto texture = mGame.mWindow->CreateTexture(image, mGame.mParams->mBilinearFilter);
+        const auto texture = mGame.mWindow->CreateTexture(image, mGame.mWindow->UseBilinearFilter());
         if (!texture)
             return;
 
@@ -461,7 +461,7 @@ void cGraphics_3DO::PlayIntro() {
             return;
 
         auto* renderer = mGame.mWindow->GetRenderer();
-        cVideo_3DO movie(mResources, renderer, filename, movieAudio, mGame.mParams->mBilinearFilter);
+        cVideo_3DO movie(mResources, renderer, filename, movieAudio, mGame.mWindow->UseBilinearFilter());
         if (!movie.Loaded())
             return;
         if (movieAudio)
@@ -502,7 +502,7 @@ void cGraphics_3DO::PlayIntro() {
         mGame.Music_SetFullVolume();
     }
     const auto title = LoadCel("TITLESCR.cel");
-    const auto texture = mGame.mWindow->CreateTexture(title.get(), mGame.mParams->mBilinearFilter);
+    const auto texture = mGame.mWindow->CreateTexture(title.get(), mGame.mWindow->UseBilinearFilter());
     while (texture && !mGame.mExit && !mGame.mPhase_Aborted) {
         poll();
         if (accepted() || view.Clicked(screen))
@@ -549,7 +549,7 @@ void cGraphics_3DO::ShowResults(bool pWon) {
     constexpr SDL_FRect source{0, 0, 320, 224};
     constexpr SDL_FRect screen{0, 0, 320, 240};
     const auto show = [&](SDL_Surface* image) {
-        const auto texture = mGame.mWindow->CreateTexture(image, mGame.mParams->mBilinearFilter);
+        const auto texture = mGame.mWindow->CreateTexture(image, mGame.mWindow->UseBilinearFilter());
         if (!texture)
             return;
         if (mGame.mPhase_Aborted)

@@ -148,7 +148,7 @@ buttons open Open Fodder's named saves. **Tab** opens SNES controls and stereo s
   -w, --window                  Start in window mode
       --window-scale arg        Set the window scale (default: 0)
       --integer-scaling         Set integer scaling (default: true)
-      --bilinear                Apply bilinear filtering
+      --bilinear                Override automatic bilinear filtering (--bilinear=true or --bilinear=false)
       --cheats                  Enable cheat keys
 
       --max-sprite 45           Set the maximum sprites (default: 45)
@@ -186,7 +186,7 @@ buttons open Open Fodder's named saves. **Tab** opens SNES controls and stereo s
 ```
 * F1:    Choose an installed version
 * F3:    Open Options
-* F8:    Toggle bilinear filter
+* F8:    Cycle bilinear filtering (Auto, On, Off)
 * F9:    Make current squad invincible (with --cheats enabled)
 * F10:   Complete current map (with --cheats enabled)
 * F11:   Toggle full screen

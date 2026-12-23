@@ -53,8 +53,6 @@ cWindow::cWindow() {
 
     mHasFocus = true;
 	mResized = false;
-
-	mBilinearFilter = false;
 }
 
 cWindow::~cWindow() {
@@ -610,7 +608,7 @@ void cWindow::RenderSurface(const cSurface& pImage, FrameView pView) {
 
     const auto destination = GetViewportRect(pView);
     auto* texture = pImage.GetTexture();
-    SDL_SetTextureScaleMode(texture, g_Fodder->mParams->mBilinearFilter ? SDL_SCALEMODE_LINEAR : SDL_SCALEMODE_NEAREST);
+    SDL_SetTextureScaleMode(texture, UseBilinearFilter() ? SDL_SCALEMODE_LINEAR : SDL_SCALEMODE_NEAREST);
     SDL_RenderTexture(mRenderer, texture, &source, &destination);
 }
 
@@ -647,6 +645,13 @@ SDL_FRect cWindow::GetViewportRect(FrameView pView) const {
         destination.h = height;
     }
     return destination;
+}
+
+bool cWindow::UseBilinearFilter() const {
+    const auto& settings = *g_Fodder->mParams;
+    if (settings.mBilinearFilter == BilinearFilter::Auto)
+        return isFullscreen() && !settings.mIntegerScaling;
+    return settings.mBilinearFilter == BilinearFilter::On;
 }
 
 bool cWindow::isFullscreen() const {

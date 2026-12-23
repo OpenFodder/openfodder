@@ -46,6 +46,8 @@ struct sNetworkPeerEndpoint {
 static constexpr size_t CUSTOM_DEFAULT_MAX_SPRITES = 1000;
 static constexpr size_t CUSTOM_DEFAULT_MAX_SPAWN = 25;
 
+enum class BilinearFilter { Auto, On, Off };
+
 enum eNetworkMenuStart {
 	eNetworkMenuStart_None = 0,
 	eNetworkMenuStart_Main,
@@ -78,7 +80,7 @@ public:
 	size_t mWindowRows;
 	size_t mWindowColumns;
 
-	bool mBilinearFilter;		// Use bilinear filtering
+	BilinearFilter mBilinearFilter;
 
 	bool mRandom;               // Start a random map
 	bool mRandomSave;			// Create a random map
@@ -218,7 +220,7 @@ public:
 		mWindowMode = false;
 		mIntegerScaling = true;
 		mWindowScale = 0;
-		mBilinearFilter = false;
+		mBilinearFilter = BilinearFilter::Auto;
 
 		mWindowRows = 0;
 		mWindowColumns = 0;
