@@ -38,9 +38,11 @@ struct sPlatformInfo {
 inline constexpr sPlatformInfo GamePlatforms[]{
 	{ePlatform::Amiga, "amiga", "AMIGA"},
 	{ePlatform::PC, "pc", "DOS"},
+#ifndef OPENFODDER_NO_CONSOLES
 	{ePlatform::ThreeDO, "3do", "3DO"},
 	{ePlatform::SNES, "snes", "SNES"},
 	{ePlatform::Genesis, "genesis", "GENESIS"},
+#endif
 };
 
 inline constexpr bool IsConsolePlatform(ePlatform pPlatform) {

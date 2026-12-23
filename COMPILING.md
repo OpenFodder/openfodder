@@ -2,9 +2,13 @@
 
 This document describes how to build Open Fodder from source.
 
-All builds use the pinned vcpkg manifest to install libgme with the SPC and
-VGM decoders used by SNES and Genesis audio. Use a fresh CMake build directory
-when switching an existing checkout to the vcpkg toolchain.
+You can use system dependencies or the pinned vcpkg toolchain. Use a fresh
+CMake build directory when switching toolchains.
+
+Console support is enabled by default. Add `-DOPENFODDER_ENABLE_CONSOLES=OFF`
+to any CMake configure command to omit 3DO, SNES and Genesis / Mega Drive.
+This skips libgme and the bundled Z80 emulator, including the libgme install
+when using vcpkg. Amiga (including CD32) and PC remain available.
 
 ## Windows (Visual Studio 2022 or 2026 + CMake)
 
@@ -86,6 +90,30 @@ bash Projects/install_linux_deps.sh
 ```
 
 ## Build and run on Linux or macOS
+
+### System dependencies without vcpkg
+
+Install SDL3 3.4+ and SDL3_mixer 3.2+ with their CMake package files, plus
+the libcurl development files. For console support, install libgme with SPC
+and VGM decoding and zlib (on Debian or Ubuntu, `libgme-dev zlib1g-dev`).
+CMake searches the usual system paths. For a custom installation, pass
+`-DCMAKE_PREFIX_PATH=/path/to/prefix`.
+
+```bash
+git submodule update --init --recursive
+cmake -S . -B build/system -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build/system
+(cd Run && ./openfodder)
+```
+
+To build without libgme, use these configure and build commands instead.
+
+```bash
+cmake -S . -B build/no-consoles -G Ninja -DOPENFODDER_ENABLE_CONSOLES=OFF
+cmake --build build/no-consoles
+```
+
+### Using the pinned vcpkg toolchain
 
 On macOS, install SDL3 and SDL3_mixer with their CMake package config files.
 Run `bash cmake/BootstrapVcpkg.sh "$PWD/build/vcpkg-tool"` from the repository

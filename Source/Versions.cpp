@@ -23,6 +23,7 @@
 #include "stdafx.hpp"
 #include "Versions_Files.hpp"
 #include "FileSystem.hpp"
+#ifndef OPENFODDER_NO_CONSOLES
 #include "Platform/3DO/Graphics_3DO.hpp"
 #include "Platform/SNES/Graphics_SNES.hpp"
 #include "Platform/SNES/Resource_SNES.hpp"
@@ -32,6 +33,7 @@
 #include "Platform/3DO/Sound_3DO.hpp"
 #include "Platform/SNES/Sound_SNES.hpp"
 #include "Platform/Genesis/Sound_Genesis.hpp"
+#endif
 #endif
 
 const std::vector<sTileset> Retail_Tile_Types = {
@@ -111,9 +113,11 @@ const std::vector<sGameVersion> KnownGameVersions = {
 	{ "Cannon Fodder 2",				eGame::CF2, ePlatform::Amiga,	eRelease::Retail,	"Amiga2",	"CF2 AMIGA",	mAmiga2Files },
 	{ "Cannon Fodder 2",				eGame::CF2, ePlatform::PC,		eRelease::Retail,	"Dos2_CD",	"CF2 DOS",	mPC2Files },
 
+#ifndef OPENFODDER_NO_CONSOLES
 	{ "Cannon Fodder", eGame::CF1, ePlatform::ThreeDO, eRelease::Retail, "3DO", "3DO", mThreeDOFiles },
 	{ "Cannon Fodder", eGame::CF1, ePlatform::SNES, eRelease::Retail, "SNES", "SNES", mSNESFiles },
 	{ "Cannon Fodder", eGame::CF1, ePlatform::Genesis, eRelease::Retail, "Genesis", "Genesis", mGenesisFiles },
+#endif
 
 	/* Amiga Magazine Demos */
 	{ "Cannon Fodder Plus",				eGame::CF1, ePlatform::Amiga,	eRelease::AmigaPower,		    "Plus",				"AP+ DEMO",	mPlusFiles },
@@ -342,6 +346,7 @@ tSharedBuffer sGameVersion::ReadCartridge(const std::string& pPath, size_t* pHea
 }
 
 std::shared_ptr<cResources> sGameVersion::LocateConsoleResources(const sFodderParameters& pParams) const {
+#ifndef OPENFODDER_NO_CONSOLES
     const auto locate = [&](auto resources) -> std::shared_ptr<cResources> {
         if (resources->Locate(pParams))
             return resources;
@@ -353,15 +358,20 @@ std::shared_ptr<cResources> sGameVersion::LocateConsoleResources(const sFodderPa
     case ePlatform::Genesis: return locate(std::make_shared<cResources_Genesis>(*this));
     default: return nullptr;
     }
+#else
+    return nullptr;
+#endif
 }
 
 std::unique_ptr<cGraphics> sGameVersion::CreateGraphics(cFodder& pGame) const {
+#ifndef OPENFODDER_NO_CONSOLES
     if (mPlatform == ePlatform::ThreeDO)
         return std::make_unique<cGraphics_3DO>(pGame, static_cast<cResources_3DO&>(*pGame.mResources));
     if (mPlatform == ePlatform::SNES)
         return std::make_unique<cGraphics_SNES>(pGame, static_cast<cResources_SNES&>(*pGame.mResources));
     if (mPlatform == ePlatform::Genesis)
         return std::make_unique<cGraphics_Genesis>(pGame, static_cast<cResources_Genesis&>(*pGame.mResources));
+#endif
     if (isPC())
         return std::make_unique<cGraphics_PC>(pGame);
     if (isAmiga()) {
@@ -382,6 +392,7 @@ bool sGameVersion::CanUseAmigaSound() const {
 
 std::shared_ptr<cSound> sGameVersion::GetSound([[maybe_unused]] const std::shared_ptr<cResources>& pResources) const {
 
+#ifndef OPENFODDER_NO_CONSOLES
     if (isConsole()) {
 #ifndef OPENFODDER_NO_MIXER
         if (mPlatform == ePlatform::ThreeDO)
@@ -393,6 +404,7 @@ std::shared_ptr<cSound> sGameVersion::GetSound([[maybe_unused]] const std::share
 #endif
         return std::make_shared<cSound_Null>();
     }
+#endif
 
 	// Check for JON.INS in the game data folder, this allows replacing PC audio with Amiga for both CF1 and CF2
 	if (CanUseAmigaSound())

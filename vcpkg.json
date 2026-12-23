@@ -13,14 +13,21 @@
       "platform": "windows"
     },
     {
-      "name": "libgme",
-      "default-features": false,
-      "features": [ "spc", "vgm" ]
-    },
-    {
       "name": "libxmp",
       "default-features": false,
       "platform": "windows"
     }
-  ]
+  ],
+  "features": {
+    "consoles": {
+      "description": "Support 3DO, SNES and Genesis releases",
+      "dependencies": [
+        {
+          "name": "libgme",
+          "default-features": false,
+          "features": [ "spc", "vgm" ]
+        }
+      ]
+    }
+  }
 }

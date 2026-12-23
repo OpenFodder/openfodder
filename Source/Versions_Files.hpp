@@ -20,6 +20,7 @@
  *
  */
 
+#ifndef OPENFODDER_NO_CONSOLES
 // Shared 3DO assets. Primary MD5s are from the European disc.
 // Alternate MD5s are from the USA disc where the asset bytes differ.
 const std::vector<sFile> mThreeDOFiles = {
@@ -298,6 +299,7 @@ const std::vector<sFile> mGenesisFiles = {
 const std::vector<sFile> mSNESFiles = {
     { "Cannon Fodder.sfc", "D75D73A9D09D8C55F32D137CEB9E772B" },
 };
+#endif
 
 // PC: PC Format Demo
 const std::vector<sFile> mPCFormatFiles = {

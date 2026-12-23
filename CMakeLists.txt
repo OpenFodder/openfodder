@@ -7,11 +7,13 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE "Release")
 endif()
 
-project(openfodder VERSION 1.5.4 LANGUAGES C CXX)
-
-if(NOT VCPKG_TOOLCHAIN OR NOT VCPKG_MANIFEST_MODE)
-    message(FATAL_ERROR "OpenFodder requires the vcpkg toolchain in manifest mode. See COMPILING.md.")
+option(OPENFODDER_ENABLE_CONSOLES "Build 3DO, SNES and Genesis support" ON)
+# The vcpkg toolchain resolves manifest features during project().
+if(OPENFODDER_ENABLE_CONSOLES)
+    list(APPEND VCPKG_MANIFEST_FEATURES consoles)
 endif()
+
+project(openfodder VERSION 1.5.4 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -60,6 +62,11 @@ configure_file(cmake/gitver.hpp.in Source/gitver.hpp @ONLY)
 
 file(GLOB_RECURSE GAMEENGINE_HEADERS CONFIGURE_DEPENDS "Source/*.hpp" "Source/*.h")
 file(GLOB_RECURSE GAMEENGINE_SOURCE CONFIGURE_DEPENDS "Source/*.cpp")
+
+if(NOT OPENFODDER_ENABLE_CONSOLES)
+    list(FILTER GAMEENGINE_SOURCE EXCLUDE REGEX "/Platform/(3DO|Genesis|SNES)/")
+    list(FILTER GAMEENGINE_HEADERS EXCLUDE REGEX "/Platform/(3DO|Genesis|SNES)/")
+endif()
 
 # The C++ glob omits miniz, which must be compiled as C.
 list(APPEND GAMEENGINE_SOURCE "${CMAKE_SOURCE_DIR}/Source/Utils/miniz.c")
@@ -143,7 +150,11 @@ if(OPENFODDER_ENABLE_NETWORK AND NOT EMSCRIPTEN)
     include(cmake/Network.cmake)
 endif()
 
-include(cmake/ConsoleAudio.cmake)
+if(OPENFODDER_ENABLE_CONSOLES)
+    include(cmake/ConsoleAudio.cmake)
+else()
+    target_compile_definitions(openfodder PRIVATE OPENFODDER_NO_CONSOLES)
+endif()
 
 if(OPENFODDER_SETUP_DIAGNOSTICS AND NOT EMSCRIPTEN)
     set_source_files_properties(Source/Setup/SetupWizard.cpp Source/Setup/SetupWizardPreview.cpp Source/GUI_Element.cpp

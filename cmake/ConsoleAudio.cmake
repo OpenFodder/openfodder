@@ -1,11 +1,19 @@
-# The vcpkg port installs headers and libraries without a CMake package.
-set(_gme_prefix "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}")
-find_path(OPENFODDER_GME_INCLUDE_DIR NAMES gme/gme.h
-    PATHS "${_gme_prefix}/include" NO_DEFAULT_PATH REQUIRED)
-find_library(OPENFODDER_GME_LIBRARY_RELEASE NAMES gme
-    PATHS "${_gme_prefix}/lib" NO_DEFAULT_PATH REQUIRED)
-find_library(OPENFODDER_GME_LIBRARY_DEBUG NAMES gme
-    PATHS "${_gme_prefix}/debug/lib" NO_DEFAULT_PATH)
+if(VCPKG_TOOLCHAIN)
+    # The vcpkg port installs headers and libraries without a CMake package.
+    set(_gme_prefix "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}")
+    find_path(OPENFODDER_GME_INCLUDE_DIR NAMES gme/gme.h
+        PATHS "${_gme_prefix}/include" NO_DEFAULT_PATH REQUIRED)
+    find_library(OPENFODDER_GME_LIBRARY_RELEASE NAMES gme
+        PATHS "${_gme_prefix}/lib" NO_DEFAULT_PATH REQUIRED)
+    find_library(OPENFODDER_GME_LIBRARY_DEBUG NAMES gme
+        PATHS "${_gme_prefix}/debug/lib" NO_DEFAULT_PATH)
+else()
+    find_path(OPENFODDER_GME_INCLUDE_DIR NAMES gme/gme.h)
+    find_library(OPENFODDER_GME_LIBRARY_RELEASE NAMES gme)
+    if(NOT OPENFODDER_GME_INCLUDE_DIR OR NOT OPENFODDER_GME_LIBRARY_RELEASE)
+        message(FATAL_ERROR "Install libgme development files or configure with -DOPENFODDER_ENABLE_CONSOLES=OFF.")
+    endif()
+endif()
 find_package(ZLIB REQUIRED)
 
 add_library(gme::gme UNKNOWN IMPORTED)
@@ -20,7 +28,7 @@ if(OPENFODDER_GME_LIBRARY_DEBUG)
         IMPORTED_LOCATION_DEBUG "${OPENFODDER_GME_LIBRARY_DEBUG}")
 endif()
 
-if(EMSCRIPTEN)
+if(EMSCRIPTEN AND VCPKG_TOOLCHAIN)
     configure_file("${_gme_prefix}/share/libgme/copyright"
         "${CMAKE_BINARY_DIR}/web-licenses/libgme.txt" COPYONLY)
 endif()

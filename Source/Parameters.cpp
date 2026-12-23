@@ -291,12 +291,14 @@ void sFodderParameters::PrepareOptions() {
 
 		("pc", "Default to PC platform data", cxxopts::value<bool>()->default_value("false"))
 		("amiga", "Default to Amiga platform data", cxxopts::value<bool>()->default_value("false"))
+#ifndef OPENFODDER_NO_CONSOLES
 		("3do", "Use the 3DO release")
 		("snes", "Use the SNES release")
 		("genesis", "Use the Genesis / Mega Drive release")
 		("3do-data", "Directory containing extracted 3DO disc files (default Data/3DO)", cxxopts::value<std::string>()->default_value(""), "PATH")
 		("genesis-rom", "Cannon Fodder Genesis ROM (default Data/Genesis/Cannon Fodder (Europe).gen)", cxxopts::value<std::string>()->default_value(""), "PATH")
 		("snes-rom", "Cannon Fodder SNES ROM (default Data/SNES/Cannon Fodder.sfc)", cxxopts::value<std::string>()->default_value(""), "PATH")
+#endif
 		("engine", "Default to engine (single map/random)", cxxopts::value<std::string>()->default_value("cf1"), "cf1")
 
 		("columns", "Number of camera columns", cxxopts::value<std::uint32_t>()->default_value("22"), "22")
@@ -415,14 +417,23 @@ bool sFodderParameters::Process(int argc, char *argv[]) {
             }
         }
         if (platformChoices > 1) {
-            g_Debugger->Error("Choose one platform with --pc, --amiga, --3do, --snes or --genesis.");
+            g_Debugger->Error("Choose only one platform. See --help for available platforms.");
             std::exit(EXIT_FAILURE);
         }
         for (const auto& option : result.unmatched()) {
+#ifdef OPENFODDER_NO_CONSOLES
+            const auto name = option.substr(0, option.find('='));
+            if (name == "--3do" || name == "--snes" || name == "--genesis" ||
+                name == "--3do-data" || name == "--snes-rom" || name == "--genesis-rom") {
+                g_Debugger->Error("Console support is disabled in this build.");
+                std::exit(EXIT_FAILURE);
+            }
+#else
             if (option.rfind("--3do-", 0) == 0 || option.rfind("--snes-", 0) == 0) {
                 g_Debugger->Error("Use --3do or --snes to select the complete release.");
                 std::exit(EXIT_FAILURE);
             }
+#endif
         }
 
 		if (result.count("engine")) {
@@ -841,6 +852,7 @@ bool sFodderParameters::SaveIni() {
 		ini.set("hill", mSkipRecruit ? "true" : "false");
 	}
 
+#ifndef OPENFODDER_NO_CONSOLES
     for (const auto& [section, key, path] : {std::tuple{"3do", "data", mThreeDOData},
                                              std::tuple{"snes", "rom", mSNESRom},
                                              std::tuple{"genesis", "rom", mGenesisRom}}) {
@@ -851,6 +863,7 @@ bool sFodderParameters::SaveIni() {
         }
         ini.set(key, path);
     }
+#endif
 
 	// [paths] — persist user-added search roots and currently-mounted disk
 	// images (both set via the in-game setup wizard or hand-edited). Implicit
@@ -890,12 +903,14 @@ void sFodderParameters::ProcessINI(const cxxopts::ParseResult& options) {
 	INI<> ini("openfodder.ini", false);
 	const bool parsed = ini.parse();
 
+#ifndef OPENFODDER_NO_CONSOLES
 	mThreeDOData = options.count("3do-data") ? options["3do-data"].as<std::string>()
 		: ini.get("3do", "data", "");
 	mSNESRom = options.count("snes-rom") ? options["snes-rom"].as<std::string>()
 		: ini.get("snes", "rom", "");
 	mGenesisRom = options.count("genesis-rom") ? options["genesis-rom"].as<std::string>()
 		: ini.get("genesis", "rom", "");
+#endif
 
 	if (!parsed)
 		return;
