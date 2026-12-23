@@ -5,10 +5,14 @@ This document describes how to build Open Fodder from source.
 You can use system dependencies or the pinned vcpkg toolchain. Use a fresh
 CMake build directory when switching toolchains.
 
-Console support is enabled by default. Add `-DOPENFODDER_ENABLE_CONSOLES=OFF`
-to any CMake configure command to omit 3DO, SNES and Genesis / Mega Drive.
-This skips libgme and the bundled Z80 emulator, including the libgme install
-when using vcpkg. Amiga (including CD32) and PC remain available.
+Set `-DOPENFODDER_ENABLE_CONSOLES=AUTO` (the default for new builds) to
+enable 3DO, SNES and Genesis / Mega Drive when CMake finds the libgme
+headers and library. If either is missing, CMake continues with Amiga
+(including CD32) and PC. The vcpkg manifest supplies libgme automatically.
+
+Use `ON` to require libgme or `OFF` to skip console support, the bundled
+Z80 emulator and the vcpkg libgme installation. If a previous build cached
+`ON`, pass `-DOPENFODDER_ENABLE_CONSOLES=AUTO` once to switch to detection.
 
 ## Windows (Visual Studio 2022 or 2026 + CMake)
 
