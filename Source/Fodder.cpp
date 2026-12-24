@@ -855,8 +855,14 @@ void cFodder::Phase_Loop_Interrupt()
         {
             Camera_Handle();
 
-            if (!mPhase_Finished)
+            if (!mPhase_Finished) {
+                // Before Mouse_Inputs_Check: direct movement must keep
+                // working while fire is held (that path returns early),
+                // and a left click this tick suppresses it so the classic
+                // click order wins.
+                DirectMove_Handle();
                 Mouse_Inputs_Check();
+            }
         }
     }
 
@@ -2091,6 +2097,20 @@ void cFodder::eventProcess(const cEvent &pEvent)
     case eEvent_Focus:
         mMouseMotion.ClearRelative();
         mWindow_Focus = pEvent.mHasFocus;
+        if (!pEvent.mHasFocus) {
+            // Key-up events may never arrive while unfocused; never leave a
+            // direct-move vector stuck on. Clearing the keys is not enough
+            // on its own: the squad or vehicle would still run out the
+            // rolling target it was last given, so queue a real stop for
+            // DirectMove_Handle to issue on this interrupt.
+            if (mDirectMoveActive)
+                mDirectMoveStopQueued = true;
+            mDirectMoveKeysHeld[0] = 0;
+            mDirectMoveKeysHeld[1] = 0;
+            mDirectMoveSuppressed = false;
+            mDirectInteractQueued = false;
+            mDirectInteractHeld = false;
+        }
         break;
 
     case eEvent_MouseEnter:
@@ -2187,6 +2207,43 @@ void cFodder::eventsProcess()
 
 void cFodder::keyProcess(uint8 pKeyCode, bool pPressed, bool pFromGamepad)
 {
+    // Track held direct-move keys before any mission key remapping, so a
+    // remapped key (e.g. SNES map/weapon) cannot swallow or fake movement.
+    {
+        uint8 directKey = 0;
+        switch (pKeyCode) {
+        case SDL_SCANCODE_W:     directKey = eDirectKey_W; break;
+        case SDL_SCANCODE_A:     directKey = eDirectKey_A; break;
+        case SDL_SCANCODE_S:     directKey = eDirectKey_S; break;
+        case SDL_SCANCODE_D:     directKey = eDirectKey_D; break;
+        case SDL_SCANCODE_UP:    directKey = eDirectKey_Up; break;
+        case SDL_SCANCODE_LEFT:  directKey = eDirectKey_Left; break;
+        case SDL_SCANCODE_DOWN:  directKey = eDirectKey_Down; break;
+        case SDL_SCANCODE_RIGHT: directKey = eDirectKey_Right; break;
+        default: break;
+        }
+        if (directKey) {
+            uint8& held = mDirectMoveKeysHeld[pFromGamepad ? 1 : 0];
+            if (pPressed)
+                held |= directKey;
+            else
+                held &= ~directKey;
+        }
+        // E = direct-mode interact (enter/exit vehicle, join squad).
+        // Queued here, consumed by DirectMove_Handle so it inherits the
+        // same mission/network/demo gating as direct movement. Only a
+        // fresh press counts -- SDL key repeat would otherwise re-trigger
+        // the action for as long as E is held -- and only while a phase is
+        // actually accepting input, because DirectMove_Handle does not run
+        // while paused and a queued press would fire on resume.
+        if (!pFromGamepad && pKeyCode == SDL_SCANCODE_E) {
+            if (pPressed && !mDirectInteractHeld && mPhase_In_Progress &&
+                !mPhase_Paused && mInput_Enabled && !mSettingsOverlayActive)
+                mDirectInteractQueued = true;
+            mDirectInteractHeld = pPressed;
+        }
+    }
+
     if (mRecruit_Screen_Active && !mSettingsOverlayActive && pPressed)
         mRecruit_KeyPressed = pKeyCode;
 

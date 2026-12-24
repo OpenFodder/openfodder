@@ -187,6 +187,7 @@ std::string sFodderParameters::ToJson() {
 	Save["mPhaseNumber"] = mPhaseNumber;
 
 	Save["mUnitTesting"] = mUnitTesting;
+	Save["mControlScheme"] = static_cast<int>(mControlScheme);
 	Save["mSinglePhase"] = mSinglePhase;
 	Save["mSpritesMax"] = mSpritesMax;
 	Save["mSpawnEnemyMax"] = mSpawnEnemyMax;
@@ -244,6 +245,11 @@ bool sFodderParameters::FromJson(const std::string& pJson) {
 	else if (LoadedData.value("mThreeDOMaps", false))
 		mDefaultPlatform = ePlatform::ThreeDO;
 	mUnitTesting = LoadedData["mUnitTesting"];
+	if (LoadedData.count("mControlScheme") > 0) {
+		const int scheme = LoadedData["mControlScheme"];
+		mControlScheme = scheme == eControlScheme_KeyboardMouse
+			? eControlScheme_KeyboardMouse : eControlScheme_Classic;
+	}
 	mSinglePhase = LoadedData["mSinglePhase"];
 
 	// Max Sprites
@@ -305,6 +311,7 @@ void sFodderParameters::PrepareOptions() {
 		("rows", "Number of camera rows", cxxopts::value<std::uint32_t>()->default_value("16"), "16")
 
 		("alternate-mouse", "Play with non-original mouse behaviour", cxxopts::value<bool>()->default_value("false"))
+		("controls", "Control scheme: classic or keyboard-mouse", cxxopts::value<std::string>()->default_value(""), "\"keyboard-mouse\"")
 		("w,window", "Start in window mode", cxxopts::value<bool>()->default_value("false"))
 		("window-scale", "Set the window scale", cxxopts::value<std::uint32_t>()->default_value("0"))
 		("integer-scaling", "Use integer scaling", cxxopts::value<bool>()->default_value("true"))
@@ -521,6 +528,14 @@ bool sFodderParameters::Process(int argc, char *argv[]) {
 
 		if(result.count("alternate-mouse"))
 			mMouseAlternative = result["alternate-mouse"].as<bool>();
+
+		{
+			const std::string controls = result["controls"].as<std::string>();
+			if (controls == "classic")
+				mControlScheme = eControlScheme_Classic;
+			else if (controls == "keyboard-mouse" || controls == "keyboard+mouse")
+				mControlScheme = eControlScheme_KeyboardMouse;
+		}
 
 		if (result.count("window"))
 			mWindowMode = result["window"].as<bool>();
@@ -815,6 +830,7 @@ bool sFodderParameters::SaveIni() {
 		ini.set("rows", (mWindowRows == 0) ? "0" : std::to_string(mWindowRows));
 
 		ini.set("alternate-mouse", mMouseAlternative ? "true" : "false");
+		ini.set("controls", mControlScheme == eControlScheme_KeyboardMouse ? "keyboard-mouse" : "classic");
 		ini.set("mouse-locked", mMouseLocked ? "true" : "false");
 		{
 			std::ostringstream speed;
@@ -958,6 +974,9 @@ void sFodderParameters::ProcessINI(const cxxopts::ParseResult& options) {
 
 			if (ini.get("alternate-mouse", "false") == "true")
 				mMouseAlternative = true;
+
+			if (str_to_lower(ini.get("controls", "classic")) == "keyboard-mouse")
+				mControlScheme = eControlScheme_KeyboardMouse;
 
 			if (ini.get("mouse-locked", "false") == "true")
 				mMouseLocked = true;
