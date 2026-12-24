@@ -21,6 +21,7 @@
  */
 
 #include "stdafx.hpp"
+#include <utility>
 
 const int16 MOUSE_POSITION_X_ADJUST = -32;
 const int16 MOUSE_POSITION_Y_ADJUST = 4;
