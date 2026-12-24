@@ -1957,6 +1957,8 @@ void cFodder::Vehicle_Input_Handle() {
     if (mVehicle_Input_Disabled)
         return;
 
+    // Mouse steering takes over until release, without suppressing held keys.
+    mDirectMoveActive = false;
     if (Mouse_Button_Left_Toggled() >= 0)
         if (Vehicle_Try_Exit_On_Mouse() < 0)
             return;

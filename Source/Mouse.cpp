@@ -440,7 +440,7 @@ void cFodder::DirectMove_Handle() {
 
     const bool eligible =
         mStartParams->mControlScheme == eControlScheme_KeyboardMouse &&
-        mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview &&
+        mPhase_In_Progress && !mPhase_Paused &&
         !mSettingsOverlayActive &&
         mSquad_Selected >= 0 && mSquad_Selected < NETWORK_MAX_SQUADS &&
         mSquad_Leader != INVALID_SPRITE_PTR && mSquad_Leader != 0 &&
@@ -493,71 +493,30 @@ void cFodder::DirectMove_Handle() {
         }
     }
 
-    // Focus was lost while moving: stop where we are rather than running
-    // out the last rolling target.
-    if (mDirectMoveStopQueued) {
-        mDirectMoveStopQueued = false;
-        if (mSquad_Selected == mDirectMoveSquad && !boarding) {
-            if (mDirectMoveInVehicle)
+    // Consume E this interrupt even if a mouse order or a stop takes priority.
+    const bool stop = std::exchange(mDirectMoveStopQueued, false) || mPhase_ShowMapOverview;
+    const bool interact = std::exchange(mDirectInteractQueued, false);
+    if (!stop && interact && !mButtonPressLeft && Squad_Direct_Interact()) {
+        mDirectMoveSuppressed = keysHeld != 0;
+        mDirectMoveActive = false;
+        return;
+    }
+
+    if (boarding || mDirectMoveSuppressed) {
+        mDirectMoveActive = false;
+        return;
+    }
+
+    // Key release, focus loss and map overview all end the rolling order.
+    if (stop || (!dirX && !dirY)) {
+        if (mDirectMoveActive && mSquad_Selected == mDirectMoveSquad &&
+            inVehicle == mDirectMoveInVehicle) {
+            if (inVehicle)
                 Vehicle_Direct_Target_Set(0, 0);
             else
                 Squad_Direct_Target_Set(0, 0);
         }
         mDirectMoveActive = false;
-        mDirectMoveDirX = 0;
-        mDirectMoveDirY = 0;
-        return;
-    }
-
-    // A left click only suppresses held move keys when it actually issues a
-    // classic order. While firing, Mouse_Inputs_Check ignores the click
-    // entirely, and in a vehicle holding left is classic steering that
-    // should hand control straight back on release -- neither should cost
-    // the player a key re-press. On foot, a real click order still wins
-    // until the keys are released.
-    if (mButtonPressLeft && !mButtonPressRight &&
-        !mMouse_Button_LeftRight_Toggle2 && !boarding) {
-        if (inVehicle) {
-            mDirectMoveActive = false;
-            return;
-        }
-        if (dirX || dirY)
-            mDirectMoveSuppressed = true;
-        mDirectMoveActive = false;
-        return;
-    }
-    // E interact: the order it issues (walk to vehicle / join / exit) wins
-    // over held move keys until they are all released, like a left click.
-    if (mDirectInteractQueued) {
-        mDirectInteractQueued = false;
-        if (Squad_Direct_Interact() && (dirX || dirY))
-            mDirectMoveSuppressed = true;
-        mDirectMoveActive = false;
-        return;
-    }
-
-    if (mDirectMoveSuppressed)
-        return;
-
-    if (boarding) {
-        mDirectMoveActive = false;
-        return;
-    }
-
-    if (!dirX && !dirY) {
-        if (mDirectMoveActive) {
-            // Released: stop. On foot the followers regroup on the leader;
-            // in a vehicle the vehicle target becomes its own position.
-            if (mSquad_Selected == mDirectMoveSquad) {
-                if (mDirectMoveInVehicle)
-                    Vehicle_Direct_Target_Set(0, 0);
-                else
-                    Squad_Direct_Target_Set(0, 0);
-            }
-            mDirectMoveActive = false;
-            mDirectMoveDirX = 0;
-            mDirectMoveDirY = 0;
-        }
         return;
     }
 
@@ -753,6 +712,16 @@ loc_30814:;
     int16 Data8 = Data4;
     Data4 = Data0;
 
+    // Only a real walk order takes over from the keyboard. Sidebar clicks
+    // and clicks on our own troops have already returned above.
+    if (mDirectMoveActive) {
+        mDirectMoveActive = false;
+        mDirectMoveSuppressed = true;
+        // Replace the rolling target instead of queuing the click behind it.
+        mSquad_Walk_Target_Steps[mSquad_Selected] = 0;
+        mSquad_WalkTargetX = 0;
+        mSquad_WalkTargetY = 0;
+    }
     Squad_Walk_Target_Set(Data4, Data8, mSquad_Leader->field_32, Data10);
 
     // Reset the join target

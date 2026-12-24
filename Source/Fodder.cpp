@@ -856,10 +856,8 @@ void cFodder::Phase_Loop_Interrupt()
             Camera_Handle();
 
             if (!mPhase_Finished) {
-                // Before Mouse_Inputs_Check: direct movement must keep
-                // working while fire is held (that path returns early),
-                // and a left click this tick suppresses it so the classic
-                // click order wins.
+                // Mouse orders take priority, but firing and sidebar clicks
+                // must not interrupt keyboard movement.
                 DirectMove_Handle();
                 Mouse_Inputs_Check();
             }
@@ -2052,6 +2050,11 @@ void cFodder::Phase_Map_Overview_Show()
         markerY = std::max<int>(0, static_cast<int16>(mSquad_Leader->mPosY - 16 + mSurfaceMapTop * 16));
     }
 
+    // A sidebar click can open the overview after the last input interrupt.
+    // Stop before the overview disables input, even if no further tick runs.
+    if (mDirectMoveActive)
+        DirectMove_Handle();
+    mDirectInteractQueued = false;
     mPhase_Paused = true;
     mInput_Enabled = false;
 
